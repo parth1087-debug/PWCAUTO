@@ -14,4 +14,8 @@ export const DEFAULT_USERS = [
   { id: 'pipes', name: 'Pipes', role: 'Demo · Prince Pipes and Fittings', demos: ['pipes'], color: '#1f8a5b' },
   { id: 'ems', name: 'Energy & utilities', role: 'Demo · Meridian Industrial Park', demos: ['ems'], color: '#6b4fd8' },
   { id: 'power', name: 'Power plant', role: 'Demo · Vindhya Power & Metals', demos: ['power'], color: '#b4541f' },
+  { id: 'chemicals', name: 'Specialty chemicals', role: 'Demo · Tapti Crop Chemicals', demos: ['chemicals'], color: '#5f7a1c' },
+  { id: 'safety', name: 'Vision safety', role: 'Demo · Trinetra Metalforms', demos: ['safety'], color: '#b3261e' },
+  { id: 'sheet-vision', name: 'Sheet surface vision', role: 'Demo · Narmada Flat Products', demos: ['sheet-vision'], color: '#5a6b7d' },
+  { id: 'conveyor', name: 'Conveyor health', role: 'Demo · Utkal Ispat', demos: ['conveyor'], color: '#4a6a82' },
 ];
