@@ -74,4 +74,10 @@ export const MIMICS = {
     { id: 'reactor-scada', name: 'Reactor section · process view', level: 'L2', desc: 'Reactors, dosing, condensers, distillation and filtration with live values and batch phase.' },
     { id: 'batch-compare', name: 'Batch comparison · cycle time and yield', level: 'L3', desc: 'Recent batches ranked, phase-wise cycle time against golden, yield drivers and the recommended recipe changes.' },
   ],
+  logbook: [
+    { id: 'logbook-today', name: 'Logbook today · entries due, done and missed', level: 'L1', desc: 'Every logsheet, checklist, lab record and production entry for the shift: due, done, late or missed, by area and person, with open approvals.' },
+    { id: 'entry-analytics', name: 'Entry analytics · what the logbooks tell us', level: 'L2', desc: 'Readings out of limit, trends from logged values, checklist failures, breakdown causes and production against plan, all from the entries.' },
+    { id: 'workflow-tracker', name: 'Workflow tracker · from entry to closure', level: 'L2', desc: 'Each entry that started a workflow: abnormal reading, failed check, breakdown RCA or lab out-of-spec, with stage, owner, age and escalation.' },
+    { id: 'paper-vs-digital', name: 'Paper to digital · adoption and value', level: 'L1', desc: 'Registers digitised, compliance before and after, time saved, errors caught at entry and audit readiness.' },
+  ],
 };
