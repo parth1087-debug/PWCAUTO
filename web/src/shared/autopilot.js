@@ -365,6 +365,20 @@ const PLANT = {
         do: 'Estimates brine and cooling water margin for the phases in the plan.', act: 'Batch sequence advice: stagger crystallisers and reactors.' }),
     ],
   },
+  logbook: {
+    maint: 'Maintenance Workflow Agent',
+    own: { maintenance: 'Maintenance head', production: 'Production head', quality: 'QC head', reporting: 'Plant head' },
+    /* the seven entry-driven workflows of the digital logbook: most start from a form, not from a live alert */
+    wf: [['alert', 'e1', 'wo', 'maintenance'], ['form', 'e2', 'wo', 'maintenance'], ['form', 'e4', 'wo', 'maintenance'], ['vision', 'e3', 'hold', 'quality'], ['form', null, 'notify', 'production'], ['kpi', 'e5', 'notify', 'reporting'], ['form', null, 'notify', 'safety']],
+    x: [
+      W('external', 'Customer audit notice → records pack', { ag: 'Logbook Compliance Agent', flow: 'notify', dom: 'reporting',
+        p: 'Audit records are ready before the auditor asks for them.', c: ['Customer or IATF audit notice | received for | a part family', 'Audit date | within | 14 days'], lg: 'AND',
+        do: 'Collects logsheets, PM checklists, lab records and RCA entries for the lots in scope, and lists any missed or late entries with their reason.', act: 'Records pack saved to the Artefactory and sent to the quality head.' }),
+      W('external', 'Roster change from HR → reassign entries due', { ag: 'Logbook Compliance Agent', flow: 'notify', dom: 'production',
+        p: 'No entry is missed because the person rostered is absent.', c: ['Shift roster | changed for | an operator or technician with entries due'],
+        do: 'Finds the entries due for that person this shift and the qualified people present.', act: 'Entries reassigned and the supervisor told.' }),
+    ],
+  },
   safety: {
     allSafety: true, skip: ['rul'],
     own: { maintenance: 'Security systems engineer', production: 'EHS head', safety: 'EHS head', quality: 'EHS head' },

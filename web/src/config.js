@@ -18,4 +18,5 @@ export const DEFAULT_USERS = [
   { id: 'safety', name: 'Vision safety', role: 'Demo · Trinetra Metalforms', demos: ['safety'], color: '#b3261e' },
   { id: 'sheet-vision', name: 'Sheet surface vision', role: 'Demo · Narmada Flat Products', demos: ['sheet-vision'], color: '#5a6b7d' },
   { id: 'conveyor', name: 'Conveyor health', role: 'Demo · Utkal Ispat', demos: ['conveyor'], color: '#4a6a82' },
+  { id: 'logbook', name: 'Digital logbook', role: 'Demo · Kaveri Forge & Engineering', demos: ['logbook'], color: '#3d6b5c' },
 ];

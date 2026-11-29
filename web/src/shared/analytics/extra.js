@@ -3,8 +3,10 @@
 import { CQ as sheetCQ } from './sheet-vision.js';
 import { CONVEYOR_CQ, CONVEYOR_LOSS_META, CONVEYOR_ECON } from './conveyor.js';
 import { CHEM_CQ, CHEM_LOSS_META, CHEM_ECON } from './chemicals.js';
+import { LOGBOOK_CQ, LOGBOOK_LOSS_META, LOGBOOK_ECON } from './logbook.js';
 
 export const EXTRA = {
+  logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
   chemicals: { cq: CHEM_CQ, loss: CHEM_LOSS_META, econ: CHEM_ECON },
   'sheet-vision': { cq: sheetCQ },
   conveyor: { cq: CONVEYOR_CQ, loss: CONVEYOR_LOSS_META, econ: CONVEYOR_ECON },

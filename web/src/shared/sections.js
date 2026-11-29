@@ -85,6 +85,24 @@ export const CATALOGUE = {
     'energy': ['monitoring', 'Live dashboards', 5],
     'twin': ['monitoring', 'Live dashboards', 6],
   },
+  logbook: {
+    'mimic-logbook-today': ['monitoring', 'Logbook', 1],
+    'form-machine-logsheet': ['monitoring', 'Fill a form', 2],
+    'form-pm-checklist': ['monitoring', 'Fill a form', 3],
+    'form-lab-record': ['monitoring', 'Fill a form', 4],
+    'form-breakdown-rca': ['monitoring', 'Fill a form', 5],
+    'form-production-entry': ['monitoring', 'Fill a form', 6],
+    'form-shift-handover': ['monitoring', 'Fill a form', 7],
+    'realtime': ['monitoring', 'Live dashboards', 8],
+    'mimic-workflow-tracker': ['decision', 'Act now', 1],
+    'rca': ['decision', 'Act now', 2, 'Entry alerts · RCA and recommendations'],
+    'maintenance': ['decision', 'Act now', 3],
+    'mimic-entry-analytics': ['decision', 'Analyse', 4],
+    'quality': ['decision', 'Analyse', 5],
+    'cost': ['decision', 'Analyse', 6],
+    'mimic-paper-vs-digital': ['decision', 'Briefings and reports', 7],
+    'page': ['decision', 'Briefings and reports', 8],
+  },
 };
 
 /** Extra EMS decision artefacts (seeded only for plants that list them). key → { type, name, spec } */
