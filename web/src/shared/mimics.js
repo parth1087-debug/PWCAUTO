@@ -54,4 +54,24 @@ export const MIMICS = {
     { id: 'soot-blowing', name: 'Soot blower automation · recommendation', level: 'L2', desc: 'Boiler sections with cleanliness factor, heat absorption and the recommended blower sequence.' },
     { id: 'setpoint-screen', name: 'Combustion and cycle setpoints · recommendation', level: 'L2', desc: 'Current and recommended setpoints on the boiler and turbine with expected heat-rate gain.' },
   ],
+  conveyor: [
+    { id: 'belt-health', name: 'Belt conveyor · vision health view', level: 'L2', desc: 'Camera views of the belt with detected tears, edge damage, mistracking and spillage, plus idler and pulley condition.' },
+    { id: 'tray-health', name: 'Tray conveyor · vision health view', level: 'L2', desc: 'Tray line with detected bent, cracked or missing trays, chain and drive condition.' },
+    { id: 'conveyor-network', name: 'Conveyor network · live map', level: 'L1', desc: 'All conveyors with running state, load, belt health and open defects.' },
+  ],
+  'sheet-vision': [
+    { id: 'inspection-live', name: 'Surface inspection · live strip view', level: 'L2', desc: 'Moving strip with detected defects by class and position, per line: aluminium, cold rolled steel and colour coated.' },
+    { id: 'coil-map', name: 'Coil defect map and grading', level: 'L3', desc: 'Defect map along the coil length and width with class, severity, grade decision and images.' },
+    { id: 'line-overview', name: 'Lines overview · inspection stations', level: 'L1', desc: 'The three lines with cameras, speed, defect rate and coils on hold.' },
+  ],
+  safety: [
+    { id: 'camera-wall', name: 'Safety camera wall · live detections', level: 'L2', desc: 'Camera tiles with live detections: helmet, PPE, walkway, intrusion, overcrowding, boundary, phone use.' },
+    { id: 'site-map', name: 'Site safety map · zones and cameras', level: 'L1', desc: 'Plant layout with zones, cameras, live violations and heat of repeat locations.' },
+    { id: 'incident-review', name: 'Violation review · evidence and action', level: 'L3', desc: 'One violation with the snapshot, rule, person or contractor group, history and the action taken.' },
+  ],
+  chemicals: [
+    { id: 'golden-batch', name: 'Golden batch · live batch vs golden profile', level: 'L2', desc: 'The running batch against the golden envelope by phase, with deviations, predicted yield and cycle time.' },
+    { id: 'reactor-scada', name: 'Reactor section · process view', level: 'L2', desc: 'Reactors, dosing, condensers, distillation and filtration with live values and batch phase.' },
+    { id: 'batch-compare', name: 'Batch comparison · cycle time and yield', level: 'L3', desc: 'Recent batches ranked, phase-wise cycle time against golden, yield drivers and the recommended recipe changes.' },
+  ],
 };

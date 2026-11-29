@@ -13,8 +13,12 @@ import emsUtil from './ems-utilities.jsx';
 import pipes from './pipes.jsx';
 import powerUnit from './power-unit.jsx';
 import powerOps from './power-ops.jsx';
+import conveyor from './conveyor.jsx';
+import sheetVision from './sheet-vision.jsx';
+import safety from './safety.jsx';
+import chemicals from './chemicals.jsx';
 
-export const DRAWINGS = { ...auto, ...cement, ...steel, ...pharma, ...solar, ...wind, ...ems, ...emsUtil, ...pipes, ...powerUnit, ...powerOps };
+export const DRAWINGS = { ...auto, ...cement, ...steel, ...pharma, ...solar, ...wind, ...ems, ...emsUtil, ...pipes, ...powerUnit, ...powerOps, ...conveyor, ...sheetVision, ...safety, ...chemicals };
 
 /** Body of a mimic artefact: spec { view: 'mimic', mimic: '<id>' }. */
 export function MimicView({ c, id }) {
