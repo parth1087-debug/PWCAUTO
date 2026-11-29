@@ -15,6 +15,7 @@ import TariffAdvisory from '../components/boards/ems/tariff.jsx';
 import CapexBoard from '../components/boards/ems/capex.jsx';
 import TrendExplorer from '../components/boards/ems/trends.jsx';
 import { sectionOf, SECTION_LABEL } from '../shared/sections.js';
+import { HelpButton } from '../components/Help.jsx';
 
 /** HTML artefact generators by spec.kind. */
 const HTML_KINDS = { onepager: onePager, 'ems-brief': emsBrief, 'ems-review': emsReview };
@@ -136,6 +137,7 @@ function ArtefactView({ a, sel }) {
           <button className="btn sm" onClick={() => openInNewTab(a.id)}><ExternalLink />Open in new tab</button>
           <button className="btn sm" onClick={() => { navigator.clipboard?.writeText(`${location.origin}${location.pathname}#/view/${a.id}`); app.toast('Link copied'); }}><Share2 />Share</button>
           {!['dash', 'form'].includes(a.type) && <button className="btn sm" onClick={() => download(app, a, c, ref)}><Download />Download</button>}
+          <HelpButton a={a} c={c} />
         </div>
       </div>
       {a.type === 'dash' && !['twin', 'realtime', 'setpoints', 'mimic'].includes(a.spec?.view) && tab === 'preview' && <div className="av-range"><span className="muted" style={{ fontSize: 12 }}>Period</span><RangePicker /></div>}
@@ -197,6 +199,7 @@ export function StandaloneView({ id }) {
         <span style={{ width: 30, height: 30, borderRadius: 8, display: 'grid', placeItems: 'center', background: L.tint, color: L.ink, flex: 'none' }}><L.icon size={16} /></span>
         <div className="t grow"><h1 className="ellipsis">{a.name}</h1><div className="s ellipsis">{kindLabel(a)} · v{cur.v} · {c.demo.company} · updated {fmtRel(cur.when)}</div></div>
         <div className="row" style={{ gap: 6 }}>
+          <HelpButton a={a} c={c} />
           <button className="btn sm" onClick={() => window.print()}><Printer />Print</button>
           {!['dash', 'form'].includes(a.type) && <button className="btn sm" onClick={() => download(app, a, c, ref)}><Download />Download</button>}
           <a className="btn sm" href={`#/artefactory/${a.id}`}><LayoutGrid />Open in app</a>

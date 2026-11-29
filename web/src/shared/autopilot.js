@@ -1,0 +1,773 @@
+/* ==========================================================================
+   Autopilot: agentic workflows that start themselves on a trigger.
+   workflowsFor(demo, db) builds a plant-specific catalogue from the plant's own
+   events, approvals, setpoints, forms, agents, sources, schedules and workflows,
+   grouped by trigger family. Everything is deterministic (hash of plant + name).
+
+   Every workflow follows the same governed path:
+   Trigger → Context → Agents → Decision → Approval → Action → Notify → Verify → Learn
+   ========================================================================== */
+import { hash } from './engine.js';
+import { POLICIES } from './common.js';
+
+export const FAMILIES = [
+  { id: 'alert', name: 'Alert conditions', blurb: 'One condition, or a set of conditions on live tags (AND / OR, held for a time), starts a root cause analysis.' },
+  { id: 'copilot', name: 'Copilot requests', blurb: 'A person asks the Copilot to start a workflow. The agents then run it to the end.' },
+  { id: 'business', name: 'Business-system events', blurb: 'An event in ERP, CMMS, MES, LIMS or the batch record starts the work.' },
+  { id: 'vision', name: 'Vision and inspection', blurb: 'A camera, a gauge or an inspection finds a defect, a violation or a hazard.' },
+  { id: 'kpi', name: 'KPI drift and forecasts', blurb: 'A KPI stays off target, efficiency drifts, or a forecast says a limit will be crossed.' },
+  { id: 'schedule', name: 'Schedules', blurb: 'Runs on the clock: every shift, day, week, month or batch.' },
+  { id: 'form', name: 'Forms and human events', blurb: 'A form is submitted, an approval is given or rejected, or a shift changes.' },
+  { id: 'chain', name: 'Chained workflows', blurb: 'Starts when another workflow finishes, to verify the result and keep the lesson.' },
+  { id: 'external', name: 'External signals', blurb: 'Weather, grid notices, supplier and price changes from outside the plant.' },
+];
+export const DOMAINS = [
+  { id: 'maintenance', name: 'Maintenance', blurb: 'Faults, remaining life, work orders and spares.' },
+  { id: 'quality', name: 'Quality', blurb: 'Defects, holds, deviations and release.' },
+  { id: 'energy', name: 'Energy', blurb: 'Efficiency, demand, utilities and tariff.' },
+  { id: 'safety', name: 'Safety', blurb: 'People, permits, zones and incidents.' },
+  { id: 'production', name: 'Production', blurb: 'Throughput, yield, losses, setpoints and plans.' },
+  { id: 'reporting', name: 'Reporting', blurb: 'Reports, handovers and review packs.' },
+];
+export const STATUSES = [
+  { id: 'active', name: 'Active', blurb: 'Listening for its trigger.' },
+  { id: 'paused', name: 'Paused', blurb: 'Switched off. The trigger is ignored until it is turned on again.' },
+  { id: 'draft', name: 'Draft', blurb: 'Not yet released. Runs only when started by hand.' },
+];
+export const LEVELS = {
+  notify: { name: 'Notify only', blurb: 'Tells the right person. Changes nothing.' },
+  recommend: { name: 'Recommend', blurb: 'Prepares a plan or a draft. A person decides.' },
+  approve: { name: 'Act with approval', blurb: 'Acts in a business system after a named approver agrees.' },
+  auto: { name: 'Acts automatically', blurb: 'Low-risk actions only: reports, records, scheduling.' },
+};
+export const STEP_KINDS = {
+  trigger: 'Trigger', context: 'Context', agent: 'Agent', decision: 'Decision', approval: 'Approval',
+  action: 'Action', notify: 'Notify', verify: 'Verify', learn: 'Learn',
+};
+export const HOW = [
+  ['trigger', 'Trigger', 'An alert, a request, a business event, a detection, a drift or the clock.'],
+  ['context', 'Context', 'The plant model gives the objects involved, their data and documents.'],
+  ['agent', 'Agents', 'Agents reason over the evidence with governed tools.'],
+  ['approval', 'Approval', 'A named person approves anything that changes a plant system.'],
+  ['action', 'Action', 'Work order, hold, change notice or message in the business system.'],
+  ['verify', 'Verify', 'The result is checked against the data after the action.'],
+  ['learn', 'Learn', 'Cause, fix and result go back to the knowledge base.'],
+];
+
+/* ---------- small helpers ---------- */
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '').slice(0, 60);
+const cap = s => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+const lc = s => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+const MIN = 60e3, HR = 3600e3, DAY = 864e5;
+const num = v => (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-IN') : String(Math.round(v * 100) / 100));
+const shortSys = n => String(n || '').split(' · ')[0].replace(/\s*\(.*?\)\s*/g, '').trim();
+const cond = s => { if (typeof s !== 'string') return s; const [what, op, value] = s.split('|').map(x => x.trim()); return { what, op: op || '', value: value || '' }; };
+export const condText = c => [c.what, c.op, c.value].filter(Boolean).join(' ');
+
+/** Parse the trigger sentence of an existing demo workflow into conditions, logic and duration. */
+function parseTrigger(text) {
+  let t = text, dur = '';
+  const m = t.match(/\s+for (\d[\d,.]*\s?(?:min|h|hours|days|s|m|blocks|rounds|coils))$/i);
+  if (m) { dur = m[1]; t = t.slice(0, m.index); }
+  const SYM = /(≥|≤|>|<|=)/, WORD = /\b(below|above|outside)\b/i;
+  const first = s => (/^[a-z][a-z]/.test(s) ? cap(s) : s);
+  let parts = [t], logic = 'AND';
+  for (const [re, lg] of [[/ or /i, 'OR'], [/ and /i, 'AND']]) {
+    const sp = t.split(re).map(x => x.trim()).filter(Boolean);
+    if (sp.length > 1 && (sp.some(x => SYM.test(x)) || sp.every(x => WORD.test(x)))) { parts = sp; logic = lg; break; }
+  }
+  const conds = parts.map(p => { const mm = p.match(/^(.*?)\s*(≥|≤|>|<|=)\s*(.+)$/) || p.match(/^(.*?)\s+(below|above|outside)\s+(.+)$/i); return mm ? { what: first(mm[1].trim()), op: mm[2], value: mm[3].trim() } : { what: first(p), op: '', value: '' }; });
+  return { conds, logic, dur };
+}
+
+/* ---------- flow templates: what every kind of workflow does after the trigger ---------- */
+const FLOW = {
+  wo: { level: 'approve', manualH: 2.5, med: [18, 55], policy: 'P-03', approver: 'Maintenance head',
+    ctx: 'Finds the asset, its neighbours and past jobs in the plant model, and reads 7 days of tags.', ctxTools: ['uns_graph.trace_lineage', 'plantdb.get_tag_history', 'plantdb.get_asset_health'],
+    agTools: ['plantdb.diagnose_asset', 'deepsense.anomaly_explain', 'plantdb.search_docs'],
+    dec: 'Is the estimated cost above ₹50,000, or is the asset criticality A? Then it needs approval.',
+    actTools: ['sap_pm.create_order', 'sap_mm.get_stock'], ntf: 'Shift in-charge and requester told, with the window and the spares status.',
+    ver: 'After the job: the tag is back inside its limit for 24 h and no repeat alert.', lrn: 'Cause, fix and result saved to the asset history.',
+    out: ['Root cause note with evidence', 'Work order draft', 'Message to the owner'] },
+  hold: { level: 'approve', manualH: 3, med: [12, 40], policy: 'P-05', approver: 'QA in-charge',
+    ctx: 'Finds the lots, batches or coils in scope through genealogy, and reads the process and lab data.', ctxTools: ['uns_graph.trace_lineage', 'plantdb.get_quality', 'plantdb.get_tag_history'],
+    agTools: ['deepsense.anomaly_explain', 'plantdb.search_docs'],
+    dec: 'Is product outside specification, or at risk of it? Then it is held.',
+    actTools: ['sap_qm.create_quality_hold'], ntf: 'QA and production told, with the scope of the hold.',
+    ver: 'Re-test result checked. Only the quality head releases the hold.', lrn: 'Cause and containment saved against the product and the equipment.',
+    out: ['Impact assessment with the scope', 'Quality hold', 'Deviation or 8D draft'] },
+  setpoint: { level: 'approve', manualH: 2, med: [25, 70], policy: 'P-02', approver: 'Process in-charge',
+    ctx: 'Reads the tag, its limits, load and product, and the best past operation at the same conditions.', ctxTools: ['uns_graph.trace_lineage', 'plantdb.get_tag_history', 'plantdb.get_kpi_trend'],
+    agTools: ['deepsense.anomaly_explain', 'plantdb.search_docs'],
+    dec: 'Is the proposed value inside the approved operating window?',
+    actTools: ['msg.send_message'], ntf: 'Control room told. The operator makes the change; agents never write to control.',
+    ver: 'Gain measured for 72 h at the new value against the baseline.', lrn: 'Result added to the setpoint library for this load and product.',
+    out: ['Setpoint proposal with expected gain', 'Change notice', 'Gain check after 72 h'] },
+  pr: { level: 'approve', manualH: 3, med: [120, 480], policy: 'P-04', approver: 'Plant head',
+    ctx: 'Reads the loss, the stock and the open orders, and collects quotes on file.', ctxTools: ['plantdb.get_oee_losses', 'sap_mm.get_stock', 'plantdb.get_kpi_trend'],
+    agTools: ['plantdb.search_docs'],
+    dec: 'Does the payback clear the plant limit? Quotes and payback are attached.',
+    actTools: ['sap_mm.create_purchase_req'], ntf: 'Requester and stores told.',
+    ver: 'Saving tracked against the business case after delivery.', lrn: 'Actual payback saved for the next case.',
+    out: ['Business case with payback', 'Purchase requisition'] },
+  notify: { level: 'notify', manualH: 0.75, med: [2, 6],
+    ctx: 'Reads the live values, the last 24 h and what is linked to the object in the plant model.', ctxTools: ['uns_graph.trace_lineage', 'plantdb.get_tag_history'],
+    agTools: ['plantdb.search_docs', 'plantdb.get_kpis'],
+    ver: 'Acknowledged within 15 min, or escalated to the next level.', lrn: 'The useful / not useful rating tunes the trigger.',
+    out: ['Alert with cause and action', 'Acknowledgement record'] },
+  plan: { level: 'recommend', manualH: 3, med: [6, 15], approver: 'Requester',
+    ctx: 'Collects the open items, plans and limits that the request touches.', ctxTools: ['uns_graph.trace_lineage', 'plantdb.list_messages', 'plantdb.get_production'],
+    agTools: ['plantdb.get_asset_health', 'plantdb.search_docs'],
+    actTools: ['msg.send_message'], ntf: 'Sent to the people named in the plan.',
+    ver: 'Plan compared with what was done after the event.', lrn: 'Differences kept to improve the next plan.',
+    out: ['Draft plan for review', 'Final plan and messages'] },
+  report: { level: 'auto', manualH: 1.5, med: [2, 4],
+    ctx: 'Reads production, KPIs, alerts and open actions for the period.', ctxTools: ['plantdb.get_kpis', 'plantdb.get_production', 'plantdb.list_messages'],
+    agTools: ['plantdb.get_oee_losses', 'plantdb.get_energy'],
+    actTools: [], ver: 'Numbers checked against the source totals before it is sent.', lrn: '',
+    out: ['Artefact saved to the Artefactory'] },
+  verify: { level: 'auto', manualH: 1.5, med: [4, 8],
+    ctx: 'Waits for the hold time, then reads the tag and the KPI before and after.', ctxTools: ['plantdb.get_tag_history', 'plantdb.get_kpi_trend'],
+    agTools: ['plantdb.get_kpis'],
+    dec: 'Did the fix or the gain hold?',
+    actTools: ['sap_pm.create_notification'], ntf: 'Owner told the result.',
+    ver: '', lrn: 'Case, fix and result saved to the knowledge base and linked to the asset class.',
+    out: ['Before and after comparison', 'Lesson learned'] },
+};
+
+/* ---------- plant-specific workflows ----------
+   wf: how each existing demo.workflows entry is classified: [family, event id, flow, domain]
+   x:  extra workflows written for the plant
+   g:  text overrides for generic workflows; skip: generic keys to leave out */
+const W = (f, n, o) => ({ f, n, ...o });
+const IMD = 'Weather service (IMD)';
+const PLANT = {
+  auto: {
+    wf: [['alert', 'e1', 'wo', 'maintenance'], ['vision', 'e2', 'hold', 'quality'], ['kpi', null, 'notify', 'production'], ['schedule', null, 'report', 'energy']],
+    x: [
+      W('copilot', 'Changeover (SMED) improvement case', { ask: 'Build the SMED case for changeovers on Sprocket Line 2', ag: 'Cost Conversion Agent', flow: 'pr', dom: 'production',
+        p: 'Turns a changeover request into a loss study, a kit list and a costed purchase request.', c: ['Request in Copilot | mentions | changeover, SMED or setup time'],
+        do: 'Splits the last 20 changeovers into internal and external steps, finds the 3 longest and sizes the saving in minutes and ₹.', act: 'Purchase requisition for the SMED kit, with quotes and payback.' }),
+      W('business', 'Production order released → first-piece readiness', { src: 'mes', ag: 'Quality Agent', flow: 'notify', dom: 'quality',
+        p: 'When a new part starts on a line, the first-piece check is ready before the first part is made.', c: ['Production order | status = | Released', 'Part number | ≠ | last part on the line'], lg: 'AND',
+        do: 'Checks tool life, the last first-piece results and open deviations for the part and the line.', act: 'First-piece inspection form opened for the line leader, with the critical dimensions filled in.' }),
+      W('business', 'Customer complaint → trace and containment', { rate: 4, src: 'erp', ag: 'Quality Agent', flow: 'hold', dom: 'quality',
+        p: 'A customer complaint is traced to machine, shift and heat-treatment batch, and suspect stock is held.', c: ['SAP QM notification | type = | Customer complaint (Q1)'],
+        do: 'Traces the lot through MES genealogy to machine, shift and furnace batch, and lists the suspect stock in the plant and in transit.', act: 'Quality hold on the suspect lots and an 8D draft.' }),
+      W('kpi', 'Compressed air specific power drift', { ag: 'Energy Agent', flow: 'setpoint', dom: 'energy', asset: 'AC-01',
+        p: 'Finds why compressed air costs more per m³ and proposes the pressure band and leak jobs.', c: ['Compressed air specific power | > | 6.8 kW/m³/min', 'Night leak load | > | 22 %'], lg: 'OR', dur: '3 days',
+        do: 'Separates leak load, pressure band and compressor sequencing, and costs each one.', act: 'Pressure band change notice for AC-01 and AC-02, and a leak survey job.' }),
+      W('external', 'Grid outage notice → load and DG plan', { sys: 'TANGEDCO outage notice', ag: 'Energy Agent', ag2: 'Maintenance Planner', flow: 'plan', dom: 'energy',
+        p: 'A planned outage becomes a load plan and a maintenance window instead of a lost shift.', c: ['Planned outage or load-shedding notice | received for | the Hosur feeder'],
+        do: 'Reads the outage window and ranks the loads: furnaces on DG first, compressors staggered.', do2: 'Moves planned jobs into the outage window.', act: 'Outage plan to the shift in-charges; DG readiness checklist opened.' }),
+    ],
+  },
+  cement: {
+    wf: [['alert', 'c1', 'notify', 'production'], ['business', 'c4', 'setpoint', 'quality']],
+    x: [
+      W('business', 'Fuel goods receipt → fuel mix update', { rate: 6, src: 'erp', ag: 'Process Agent', flow: 'setpoint', dom: 'energy',
+        p: 'A new petcoke or coal lot changes the fuel mix before it reaches the kiln, not after the heat goes up.', c: ['Goods receipt | material = | Petcoke or imported coal', 'Lab GCV and ash | posted in | QCX'], lg: 'AND',
+        do: 'Recalculates the fuel mix and the expected specific heat for the new lot, and checks the sulphur limit.', act: 'Fuel mix change notice to the CCR.' }),
+      W('vision', 'Cross-belt analyser drift → raw mix correction', { src: 'analyser', ag: 'Quality Agent', flow: 'setpoint', dom: 'quality',
+        p: 'Corrects the raw mix from the online analyser before free lime moves.', c: ['LSF, rolling 30 min | outside | 96–100', 'Limestone pile change | within | 2 h'], lg: 'OR',
+        do: 'Checks the analyser against the last hourly XRF, then computes feeder ratios to bring LSF, SM and AM back.', act: 'Feeder ratio change notice to the CCR.' }),
+      W('kpi', 'Specific heat drift → kiln heat balance', { ag: 'Energy Agent', flow: 'notify', dom: 'energy',
+        p: 'Explains a rise in kcal/kg clinker by its causes, with ₹ per day.', c: ['Specific heat consumption | > | 725 kcal/kg clk'], dur: '2 days',
+        do: 'Runs the kiln heat balance and splits the excess into false air, cooler recuperation, shell loss and fuel moisture.', act: 'Loss brief to the process head with setpoint proposals.' }),
+      W('external', 'Heavy rain forecast → wet fuel and limestone plan', { sys: IMD, ag: 'Process Agent', flow: 'plan', dom: 'production',
+        p: 'Prepares stock and mill plans before wet material cuts mill output.', c: ['Rain forecast, 48 h | > | 40 mm', 'Covered coal stock | < | 3 days'], lg: 'AND',
+        do: 'Estimates the moisture rise in coal and limestone and its effect on mill output and heat consumption.', act: 'Stock and mill plan to the shift engineers.' }),
+    ],
+  },
+  steel: {
+    wf: [['alert', 's2', 'notify', 'quality'], ['alert', 's1', 'wo', 'maintenance']],
+    x: [
+      W('business', 'Heat chemistry off grade → trim or divert', { src: 'lims', ag: 'Quality Agent', flow: 'hold', dom: 'quality',
+        p: 'A spectro result outside the grade window gets a trim addition or a grade diversion while the heat is still in the ladle.', c: ['Spectro result | outside | grade window (C, Mn, S, P)', 'Heat status | = | In ladle'], lg: 'AND',
+        do: 'Compares the heat with every open order grade and computes the trim addition or the best diversion.', act: 'Trim advice to the LRF pulpit, or a grade change in the casting plan.' }),
+      W('business', 'Rolling campaign change → roll and pass readiness', { src: 'erp', ag: 'Yield Agent', flow: 'notify', dom: 'production',
+        p: 'A section change in the order book prepares rolls, guides and pass schedule ahead of the change.', c: ['Production order | section change within | 8 h'],
+        do: 'Checks roll stock, pass schedule, guide settings and the last cobble history for the new section.', act: 'Changeover checklist to the mill crew.' }),
+      W('vision', 'Billet surface defect → trace to strand', { sys: 'Billet inspection bed (QC entry)', ag: 'Quality Agent', flow: 'hold', dom: 'quality',
+        p: 'Cracks or pinholes found at inspection are traced back to the strand and the mould condition.', c: ['Longitudinal crack or pinhole | found on | 3 billets of one heat'],
+        do: 'Traces the billets to strand, mould and casting speed, and checks mould level and powder.', act: 'Billets held for grinding; advice to the caster pulpit.' }),
+      W('kpi', 'Tap-to-tap time drift → delay analysis', { ag: 'Yield Agent', flow: 'notify', dom: 'production',
+        p: 'Names the delay behind a slow run of heats.', c: ['Tap-to-tap time | > | 54 min'], dur: '6 heats in a row',
+        do: 'Splits each heat into charging, melting, refining and tapping, and finds the step that is late.', act: 'Delay brief to the melt shop in-charge.' }),
+      W('external', 'Peak-hour restriction or tariff change → melting schedule', { rate: 2, sys: 'DISCOM notice and tariff order', ag: 'Energy Agent', flow: 'plan', dom: 'energy',
+        p: 'Keeps furnace peaks out of restricted or costly hours.', c: ['Peak-hour restriction notice | received from | the DISCOM', 'Time-of-day tariff | changes from | next month'], lg: 'OR',
+        do: 'Rebuilds the heat schedule to keep EAF and induction furnace peaks out of the restricted hours.', act: 'Revised melting schedule to the melt shop.' }),
+    ],
+  },
+  'pharma-api': {
+    wf: [['alert', 'p1', 'setpoint', 'production'], ['business', null, 'hold', 'quality'], ['alert', 'p2', 'wo', 'maintenance']],
+    x: [
+      W('business', 'LIMS in-process result out of spec → impact and hold', { src: 'lims', ag: 'Quality & Compliance Agent', flow: 'hold', dom: 'quality',
+        p: 'An out-of-spec IPC result gets an impact assessment and a hold before the next stage starts.', c: ['IPC result | outside | specification', 'Batch status | = | In process'], lg: 'AND',
+        do: 'Checks the result against the batch trend, the reactor profile and the last 20 batches, and lists what else the batch touched.', act: 'QA hold in SAP QM and an OOS investigation draft.' }),
+      W('business', 'Campaign changeover order → cleaning verification', { src: 'mes', ag: 'Quality & Compliance Agent', flow: 'notify', dom: 'quality',
+        p: 'A product change on a train opens the right cleaning scope and limits.', c: ['Process order | product ≠ | previous product on the train'],
+        do: 'Builds the cleaning scope from the equipment train and checks the last swab results and hold times.', act: 'Cleaning verification log opened, with limits filled in.' }),
+      W('vision', 'Calibration found out of tolerance → batch impact', { rate: 3, sys: 'Calibration record (SAP PM)', ag: 'Quality & Compliance Agent', flow: 'hold', dom: 'quality',
+        p: 'A failed calibration is checked against every batch made since the last good one.', c: ['Calibration result | = | As-found out of tolerance', 'Instrument class | = | GMP critical'], lg: 'AND',
+        do: 'Lists every batch made since the last good calibration and checks whether the error could move a critical parameter out of range.', act: 'Deviation draft with the affected batches.' }),
+      W('kpi', 'Batch cycle time forecast above plan', { ag: 'Yield & Cost Agent', flow: 'notify', dom: 'production',
+        p: 'Flags a late batch while there is still time to recover.', c: ['Forecast cycle time of the running batch | > | 58 h'], dur: '30 min',
+        do: 'Finds the phase that is late against the best batches and what is holding it.', act: 'Brief to the production in-charge with the recoverable hours.' }),
+      W('external', 'Heat-wave forecast → chiller and brine plan', { sys: IMD, ag: 'Energy & Utilities Agent', flow: 'plan', dom: 'energy',
+        p: 'Protects exothermic stages when cooling margin will be short.', c: ['Forecast wet-bulb temperature | > | 27 °C for 3 days'],
+        do: 'Estimates chiller COP and brine margin for the exothermic stages in the plan.', act: 'Utility plan and batch sequence advice to production.' }),
+    ],
+  },
+  'pharma-formulation': {
+    wf: [['alert', 'p1', 'hold', 'quality'], ['alert', 'p3', 'hold', 'quality'], ['alert', 'p4', 'wo', 'maintenance'], ['business', null, 'hold', 'quality']],
+    x: [
+      W('vision', 'Blister camera rejects rising → cause and containment', { src: 'vision', ag: 'Packaging OEE Agent', flow: 'wo', dom: 'quality', asset: 'BL-01',
+        p: 'Repeated camera rejects are grouped by pocket and feeder channel to find the cause.', c: ['Camera reject rate on a blister line | > | 1.5 %', 'Same pocket position | repeats | 5 times'], lg: 'OR', dur: '10 min',
+        do: 'Groups rejects by pocket, defect class (missing, broken, colour) and feeder channel, and checks forming and sealing temperatures.', act: 'Work order draft for the feeder channel; stop request to the packing supervisor.' }),
+      W('business', 'Dispensing complete → room and line readiness', { src: 'mes', ag: 'Process Agent', flow: 'notify', dom: 'production',
+        p: 'The next stage starts with room conditions and line clearance already checked.', c: ['Process order | dispensing = | Complete', 'Room DP and RH | inside | limits'], lg: 'AND',
+        do: 'Checks room pressure, humidity, equipment status and cleaning validity for the next stage.', act: 'Line clearance checklist opened for IPQA.' }),
+      W('business', 'Release or stability result out of spec → batch impact', { src: 'lims', ag: 'Quality & Compliance Agent', flow: 'hold', dom: 'quality',
+        p: 'An OOS result starts the investigation with the batch record and process data attached.', c: ['LIMS result | outside | specification', 'Test type | = | Release or stability'], lg: 'AND',
+        do: 'Reads the eBMR, IPC trend and equipment data of the batch and lists sister batches from the same granulation lot.', act: 'QA hold and OOS investigation draft.' }),
+      W('kpi', 'Packaging OEE drift → loss tree', { ag: 'Packaging OEE Agent', flow: 'notify', dom: 'production',
+        p: 'Names the losses behind a weak run of shifts on the blister lines.', c: ['Packaging OEE | < | 58 %'], dur: '3 shifts',
+        do: 'Builds the loss tree by line: micro-stops, changeover, speed loss and rejects, with minutes and ₹.', act: 'Loss brief to the packaging head.' }),
+      W('external', 'Monsoon humidity forecast → AHU and dehumidifier plan', { sys: IMD, ag: 'Energy & HVAC Agent', flow: 'plan', dom: 'energy',
+        p: 'Keeps compression and coating suites inside RH limits through humid days.', c: ['Forecast dew point | > | 24 °C for 48 h'],
+        do: 'Checks the RH margin of the compression and coating suites against the forecast.', act: 'AHU and dehumidifier plan to engineering; hygroscopic products flagged to planning.' }),
+    ],
+  },
+  solar: {
+    own: { maintenance: 'Head of O&M', production: 'Asset manager', energy: 'Scheduling desk lead' },
+    wf: [['alert', 's1', 'wo', 'maintenance'], ['alert', 's2', 'pr', 'quality'], ['kpi', null, 'notify', 'energy'], ['alert', 's3', 'notify', 'maintenance']],
+    g: { shutdown: { n: 'Low-irradiance window job list', ask: 'Prepare the job list for the next cloudy window at Bhadla' } },
+    x: [
+      W('vision', 'Drone thermography hot spots → string work orders', { src: 'drone', ag: 'Asset Health Agent', ag2: 'O&M Planner', flow: 'wo', dom: 'maintenance',
+        p: 'Each thermal finding becomes a located job with its energy loss.', c: ['Module hot spot ΔT | > | 20 °C', 'Bypass diode or string fault | found by | the thermography model'], lg: 'OR',
+        do: 'Maps each finding to its string and inverter, checks the string current loss and groups findings by row.', do2: 'Fits the jobs to crews and low-irradiance hours.', act: 'Work orders by block with module positions.' }),
+      W('business', 'Joint meter reading posted → generation reconciliation', { rate: 3, src: 'erp', ag: 'Performance Agent', flow: 'report', dom: 'reporting', art: ['xlsx', 'energy'],
+        p: 'The monthly invoice is checked against meters and SCADA before it goes out.', c: ['Joint meter reading | posted for | the month'],
+        do: 'Reconciles ABT meter energy with SCADA and the invoice, and explains each gap above 0.2 %.', act: 'Reconciliation sheet to finance.' }),
+      W('kpi', 'Inverter underperforming its peers', { ag: 'Performance Agent', flow: 'notify', dom: 'production',
+        p: 'Finds the inverter that is quietly losing energy against its neighbours.', c: ['Specific yield against block median | < | 97 %'], dur: '3 days',
+        do: 'Separates soiling, shading, clipping, string outages and MPPT faults using peer inverters.', act: 'Finding to the site in-charge; work order draft if a fault is found.' }),
+      W('external', 'Dust storm or cloud forecast → schedule revision', { src: 'forecast', ag: 'Forecast & Grid Agent', ag2: 'Soiling & Cleaning Agent', flow: 'notify', dom: 'energy',
+        p: 'Revises the schedule before the deviation charge, and moves cleaning to follow the storm.', c: ['Forecast GHI change against day-ahead | > | 20 %', 'Dust storm warning | issued by | IMD'], lg: 'OR',
+        do: 'Revises the 15-minute schedule for the affected blocks.', do2: 'Moves the cleaning roster to follow the storm.', act: 'Revision to SLDC and a new cleaning roster.' }),
+      W('external', 'SLDC curtailment instruction → inverter-wise cap', { rate: 14, sys: 'SLDC message', ag: 'Forecast & Grid Agent', flow: 'notify', dom: 'energy',
+        p: 'Spreads a curtailment across inverters to lose the least energy, and records it for the claim.', c: ['Backing-down instruction | received for | a pooling substation'],
+        do: 'Spreads the cap across inverters to lose the least energy and logs the lost MWh.', act: 'Cap plan to the PPC operator; deemed-generation record.' }),
+    ],
+  },
+  wind: {
+    own: { maintenance: 'Head of O&M', production: 'Asset manager', energy: 'Grid and commercial lead' },
+    wf: [['alert', 'w1', 'wo', 'maintenance'], ['kpi', 'w2', 'setpoint', 'quality'], ['external', null, 'notify', 'energy'], ['alert', 'w3', 'notify', 'production']],
+    g: { shutdown: { n: 'Low-wind window job list', ask: 'Prepare the job list for the next low-wind window at Jaisalmer' } },
+    x: [
+      W('vision', 'Blade inspection damage → repair plan', { sys: 'Blade inspection (drone images)', ag: 'Power Curve Agent', ag2: 'O&M Planner', flow: 'wo', dom: 'maintenance',
+        p: 'Blade damage is ranked by energy loss, not only by category.', c: ['Blade damage category | ≥ | 3', 'Leading-edge erosion | > | 5 % of chord'], lg: 'OR',
+        do: 'Sizes the energy loss from the damage against the power curve and ranks the turbines.', do2: 'Fits the repairs to rope-access crews and low-wind days.', act: 'Repair work orders by turbine in the next low-wind window.' }),
+      W('business', 'Oil analysis report posted → gearbox watch list', { src: 'cmms', ag: 'Drivetrain Health Agent', flow: 'wo', dom: 'maintenance',
+        p: 'A lab report is joined with temperature and vibration trends for the same turbine.', c: ['Oil lab report | Fe or Cu above | alert level'],
+        do: 'Joins the particle count with HSS temperature and vibration trends for the same turbine.', act: 'Turbine added to the watch list; borescope job drafted.' }),
+      W('kpi', 'Availability below contract → claim pack', { rate: 1, ag: 'Performance Agent', flow: 'report', dom: 'production', art: ['xlsx', 'assets'],
+        p: 'Builds the evidence for a liquidated-damages claim while the month is still open.', c: ['Turbine availability, month to date | < | 97 %', 'OEM-attributable hours | > | 12 h'], lg: 'AND',
+        do: 'Splits downtime by cause code and by OEM or owner responsibility.', act: 'Claim pack to the commercial team.' }),
+      W('external', 'Low-wind window forecast → maintenance scheduling', { src: 'forecast', ag: 'O&M Planner', flow: 'plan', dom: 'maintenance',
+        p: 'Open up-tower jobs are fitted to the hours when stopping a turbine costs least.', c: ['Forecast wind speed | < | 4 m/s for 6 h', 'Open up-tower jobs | ≥ | 1'], lg: 'AND',
+        do: 'Fits open jobs, crews and cranes into the window, and costs the energy saved against a windy day.', act: 'Crew plan and climb permits drafted.' }),
+    ],
+  },
+  pipes: {
+    wf: [['alert', null, 'notify', 'production'], ['alert', 'pp3', 'setpoint', 'quality'], ['alert', 'pp2', 'wo', 'maintenance'], ['kpi', 'pp5', 'wo', 'maintenance']],
+    x: [
+      W('vision', 'Wall thickness gauge: thin spot → die centring', { src: 'gauge', ag: 'Pipe Quality Agent', flow: 'hold', dom: 'quality',
+        p: 'A thin wall at the gauge gets a die correction and a check on the pipes already made.', c: ['Minimum wall | < | 3.6 mm', 'Eccentricity | > | 8 %'], lg: 'OR', dur: '5 min',
+        do: 'Reads the 8-point wall profile, finds the thin side and computes the die bolt correction.', act: 'Die centring instruction to the operator; pipes since the drift marked for check.' }),
+      W('business', 'Production order start → start-up recipe', { src: 'erp', ag: 'Extrusion Process Agent', flow: 'notify', dom: 'production',
+        p: 'A size change starts from the best past run, not from memory.', c: ['Production order | status = | Released', 'Size or pressure class | ≠ | running size'], lg: 'AND',
+        do: 'Pulls the best past run for this size and compound: barrel temperatures, line speed and vacuum.', act: 'Start-up checklist opened with the reference settings.' }),
+      W('kpi', 'Material give-away above limit → haul-off steps', { ag: 'Pipe Quality Agent', flow: 'setpoint', dom: 'production',
+        p: 'Turns resin given away above nominal weight into safe haul-off speed steps.', c: ['Material give-away | > | 2.2 %'], dur: '3 days',
+        do: 'Ranks lines by kg given away and proposes haul-off speed steps that keep the minimum wall.', act: 'Haul-off change notices by line.' }),
+      W('external', 'PVC resin price change → loss priorities', { rate: 2, sys: 'Supplier price circular', ag: 'OEE & Loss Agent', flow: 'plan', dom: 'production',
+        p: 'When resin price moves, give-away and scrap are re-priced and the action list re-ranked.', c: ['PVC resin price | changes by more than | ₹2 per kg'],
+        do: 'Re-prices give-away and scrap by line and re-ranks the open improvement actions.', act: 'Priority list to the plant head.' }),
+    ],
+  },
+  ems: {
+    own: { maintenance: 'Electrical head', production: 'Utilities manager', energy: 'Energy manager' },
+    wf: [['kpi', null, 'notify', 'energy'], ['alert', 'm1', 'wo', 'maintenance'], ['kpi', 'm3', 'setpoint', 'energy'], ['alert', 'm5', 'wo', 'energy']],
+    x: [
+      W('business', 'Electricity bill received → reconciliation', { rate: 2, src: 'tariff', ag: 'Demand & Tariff Agent', flow: 'report', dom: 'energy', art: ['xlsx', 'energy'],
+        p: 'Every bill is recomputed from the plant’s own meters before it is paid.', c: ['Utility bill | received for | the month'],
+        do: 'Recomputes the bill from 15-minute meter data: energy, demand, PF incentive and time-of-day slabs.', act: 'Reconciliation sheet; claim note if the gap is above ₹10,000.' }),
+      W('business', 'Production plan change → utility running plan', { src: 'erp', ag: 'Energy Optimisation Agent', flow: 'plan', dom: 'energy',
+        p: 'Compressors, chillers and boilers follow tomorrow’s plan, not yesterday’s.', c: ['Production plan for tomorrow | changes by more than | 15 %'],
+        do: 'Forecasts air, chilled water and steam demand for the new plan and picks the machines to run.', act: 'Utility running plan to the shift.' }),
+      W('vision', 'Thermography survey image → hot joint grading', { sys: 'Thermography survey (uploaded images)', ag: 'Utility Asset Health Agent', flow: 'wo', dom: 'maintenance',
+        p: 'Each thermal image is graded and joined with the feeder load at that time.', c: ['Joint temperature rise over ambient | > | 40 °C', 'Phase-to-phase difference | > | 15 °C'], lg: 'OR',
+        do: 'Grades each hot spot and joins it with the feeder load at the time of the image.', act: 'Work orders by panel, with the shutdown each one needs.' }),
+      W('kpi', 'Power factor forecast below incentive slab', { ag: 'Power Quality Agent', flow: 'setpoint', dom: 'energy', asset: 'APFC-01',
+        p: 'Protects the PF incentive before the billing cycle closes.', c: ['Month-to-date power factor | < | 0.992', 'Days left in the billing cycle | < | 10'], lg: 'AND',
+        do: 'Finds the feeders and hours that pull PF down and checks the APFC stages and the harmonic filter.', act: 'APFC target change notice.' }),
+      W('external', 'Grid outage notice → DG and load plan', { sys: 'MSEDCL outage notice', ag: 'Demand & Tariff Agent', ag2: 'Utility Asset Health Agent', flow: 'plan', dom: 'energy',
+        p: 'A planned outage becomes a DG plan and a maintenance window.', c: ['Planned outage notice | received for | the 33 kV feeder'],
+        do: 'Sizes the DG load, fuel and the loads to shed for the outage window.', do2: 'Lists the electrical jobs that need this outage.', act: 'Outage plan to utilities and block heads; DG checklist opened.' }),
+      W('external', 'Heat-wave forecast → chiller plan', { src: 'weather', ag: 'Energy Optimisation Agent', flow: 'plan', dom: 'energy',
+        p: 'Sets the chiller sequence and cleaning jobs before the peak days.', c: ['Forecast wet-bulb temperature | > | 27 °C'], dur: '3 days',
+        do: 'Forecasts cooling load and kW/TR for each chiller combination at the forecast wet-bulb.', act: 'Chiller sequence and condenser cleaning plan to utilities.' }),
+    ],
+  },
+  power: {
+    own: { maintenance: 'Maintenance head', production: 'O&M head', energy: 'Performance cell head' },
+    wf: [['alert', 'p1', 'notify', 'production'], ['alert', 'p3', 'wo', 'production'], ['kpi', 'p5', 'notify', 'energy'], ['alert', 'p4', 'wo', 'maintenance']],
+    x: [
+      W('business', 'Coal rake result posted → mill and air plan', { src: 'lims', ag: 'Coal & Combustion Agent', flow: 'setpoint', dom: 'production',
+        p: 'Combustion is set for the new coal before it reaches the mills.', c: ['Coal lab result | posted for | a new rake', 'GCV or moisture | differs by more than | 5 % from bunkered coal'], lg: 'AND',
+        do: 'Predicts mill loading, PA flow, flue gas temperature and unburnt carbon for the new coal.', act: 'Mill outlet temperature and excess O₂ change notice.' }),
+      W('business', 'APM alert → cross-check and work order', { src: 'apm', ag: 'Equipment Health Agent', flow: 'wo', dom: 'maintenance',
+        p: 'APM alerts are checked against DCS and vibration data, so only real ones become work.', c: ['APM alert | severity ≥ | 3'],
+        do: 'Checks the APM alert against DCS and vibration data to drop false alarms, and adds the probable cause.', act: 'Work order in SAP PM for the next load-reduction window.' }),
+      W('vision', 'Unburnt carbon lab result high → mill fineness check', { src: 'lims', ag: 'Coal & Combustion Agent', flow: 'setpoint', dom: 'quality',
+        p: 'A high unburnt carbon sample is tied to the mill and classifier that caused it.', c: ['Fly ash unburnt carbon | > | 1.8 %'], dur: '2 samples in a row',
+        do: 'Compares mill outlet temperatures, classifier speeds and air-fuel ratio by mill with the sample.', act: 'Classifier and mill outlet temperature advice; PF fineness sample request.' }),
+      W('kpi', 'Net heat rate deviation → loss breakdown', { ag: 'Performance Agent', flow: 'notify', dom: 'energy',
+        p: 'Splits a heat rate gap into controllable losses with ₹ per hour.', c: ['Net heat rate deviation from HMBD | > | 25 kcal/kWh'], dur: '4 h at stable load',
+        do: 'Splits the deviation into condenser, spray, excess air, APH and auxiliary power using HMBD design values.', act: 'Loss card to the shift in-charge with ₹ per hour.' }),
+      W('external', 'Backing-down instruction → part-load running plan', { rate: 11, sys: 'SLDC schedule revision', ag: 'Auxiliary Power Agent', flow: 'plan', dom: 'energy',
+        p: 'Part load is run with the fewest drives and the right sliding pressure.', c: ['Schedule revision | load below | 70 MW'],
+        do: 'Picks the mills, fans and pumps to stop for the new load, and the sliding-pressure setpoint.', act: 'Part-load running plan to the control room.' }),
+      W('external', 'Wet-bulb forecast → cooling tower cells', { src: 'weather', ag: 'Auxiliary Power Agent', flow: 'notify', dom: 'energy',
+        p: 'Runs only the cooling tower cells the night needs.', c: ['Forecast wet-bulb temperature | < | 21 °C tonight'],
+        do: 'Balances fan power saved against the vacuum lost for each cell count.', act: 'Cell plan card to the shift in-charge.' }),
+    ],
+  },
+  chemicals: {
+    maint: 'Utilities Agent',
+    own: { maintenance: 'Engineering head', production: 'Production head', energy: 'Utilities in-charge' },
+    wf: [['kpi', 'ch1', 'setpoint', 'production'], ['business', 'ch4', 'hold', 'quality'], ['chain', null, 'plan', 'production'], ['alert', 'ch5', 'wo', 'energy']],
+    g: { shutdown: { n: 'Campaign changeover job list', ask: 'Prepare the job list for the next campaign changeover in block B' } },
+    x: [
+      W('business', 'Process order released → golden recipe and utility check', { rate: 57, src: 'erp', ag: 'Golden Batch Agent', flow: 'notify', dom: 'production',
+        p: 'A new batch starts with its golden envelope loaded and utilities checked.', c: ['Process order (PP-PI) | status = | Released'],
+        do: 'Loads the golden envelope for the product and checks brine, vacuum and steam margin against the batches already running.', act: 'Pre-charge checklist opened; sequence advice if a utility is short.' }),
+      W('business', 'Raw material lot with new CoA → charge adjustment', { src: 'erp', ag: 'Yield Agent', flow: 'setpoint', dom: 'production',
+        p: 'Charge quantities follow the real assay of the lot.', c: ['Goods receipt | new lot of | chloroacetyl chloride or amine', 'CoA assay | differs by more than | 0.5 %'], lg: 'AND',
+        do: 'Recomputes the charge quantities for the assay, and the expected yield.', act: 'Charge quantity change through change control.' }),
+      W('vision', 'Glass-lining spark test fail → repair and re-routing', { rate: 1, sys: 'Inspection record (SAP PM)', ag: 'Utilities Agent', flow: 'wo', dom: 'maintenance',
+        p: 'A failed lining test is planned around the batches that need the reactor.', c: ['Spark test | = | Fail on any reactor'],
+        do: 'Checks the batch plan, the corrosion risk of the next products and spare reactor availability.', act: 'Repair work order and batch re-routing.' }),
+      W('external', 'Heat-wave forecast → brine and cooling water plan', { sys: IMD, ag: 'Utilities Agent', flow: 'plan', dom: 'energy',
+        p: 'Staggers the phases that need brine when cooling margin will be short.', c: ['Forecast ambient maximum | > | 41 °C for 3 days'],
+        do: 'Estimates brine and cooling water margin for the phases in the plan.', act: 'Batch sequence advice: stagger crystallisers and reactors.' }),
+    ],
+  },
+  safety: {
+    allSafety: true, skip: ['rul'],
+    own: { maintenance: 'Security systems engineer', production: 'EHS head', safety: 'EHS head', quality: 'EHS head' },
+    wf: [['vision', 's1', 'notify', 'safety'], ['vision', 's2', 'notify', 'safety'], ['vision', 's4', 'notify', 'safety'], ['alert', 's6', 'wo', 'maintenance']],
+    g: { shutdown: { n: 'Safety committee pack on request', ask: 'Prepare the pack for Thursday’s safety committee',
+      do: 'Collects violations, near misses, repeat groups, actions closed and camera health for the month.', act: 'Review deck saved to the Artefactory and sent to the committee.', art: ['report', 'daily'] } },
+    x: [
+      W('vision', 'Forklift–pedestrian proximity → near-miss record', { src: 'edge', ag: 'Zone & Intrusion Agent', flow: 'notify', dom: 'safety', ev: 's5',
+        p: 'A near miss on a forklift aisle is recorded with its clip and its cause.', c: ['Person within 3 m of | a moving forklift | ', 'Forklift speed | > | 6 km/h'], lg: 'AND',
+        do: 'Saves the clip, checks whether the walkway was blocked and counts repeats for the aisle and shift.', act: 'Near-miss report opened for the stores supervisor.' }),
+      W('vision', 'Crowding at a gate → open a second lane', { src: 'edge', ag: 'Zone & Intrusion Agent', flow: 'notify', dom: 'safety', ev: 's3',
+        p: 'Crowding at shift change is seen early and a lane is opened.', c: ['Head count in the zone | > | limit', 'Shift change | within | 20 min'], lg: 'AND',
+        do: 'Checks turnstile status and the queue growth rate.', act: 'Alert to the gate guard and the time office.' }),
+      W('business', 'Contractor work order released → induction and permit check', { src: 'erp', ag: 'Contractor Safety Agent', flow: 'plan', dom: 'safety',
+        p: 'No contractor group starts work with induction or certificate gaps.', c: ['Service order | released for | a contractor group', 'Workers without valid induction | > | 0'], lg: 'AND',
+        do: 'Matches the gate pass list with HR induction, medical and height-work certificates.', act: 'Gate block for workers with gaps; list to the contracts cell.' }),
+      W('business', 'Incident logged in EHS system → evidence pack', { rate: 6, src: 'ehs', ag: 'Zone & Intrusion Agent', flow: 'notify', dom: 'safety',
+        p: 'Every incident gets its video, people and permits attached within minutes.', c: ['Incident or first-aid case | logged in | the EHS system'],
+        do: 'Pulls the clips 10 minutes before and after from the nearest cameras, the people on site and the open permits.', act: 'Evidence pack attached to the incident, faces blurred.' }),
+      W('kpi', 'Repeat violations by one group → escalation', { ag: 'Contractor Safety Agent', flow: 'hold', dom: 'safety',
+        p: 'A group that repeats the same violation is escalated under its contract.', c: ['Repeat violations, same group and rule | ≥ | 3 in 7 days'],
+        do: 'Lists the violations with clips, the supervisor on duty and the induction status of the group.', act: 'Contractor notice under the safety clause.' }),
+      W('external', 'Storm or lightning warning → outdoor and height work', { sys: IMD, ag: 'Contractor Safety Agent', flow: 'notify', dom: 'safety',
+        p: 'Height and crane work stops before the weather arrives.', c: ['Wind gust forecast | > | 40 km/h', 'Lightning warning | issued within | 10 km'], lg: 'OR',
+        do: 'Lists open height-work and crane permits and the outdoor contractor groups.', act: 'Stop-work advice to permit issuers; alert to supervisors.' }),
+    ],
+  },
+  'sheet-vision': {
+    own: { maintenance: 'Instrumentation head', production: 'Mill operations head', quality: 'Head of quality' },
+    wf: [['vision', 'sv1', 'wo', 'quality'], ['vision', null, 'hold', 'quality'], ['alert', 'sv2', 'setpoint', 'production'], ['alert', 'sv4', 'wo', 'maintenance']],
+    g: { shutdown: { n: 'Roll change and camera cleaning job list', ask: 'Prepare the job list for the next roll change on the tandem mill' } },
+    x: [
+      W('vision', 'Edge cracks on strip → trimmer check and re-trim', { src: 'vision', ag: 'Surface Defect Agent', flow: 'wo', dom: 'quality', ev: 'sv5',
+        p: 'Edge cracks are classified, measured against trim width and tied to knife life.', c: ['Edge cracks | > | 3 per 100 m', 'Alloy | = | AA5052 or harder'], lg: 'AND',
+        do: 'Classifies the images, checks crack depth against trim width and reads the knife life.', act: 'Knife change request and a re-trim list for the flagged coils.' }),
+      W('business', 'Customer claim logged → trace to coil images', { rate: 9, src: 'erp', ag: 'Quality Cost Agent', flow: 'plan', dom: 'quality',
+        p: 'A claim is answered with the inspection map of the coil, and missed defects go back to the model.', c: ['Customer complaint | logged with | a coil number'],
+        do: 'Opens the inspection map of the coil, finds the defect at the claimed position and checks whether it was graded or missed.', act: 'Claim note with images: accept, reject or share. Missed defects go to model retraining.' }),
+      W('business', 'Coil allocated to an order → surface class check', { src: 'mes', ag: 'Coil Grading Agent', flow: 'hold', dom: 'quality',
+        p: 'A coil below the order surface class is caught at allocation, not at the customer.', c: ['Coil | allocated to | an order with surface class A', 'Graded class | below | order class'], lg: 'AND',
+        do: 'Compares the graded defect map with the order surface class and the end use.', act: 'Hold and re-allocation proposal to planning.' }),
+      W('kpi', 'False reject above limit → model threshold review', { ag: 'Vision Health Agent', flow: 'setpoint', dom: 'quality',
+        p: 'Good coils held by mistake are traced to the defect class and camera that over-calls.', c: ['False reject (good coil held) | > | 2 %'], dur: '7 days',
+        do: 'Audits held coils released without rework and finds the defect class and camera that over-calls.', act: 'Threshold change notice; new model version runs in shadow first (P-09).' }),
+      W('external', 'Hot band supplier change → incoming surface baseline', { sys: 'Supplier mill certificate', ag: 'Surface Defect Agent', flow: 'notify', dom: 'quality',
+        p: 'A new supplier’s surface is measured from its first coils.', c: ['Hot band supplier | changes for | a campaign'],
+        do: 'Compares the defect density of the first 10 coils with the supplier baseline.', act: 'Supplier surface report to purchase and QA.' }),
+    ],
+  },
+  conveyor: {
+    own: { maintenance: 'Head of mechanical maintenance', production: 'Head RMHS', energy: 'Energy manager', quality: 'Belt cell in-charge' },
+    wf: [['vision', 'cv1', 'wo', 'maintenance'], ['vision', 'cv2', 'notify', 'maintenance'], ['alert', 'cv3', 'wo', 'maintenance'], ['vision', 'cv5', 'wo', 'maintenance']],
+    x: [
+      W('vision', 'Spillage or chute build-up → clean-up and cause', { src: 'vision', ag: 'Throughput & Spillage Agent', flow: 'wo', dom: 'production',
+        p: 'Spillage is tied to its cause at the transfer, so the clean-up is not repeated.', c: ['Spillage area under a transfer | > | 2 m²', 'Chute build-up | > | 40 % of opening'], lg: 'OR',
+        do: 'Checks belt loading, mistracking and skirt condition at the transfer.', act: 'Housekeeping job and skirt adjustment notification.' }),
+      W('business', 'Spare below minimum with open defects → purchase request', { rate: 3, src: 'erp', ag: 'Asset Health Agent', flow: 'pr', dom: 'maintenance',
+        p: 'Idler and belt stock follows the open defect list.', c: ['Stock of idler rolls or belt | < | minimum', 'Open defects that need the spare | ≥ | 1'], lg: 'AND',
+        do: 'Forecasts consumption from the open defect register and the lead time.', act: 'Purchase requisition with the consumption forecast.' }),
+      W('kpi', 'Empty running and specific energy drift', { ag: 'Conveyor Energy Agent', flow: 'notify', dom: 'energy',
+        p: 'Belts that run empty or lightly loaded are found against the route sequence.', c: ['Belt running empty | > | 20 min per shift', 'Specific energy of conveying | > | 3.5 kWh/t'], lg: 'OR',
+        do: 'Finds belts running empty or lightly loaded against the route sequence.', act: 'Sequence advice to the RMHS control room.' }),
+      W('external', 'Rake arrival notice → tippler and route readiness', { rate: 45, sys: 'Railway FOIS notice', ag: 'Throughput & Spillage Agent', flow: 'plan', dom: 'production',
+        p: 'The route is ready before the rake arrives, and demurrage risk is seen early.', c: ['Rake | expected within | 6 h'],
+        do: 'Checks the route for open defects, stock-yard space and belts under restriction.', act: 'Route plan to the RMHS control room; demurrage risk flagged.' }),
+      W('external', 'Heavy rain forecast → wet ore plan', { sys: IMD, ag: 'Throughput & Spillage Agent', flow: 'plan', dom: 'production',
+        p: 'Feed rates and patrols are set for wet fines before chutes jam.', c: ['Rain forecast, 24 h | > | 50 mm'],
+        do: 'Lists the chutes that jam with wet fines and the belts with a slip history.', act: 'Reduced feed rates and a patrol plan.' }),
+    ],
+  },
+};
+
+const DOMAIN_OF_AGENT = { maintenance: 'maintenance', quality: 'quality', energy: 'energy', reports: 'reporting', cost: 'production', process: 'production' };
+const OWNER = { maintenance: 'Maintenance head', quality: 'Quality head', energy: 'Energy manager', production: 'Production head', reporting: 'Plant head', safety: 'EHS head' };
+const KPI_GROUP = { maintenance: 'maintenance', quality: 'quality', energy: 'energy', production: 'cost' };
+
+/* ---------- next run of a schedule, from its text (times are IST) ---------- */
+const IST = 5.5 * HR;
+const DOW = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+function scheduleTimes(text, now) {
+  const times = [...text.matchAll(/(\d{1,2}):(\d{2})/g)].map(m => +m[1] * 60 + +m[2]);
+  if (!times.length) return { next: null, prev: null, perMonth: /batch/i.test(text) ? 57 : 30, text: /batch/i.test(text) ? 'At the end of the running batch' : 'On the next trigger' };
+  const ist = new Date(now + IST);
+  const day0 = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()) - IST;
+  const wk = text.match(/weekly\s*·?\s*(sun|mon|tue|wed|thu|fri|sat)/i);
+  const mo = text.match(/monthly\s*·?\s*(\d+)/i);
+  const ok = d => { const dd = new Date(d + IST); return wk ? dd.getUTCDay() === DOW[wk[1].toLowerCase()] : mo ? dd.getUTCDate() === +mo[1] : true; };
+  let next = null, prev = null;
+  for (let d = -40; d <= 40 && next == null; d++) {
+    const base = day0 + d * DAY; if (!ok(base)) continue;
+    for (const t of times) { const ts = base + t * MIN; if (ts <= now) prev = Math.max(prev || 0, ts); else if (next == null) next = ts; }
+  }
+  return { next, prev, perMonth: wk ? 4 : mo ? 1 : times.length * 30, text: '' };
+}
+
+/* ---------- the generator ---------- */
+export function workflowsFor(demo, db) {
+  const P = PLANT[demo.id] || { wf: [], x: [] };
+  const now = db.now;
+  const agents = demo.agents || [];
+  const agentNames = agents.map(a => a.name);
+  const byDom = (...ds) => (agents.find(a => ds.includes(a.domain)) || agents[0]).name;
+  const A = {
+    maint: P.maint || byDom('maintenance'), planner: (agents.find(a => /planner/i.test(a.name)) || {}).name || P.maint || byDom('maintenance'),
+    quality: byDom('quality'), energy: byDom('energy'), process: byDom('process', 'cost'), cost: byDom('cost', 'process'), reports: byDom('reports'),
+  };
+  const agentDomain = name => { const a = agents.find(x => x.name === name); return a ? DOMAIN_OF_AGENT[a.domain] || 'production' : 'production'; };
+  const src = k => (demo.sources && demo.sources[k] ? shortSys(demo.sources[k].name) : null);
+  const CMMS = src('cmms') || 'CMMS', ERP = src('erp') || 'ERP';
+  const events = (demo.events || []).filter(e => e.title);
+  const evById = Object.fromEntries(events.map(e => [e.id, e]));
+  const owner = dom => (P.own && P.own[dom]) || OWNER[dom] || 'Plant head';
+  const spot = demo.maintenance.spotlight;
+  const spotName = db.assetById[spot] ? db.assetById[spot].name : spot;
+  const matchAgent = text => {
+    const head = text.split(' · ')[0].trim().toLowerCase();
+    return agentNames.find(n => n.toLowerCase() === head) || agentNames.find(n => n.toLowerCase().startsWith(head)) || agentNames.find(n => n.toLowerCase().includes(head)) || null;
+  };
+
+  const specs = [];   // normalised specs, then expanded into workflows
+
+  /* 1. existing demo workflows, classified */
+  (demo.workflows || []).forEach(([name, steps], i) => {
+    const [f, evId, flow, dom] = P.wf[i] || ['alert', null, 'notify', 'production'];
+    const trig = steps.find(s => s[0] === 'Trigger');
+    const pt = f === 'schedule' ? { conds: [{ what: 'Clock', op: '=', value: trig[1] }], logic: 'AND', dur: '' } : parseTrigger(trig ? trig[1] : name);
+    const ev = evId ? evById[evId] : null;
+    const firstAgent = steps.find(s => s[0] === 'Agent');
+    const ag = (firstAgent && matchAgent(firstAgent[1])) || (ev && ev.agent) || A.process;
+    specs.push({ key: 'wf' + i, f, n: name, flow, dom, ag, ev, raw: steps, c: pt.conds, lg: pt.logic, dur: pt.dur,
+      sys: f === 'schedule' ? 'Scheduler' : ev ? src(db.tagDef(ev.asset, ev.tag).src) : null, asset: ev ? ev.asset : null,
+      p: f === 'schedule' ? `Runs on the clock (${trig[1]}) and sends the result to the owner.` : ({ wo: 'The cause is diagnosed and a work order is drafted for approval.', hold: 'The scope is found and product is held with QA approval.', setpoint: 'A correction is worked out and sent as a change notice for approval.', notify: 'The right person gets the cause and the action within minutes.', pr: 'The case is costed and a purchase request goes for approval.', plan: 'A proposal is drafted for a named reviewer.', report: 'A report is built and sent.' })[flow],
+      art: f === 'schedule' ? ['report', 'energy'] : null });
+  });
+  const usedEv = new Set(specs.filter(s => s.ev).map(s => s.ev.id));
+
+  /* 2. plant-specific workflows */
+  (P.x || []).forEach((x, i) => {
+    const ev = x.ev ? evById[x.ev] : null; if (ev) usedEv.add(ev.id);
+    specs.push({ key: 'x' + i, ...x, ev, c: x.c.map(cond), sys: x.sys || (x.src && src(x.src)) || (x.f === 'copilot' ? 'Copilot' : x.f === 'kpi' ? 'KPI engine (UDF)' : 'Plant model'), asset: x.asset || (ev && ev.asset) || null });
+  });
+
+  /* 3. alert conditions from the plant's own events that no workflow covers yet */
+  events.filter(e => !usedEv.has(e.id)).sort((a, b) => (a.severity === 'bad' ? 0 : 1) - (b.severity === 'bad' ? 0 : 1) || a.minutesAgo - b.minutesAgo).forEach((e, i) => {
+    const t = db.tagDef(e.asset, e.tag); const a = db.assetById[e.asset]; if (!t || !a) return;
+    const high = e.to >= t.base; const limit = high ? (t.hi != null ? t.hi : e.to) : (t.lo != null ? t.lo : e.to);
+    const reco = e.diagnosis.reco || '';
+    const sp = (demo.setpoints || []).find(s => s.asset === e.asset);
+    const dom = agentDomain(e.agent);
+    const flow = /replace|clean|repair|overhaul|inspect|re-splice|descale|change the|re-torque|check the/i.test(reco) ? 'wo' : /hold|re-dry|deviation/i.test(reco) ? 'hold' : sp ? 'setpoint' : 'notify';
+    const cls = shortSys(demo.classes[a.cls].label).replace(/\s+\d.*$/, ''); const tn = t.name.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    specs.push({ key: 'ev' + e.id, f: 'alert', opt: i >= 2 ? 3 : 0, ev: e, asset: e.asset, ag: e.agent, flow, dom: flow === 'wo' ? 'maintenance' : P.allSafety ? 'safety' : dom,
+      n: `${tn} ${high ? 'high' : 'low'} on ${lc(cls)} → RCA${flow === 'wo' ? ' → work order' : flow === 'hold' ? ' → hold' : flow === 'setpoint' ? ' → setpoint advice' : ' → alert'}`,
+      p: `Finds why ${lc(tn)} is ${high ? 'above' : 'below'} its limit on any ${lc(cls)} and prepares the fix.`,
+      sys: src(t.src) || 'Historian', c: [{ what: tn, op: high ? '>' : '<', value: `${num(limit)} ${t.unit}`.trim(), tag: e.tag }, { what: 'Equipment state', op: '=', value: 'Running (not a planned stop)' }], lg: 'AND', dur: e.kind === 'step' ? '5 min' : '10 min',
+      do: `Runs the diagnosis with the related tags and the manual. Latest finding: ${lc(e.diagnosis.title)}.`, act: flow === 'notify' ? `Alert to the ${lc(owner(dom))} with the cause and the action.` : flow === 'wo' ? `Work order draft in ${CMMS} with the job, spares and window.` : flow === 'hold' ? 'Hold on the product in scope and a deviation draft.' : 'Setpoint change notice to the control room.' });
+  });
+
+  /* 4. Copilot requests */
+  specs.push({ key: 'g-prevent', f: 'copilot', n: 'Prevention plan for an asset', ask: `Start a prevention plan for ${spot}`, ag: A.maint, ag2: A.planner !== A.maint ? A.planner : null, flow: 'wo', dom: 'maintenance', asset: spot, sys: 'Copilot',
+    p: 'A person names an asset; the agents build the checks, spares and jobs that stop the failure from coming back.', c: [{ what: 'Request in Copilot', op: 'names', value: 'an asset and “prevention plan”' }],
+    do: `Reads the failure history, the diagnosis and the OEM manual, and lists the checks that would have caught it early. Example: ${spot} · ${spotName}.`, do2: 'Adds spares, crew and the next window.', act: `Preventive task list and a work order draft in ${CMMS}.` });
+  if (!(P.skip || []).includes('shutdown')) {
+    const g = (P.g && P.g.shutdown) || {};
+    specs.push({ key: 'g-shutdown', f: 'copilot', n: g.n || 'Shutdown job list', ask: g.ask || 'Prepare the job list for the next planned stop', ag: g.do ? A.reports : A.planner, flow: 'plan', dom: g.do ? 'reporting' : 'maintenance', sys: 'Copilot',
+      p: g.do ? 'One request collects the month’s evidence into a pack that is ready to present.' : 'One request turns open alerts, approved work orders and due PM orders into a sorted job list.', c: [{ what: 'Request in Copilot', op: 'asks for', value: lc(g.n || 'a shutdown job list') }],
+      do: g.do || 'Collects open alerts, approved work orders, due PM orders and spares status, and sorts them by risk and duration.', act: g.act || 'Job list saved as a sheet in the Artefactory and sent to planning.', art: g.art || ['xlsx', 'assets'] });
+  }
+
+  /* 5. business-system events that every plant has */
+  specs.push({ key: 'g-pm', f: 'business', n: 'Preventive maintenance order due → condition-based review', ag: A.maint, flow: 'wo', dom: 'maintenance', sys: CMMS,
+    p: 'When the CMMS releases a PM order, the task list is checked against the real condition of the asset.', c: [{ what: `${CMMS} PM order`, op: 'status =', value: 'Released, or due in 7 days' }, { what: 'Condition data for the asset', op: '=', value: 'Available' }], lg: 'AND',
+    do: 'Compares the PM task list with the asset condition: pulls forward what is at risk, proposes to defer what is healthy and adds findings from open alerts.', act: 'Updated task list on the PM order and a spares reservation.' });
+  specs.push({ key: 'g-gr', f: 'business', opt: 4, n: 'Spare goods receipt → schedule the waiting job', ag: A.planner, flow: 'notify', level: 'auto', dom: 'maintenance', sys: ERP,
+    p: 'When a spare arrives, the job that was waiting for it is scheduled the same hour.', c: [{ what: 'Goods receipt', op: 'for', value: 'a reservation on an open work order' }],
+    do: 'Finds the work orders waiting for this spare, and checks the production plan and the crew for a window.', act: 'Work order scheduled; requester and stores told.' });
+
+  /* 6. KPI drift and forecasts */
+  const money = demo.kpis.filter(k => k.lakh > 0).map(k => ({ k, prog: (k.cur - k.base) / ((k.target - k.base) || 1) })).sort((a, b) => a.prog - b.prog);
+  const usedText = specs.map(s => s.n.toLowerCase()).join(' | ');
+  const pick = money.find(m => !usedText.includes(m.k.name.toLowerCase().split(' (')[0])) || money[0];
+  if (pick) {
+    const k = pick.k; const th = k.cur + (k.base - k.cur) * 0.4; const dom = P.allSafety ? 'safety' : ({ cost: 'production', maintenance: 'maintenance', quality: 'quality', energy: 'energy' })[k.group];
+    const ag = k.group === 'maintenance' ? A.maint : k.group === 'quality' ? A.quality : k.group === 'energy' ? A.energy : A.cost;
+    specs.push({ key: 'g-kpi', f: 'kpi', opt: 1, n: `${k.name.split(' (')[0]} off target → loss analysis`, ag, flow: 'notify', dom, sys: 'KPI engine (UDF)', kpi: k.id,
+      p: `When ${lc(k.name.split(' (')[0])} stays off target, the gap is split into causes with ₹ per day.`, c: [{ what: k.name.split(' (')[0], op: k.better === 'up' ? '<' : '>', value: `${(+th.toFixed(k.dec)).toLocaleString('en-IN')} ${k.unit}`.trim(), kpi: k.id }], lg: 'AND', dur: '3 days',
+      do: 'Breaks the gap into its causes with the last 30 days of data and names the top 3 with ₹ per day.', act: `Loss brief to the ${lc(owner(dom))} with one action per cause.` });
+  }
+  if (!(P.skip || []).includes('rul')) specs.push({ key: 'g-rul', f: 'kpi', opt: 6, n: 'Remaining life below 14 days → planned intervention', ag: A.maint, ag2: A.planner !== A.maint ? A.planner : null, flow: 'wo', dom: 'maintenance', sys: 'Deepsense RUL model',
+    p: 'A forecast, not an alarm: when predicted life drops under two weeks, the job is planned before the failure.', c: [{ what: 'Remaining useful life', op: '<', value: '14 days' }, { what: 'Asset criticality', op: '=', value: 'A' }], lg: 'AND',
+    do: 'Confirms the trend, estimates the failure date band and compares the cost of running to failure with a planned stop.', do2: 'Finds the window before the predicted date and checks spares.', act: `Work order in ${CMMS} with spares and a window before the predicted date.`, agTools: ['deepsense.rul_predict', 'plantdb.get_asset_health', 'plantdb.search_docs'] });
+
+  /* 7. schedules: every report schedule of the plant */
+  (demo.schedules || []).forEach((s, i) => {
+    const type = s[1] === 'Excel' ? 'xlsx' : 'report';
+    const kind = /asset/i.test(s[0]) ? 'assets' : /energy|heat/i.test(s[0]) ? 'energy' : 'daily';
+    specs.push({ key: 'sc' + i, f: 'schedule', n: s[0], ag: agentNames.includes(s[2]) ? s[2] : A.reports, flow: 'report', dom: 'reporting', sys: 'Scheduler', sched: s, art: [type, kind],
+      p: `${s[1]} for ${s[4].replace(/\s*\(\d+\)\s*$/, '')}, built from live plant data.`, c: [{ what: 'Clock', op: '=', value: s[3] }], lg: 'AND',
+      do: `Builds the ${lc(s[1])} from the period’s data and writes the three points that need attention.`, act: `${s[1]} saved to the Artefactory as a new version.`, ntf: `Sent to ${s[4]}.` });
+  });
+
+  /* 8. forms and human events */
+  const seenType = new Set();
+  (demo.forms || []).forEach((f, i) => {
+    const nm = f.name;
+    const type = /permit/i.test(nm) ? 'permit' : /handover|shift log|log sheet|daily log/i.test(nm) ? 'handover' : /deviation|near-miss|violation/i.test(nm) ? 'deviation' : 'check';
+    if (seenType.has(type) || seenType.size >= 2) return; seenType.add(type);
+    const base = { key: 'f-' + f.id, f: 'form', opt: seenType.size === 2 ? 2 : 0, sys: 'Forms (App Studio)', form: f.id, c: [{ what: `Form “${nm}”`, op: '=', value: 'Submitted' }], lg: 'AND' };
+    if (type === 'permit') specs.push({ ...base, n: `${nm} → live safety check`, ag: A.maint, flow: 'plan', dom: 'safety', approver: 'Permit issuer',
+      p: 'A permit is checked against the live state of the plant before it is issued.', do: 'Checks the permit against live plant state: isolation, equipment running status, other permits in the same area and the weather.', act: 'Clear to issue, or a hold note to the issuer with the conflict.' });
+    else if (type === 'handover') specs.push({ ...base, n: `${nm} → open points carried forward`, ag: A.reports, flow: 'notify', level: 'auto', dom: 'reporting',
+      p: 'Nothing said at handover is lost: each open point becomes a tracked action.', do: 'Reads the handover, matches each open point to an alert, a work order or a batch, and flags what is new.', act: 'Summary to the incoming shift; open points become tracked actions.' });
+    else if (type === 'deviation') specs.push({ ...base, n: `${nm} → impact and CAPA draft`, ag: A.quality, flow: 'hold', dom: P.allSafety ? 'safety' : 'quality',
+      p: 'A reported deviation gets its scope, evidence and a first CAPA draft in minutes.', do: 'Reads the report, pulls the process data and records for the same time and place, and finds similar past cases.', act: 'Record with impact, scope and a CAPA draft for the reviewer.' });
+    else { const q = /quality|sample|ipc|ipqc|qc|first-piece|clearance|verification|disposition/i.test(nm);
+      specs.push({ ...base, n: `${nm} → abnormal items to action`, ag: q ? A.quality : A.maint, flow: q ? 'hold' : 'wo', dom: q ? 'quality' : 'maintenance',
+        p: 'Every answer on the form is read; only the abnormal ones become work.', do: 'Reads every answer, compares the numbers with limits and with the last 10 submissions, and picks out the abnormal items.', act: q ? 'Hold or re-check request for each abnormal result.' : `Notification in ${CMMS} for each abnormal item, with the photo and reading.` }); }
+  });
+  specs.push({ key: 'g-rej', f: 'form', opt: 5, rate: 3, n: 'Approval rejected → revised proposal', ag: (demo.approvals[0] && agentNames.includes(demo.approvals[0].from)) ? demo.approvals[0].from : A.planner, flow: 'plan', dom: 'production', sys: 'Approval service', approver: 'Same approver',
+    p: 'A rejection is not the end: the agent re-works the proposal inside the limit the approver gave.', c: [{ what: 'Approval', op: 'decision =', value: 'Rejected' }, { what: 'Reason', op: '=', value: 'Given by the approver' }], lg: 'AND',
+    do: 'Reads the reason, re-works the proposal inside the new limit (cost, window or risk) and shows what changes.', act: 'Revised request to the same approver, once.' });
+
+  /* 9. chained workflows */
+  specs.push({ key: 'g-verify', f: 'chain', n: 'RCA closed → verify after 7 days → lesson learned', ag: A.maint, flow: 'verify', dom: 'maintenance', sys: 'Autopilot',
+    p: 'Seven days after a fix, the data says whether it worked. The lesson is kept either way.', c: [{ what: 'Workflow finished', op: '=', value: `RCA with a work order closed in ${CMMS}` }, { what: 'Days since closure', op: '=', value: '7' }], lg: 'AND',
+    do: 'Compares the tag and the KPI for 7 days before and after the fix, and checks for a repeat alert.', act: 'Case closed as fixed, or reopened with the evidence.', lrn: 'RCA, fix and result saved to the knowledge base and linked to the asset class. Two SMEs confirm new links (P-08).' });
+  const sp = (demo.setpoints || []).find(s => s.status === 'applied') || (demo.setpoints || []).find(s => s.status === 'approved') || (demo.setpoints || [])[0];
+  if (sp) { const k = demo.kpis.find(x => x.id === sp.kpi); const dom = P.allSafety ? 'safety' : k && k.group === 'energy' ? 'energy' : 'production';
+    specs.push({ key: 'g-gain', f: 'chain', n: 'Setpoint approved → verify the gain', ag: k && k.group === 'energy' ? A.energy : A.process, flow: 'verify', dom, sys: 'Autopilot', asset: sp.asset,
+      p: 'An approved setpoint is followed until the promised gain is proven or the change is rolled back.', c: [{ what: 'Change notice', op: 'status =', value: 'Approved and applied' }, { what: 'Hours at the new value', op: '≥', value: '72' }], lg: 'AND',
+      do: `Measures ${k ? lc(k.name.split(' (')[0]) : 'the KPI'} at the new value against the baseline at the same load and product. Latest: ${lc(sp.name)}, ${sp.current} → ${sp.recommended}${sp.unit ? ' ' + sp.unit : ''}.`, act: 'Gain confirmed and booked against the KPI, or a roll-back note if it is under half of the estimate.', lrn: 'Result added to the setpoint library for this load and product.' }); }
+
+  /* keep the catalogue readable: drop optional generics until it is at most 24 */
+  let list = specs.slice();
+  const dropOrder = [1, 3, 4, 5, 2, 6];
+  for (const o of dropOrder) { while (list.length > 24) { const idx = list.map(s => s.opt || 0).lastIndexOf(o); if (idx < 0) break; const fam = list[idx].f; if (list.filter(s => s.f === fam).length <= 1) break; list.splice(idx, 1); } }
+
+  /* ---------- expand a spec into a workflow ---------- */
+  const used = new Set();
+  const wfs = list.map(s => {
+    const F = FLOW[s.flow]; const h = hash(demo.id + '|' + s.n);
+    let id = slug(s.n); while (used.has(id)) id += '-2'; used.add(id);
+    const gatePolicy = F.policy || null;
+    const trigText = s.f === 'copilot' ? `Someone asks the Copilot: “${s.ask}”` : s.f === 'schedule' ? s.c[0].value : s.c.map(condText).join(s.lg === 'OR' ? ', or ' : ', and ') + (s.dur ? `, for ${s.dur}` : '');
+    const steps = [];
+    const push = (kind, who, text, tools, policy) => steps.push({ kind, who, text, tools: tools || [], policy: policy || null });
+    push('trigger', s.sys || 'Plant model', s.f === 'copilot' ? `Request typed or spoken in the Copilot: “${s.ask}”.` : s.f === 'schedule' ? `The clock reaches: ${s.c[0].value}.` : `${cap(trigText)}.`, s.f === 'alert' || s.f === 'kpi' ? ['alert_engine.evaluate'] : []);
+    push('context', 'Bruce runtime', s.ctx || F.ctx, F.ctxTools);
+    if (s.raw) {
+      s.raw.forEach(([k, text]) => {
+        if (k === 'Agent') { const who = matchAgent(text) || s.ag; const body = text.includes(' · ') ? text.split(' · ').slice(1).join(' · ') : text; push('agent', who, cap(body) + '.', F.agTools); }
+        else if (k === 'Approval') { const m = text.match(/^(.*?)(?:\s*(>)\s*|\s*\(|\s·\s|,\s|\sfor\s)(.*)$/); const who = (m ? m[1] : text).trim() || F.approver || 'Named approver'; const extra = m ? m[3].replace(/\)$/, '').trim() : '';
+          push('approval', who, `${extra ? (m[2] ? `Needed above ${extra}. ` : `${cap(extra)}. `) : ''}Sees the evidence, the cost and the risk of waiting, then approves or rejects.`, [], gatePolicy || 'P-02'); }
+        else if (k === 'Action') { const isMsg = /alert|teams|sms|notification to|call-out|message|advice|card to|brief|siren|andon|notice/i.test(text) && !/SAP|CMMS|MES|ERP|PAS-X|work order/i.test(text);
+          push(isMsg ? 'notify' : 'action', isMsg ? 'Messaging' : (/SAP PM|CMMS/i.test(text) ? CMMS : /SAP QM/i.test(text) ? 'SAP QM' : /MES|PAS-X/i.test(text) ? (src('mes') || 'MES') : 'Business system'), cap(text) + '.', isMsg ? ['msg.send_message'] : F.actTools, isMsg ? 'P-11' : null); }
+      });
+      if (!steps.some(x => x.kind === 'notify')) push('notify', 'Messaging', F.ntf || `Result sent to the ${lc(owner(s.dom))}.`, ['msg.send_message'], 'P-11');
+    } else {
+      push('agent', s.ag, s.do, s.agTools || F.agTools);
+      if (s.ag2) push('agent', s.ag2, s.do2 || 'Adds the plan: window, crew and spares.', ['plantdb.get_production', 'sap_mm.get_stock']);
+      if (F.dec) push('decision', 'Rule', F.dec, []);
+      if (s.flow === 'plan') push('approval', s.approver || (s.f === 'copilot' ? 'Requester' : owner(s.dom)), 'Reviews the draft, edits it if needed and confirms.', []);
+      else if (gatePolicy) push('approval', s.approver || F.approver, `Sees the evidence, the cost and the risk of waiting, then approves or rejects.`, [], gatePolicy);
+      if (s.flow === 'report') { push('action', 'Artefactory', s.act, ['artefacts.create']); push('notify', 'Messaging', s.ntf || `Sent to the ${lc(owner(s.dom))}.`, ['msg.send_email'], 'P-11'); }
+      else if (s.flow === 'notify') push('notify', 'Messaging', s.act, ['msg.send_message'], 'P-11');
+      else { push('action', s.flow === 'wo' ? CMMS : s.flow === 'hold' ? 'SAP QM' : s.flow === 'pr' ? 'SAP MM' : s.flow === 'setpoint' ? 'Change notice' : s.flow === 'verify' ? CMMS : 'Artefactory', s.act, s.art ? ['artefacts.create'] : F.actTools); push('notify', 'Messaging', F.ntf, ['msg.send_message'], 'P-11'); }
+    }
+    if (F.ver) push('verify', s.flow === 'report' ? 'Bruce runtime' : s.ag, s.ver || F.ver, s.flow === 'report' ? [] : ['plantdb.get_tag_history']);
+    if (s.lrn || F.lrn) push('learn', 'Knowledge base', s.lrn || F.lrn, ['docs.index'], /P-08/.test(s.lrn || '') ? 'P-08' : null);
+    const hasGate = steps.some(x => x.kind === 'approval');
+    const level = s.level || (hasGate && F.level === 'notify' ? 'approve' : !hasGate && F.level === 'approve' ? 'recommend' : F.level);
+    const guard = ['P-01', ...new Set(steps.map(x => x.policy).filter(Boolean)), 'P-10', 'P-13'];
+    const outputs = [...(F.out || [])]; if (s.art && !outputs.includes('Artefact saved to the Artefactory')) outputs.push('Artefact saved to the Artefactory');
+    if (s.flow === 'wo') outputs[1] = `Work order draft in ${CMMS}`;
+    return { id, key: s.key, name: s.n, family: s.f, domain: s.dom, purpose: s.p, flow: s.flow,
+      trigger: { type: s.f, source: s.sys || 'Plant model', conditions: s.c, logic: s.c.length > 1 ? (s.lg || 'AND') : null, duration: s.dur || '', text: cap(trigText), ask: s.ask || null },
+      steps, outputs, guardrails: guard, policy: steps.find(x => x.kind === 'approval' && x.policy)?.policy || null, approver: steps.find(x => x.kind === 'approval')?.who || null,
+      owner: owner(s.dom), agent: s.ag, agents: [...new Set(steps.filter(x => x.kind === 'agent').map(x => x.who))], level,
+      rate: s.rate || null, asset: s.asset || null, event: s.ev ? s.ev.id : null, sched: s.sched || null, artefact: s.art ? { type: s.art[0], kind: s.art[1] } : null, form: s.form || null, kpi: s.kpi || null,
+      status: 'active', h };
+  });
+
+  /* ---------- status: one or two drafts and a paused one per plant, never the live ones ---------- */
+  const xs = wfs.filter(w => w.key.startsWith('x') && !w.event);
+  if (xs.length) xs[hash(demo.id + 'draft') % xs.length].status = 'draft';
+  const gs = wfs.filter(w => ['g-rej', 'g-gr', 'g-kpi'].includes(w.key));
+  if (gs.length) gs[hash(demo.id + 'paused') % gs.length].status = 'paused';
+
+  /* ---------- live state: which workflows wait for an approval or are running now ---------- */
+  const live = {};
+  (demo.approvals || []).forEach(a => {
+    const free = w => !live[w.id] && w.status === 'active' && w.steps.some(x => x.kind === 'approval');
+    const evAsset = w => w.event && a.title.includes(evById[w.event].asset);
+    const w = wfs.find(x => free(x) && evAsset(x) && x.policy === a.policy) || wfs.find(x => free(x) && evAsset(x)) || wfs.find(x => free(x) && x.agent === a.from && x.policy === a.policy)
+      || wfs.find(x => free(x) && x.policy === a.policy && x.agents.includes(a.from)) || wfs.find(x => free(x) && x.policy === a.policy && !x.key.startsWith('g-'));
+    if (w) live[w.id] = { state: 'waiting', approval: a };
+  });
+  const runCand = wfs.filter(w => w.event && !live[w.id] && w.status === 'active').sort((x, y) => evById[x.event].minutesAgo - evById[y.event].minutesAgo);
+  runCand.slice(0, 2).forEach((w, i) => { if (i === 0 || evById[w.event].minutesAgo <= 45) live[w.id] = { state: 'running' }; });
+  if (!Object.values(live).some(l => l.state === 'running')) { const w = wfs.find(x => x.family === 'schedule' && !live[x.id]); if (w) live[w.id] = { state: 'running' }; }
+
+  /* ---------- stats, deterministic and consistent with the plant KPIs ---------- */
+  const pool = {}; demo.kpis.forEach(k => { pool[k.group] = (pool[k.group] || 0) + k.lakh; });
+  const totalLakh = Object.values(pool).reduce((a, b) => a + b, 0);
+  const grp = w => (w.status === 'draft' || w.domain === 'reporting' ? null : P.allSafety ? 'all' : w.domain === 'safety' ? null : KPI_GROUP[w.domain]);
+  const weight = w => (1 + (w.h % 5) / 2) * (['wo', 'hold', 'setpoint', 'pr'].includes(w.flow) ? 1.6 : w.flow === 'verify' ? 0.6 : 1);
+  const wsum = {}; wfs.forEach(w => { const g = grp(w); if (g) wsum[g] = (wsum[g] || 0) + weight(w); });
+  const heavyVision = ['safety', 'sheet-vision', 'conveyor'].includes(demo.id);
+  wfs.forEach(w => {
+    const h = w.h, F = FLOW[w.flow];
+    const st = w.sched ? scheduleTimes(w.sched[3], now) : null;
+    let runs = w.sched ? st.perMonth : ({ alert: 5 + h % 14, copilot: 2 + h % 8, business: 6 + h % 34, vision: heavyVision ? 40 + h % 150 : 8 + h % 26, kpi: 3 + h % 10, schedule: 4, form: /handover|shift/i.test(w.name) ? 90 : 14 + h % 50, chain: 3 + h % 10, external: 2 + h % 7 })[w.family];
+    if (w.rate) runs = w.rate; if (w.status === 'draft') runs = 0;
+    const success = runs ? 90 + ((h >>> 3) % 95) / 10 : 0;
+    const med = F.med[0] + ((h >>> 5) % (F.med[1] - F.med[0] + 1));
+    const g = grp(w);
+    const value = g && runs ? ((g === 'all' ? totalLakh : pool[g] || 0) / 12) * 0.6 * (weight(w) / wsum[g]) : 0;
+    w.stats = { runs30: runs, success: Math.round(success * 10) / 10, medianMin: runs ? med : 0, hoursSaved: Math.round(runs * F.manualH * (success / 100)), valueLakh: Math.round(value * 10) / 10 };
+    w.next = w.status === 'draft' ? { t: null, text: 'Not released' } : st ? { t: st.next, text: st.text } : { t: null, text: w.family === 'chain' ? 'When the parent workflow finishes' : w.family === 'copilot' ? 'When someone asks' : 'On the next trigger' };
+    w.runs = w.status === 'draft' ? [] : makeRuns(w, live[w.id], st);
+    w.lastRun = w.runs[0] ? w.runs[0].start : null;
+    w.live = live[w.id] ? live[w.id].state : null;
+    delete w.h; delete w.key; delete w.rate;
+  });
+
+  function makeRuns(w, lv, st) {
+    const h = w.h; const n = 3 + (h % 4);
+    const gap = (30 * DAY) / Math.max(1, w.stats.runs30);
+    const ev = w.event ? evById[w.event] : null;
+    const gi = w.steps.findIndex(x => x.kind === 'approval');
+    const runs = [];
+    let t = lv && lv.state === 'waiting' ? db.at(lv.approval.minutesAgo + 4 + (h % 5)) : ev && lv ? db.at(ev.minutesAgo + 1) : st && st.prev ? st.prev : now - (25 + (h % 300)) * MIN - (lv ? 0 : Math.min(gap * 0.3, 2 * DAY));
+    if (lv && lv.state === 'running' && !ev) t = now - (2 + (h % 3)) * MIN;
+    for (let i = 0; i < n; i++) {
+      const rh = hash(w.id + ':' + i);
+      let outcome = 'Completed';
+      if (i === 0 && lv) outcome = lv.state === 'waiting' ? 'Waiting for approval' : 'Running';
+      else if (rh % 23 === 0) outcome = 'Failed';
+      else if (gi >= 0 && rh % 11 === 0) outcome = 'Rejected';
+      else if (['alert', 'kpi', 'vision'].includes(w.family) && w.steps.some(x => x.kind === 'decision') && rh % 7 === 0) outcome = 'No action needed';
+      const stopAt = outcome === 'Waiting for approval' || outcome === 'Rejected' ? gi : outcome === 'Failed' ? 1 : outcome === 'No action needed' ? w.steps.findIndex(x => x.kind === 'decision')
+        : outcome === 'Running' ? (ev ? Math.max(2, w.steps.findIndex(x => x.kind === 'verify')) : 2) : w.steps.length;
+      let ts = t; const steps = [];
+      w.steps.forEach((s, j) => {
+        const d = ({ trigger: 0, context: 20 + (rh % 40), agent: 60 + ((rh >>> (j % 8)) % 170), decision: 3, approval: (9 + ((rh >>> 4) % 70)) * 60, action: 12 + (rh % 30), notify: 4, verify: 24 * 3600, learn: 20 })[s.kind] * 1000;
+        let state = 'done', note = '';
+        if (j > stopAt) state = 'skipped';
+        else if (j === stopAt) {
+          if (outcome === 'Waiting for approval') { state = 'waiting'; note = `Waiting for the ${lc(s.who)} · policy ${lv.approval.policy}`; }
+          else if (outcome === 'Rejected') { state = 'failed'; note = 'Rejected: ' + ['window not available this week', 'cost above the monthly budget', 'needs a second quote', 'production priority'][rh % 4]; }
+          else if (outcome === 'Failed') { state = 'failed'; note = ['Connector timeout after 30 s, retry failed', 'Source tag frozen: data quality check stopped the run', 'Tool call denied by policy P-06'][rh % 3]; }
+          else if (outcome === 'No action needed') { note = 'Inside limits after the check. Closed without action.'; }
+          else if (outcome === 'Running') { state = 'running'; note = s.kind === 'verify' ? 'Watching the response to the action' : 'Working'; }
+        } else if (s.kind === 'verify' && outcome === 'Completed' && now - ts < 26 * HR && w.flow !== 'report') { state = 'pending'; note = 'Check is due after the hold time'; }
+        else if (s.kind === 'learn' && steps.some(x => x.state === 'pending')) { state = 'pending'; }
+        if (state === 'done' || (j === stopAt && outcome === 'No action needed')) ts += d;
+        const tStep = state === 'skipped' || state === 'pending' ? null : Math.min(ts, now);
+        steps.push({ kind: s.kind, who: s.who, state, t: tStep, note });
+      });
+      const ended = !['Running', 'Waiting for approval'].includes(outcome);
+      const doneTs = steps.filter(x => x.t && (x.state === 'done' || x.state === 'failed') && x.kind !== 'verify' && x.kind !== 'learn').map(x => x.t);
+      const end = ended ? Math.min(now, doneTs.length ? Math.max(...doneTs) : t) : null;
+      const what = ev && i === 0 ? ev.title : w.sched ? w.sched[3] : w.trigger.ask ? `“${w.trigger.ask}”` : w.trigger.text;
+      const link = i === 0 && lv && lv.state === 'waiting' ? { to: `messages/${demo.id}-${lv.approval.id}`, label: 'Approval request' }
+        : i === 0 && ev ? { to: `messages/${demo.id}-${ev.id}`, label: `Alert · ${ev.asset}` } : w.artefact && outcome === 'Completed' ? { to: 'artefactory', label: 'Artefactory' } : null;
+      runs.push({ id: `${w.id}:${i}`, wf: w.id, start: t, end, outcome, what, steps, link, trace: 'tr-' + (rh % 1048576).toString(16).padStart(5, '0'),
+        approval: outcome === 'Waiting for approval' ? { title: lv.approval.title, policy: lv.approval.policy, who: w.steps[gi].who, from: lv.approval.from } : null });
+      /* step back to the run before */
+      if (st && st.prev) { const back = scheduleTimes(w.sched[3], t - MIN); t = back.prev || t - gap; }
+      else t -= gap * (0.6 + ((rh >>> 6) % 80) / 100) + (i === 0 && lv ? (30 + (rh % 400)) * MIN : 0);
+    }
+    return runs;
+  }
+  return wfs;
+}
+
+/** Totals for the header tiles. */
+export function summarise(wfs) {
+  const act = wfs.filter(w => w.status === 'active');
+  const sum = f => Math.round(wfs.reduce((a, w) => a + f(w), 0) * 10) / 10;
+  return { active: act.length, total: wfs.length, runs30: sum(w => w.stats.runs30), waiting: wfs.reduce((a, w) => a + w.runs.filter(r => r.outcome === 'Waiting for approval').length, 0),
+    running: wfs.reduce((a, w) => a + w.runs.filter(r => r.outcome === 'Running').length, 0), hoursSaved: sum(w => w.stats.hoursSaved), valueLakh: sum(w => w.stats.valueLakh) };
+}
+
+/** One starting point per trigger family, for "New workflow". */
+export function templatesFor(demo) {
+  const spot = demo.maintenance.spotlight;
+  const ev = (demo.events || []).find(e => e.title);
+  const form = (demo.forms || [])[0];
+  const k = demo.kpis[0];
+  return [
+    { family: 'alert', title: 'RCA on a set of alert conditions', prompt: `Create an Autopilot workflow: when two conditions on ${ev ? ev.asset : spot} are true together for 10 minutes, run a root cause analysis and draft a work order for approval.` },
+    { family: 'copilot', title: 'Start from a Copilot request', prompt: `Create an Autopilot workflow that I can start by asking: “Start a prevention plan for ${spot}”.` },
+    { family: 'business', title: 'React to an ERP or CMMS event', prompt: 'Create an Autopilot workflow: when a preventive maintenance order is released in the CMMS, review the task list against asset condition.' },
+    { family: 'vision', title: 'Act on a detection or inspection', prompt: 'Create an Autopilot workflow: when a defect or a violation is detected, classify it, find the cause and tell the owner.' },
+    { family: 'kpi', title: 'Watch a KPI or a forecast', prompt: `Create an Autopilot workflow: when ${k.name} is off target for 3 days, split the gap into causes and send a brief.` },
+    { family: 'schedule', title: 'Run on a schedule', prompt: 'Create an Autopilot workflow: every Monday at 09:00, build a review of last week and send it to the plant head.' },
+    { family: 'form', title: 'Follow up a form or an approval', prompt: `Create an Autopilot workflow: when the form “${form ? form.name : 'Shift handover'}” is submitted, turn abnormal items into actions.` },
+    { family: 'chain', title: 'Chain after another workflow', prompt: 'Create an Autopilot workflow: 7 days after an RCA work order is closed, verify the fix with data and save the lesson learned.' },
+    { family: 'external', title: 'Use an outside signal', prompt: 'Create an Autopilot workflow: when the weather forecast or a grid notice changes the plan for tomorrow, prepare the plant plan.' },
+  ];
+}
+
+export const policyOf = id => POLICIES.find(p => p.id === id);
+export const fmtDur = min => (min >= 90 ? `${Math.round(min / 6) / 10} h` : `${Math.round(min)} min`);
+export const fmtLakh = l => (l >= 100 ? `₹${(l / 100).toFixed(2)} Cr` : `₹${l.toFixed(1)} L`);

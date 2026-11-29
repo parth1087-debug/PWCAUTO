@@ -36,7 +36,7 @@ export default function Chat({ turns: extTurns, onTurns, context, compact, hello
   const turns = extTurns || local;
   const setTurns = onTurns || setLocal;
   const [pending, setPending] = useState(null);
-  const [text, setText] = useState('');
+  const [text, setText] = useState(context?.prompt || '');   // a caller can open the panel with a prompt ready to send
   const body = useRef(null);
   useEffect(() => { if (body.current && (turns.length || pending)) body.current.scrollTop = body.current.scrollHeight; }, [turns, pending]);
 
