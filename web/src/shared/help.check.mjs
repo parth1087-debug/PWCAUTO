@@ -11,7 +11,7 @@ const errors = [];
 const counts = {};
 const kinds = {};
 let strings = 0;
-const BAD = /undefined|NaN|\[object|null\b|\bInfinity\b/;
+const BAD = /undefined|NaN|\[object|null\b|\bInfinity\b|\$\{|\}\}/;
 const walk = (x, path, id) => {
   if (typeof x === 'string') { strings++; if (!x.trim()) errors.push(`${id}: empty ${path}`); if (BAD.test(x)) errors.push(`${id}: bad text in ${path}: ${x}`); if (/\d°C/.test(x)) errors.push(`${id}: no space before °C in ${path}`); if (/₹\s?[\d.,]+\s?(L|Cr)\b/.test(x)) errors.push(`${id}: money not in lakh/crore in ${path}: ${x}`); return; }
   if (Array.isArray(x)) { if (!x.length) errors.push(`${id}: empty list ${path}`); x.forEach((v, i) => walk(v, `${path}[${i}]`, id)); return; }

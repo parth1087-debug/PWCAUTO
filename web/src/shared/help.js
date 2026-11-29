@@ -12,7 +12,7 @@ const list = arr => { const a = arr.filter(Boolean); return a.length <= 1 ? (a[0
 const num = (v, dec = 0) => Number(v).toLocaleString('en-IN', { maximumFractionDigits: dec, minimumFractionDigits: 0 });
 const money = lakh => (lakh >= 100 ? `₹${num(lakh / 100, 2)} crore` : `₹${num(lakh, 1)} lakh`);
 /** Lower-case the first letter of a phrase, but keep tags and short forms (HB-04, OEE, PR) as they are. */
-const low = s => (s && /^[A-Z][a-z]/.test(s) && !/^[A-Z][a-z]?[A-Z0-9-]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : (s || ''));
+const low = s => (s && /^[A-Z][a-z]*$/.test(String(s).split(/[\s:,;.]/)[0]) ? s.charAt(0).toLowerCase() + s.slice(1) : (s || ''));
 const noDot = s => String(s || '').replace(/[.\s]+$/, '');
 /** One style for all text: ₹ lakh / crore, a space before °C, no double spaces. */
 const tidy = s => String(s)
@@ -25,9 +25,9 @@ function facts(a, demo) {
   const co = demo.company, site = demo.site, where = `${co}, ${site}`;
   const assets = demo.areas.flatMap(ar => ar.lines.flatMap(l => l.assets.map(x => ({ id: x[0], name: x[1], cls: x[2], crit: x[3], area: ar, line: l }))));
   const asset = id => assets.find(x => x.id === id);
-  const aName = id => (asset(id) ? `${id} (${low(asset(id).name)})` : id);
+  const aName = id => (asset(id) ? `${id} (${low(asset(id).name.replace(/\s*\(.*\)\s*$/, ''))})` : id);
   const K = demo.kpis || [];
-  const val = (k, v) => (String(k.unit).startsWith('₹') ? `₹${num(v, k.dec)}${k.unit.slice(1)}` : `${num(v, k.dec)} ${k.unit}`);
+  const val = (k, v) => (String(k.unit).startsWith('₹') ? `₹${num(v, k.dec)}${k.unit.slice(1)}` : `${num(v, k.dec)}\u00a0${k.unit}`);
   const byLakh = [...K].sort((x, y) => (y.lakh || 0) - (x.lakh || 0));
   const kTop = byLakh[0];
   const kTotal = K.reduce((n, k) => n + (k.lakh || 0), 0);
@@ -37,6 +37,7 @@ function facts(a, demo) {
   const kLine = k => `${k.name} is ${val(k, k.cur)} against a target of ${val(k, k.target)}`;
   const kMove = k => `${k.name} moved from ${val(k, k.base)} to ${val(k, k.cur)}`;
   const kWorth = k => (k.lakh ? `${k.name}: ${money(k.lakh)} a year` : `${k.name}: ${val(k, k.cur)} now, target ${val(k, k.target)}`);
+  const kSay = k => (k.lakh ? `${low(k.name)} is worth ${money(k.lakh)} a year` : `${low(k.name)} is ${val(k, k.cur)} now and the target is ${val(k, k.target)}`);
   const sev = { bad: 0, warn: 1 };
   const E = (demo.events || []).filter(e => e.title && e.diagnosis).sort((x, y) => (sev[x.severity] ?? 2) - (sev[y.severity] ?? 2) || (x.minutesAgo || 0) - (y.minutesAgo || 0));
   const evOn = ids => (ids || []).map(id => E.find(e => e.asset === id)).find(Boolean);
@@ -63,7 +64,7 @@ function facts(a, demo) {
   const mim0 = mimics[0] ? `“${(cat['mimic-' + mimics[0].id] && cat['mimic-' + mimics[0].id][3]) || mimics[0].name}”` : nm('realtime');
   const me = `“${a.name}”`;
   const role = ROLES[demo.id] || {}, head = role.head || 'Plant head', spWho = role.sp || 'Process in-charge', family = fam(demo);
-  return { head, spWho, family, a, demo, co, site, where, assets, asset, aName, K, val, kTop, kTotal, kIn, kWorst, kLine, kMove, kWorth, E, e0: E[0], evOn, S, s0, sOn, spLine, sources, srcNames, srcFor, it, agents, agent, nTags, uns, mimics, nm, mim0, me, spot };
+  return { head, spWho, family, kSay, a, demo, co, site, where, assets, asset, aName, K, val, kTop, kTotal, kIn, kWorst, kLine, kMove, kWorth, E, e0: E[0], evOn, S, s0, sOn, spLine, sources, srcNames, srcFor, it, agents, agent, nTags, uns, mimics, nm, mim0, me, spot };
 }
 
 /* ---------- shared building blocks ---------- */
@@ -102,6 +103,8 @@ const ROLES = { solar: { head: 'Portfolio head', sp: 'O&M head' }, wind: { head:
   safety: { head: 'Plant head', sp: 'EHS head' }, 'pharma-api': { head: 'Plant head', sp: 'Production head with QA' }, 'pharma-formulation': { head: 'Plant head', sp: 'Production head with QA' } };
 const fam = d => (['solar', 'wind'].includes(d.id) ? 'res' : d.id === 'ems' ? 'ems' : d.id === 'power' ? 'power' : 'mfg');
 const conf = e => Math.round((e.diagnosis.confidence || 0) * 100);
+/** The first sentence of a recommendation: enough for a decision line or a talk-track beat. */
+const rc = e => noDot(String(e.diagnosis.reco).split(/(?<=[a-z0-9%)])[.;] (?=[A-Z])/)[0]);
 
 /* ---------- templates per artefact kind ---------- */
 const T = {};
@@ -113,7 +116,7 @@ T.kpis = F => {
     user: {
       purpose: `${F.me} shows every KPI of ${F.where} against its baseline and its target, with the ₹ value of each. The plant head and the function heads use it in the daily and the weekly review.`,
       questions: ['Which KPIs are on target, on track or at risk?', 'How much did each KPI improve from the baseline before go-live?', 'What is the gap to target worth in ₹ a year?', 'Who owns each KPI?', `Is ${low(w.name)} moving in the correct direction?`],
-      howToUse: ['Set the period at the top. All numbers follow it.', 'Read the status of each KPI first. Start with the KPIs that are at risk.', 'Select a KPI row. The trend shows the baseline, the go-live date and the target.', `Compare the ₹ values. Start with the largest: ${low(F.kWorth(k))}.`, 'Click the Copilot icon on a card and ask for the cause of a gap.', 'Take the three largest gaps to the review, each with an owner.'],
+      howToUse: ['Set the period at the top. All numbers follow it.', 'Read the status of each KPI first. Start with the KPIs that are at risk.', 'Select a KPI row. The trend shows the baseline, the go-live date and the target.', `Compare the ₹ values. Start with the largest: ${F.kSay(k)}.`, 'Click the Copilot icon on a card and ask for the cause of a gap.', 'Take the three largest gaps to the review, each with an owner.'],
       decisions: [
         { decision: 'Where to put improvement effort first', who: k.owner, value: F.kWorth(k) },
         { decision: `If ${low(w.name)} needs a recovery plan`, who: w.owner, value: `${F.kLine(w)}` },
@@ -133,7 +136,7 @@ T.kpis = F => {
       story: [
         `Open ${F.me}. Say: this is the first screen the plant head opens each morning.`,
         `Point to the top row. ${F.kLine(k)}.`,
-        `Say the value: ${low(F.kWorth(k))}. The owner is the ${low(k.owner)}.`,
+        `Say the value: ${F.kSay(k)}. The owner is the ${low(k.owner)}.`,
         `Select the ${k.name} row. Show the trend: the baseline, the go-live date and the move from ${F.val(k, k.base)} to ${F.val(k, k.cur)}.`,
         `Now show the weakest KPI. ${F.kLine(w)}. Ask the customer: who would own this gap in your plant?`,
         'Click the Copilot icon on the card. Ask “Why is this KPI below target?”. The answer cites plant data.',
@@ -154,7 +157,7 @@ T.overview = F => {
     user: {
       purpose: `${F.me} is the one-screen status of ${F.where}: the main KPIs, production against plan and the items that need attention. Shift heads and the plant head open it at the start of each shift.`,
       questions: ['Is the plant on plan today?', 'Which KPI needs attention now?', 'Which asset or line has an open alert?', 'What changed since the last shift?'],
-      howToUse: ['Read the KPI tiles from left to right. A red or amber tile needs action.', 'Check production against plan for the period.', `Open the needs-attention list. Start with the top item${e ? `: ${noDot(e.title)}` : ''}.`, 'Click an item to open its diagnosis and recommendation.', 'Change the period to compare this week with last week.', 'Ask the Copilot “What needs my attention right now?” for a short summary.'],
+      howToUse: ['Read the KPI tiles from left to right. A red or amber tile needs action.', 'Check production against plan for the period.', `Open the needs-attention list.${e ? ` Find this item: “${noDot(e.title)}”.` : ' Start with the top item.'}`, 'Click an item to open its diagnosis and recommendation.', 'Change the period to compare this week with last week.', 'Ask the Copilot “What needs my attention right now?” for a short summary.'],
       decisions: [
         e ? { decision: `Act now on ${e.asset} or wait for the planned stop`, who: 'Shift head with the maintenance head', value: evValue(F, e) } : { decision: 'Which gap to act on this shift', who: 'Shift head', value: F.kWorth(k) },
         { decision: 'Which KPI gap to escalate today', who: k.owner, value: F.kWorth(k) },
@@ -174,9 +177,9 @@ T.overview = F => {
         `Open ${F.me}. Say: this is ${F.where}, ${low(F.demo.industry)}.`,
         `Point to the tiles. ${F.kLine(k)}.`,
         `Show production against the plan of ${num(F.demo.production.planPerDay)} ${F.demo.production.unit} a day.`,
-        e ? `Go to the needs-attention list. Read the top item aloud: “${noDot(e.title)}”.` : 'Go to the needs-attention list and read the top item aloud.',
+        e ? `Go to the needs-attention list. Read this item aloud: “${noDot(e.title)}”.` : 'Go to the needs-attention list and read the top item aloud.',
         e ? `Click it. The ${e.agent} found the cause: ${low(noDot(e.diagnosis.title))}, with ${conf(e)} % confidence.` : 'Click it and show the diagnosis.',
-        e ? `Read the recommendation: ${noDot(e.diagnosis.reco)}.` : 'Read the recommendation.',
+        e ? `Read the recommendation: ${rc(e)}.` : 'Read the recommendation.',
         'Close: the screen does not only show status. It tells the shift head what to do next.',
       ],
       proofPoints: proofs(F, plantProof(F, k), 'dt', 'assets'),
@@ -215,10 +218,10 @@ T.maintenance = F => {
         `Open ${F.me}. Say: ${num(F.assets.length)} assets, ranked by risk, not by alarm count.`,
         e ? `Point to ${F.aName(e.asset)} in the risk matrix. Say: “${noDot(e.title)}”.` : 'Point to the asset with the highest risk.',
         e ? `Open the forecast. ${e.rulDays != null ? `The model gives about ${e.rulDays} days of life.` : 'The model gives the remaining life.'} The cause is ${low(noDot(e.diagnosis.title))}.` : 'Open the failure forecast and show the remaining life.',
-        e ? `Read the action: ${noDot(e.diagnosis.reco)}.` : 'Read the recommended action.',
+        e ? `Read the action: ${rc(e)}.` : 'Read the recommended action.',
         'Click Raise work order. Say: the job goes to the CMMS with the evidence attached. The maintenance head approves it.',
         `Scroll to “Is reliability improving?”. ${F.kMove(k)}.`,
-        `Close with the value: ${low(F.kWorth(k))}.`,
+        `Close with the value: ${F.kSay(k)}.`,
       ],
       proofPoints: proofs(F, plantProof(F, k), 'dt', 'assets'),
       objections: [OBJ.cause(), OBJ.live(F), { q: 'Do we need new sensors?', a: `Not always. The demo plant uses the data it has: ${F.srcFor([e ? e.asset : F.spot])}. Faclon adds wireless sensors only where a critical asset has no data.` }],
@@ -298,7 +301,7 @@ T.quality = F => {
         `Open ${F.me}. Say: this is quality with the process beside it.`,
         spc ? `Point to the control chart of ${low(spc.name)}. Show the limits and the latest points.` : 'Point to the control chart and its limits.',
         e ? `Say: “${noDot(e.title)}”. The ${e.agent} flagged it before a failed result.` : 'Show the drift that the agent flagged.',
-        e ? `Give the cause: ${low(noDot(e.diagnosis.title))}, ${conf(e)} % confidence. Read the action: ${noDot(e.diagnosis.reco)}.` : 'Give the cause and read the action.',
+        e ? `Give the cause: ${low(noDot(e.diagnosis.title))}, ${conf(e)} % confidence. Read the action: ${rc(e)}.` : 'Give the cause and read the action.',
         `Open the Pareto. ${d0 ? `${d0} leads.` : ''} Say: this is where the improvement project starts.`,
         `Give the result: ${low(F.kMove(k))}.`,
         'Close: the plant moves from inspection after the fact to control during the run.',
@@ -364,7 +367,7 @@ T.twin = F => {
       howToUse: ['Read the health score and the remaining life at the top.', 'Open “What changed”. Select a tag to see its trend and the start of the anomaly.', 'Read the diagnosis. Check each evidence point against the trend.', 'Read “What to do”. Check the time window and the spares.', 'Click Raise work order to send the job to the CMMS.', 'Check the maintenance history for the same failure.'],
       decisions: [
         onThis ? { decision: `Repair ${id} now or at the next planned stop`, who: 'Maintenance head', value: `${e.rulDays != null ? `About ${e.rulDays} days of life left. ` : ''}${evValue(F, e)}` } : { decision: `If ${id} needs any action now`, who: 'Maintenance head', value: F.kWorth(k) },
-        { decision: 'If the load must be reduced until the repair', who: 'Production head', value: onThis ? noDot(e.diagnosis.reco) : 'A lower load can extend the remaining life' },
+        { decision: 'If the load must be reduced until the repair', who: 'Production head', value: onThis ? rc(e) : 'A lower load can extend the remaining life' },
         { decision: 'Which spares and people to book', who: 'Maintenance planner', value: 'A planned job costs much less than a breakdown' },
       ],
       howBuilt: built(F, {
@@ -384,7 +387,7 @@ T.twin = F => {
         onThis ? `Read the status: “${noDot(e.title)}”.` : 'Read the health score and the remaining life.',
         `Open “What changed”. Select the tag${onThis ? ` ${e.tag.replace(/_/g, ' ')}` : ''}. Show the point where the anomaly started.`,
         onThis ? `Read the diagnosis: ${low(noDot(e.diagnosis.title))}, ${conf(e)} % confidence. Read one evidence point: ${noDot(e.diagnosis.points[0])}.` : 'Read the diagnosis and one evidence point.',
-        onThis ? `Read “What to do”: ${noDot(e.diagnosis.reco)}.` : 'Read the recommended action.',
+        onThis ? `Read “What to do”: ${rc(e)}.` : 'Read the recommended action.',
         'Click Raise work order. Say: the planner gets the job with the evidence. The maintenance head approves.',
         `Close: this is how the result comes. ${F.kMove(k)}.`,
       ],
@@ -405,7 +408,7 @@ T.realtime = F => {
       questions: ['Which values are outside their limits now?', 'Which alarms are open and not acknowledged?', 'Is a value stable or does it move to a limit?', 'Which asset needs a closer look?'],
       howToUse: ['Scan the tiles. Red is outside the limit. Amber is near it.', e ? `Start with ${e.asset}. It has the open alert “${noDot(e.title)}”.` : 'Start with the red tiles.', 'Click a tile to see the short trend of that tag.', 'Click Ack to acknowledge an alarm. Your name and the time are logged.', 'Open the diagnosis link on an alarm for the cause and the action.', 'Open the asset for its maintenance view if the value stays abnormal.'],
       decisions: [
-        e ? { decision: `Act on ${e.asset} now: ${low(noDot(e.diagnosis.reco))}`, who: 'Shift engineer', value: evValue(F, e) } : { decision: 'Which alarm to act on first', who: 'Shift engineer', value: F.kWorth(F.kTop) },
+        e ? { decision: `Act on ${e.asset} now: ${low(rc(e))}`, who: 'Shift engineer', value: evValue(F, e) } : { decision: 'Which alarm to act on first', who: 'Shift engineer', value: F.kWorth(F.kTop) },
         { decision: 'Escalate to maintenance or continue to watch', who: 'Control room operator', value: 'An early call prevents a trip' },
         { decision: 'If the load must change to stay inside limits', who: 'Shift head', value: F.kWorth(F.kIn('cost', 'maintenance')) },
       ],
@@ -425,7 +428,7 @@ T.realtime = F => {
         'Let the screen tick once. Point to a value that changes.',
         e ? `Point to ${F.aName(e.asset)}. Say: “${noDot(e.title)}”.` : 'Point to the tile outside its limit.',
         'Click the tile. Show the short trend and the limit line.',
-        e ? `Open the diagnosis. The cause is ${low(noDot(e.diagnosis.title))}. The action: ${noDot(e.diagnosis.reco)}.` : 'Open the diagnosis and read the action.',
+        e ? `Open the diagnosis. The cause is ${low(noDot(e.diagnosis.title))}. The action: ${rc(e)}.` : 'Open the diagnosis and read the action.',
         'Click Ack. Say: the acknowledgement is logged with the name and time.',
         'Close: this does not replace the control system screens. It adds context and the next action.',
       ],
@@ -458,7 +461,7 @@ T.setpoints = F => {
         agents: `The ${F.agent(/process|optim|combustion|golden|extrusion|coating|rule|zone/i)} ${how}. It gives each recommendation a confidence value${s ? ` (${Math.round(s.confidence * 100)} % for the first one)` : ''}.`,
         refresh: 'The agent makes new recommendations after each run or shift. The list updates when a status changes.',
         measured: 'Current values and limits are measured. The recommended value and the gain are model estimates from plant history.',
-        change: 'You cannot edit a recommendation. You approve or reject it. Policy P-02 sends each change to the ${low(F.spWho)} as a change notice. Ask the Copilot to explain a recommendation or to show its history.',
+        change: `You cannot edit a recommendation. You approve or reject it. Policy P-02 sends each change to the ${low(F.spWho)} as a change notice. Ask the Copilot to explain a recommendation or to show its history.`,
       }),
       tips: ['Reject with a reason. The agent learns from it.', 'Apply one change at a time when two changes affect the same KPI.', 'An approved change is not an applied change. The operator applies it.'],
     },
@@ -493,10 +496,10 @@ T.rca = F => {
     user: {
       purpose: `${F.me} lists each open anomaly at ${F.where} with its root cause, its evidence, the impact and the recommended action. Engineers and heads of department use it to decide what to do today.`,
       questions: ['Which anomalies are open, and which is the most urgent?', 'What is the root cause, and how sure is the agent?', 'What happens if we do nothing?', 'What is the recommended action?', 'Which failures did we close in this period?'],
-      howToUse: [`Read the list of open anomalies. There are ${n} now, ${bad} critical.`, `Select the first one: “${noDot(e.title)}”.`, 'Read the root cause and each evidence point. Check the trend from the anomaly start.', 'Compare “do nothing” with “act”. It shows the impact of each choice.', 'Click Raise work order, or open the asset twin for more detail.', 'Check the failures closed in the period. They show the avoided loss.'],
+      howToUse: [`Read the list of open anomalies. There are ${n} now, ${bad} critical.`, `Select this one: “${noDot(e.title)}”.`, 'Read the root cause and each evidence point. Check the trend from the anomaly start.', 'Compare “do nothing” with “act”. It shows the impact of each choice.', 'Click Raise work order, or open the asset twin for more detail.', 'Check the failures closed in the period. They show the avoided loss.'],
       decisions: [
-        { decision: `Act on ${F.aName(e.asset)}: ${low(noDot(e.diagnosis.reco))}`, who: 'Head of the department that owns the asset', value: evValue(F, e) },
-        F.E[1] ? { decision: `Priority of the next item: ${low(noDot(F.E[1].title))}`, who: 'Shift head', value: evValue(F, F.E[1]) } : { decision: 'Priority of the open items', who: 'Shift head', value: F.kWorth(k) },
+        { decision: `Act on ${F.aName(e.asset)}: ${low(rc(e))}`, who: 'Head of the department that owns the asset', value: evValue(F, e) },
+        F.E[1] ? { decision: `Priority of the next item: ${noDot(F.E[1].title)}`, who: 'Shift head', value: evValue(F, F.E[1]) } : { decision: 'Priority of the open items', who: 'Shift head', value: F.kWorth(k) },
         { decision: 'Accept the root cause or ask for an inspection', who: 'Reliability or process engineer', value: `Confidence of the first diagnosis: ${conf(e)} %` },
       ],
       howBuilt: built(F, {
@@ -512,11 +515,11 @@ T.rca = F => {
       hook: 'An alarm says that a limit is crossed. It does not say why, what it will cost or what to do. Engineers lose hours on that.',
       story: [
         `Open ${F.me}. Say: ${n} open anomalies at ${F.co}, ranked by urgency.`,
-        `Select the first: “${noDot(e.title)}”. It is on ${F.aName(e.asset)}.`,
+        `Select “${noDot(e.title)}”. It is on ${F.aName(e.asset)}.`,
         `Show the trend. Point to the anomaly start. Read one evidence point: ${noDot(e.diagnosis.points[0])}.`,
         `Give the root cause: ${low(noDot(e.diagnosis.title))}. The ${e.agent} is ${conf(e)} % sure.`,
         `Show “do nothing” against “act”. Give the value: ${low(evValue(F, e))}.`,
-        `Read the recommendation: ${noDot(e.diagnosis.reco)}.`,
+        `Read the recommendation: ${rc(e)}.`,
         'Click Raise work order. Say: an engineer did not search for this. The agent found it, explained it and prepared the action. A person approves.',
       ],
       proofPoints: proofs(F, plantProof(F, k), 'dt', 'assets'),
@@ -542,12 +545,12 @@ const VAR = {
         purpose: `${F.me} shows where ${F.where} loses energy and money: the bridge from potential to export, each loss in MWh and ₹, and the generation cost. The portfolio head and the asset managers use it to choose which loss to attack first.`,
         questions: ['How much energy did we lose against the potential?', 'Which loss is the largest, and can we control it?', 'Which block or site loses the most per MW?', 'What is the generation cost per MWh?', 'Who owns the action for each loss?'],
         howToUse: ['Set the period. Start with the month to date.', 'Read the headline: MWh lost, its ₹ value and the controllable share.', 'Open the energy bridge. It goes from potential energy to exported energy, loss by loss.', 'Read the loss table. A controllable loss has an action and an owner.', 'Compare the blocks or sites. Start with the one that loses the most.', 'Download the CSV for the asset review.'],
-        decisions: [{ decision: 'Which controllable loss to attack first', who: 'Portfolio head', value: F.kWorth(k) }, e ? { decision: `Send the crew now: ${low(noDot(e.diagnosis.reco))}`, who: 'O&M head', value: evValue(F, e) } : b.user.decisions[1], { decision: 'Which external losses to claim or to discuss with the grid operator', who: 'Asset manager', value: 'External losses are measured and dated, so they can go into a claim' }],
+        decisions: [{ decision: 'Which controllable loss to attack first', who: 'Portfolio head', value: F.kWorth(k) }, e ? { decision: `Send the crew now: ${low(rc(e))}`, who: 'O&M head', value: evValue(F, e) } : b.user.decisions[1], { decision: 'Which external losses to claim or to discuss with the grid operator', who: 'Asset manager', value: 'External losses are measured and dated, so they can go into a claim' }],
       },
       presenter: {
         audience: 'Portfolio head, asset manager and the CFO or investor team.',
         hook: 'The sun and the wind give a fixed potential. Each MWh that does not reach the meter is lost revenue. Most owners know the total loss and not its parts.',
-        story: [`Open ${F.me}. Say: this is the money view of ${F.co}.`, 'Read the headline: MWh lost, the ₹ value and the controllable share.', 'Open the energy bridge. Follow it from potential to export.', 'Point to the largest controllable loss. Read its action and owner.', e ? `Link it to a live finding: “${noDot(e.title)}”.` : 'Compare the blocks and point to the weakest.', `Give the result: ${low(F.kMove(k))}.`, `Close: ${low(F.kWorth(k))}. The board separates what the owner can fix from what the grid causes.`],
+        story: [`Open ${F.me}. Say: this is the money view of ${F.co}.`, 'Read the headline: MWh lost, the ₹ value and the controllable share.', 'Open the energy bridge. Follow it from potential to export.', 'Point to the largest controllable loss. Read its action and owner.', e ? `Link it to a live finding: “${noDot(e.title)}”.` : 'Compare the blocks and point to the weakest.', `Give the result: ${low(F.kMove(k))}.`, `Close: ${F.kSay(k)}. The board separates what the owner can fix from what the grid causes.`],
       } }; },
     ems: (F, b) => { const k = F.K.find(x => x.id === 'cost') || F.kTop, e = F.E.find(x => /air|trap|chiller|CH-|AR-/i.test(x.title)) || F.e0; return {
       kind: 'Energy cost and loss dashboard',
@@ -555,7 +558,7 @@ const VAR = {
         purpose: `${F.me} shows what a unit of energy costs at ${F.where} and where the avoidable losses are, in MWh and ₹. The energy manager and finance use it to choose which loss to remove first.`,
         questions: ['What is the blended cost per kWh against budget?', 'How is the tariff built up?', 'Which avoidable loss is the largest?', 'What is each KPI gap worth in a year?', 'Who owns the action for each loss?'],
         howToUse: ['Set the period. Start with the month to date.', 'Read the blended cost against budget and its trend.', 'Open the tariff build-up: energy, demand, fuel and other parts per kWh.', 'Read the avoidable losses. Each has MWh, ₹, an action and an owner.', 'Read the value at stake by KPI.', 'Download the CSV for the finance review.'],
-        decisions: [{ decision: 'Which avoidable loss to remove first', who: 'Energy manager', value: F.kWorth(k) }, e ? { decision: `Fix now: ${low(noDot(e.diagnosis.reco))}`, who: 'Utility in-charge', value: evValue(F, e) } : b.user.decisions[1], { decision: 'If the energy budget for the year is still correct', who: 'Plant controller', value: `${money(F.kTotal)} a year across all KPIs` }],
+        decisions: [{ decision: 'Which avoidable loss to remove first', who: 'Energy manager', value: F.kWorth(k) }, e ? { decision: `Fix now: ${low(rc(e))}`, who: 'Utility in-charge', value: evValue(F, e) } : b.user.decisions[1], { decision: 'If the energy budget for the year is still correct', who: 'Plant controller', value: `${money(F.kTotal)} a year across all KPIs` }],
       },
       presenter: {
         audience: 'CFO, facility head and the energy manager.',
@@ -568,7 +571,7 @@ const VAR = {
         purpose: `${F.me} shows why the heat rate of ${F.where} is above design, deviation by deviation, in kcal/kWh and ₹, and what a unit of power costs. The station head and the performance engineer use it to choose which deviation to close first.`,
         questions: ['How large is the gap from design to actual heat rate?', 'Which deviation costs the most?', 'What is the generation cost per unit?', 'What is each KPI gap worth in a year?', 'Who owns each action?'],
         howToUse: ['Set the period. Start with the month to date.', 'Read the net heat rate against target.', 'Open the heat-rate gap. It goes from design to actual, deviation by deviation.', 'Read the deviations table. Each has kcal/kWh, ₹, an action and an owner.', 'Read the generation cost build-up.', 'Download the CSV for the performance review.'],
-        decisions: [{ decision: 'Which heat-rate deviation to close first', who: 'Station head', value: F.kWorth(k) }, e ? { decision: `Act now: ${low(noDot(e.diagnosis.reco))}`, who: 'Operations head', value: evValue(F, e) } : b.user.decisions[1], { decision: 'Which job to move into the next outage', who: 'Maintenance head', value: 'Some deviations close only at a stop' }],
+        decisions: [{ decision: 'Which heat-rate deviation to close first', who: 'Station head', value: F.kWorth(k) }, e ? { decision: `Act now: ${low(rc(e))}`, who: 'Operations head', value: evValue(F, e) } : b.user.decisions[1], { decision: 'Which job to move into the next outage', who: 'Maintenance head', value: 'Some deviations close only at a stop' }],
       },
       presenter: {
         audience: 'Station head, performance engineer and the CFO.',
@@ -587,12 +590,12 @@ const VAR = {
         ...qBuilt(F, wind ? 'Power, wind speed and component temperatures' : 'Power, irradiance and string currents', /power curve|performance|soiling/i, wind ? 'Power and wind speed are measured. The power-curve index, the cause and the energy at risk are model estimates.' : 'Power and irradiance are measured. The performance ratio is calculated. The cause and the energy at risk are model estimates.'),
         howToUse: wind ? ['Read the ranking by power-curve index. The weakest turbine is first.', 'Select a turbine. Compare its measured curve with the warranted curve.', 'Look at the wind speed range where the gap is largest.', 'Read the component findings and actions.', 'Open the linked recommendation.', 'Check the result one week after the change.']
           : ['Read the portfolio performance ratio against target.', 'Open the ranking by block. The weakest block is first.', 'Read the module findings. Each has MWh a year at risk.', 'Read the top causes and the action for each.', 'Open the linked recommendation.', 'Check the result one week after the action.'],
-        decisions: [{ decision: wind ? 'Which turbine gets a correction first' : 'Which block gets a crew first', who: 'O&M head', value: F.kWorth(k) }, e ? { decision: `Act: ${low(noDot(e.diagnosis.reco))}`, who: 'Site in-charge', value: evValue(F, e) } : b.user.decisions[1], { decision: wind ? 'If a warranty claim to the OEM is justified' : 'If a module warranty claim is justified', who: 'Asset manager', value: 'The measured gap is the evidence for the claim' }],
+        decisions: [{ decision: wind ? 'Which turbine gets a correction first' : 'Which block gets a crew first', who: 'O&M head', value: F.kWorth(k) }, e ? { decision: `Act: ${low(rc(e))}`, who: 'Site in-charge', value: evValue(F, e) } : b.user.decisions[1], { decision: wind ? 'If a warranty claim to the OEM is justified' : 'If a module warranty claim is justified', who: 'Asset manager', value: 'The measured gap is the evidence for the claim' }],
       },
       presenter: {
         audience: 'Asset manager, performance engineer and the O&M head.',
         hook: wind ? 'A turbine that runs is not a turbine that performs. A few degrees of yaw error cost some percent of energy, and the turbine shows no alarm.' : 'A plant with 99 % availability can still lose some percent of energy. Soiling, string faults and tracker errors give no alarm.',
-        story: [`Open ${F.me}. Say: availability says the asset runs. This board says how well.`, `Give the number. ${F.kLine(k)}.`, wind ? 'Open the ranking. Select the weakest turbine. Show the measured curve under the warranted curve.' : 'Open the ranking by block. Point to the weakest block.', e ? `Say: “${noDot(e.title)}”.` : 'Read the first finding.', e ? `Give the cause: ${low(noDot(e.diagnosis.title))}. Read the action: ${noDot(e.diagnosis.reco)}.` : 'Give the cause and the action.', `Give the result: ${low(F.kMove(k))}.`, 'Close: the gap to the warranted performance is energy that the owner already paid for.'],
+        story: [`Open ${F.me}. Say: availability says the asset runs. This board says how well.`, `Give the number. ${F.kLine(k)}.`, wind ? 'Open the ranking. Select the weakest turbine. Show the measured curve under the warranted curve.' : 'Open the ranking by block. Point to the weakest block.', e ? `Say: “${noDot(e.title)}”.` : 'Read the first finding.', e ? `Give the cause: ${low(noDot(e.diagnosis.title))}. Read the action: ${rc(e)}.` : 'Give the cause and the action.', `Give the result: ${low(F.kMove(k))}.`, 'Close: the gap to the warranted performance is energy that the owner already paid for.'],
         objections: [OBJ.cause(), OBJ.live(F), { q: 'The OEM portal already shows this. What is new?', a: 'The OEM portal shows one make and one site. This compares all sites and makes on one model and adds the cause and the ₹ value.' }],
       } }; },
     ems: (F, b) => { const pf = F.K.find(x => x.id === 'pf') || F.kTop, e = F.E.find(x => /Power Quality/i.test(x.agent)) || F.e0; return {
@@ -602,12 +605,12 @@ const VAR = {
         questions: ['Which measuring point is outside its limits?', 'How many power quality events occurred, and what did they cost?', 'Is harmonic distortion inside the limit?', 'Does the billing power factor earn the incentive?'],
         ...qBuilt(F, 'Voltage, current, harmonics and power factor', /power quality/i, 'All electrical values are measured. The cost of an event is an estimate from the lost load and the affected equipment.'),
         howToUse: ['Read compliance by measuring point. Start with the points below 100 %.', 'Read the power quality events for the period and their ₹ value.', 'Check current THD on the transformers against the limit.', 'Check the billing power factor against the incentive band.', 'Open the linked alert for the cause and the action.', 'Download the CSV for the electrical inspector or the utility.'],
-        decisions: [e ? { decision: `Act: ${low(noDot(e.diagnosis.reco))}`, who: 'Electrical head', value: evValue(F, e) } : b.user.decisions[0], { decision: 'Repair or add harmonic filters and capacitor steps', who: 'Electrical head', value: F.kLine(pf) }, { decision: 'If a claim to the utility for supply events is justified', who: 'Energy manager', value: 'Each event has a time, a size and a cost' }],
+        decisions: [e ? { decision: `Act: ${low(rc(e))}`, who: 'Electrical head', value: evValue(F, e) } : b.user.decisions[0], { decision: 'Repair or add harmonic filters and capacitor steps', who: 'Electrical head', value: F.kLine(pf) }, { decision: 'If a claim to the utility for supply events is justified', who: 'Energy manager', value: 'Each event has a time, a size and a cost' }],
       },
       presenter: {
         audience: 'Electrical head and the energy manager.',
         hook: 'Poor power quality does not stop the site at once. It heats transformers, trips drives and shortens the life of equipment. Most sites measure it only after a failure.',
-        story: [`Open ${F.me}. Say: power quality at each measuring point of ${F.co}, against the limits.`, 'Point to compliance by measuring point. Show the one below 100 %.', 'Show the events for the period and their ₹ value.', e ? `Say: “${noDot(e.title)}”.` : 'Show current THD against the limit.', e ? `Give the cause: ${low(noDot(e.diagnosis.title))}. Read the action: ${noDot(e.diagnosis.reco)}.` : 'Give the cause and the action.', `Show the billing power factor. ${F.kLine(pf)}.`, 'Close: the site finds the problem before the transformer or the drive fails.'],
+        story: [`Open ${F.me}. Say: power quality at each measuring point of ${F.co}, against the limits.`, 'Point to compliance by measuring point. Show the one below 100 %.', 'Show the events for the period and their ₹ value.', e ? `Say: “${noDot(e.title)}”.` : 'Show current THD against the limit.', e ? `Give the cause: ${low(noDot(e.diagnosis.title))}. Read the action: ${rc(e)}.` : 'Give the cause and the action.', `Show the billing power factor. ${F.kLine(pf)}.`, 'Close: the site finds the problem before the transformer or the drive fails.'],
         objections: [OBJ.live(F), OBJ.cause(), { q: 'Do we need power quality analysers on each feeder?', a: 'No. Class A analysers go at the incomer and the main transformers. Existing multifunction meters cover the feeders.' }],
       } }; },
     power: (F, b) => { const k = F.K.find(x => x.id === 'ubc') || F.kTop, e = F.E.find(x => /Combustion/i.test(x.agent)) || F.e0; return {
@@ -617,12 +620,12 @@ const VAR = {
         questions: ['Is unburnt carbon in fly ash inside its limit?', 'What did combustion and coal excursions cost?', 'Did the coal quality change?', 'Which mill or burner setting must change?'],
         ...qBuilt(F, 'Flue gas, mill and ash values', /combustion/i, 'O₂, temperatures and flows are measured online. Unburnt carbon and coal quality are laboratory results. The cause and the ₹ value of an excursion are estimates.'),
         howToUse: ['Read unburnt carbon in fly ash against the limit.', 'Read the excursions for the period and their ₹ value.', 'Check the coal quality as fired against the design coal.', 'Read the causes and the action for each.', 'Open the linked setpoint recommendation.', 'Check the result on the next ash sample.'],
-        decisions: [{ decision: 'Which mill and air settings to change', who: 'Boiler engineer', value: F.kWorth(k) }, e ? { decision: `Act: ${low(noDot(e.diagnosis.reco))}`, who: 'Shift charge engineer', value: evValue(F, e) } : b.user.decisions[1], { decision: 'If the coal blend must change', who: 'Fuel manager', value: 'Coal quality sets the limit of what combustion tuning can give' }],
+        decisions: [{ decision: 'Which mill and air settings to change', who: 'Boiler engineer', value: F.kWorth(k) }, e ? { decision: `Act: ${low(rc(e))}`, who: 'Shift charge engineer', value: evValue(F, e) } : b.user.decisions[1], { decision: 'If the coal blend must change', who: 'Fuel manager', value: 'Coal quality sets the limit of what combustion tuning can give' }],
       },
       presenter: {
         audience: 'Boiler engineer, operations head and the fuel manager.',
         hook: 'Unburnt carbon is fuel that the plant bought and sent to the ash pond. The lab result arrives hours after the coal is burnt.',
-        story: [`Open ${F.me}. Say: combustion quality of ${F.co}, with the coal beside it.`, `Give the number. ${F.kLine(k)}.`, 'Show the excursions for the period and their ₹ value.', e ? `Say: “${noDot(e.title)}”.` : 'Show the coal quality against design.', e ? `Give the cause: ${low(noDot(e.diagnosis.title))}. Read the action: ${noDot(e.diagnosis.reco)}.` : 'Give the cause and the action.', `Give the result: ${low(F.kMove(k))}.`, 'Close: the plant tunes combustion for the coal it has today, not for the design coal.'],
+        story: [`Open ${F.me}. Say: combustion quality of ${F.co}, with the coal beside it.`, `Give the number. ${F.kLine(k)}.`, 'Show the excursions for the period and their ₹ value.', e ? `Say: “${noDot(e.title)}”.` : 'Show the coal quality against design.', e ? `Give the cause: ${low(noDot(e.diagnosis.title))}. Read the action: ${rc(e)}.` : 'Give the cause and the action.', `Give the result: ${low(F.kMove(k))}.`, 'Close: the plant tunes combustion for the coal it has today, not for the design coal.'],
         objections: [OBJ.cause(), OBJ.live(F), OBJ.write()],
       } }; },
   },
@@ -633,7 +636,7 @@ const VAR = {
         purpose: `${F.me} shows the energy that ${F.where} exports against the P50 plan and the evacuation limit, and when export is lost. The portfolio head and the asset managers use it each day and for the monthly generation report.`,
         questions: ['Is export on the P50 plan?', 'Which site is behind its schedule?', 'When in the day is export lost?', 'How close is peak export to the evacuation capacity?', 'Which action recovers the most energy?'],
         howToUse: ['Read daily export against P50 for the period.', 'Compare the sites. Start with the one furthest behind.', 'Check peak export against the evacuation capacity.', 'Open “When export is lost”. It shows the hours and the cause.', 'Read the actions that need your decision.', 'Open the linked recommendation for the detail.'],
-        decisions: [{ decision: 'Which site gets attention first', who: 'Portfolio head', value: F.kWorth(k) }, e ? { decision: `Act: ${low(noDot(e.diagnosis.reco))}`, who: 'Site in-charge', value: evValue(F, e) } : b.user.decisions[1], { decision: 'If the generation forecast for the month must change', who: 'Asset manager', value: 'The forecast goes to the off-taker and the lenders' }],
+        decisions: [{ decision: 'Which site gets attention first', who: 'Portfolio head', value: F.kWorth(k) }, e ? { decision: `Act: ${low(rc(e))}`, who: 'Site in-charge', value: evValue(F, e) } : b.user.decisions[1], { decision: 'If the generation forecast for the month must change', who: 'Asset manager', value: 'The forecast goes to the off-taker and the lenders' }],
       },
       presenter: {
         audience: 'Portfolio head, asset manager and the investor reporting team.',
@@ -647,12 +650,12 @@ const VAR = {
         purpose: `${F.me} shows how much of its own generation ${F.where} uses, and which drives take it. The operations head and the electrical engineer use it each day.`,
         questions: ['What is auxiliary power consumption against target?', 'Which drives take the most power?', 'Which drive runs above its design duty?', 'How does auxiliary power change with load?', 'Which action saves the most kW?'],
         howToUse: ['Read auxiliary power consumption against target.', 'Open “Where the auxiliary power goes”. The largest drives come first.', 'Compare the major drives with their design duty.', 'Check the load profile for part-load hours.', 'Read the actions and open the linked recommendation.', 'Check the kW of the drive after the change.'],
-        decisions: [{ decision: 'Which auxiliary to optimise first', who: 'Operations head', value: F.kWorth(k) }, e ? { decision: `Act: ${low(noDot(e.diagnosis.reco))}`, who: 'Shift charge engineer', value: evValue(F, e) } : b.user.decisions[1], { decision: 'Which drive gets a VFD or an overhaul', who: 'Station head', value: 'A drive that runs above design duty wastes power each hour' }],
+        decisions: [{ decision: 'Which auxiliary to optimise first', who: 'Operations head', value: F.kWorth(k) }, e ? { decision: `Act: ${low(rc(e))}`, who: 'Shift charge engineer', value: evValue(F, e) } : b.user.decisions[1], { decision: 'Which drive gets a VFD or an overhaul', who: 'Station head', value: 'A drive that runs above design duty wastes power each hour' }],
       },
       presenter: {
         audience: 'Operations head, electrical head and the station head.',
         hook: 'Each unit that the auxiliaries use is a unit that the station cannot sell. A passing valve or a fan at the wrong speed costs power each hour.',
-        story: [`Open ${F.me}. Say: the power that ${F.co} uses to make power.`, `Give the number. ${F.kLine(k)}.`, 'Open “Where the auxiliary power goes”. Point to the largest drives.', 'Compare one drive with its design duty.', e ? `Link it to a live finding: “${noDot(e.title)}”.` : 'Read the first action.', e ? `Read the action: ${noDot(e.diagnosis.reco)}.` : 'Give the kW that the action saves.', `Close: ${low(F.kMove(k))}${k.lakh ? `. That is ${money(k.lakh)} a year` : ''}.`],
+        story: [`Open ${F.me}. Say: the power that ${F.co} uses to make power.`, `Give the number. ${F.kLine(k)}.`, 'Open “Where the auxiliary power goes”. Point to the largest drives.', 'Compare one drive with its design duty.', e ? `Link it to a live finding: “${noDot(e.title)}”.` : 'Read the first action.', e ? `Read the action: ${rc(e)}.` : 'Give the kW that the action saves.', `Close: ${low(F.kMove(k))}${k.lakh ? `. That is ${money(k.lakh)} a year` : ''}.`],
       } }; },
   },
 };
@@ -679,7 +682,7 @@ T.custom = F => {
       howToUse: ['Set the period at the top. Each widget follows it.', has('headline') ? 'Read the headline. It names the biggest gap, the top loss and the open alerts.' : `Read the KPI tiles first. ${F.kLine(k)}.`, tt ? `Check the trend of ${tt.tag.replace(/_/g, ' ')} on ${tt.asset}. It shows the limits and the hours outside them.` : 'Read the charts from top to bottom. Each title states the insight.', e ? `Look at the alert on ${e.asset}: “${noDot(e.title)}”.` : 'Check the open alerts.', 'Click the Copilot icon on a widget to ask about it.', 'Ask the Copilot to add or remove a widget. The change saves as a new version.'],
       decisions: [
         { decision: `What to do about ${low(k.name)}`, who: k.owner, value: F.kWorth(k) },
-        e ? { decision: `Act on ${e.asset}: ${low(noDot(e.diagnosis.reco))}`, who: 'Owner of this board', value: evValue(F, e) } : { decision: 'Which gap to act on today', who: 'Owner of this board', value: F.kWorth(F.kTop) },
+        e ? { decision: `Act on ${e.asset}: ${low(rc(e))}`, who: 'Owner of this board', value: evValue(F, e) } : { decision: 'Which gap to act on today', who: 'Owner of this board', value: F.kWorth(F.kTop) },
         has('setpoints') && F.s0 ? { decision: `Approve: ${low(noDot(F.s0.name))}`, who: 'Process in-charge', value: noDot(F.s0.gain) } : { decision: 'What to escalate to the plant head', who: 'Owner of this board', value: `${money(F.kTotal)} a year across all KPIs` },
       ],
       howBuilt: built(F, {
@@ -696,9 +699,9 @@ T.custom = F => {
       story: [
         `Open ${F.me}. Say: the Copilot made this board from one prompt.`,
         `Point to the tiles. ${F.kLine(k)}.`,
-        `Give the value: ${low(F.kWorth(k))}.`,
+        `Give the value: ${F.kSay(k)}.`,
         tt ? `Show the trend of ${tt.tag.replace(/_/g, ' ')} on ${tt.asset}. The limits and the hours outside them are on the chart.` : 'Show one chart. Read its title: it states the insight, not only the metric.',
-        e ? `Point to the alert: “${noDot(e.title)}”. The action is: ${noDot(e.diagnosis.reco)}.` : 'Point to the open alerts.',
+        e ? `Point to the alert: “${noDot(e.title)}”. The action is: ${rc(e)}.` : 'Point to the open alerts.',
         'Open the Copilot. Ask it to add one widget, for example a trend of one tag. Show the new version in Versions.',
         'Close: the user owns the board. No project and no code are necessary to change it.',
       ],
@@ -713,32 +716,35 @@ T.custom = F => {
 /* ---------- process and asset views (mimics) ---------- */
 const LVL = { L1: 'area overview', L2: 'process unit view', L3: 'equipment view' };
 function mimicHelp(F, m, o = {}) {
-  const e = F.evOn(o.assets) || F.e0, s = (e && F.sOn(e.asset)) || F.sOn((o.assets || [])[0]) || null;
+  const all = !o.assets;   // an area overview shows every asset of the plant
+  const e = all ? F.e0 : F.evOn(o.assets), other = e ? null : F.e0, s = (e && F.sOn(e.asset)) || (o.assets || []).map(F.sOn).find(Boolean) || null;
   const k = o.kpi ? (F.K.find(x => x.id === o.kpi) || F.kTop) : (s && F.K.find(x => x.id === s.kpi)) || F.kTop;
   const what = noDot(m.desc);
+  const ids = o.assets && o.assets.length ? o.assets : e ? [e.asset] : [];
   const ctx = { F, e, s, k, m };
   const g = v => (typeof v === 'function' ? v(ctx) : v);
-  const ids = o.assets && o.assets.length ? o.assets : e ? [e.asset] : [];
   const evBeats = e ? [
     `Point to ${F.aName(e.asset)}. Say: “${noDot(e.title)}”.`,
     `Click it. The inspector shows the live tags, the health and the cause: ${low(noDot(e.diagnosis.title))}, ${conf(e)} % confidence.`,
-    `Read the recommendation: ${noDot(e.diagnosis.reco)}. Give the value: ${low(evValue(F, e))}.`,
-  ] : ['Click one asset. The inspector shows its live tags and health.', 'Select Asset twin to open the full evidence.', `Give the value: ${low(F.kWorth(k))}.`];
+    `Read the recommendation: ${rc(e)}. Give the value: ${low(evValue(F, e))}.`,
+  ] : [`Click ${ids[0] ? F.aName(ids[0]) : 'one asset'}. The inspector shows its live tags, health and remaining life. No agent alert is open on this screen now.`,
+    other ? `Say: when a value drifts, the unit changes colour here and the agent adds the cause. The urgent item of the plant now is on a different screen: “${noDot(other.title)}”.` : 'Say: when a value drifts, the unit changes colour here and the agent adds the cause.',
+    s ? `Show the open recommendation for this unit: ${low(F.spLine(s))}. The gain is ${low(noDot(s.gain))}.` : `Give the value: ${F.kSay(k)}.`];
   return {
     kind: `Process view · ${m.level}`,
     user: {
       purpose: g(o.purpose) || `${F.me} is the ${LVL[m.level] || 'process view'} of ${F.where}. It shows ${low(what)}. ${m.level === 'L1' ? 'Managers and shift heads use it to see the full area and find where to look.' : m.level === 'L3' ? 'Engineers and technicians use it to check one machine in detail.' : 'Operators and process engineers use it during the shift to see the process as one system.'}`,
-      questions: g(o.questions) || ['Is each unit in its normal state?', 'Which value is outside its limit, and where in the process?', 'What is upstream and downstream of the problem?', e ? `What do we do about ${e.asset}?` : 'Which asset needs a closer look?'],
-      howToUse: [...(g(o.see) || ['Read the drawing in the direction of the flow, from the inlet to the outlet.', 'Look at the colours. Red is an alarm. Amber is a warning.']), e ? `Click ${e.asset}. The inspector shows its live tags, health, remaining life and the open alert.` : 'Click an asset. The inspector shows its live tags, health and remaining life.', 'Read the recommendation in the inspector.', 'Select Asset twin for the trend and the evidence, or Ask to question the Copilot.', 'Compare the values upstream and downstream to confirm the cause.'].slice(0, 6),
+      questions: g(o.questions) || ['Is each unit in its normal state?', 'Which value is outside its limit, and where in the process?', 'What is upstream and downstream of a problem?', e ? `What do we do about ${e.asset}?` : 'Which asset needs a closer look?'],
+      howToUse: [...(g(o.see) || ['Read the drawing in the direction of the flow, from the inlet to the outlet.', 'Look at the colours. Red is an alarm. Amber is a warning.']), e ? `Click ${e.asset}. The inspector shows its live tags, health, remaining life and the open alert.` : `Click an asset${ids[0] ? `, for example ${ids[0]}` : ''}. The inspector shows its live tags, health and remaining life.`, e ? 'Read the recommendation in the inspector.' : 'If an asset has an open alert, the inspector shows the recommendation.', 'Select Asset twin for the trend and the evidence, or Ask to question the Copilot.', 'Compare the values upstream and downstream to confirm the cause.'].slice(0, 6),
       decisions: g(o.decisions) || [
-        e ? { decision: `Act on ${F.aName(e.asset)}: ${low(noDot(e.diagnosis.reco))}`, who: g(o.who) || 'Shift engineer with the department head', value: evValue(F, e) } : { decision: 'Which unit to check first', who: 'Shift engineer', value: F.kWorth(k) },
-        s ? { decision: `Approve the change: ${low(noDot(s.name))}`, who: 'Process in-charge', value: noDot(s.gain) } : { decision: 'If the load or the rate must change', who: 'Shift head', value: F.kWorth(k) },
+        e ? { decision: `Act on ${F.aName(e.asset)}: ${low(rc(e))}`, who: g(o.who) || 'Shift engineer with the department head', value: evValue(F, e) } : { decision: 'Which unit to check first when a value drifts', who: g(o.who) || 'Shift engineer', value: F.kWorth(k) },
+        s ? { decision: `Approve the change: ${low(noDot(s.name))}`, who: 'Process in-charge', value: noDot(s.gain) } : { decision: 'If the load or the rate must change', who: 'Shift head', value: 'The limits of each tag are on the drawing. Stay inside them' },
         { decision: 'Escalate now or watch for one more hour', who: 'Operator', value: 'An early call costs minutes. A late call can cost a stop' },
       ],
       howBuilt: built(F, {
         sources: `The live values come from ${F.srcFor(ids.length ? ids : F.assets.slice(0, 5).map(x => x.id))}.`,
         uns: `Each value on the drawing is bound to a tag in the Unified Namespace${ids[0] ? `, for example ${F.uns(ids[0])}` : ''}. Faclon draws the view from the plant P&ID and single-line diagram, as an ISA-101 ${LVL[m.level] || 'process view'} (${m.level}).`,
-        agents: g(o.agents) || `${e ? `The ${e.agent}` : `The ${F.agent(/process|health/i)}`} adds the alert and the recommendation in the inspector. The drawing shows data only.`,
+        agents: g(o.agents) || `${e ? `The ${e.agent}` : `The ${F.agent(/process|health/i)}`} adds the alert and the recommendation in the inspector when it finds an anomaly. The drawing shows data only.`,
         refresh: 'Values and animations update every 10 seconds.',
         measured: g(o.measured) || 'The values on the drawing are measured. Health, remaining life and the recommendation are model estimates.',
         change: 'Ask the Copilot to make a new view of this drawing or to add it to a custom board. Faclon changes the drawing itself when the plant changes. Each change is a version. Use Show in to place it under Monitoring or Decision boards.',
@@ -751,11 +757,11 @@ function mimicHelp(F, m, o = {}) {
       story: [
         ...(g(o.beats) || [`Open ${F.me}. Say: this is the ${LVL[m.level] || 'process view'} of ${F.co}, drawn from the plant P&ID.`, `Follow the flow with the pointer: ${low(what)}.`, 'Say: the screen is grey when all is normal. Colour appears only where action is necessary.']),
         ...evBeats,
-        g(o.close) || 'Close: the operator sees the process, the problem and the action on one screen. Nothing is written to the control system.',
+        g(o.close) || (e ? 'Close: the operator sees the process, the problem and the action on one screen. Nothing is written to the control system.' : 'Close: the operator sees the process and its health on one screen. Nothing is written to the control system.'),
       ],
       proofPoints: g(o.proof) || [...new Set([e ? `In this plant the ${e.agent} found “${noDot(e.title)}” from live data.` : null, plantProof(F, k), PROOF.data, PROOF.assets].filter(Boolean))].slice(0, 3),
       objections: g(o.objections) || [OBJ.live(F), OBJ.write(), { q: 'Is this a second SCADA?', a: 'No. It is a read-only view for decisions. Your SCADA keeps control. This view adds health, cause and recommendation from all sources.' }],
-      nextStep: g(o.next) || `${e ? `Open the asset twin of ${e.asset} from the inspector. ` : ''}Then open ${F.nm('rca')} for the root cause, or ${F.nm('setpoints')} for the recommended changes.`,
+      nextStep: g(o.next) || (e ? `Open the asset twin of ${e.asset} from the inspector. Then open ${F.nm('rca')} for the root cause, or ${F.nm('setpoints')} for the recommended changes.` : `Open ${F.nm('rca')} to show the open items of the plant. Or open ${F.nm('setpoints')} for the recommended changes.`),
       timeBox: o.time || '2 minutes',
     },
   };
@@ -769,7 +775,7 @@ const MIMIC = {
     see: ['Start at the preheater tower. Read the draft and temperature of each cyclone from C1 to C5.', 'Follow the gas to the ID fan and the material down to the kiln and the cooler.'],
     beats: ({ F }) => [`Open ${F.me}. Say: preheater, kiln and cooler of ${F.co} on one screen.`, 'Follow the material from the tower to the cooler. Then follow the gas up to the ID fan.', 'Point to the cyclone drafts. Say: a jam shows here hours before the stop.'],
     close: ({ F, k }) => `Close: one avoided jam saves a kiln stop. ${F.kMove(k)}.` },
-  'steel/blast-furnace': { assets: ['BF-01', 'BFT-01', 'BFH-01', 'STV-01', 'PCI-01', 'CCM-01'], audience: 'Iron-making head and the operations head.',
+  'steel/blast-furnace': { assets: ['BF-01', 'BFT-01', 'BFH-01', 'STV-01', 'STV-02', 'STV-03', 'PCI-01'], kpi: 'fuel', audience: 'Iron-making head and the operations head.',
     hook: 'The blast furnace runs for years without a stop. A small drift in the stack or the hot blast costs fuel on each tonne.',
     questions: ['Is the stack profile normal?', 'Is the hot blast temperature and pressure stable?', 'Which stove is on blast and which is on gas?', 'Is the top gas use efficient?', 'Is the cast house on schedule?'],
     see: ['Start at the stoves. Check which stove is on blast and the hot blast temperature.', 'Read the stack from tuyeres to top: pressures, temperatures and top gas.'],
@@ -855,7 +861,7 @@ const MIMIC = {
     questions: ['Is the melt pressure and temperature stable?', 'Is the weight per metre above nominal?', 'Is the vacuum and the cooling correct?', 'Is the haul-off speed matched to the output?', 'Which line gives away the most resin?'],
     see: ['Read the line in process order: mixer, extruder barrel zones, die, vacuum tank, haul-off and cutter.', 'Check the melt pressure and the weight per metre first.'],
     beats: ({ F }) => [`Open ${F.me}. Say: one extrusion line of ${F.co}, from the mixer to the belling machine.`, 'Follow the melt through the barrel zones to the die. Read the pressure.', 'Go to the weight per metre. Say: each percent above nominal is resin given away.'],
-    close: ({ F, k }) => `Close: ${low(F.kWorth(k))}. It comes from a control problem, not from capital.` },
+    close: ({ F, k }) => `Close: ${F.kSay(k)}. It comes from a control problem, not from capital.` },
   'auto/cnc-twin': { assets: ['HB-04', 'HB-03'], audience: 'Maintenance head, production head and the line lead.', who: 'Maintenance head', time: '3 minutes',
     hook: 'A spindle failure stops the line and can damage the part and the tool. The vibration shows the bearing defect days before.',
     questions: ['Is the spindle healthy?', 'What are the axis loads and the coolant state?', 'How long will the bearing last?', 'Must we cut the feed rate until the repair?'],
@@ -884,7 +890,7 @@ const MIMIC = {
     questions: ['Where are the defects along the length and width of the coil?', 'Is the coil prime, secondary or on hold?', 'Which part of the coil can we cut out?', 'What is the evidence for the grade?'],
     see: ['Read the defect map: length on one axis, width on the other.', 'Click a defect to see its image, class and severity.'],
     beats: ({ F }) => [`Open ${F.me}. Say: one coil, each defect on a map, with an image.`, 'Point to a group of defects. Show the image of one.', 'Read the grade decision. Say: the rule is the customer specification, applied the same way each time.'],
-    decisions: ({ F, e, k }) => [{ decision: 'Grade the coil: prime, secondary or hold', who: 'Quality head', value: F.kWorth(F.kIn('quality')) }, { decision: 'Cut out a defective length or downgrade the full coil', who: 'Line manager', value: 'The map shows the exact metres to cut' }, e ? { decision: `Fix the source: ${low(noDot(e.diagnosis.reco))}`, who: 'Line manager', value: evValue(F, e) } : { decision: 'Fix the source of the defect', who: 'Line manager', value: F.kWorth(k) }],
+    decisions: ({ F, e, k }) => [{ decision: 'Grade the coil: prime, secondary or hold', who: 'Quality head', value: F.kWorth(F.kIn('quality')) }, { decision: 'Cut out a defective length or downgrade the full coil', who: 'Line manager', value: 'The map shows the exact metres to cut' }, e ? { decision: `Fix the source: ${low(rc(e))}`, who: 'Line manager', value: evValue(F, e) } : { decision: 'Fix the source of the defect', who: 'Line manager', value: F.kWorth(k) }],
     measured: 'Defect positions and images are measured. The class, severity and grade decision come from the vision model and the grading rules.' },
   'safety/camera-wall': { assets: ['CAM-PS-02', 'CAM-FB-01', 'CAM-GT-01', 'CAM-ST-01'], audience: 'EHS head, plant head and the security head.', who: 'EHS head', time: '3 minutes',
     hook: 'The plant has many cameras and few people to watch them. The video is used after an incident, not before it.',
@@ -913,10 +919,19 @@ const MIMIC = {
     measured: 'Phase times and yields are measured. The yield drivers and the recommended recipe changes are model findings.' },
 };
 
+/* Which assets are on the other drawings (area overviews show the full plant, so they have no list). */
+const ON = {
+  'auto/ht-line': ['IH-02', 'MBF-01', 'SQF-01', 'IH-01'], 'cement/mill-circuit': ['CM-02', 'RM-01', 'CM-01', 'RMF-01'],
+  'steel/dri-kiln': ['DRK-01', 'DRT-01', 'RC-01', 'WHB-01'], 'steel/pellet-plant': ['IND-01', 'IND-02', 'BD-01', 'PF-01', 'PF-02', 'PF-03'], 'steel/induction-furnace': ['IFC-01', 'IF-01'], 'steel/rolling-mill': ['FS-01', 'RHF-01', 'RS-01', 'IS-01'],
+  'ems/busbar': ['BB-01', 'TR-02', 'TR-01', 'BB-02'], 'ems/gas-network': ['GMS-01', 'PRS-01', 'TFH-01'], 'ems/dg-vfd': ['DG-01', 'DG-02', 'VFD-01', 'VFD-02', 'VFD-03', 'VFD-04', 'VFD-05'], 'ems/power-quality': ['TR-02', 'HF-01', 'GRID-01', 'APFC-01'],
+  'pipes/imm-cell': ['IMM-14', 'IMM-22', 'IMM-31'], 'power/turbine-scada': ['COND-01', 'BFP-A', 'TG-01', 'CT-01', 'HPH-6'], 'chemicals/reactor-scada': ['R-201', 'DC-201', 'CR-201', 'R-202', 'R-203'],
+};
+
 T.mimic = F => {
   const id = F.a.spec?.mimic;
   const m = F.mimics.find(x => x.id === id) || Object.values(MIMICS).flat().find(x => x.id === id) || { id, name: F.a.name, level: 'L2', desc: 'The process with live values' };
-  return mimicHelp(F, m, MIMIC[`${F.demo.id}/${id}`] || {});
+  const key = `${F.demo.id}/${id}`;
+  return mimicHelp(F, m, MIMIC[key] || (ON[key] ? { assets: ON[key].filter(x => F.asset(x)) } : {}));
 };
 
 /* ---------- EMS decision boards ---------- */
@@ -1010,11 +1025,11 @@ T.capex = F => {
     user: {
       purpose: `${F.me} is a continuous energy audit of ${F.where}. It lists energy conservation measures with saving, investment and payback, ranked by payback. The energy manager and finance use it to build the capex plan.`,
       questions: ['Which energy projects pay back fastest?', 'What is the saving and the investment of each?', 'Which measures need no capital?', 'Which ideas were screened out, and why?', 'What is the evidence behind each measure?'],
-      howToUse: ['Read the register. The measures are ranked by payback, fastest first.', 'Look at the priority matrix: saving against payback. The best projects are high saving and short payback.', 'Select a measure. Read the auditor’s notes and the data behind it.', 'Check “Screened out” to see what was rejected and why.', 'Take the top measures to the capex meeting.', 'Ask the Copilot to write the business case for one measure.'],
+      howToUse: ['Read the headline and the groups: approve now, pilot first and the larger items.', 'Read the register. The measures are ranked by payback, fastest first.', 'Look at the priority matrix: saving against payback. The best projects are high saving and short payback.', 'Select a measure. Read the auditor’s notes and the data behind it.', 'Check “Screened out” to see what was rejected and why.', 'Take the top measures to the capex meeting. Ask the Copilot to write the business case for one measure.'],
       decisions: [
         { decision: 'Which measures go into the capex plan for this year', who: 'Plant head with the CFO', value: F.kWorth(kc) },
         { decision: 'Which no-cost measures to start this month', who: 'Energy manager', value: `No-cost measures are setpoint changes. ${F.S.length} are listed in ${F.nm('setpoints')}` },
-        e ? { decision: `Repair or replace: ${low(noDot(e.title))}`, who: 'Utility head', value: evValue(F, e) } : { decision: 'Repair or replace an inefficient asset', who: 'Utility head', value: F.kWorth(kc) },
+        e ? { decision: `Repair or replace: ${noDot(e.title)}`, who: 'Utility head', value: evValue(F, e) } : { decision: 'Repair or replace an inefficient asset', who: 'Utility head', value: F.kWorth(kc) },
       ],
       howBuilt: built(F, {
         sources: `Savings are calculated from measured data: ${F.srcNames()}. Investment values are budget estimates from vendor benchmarks.`,
@@ -1029,9 +1044,9 @@ T.capex = F => {
       hook: 'An energy audit happens once in three years. It gives a thick report. Half of the measures are never done, and nobody checks the saving.',
       story: [
         `Open ${F.me}. Say: this is an energy audit that never stops, on the data of ${F.co}.`,
-        'Point to the register. Say: each measure has saving, investment and payback, fastest first.',
-        'Show the priority matrix. Point to the measures with high saving and short payback.',
-        `Select the first measure. Read the auditor’s notes. Say: the evidence is measured data, not a rule of thumb.`,
+        'Read the headline aloud. It gives the number of measures and their yearly value.',
+        'Point to the “Approve now” group. Say: fast payback, measured saving, low risk. Then point to “Pilot first”.',
+        'Go to the register. Select the first measure. Read the auditor’s notes. Say: the evidence is measured data, not a rule of thumb.',
         e ? `Link it to a live finding: “${noDot(e.title)}”.` : 'Link the measure to a live finding on the utilities.',
         'Open “Screened out”. Say: the board also shows what does not pay. That builds trust with finance.',
         `Close: ${low(F.kMove(kc))}. The register shows where the next step comes from.`,
@@ -1053,7 +1068,7 @@ T.trends = F => {
       questions: ['How did a tag behave over the period?', 'Do two tags move together?', 'When did the value cross its limit, and for how long?', 'Which event explains a change in the trend?'],
       howToUse: ['Select a preset, or pick tags from the tag list.', 'Use Overlay to compare shapes. Use Small multiples when the units differ.', 'Set the period. Zoom in on the time of the change.', 'Read the statistics: mean, minimum, maximum and time outside the limits.', 'Check the events on the selected assets below the chart.', 'Click the Copilot icon to ask why a tag changed.'],
       decisions: [
-        e ? { decision: `Confirm the cause of “${low(noDot(e.title))}”`, who: 'Process or reliability engineer', value: evValue(F, e) } : { decision: 'Confirm the cause of a deviation', who: 'Process engineer', value: F.kWorth(F.kTop) },
+        e ? { decision: `Confirm the cause of “${noDot(e.title)}”`, who: 'Process or reliability engineer', value: evValue(F, e) } : { decision: 'Confirm the cause of a deviation', who: 'Process engineer', value: F.kWorth(F.kTop) },
         { decision: 'If an alarm limit must change', who: 'Utility or process head', value: 'A correct limit removes false alarms and late alarms' },
         { decision: 'If a trend must become a permanent board', who: 'Engineer', value: 'Ask the Copilot to save it as a dashboard' },
       ],
@@ -1113,8 +1128,8 @@ T.onepager = F => {
       story: [
         `Open ${F.me}. Say: the Copilot wrote this page from live plant data.`,
         `Read the headline numbers. ${F.kMove(k)}.`,
-        `Give the value: ${low(F.kWorth(k))}.`,
-        e ? `Point to the open items. The first is “${noDot(e.title)}”.` : 'Point to the open items.',
+        `Give the value: ${F.kSay(k)}.`,
+        e ? `Point to the open items. One of them is “${noDot(e.title)}”.` : 'Point to the open items.',
         'Click Share. Say: a link, not an attachment. The reader needs no login to the control systems.',
         'Open Versions. Say: each refresh is a version. You can see what changed.',
         'Close: ask the Copilot for the same page in a different style. It takes one prompt.',
@@ -1134,9 +1149,9 @@ T['ems-brief'] = F => {
     user: {
       purpose: `${F.me} is the morning briefing for ${F.where}: energy used yesterday, cost, alerts and the actions for today. The energy manager and the utility heads read it at the start of the day.`,
       questions: ['How much energy did we use yesterday, and what did it cost?', 'Did we stay inside contract demand?', 'Which alerts are open?', 'Which actions must we take today?', 'What did we save?'],
-      howToUse: ['Read the summary at the top first. It gives yesterday in three or four lines.', 'Check demand, power factor and specific energy against target.', e ? `Read the alerts. The first is “${noDot(e.title)}”.` : 'Read the open alerts.', 'Read the actions for today. Each has an owner.', 'Open the linked board for an item that needs detail.', 'Share the link in the morning meeting.'],
+      howToUse: ['Read the summary at the top first. It gives yesterday in three or four lines.', 'Check demand, power factor and specific energy against target.', e ? `Read the alerts. One of them is “${noDot(e.title)}”.` : 'Read the open alerts.', 'Read the actions for today. Each has an owner.', 'Open the linked board for an item that needs detail.', 'Share the link in the morning meeting.'],
       decisions: [
-        e ? { decision: `Act today: ${low(noDot(e.diagnosis.reco))}`, who: 'Utility or electrical in-charge', value: evValue(F, e) } : { decision: 'Which action to take today', who: 'Utility in-charge', value: F.kWorth(kc) },
+        e ? { decision: `Act today: ${low(rc(e))}`, who: 'Utility or electrical in-charge', value: evValue(F, e) } : { decision: 'Which action to take today', who: 'Utility in-charge', value: F.kWorth(kc) },
         { decision: 'Which setpoint recommendations to approve today', who: 'Utility manager', value: F.s0 ? noDot(F.s0.gain) : F.kWorth(k) },
         { decision: 'What to escalate to the facility head', who: 'Energy manager', value: F.kWorth(kc) },
       ],
@@ -1154,8 +1169,8 @@ T['ems-brief'] = F => {
         `Open ${F.me}. Say: this arrives before the energy manager does.`,
         'Read the summary at the top aloud.',
         `Point to specific energy. ${F.kLine(k)}.`,
-        e ? `Go to the alerts. Read the first: “${noDot(e.title)}”.` : 'Go to the open alerts.',
-        e ? `Read its action: ${noDot(e.diagnosis.reco)}. Give the value: ${low(evValue(F, e))}.` : 'Read the actions for today.',
+        e ? `Go to the alerts. Read this one: “${noDot(e.title)}”.` : 'Go to the open alerts.',
+        e ? `Read its action: ${rc(e)}. Give the value: ${low(evValue(F, e))}.` : 'Read the actions for today.',
         'Say: an agent writes this each day from the same data as the boards. Nobody builds a report.',
         `Close: ${low(F.kMove(kc))}.`,
       ],
@@ -1308,7 +1323,7 @@ T.pptx = F => {
       decisions: [
         { decision: 'Which decisions to ask from management', who: 'Plant head', value: `${money(F.kTotal)} a year across ${F.K.length} KPIs` },
         { decision: 'Which gap gets resources next month', who: 'Management review', value: F.kWorth(k) },
-        e ? { decision: `Support needed for: ${low(noDot(e.title))}`, who: 'Plant head', value: evValue(F, e) } : { decision: 'Which open issue needs support', who: 'Plant head', value: F.kWorth(k) },
+        e ? { decision: `Support needed for: ${noDot(e.title)}`, who: 'Plant head', value: evValue(F, e) } : { decision: 'Which open issue needs support', who: 'Plant head', value: F.kWorth(k) },
       ],
       howBuilt: built(F, {
         agents: 'The Copilot builds the slides from the plant database. A user edits the text. Both saves are versions with the name of the author.',
@@ -1323,8 +1338,8 @@ T.pptx = F => {
       story: [
         `Open ${F.me}. Say: the Copilot built this deck from the data of ${F.co}.`,
         `Go to the KPI slide. ${F.kMove(k)}.`,
-        `Go to the value slide. Say: ${low(F.kWorth(k))}.`,
-        e ? `Go to the issues slide. The first is “${noDot(e.title)}”.` : 'Go to the issues slide.',
+        `Go to the value slide. Say: ${F.kSay(k)}.`,
+        e ? `Go to the issues slide. One issue is “${noDot(e.title)}”.` : 'Go to the issues slide.',
         'Go to the decisions slide. Say: a person edited this slide. The version list shows who.',
         'Ask the Copilot to refresh the deck. Show the new version.',
         'Close: two days of work become two minutes. The meeting is about decisions.',
@@ -1344,9 +1359,9 @@ T.report = F => {
     user: {
       purpose: `${F.me} is the written report of the last day at ${F.where}: production, KPIs, losses, alerts and actions. The plant head and the function heads read it each morning.`,
       questions: ['What did the plant produce against plan?', 'Which KPIs moved?', 'What were the main losses and stops?', 'Which alerts are open, and what is the action?', 'What must happen today?'],
-      howToUse: ['Read the summary first. It gives the day in a few lines.', `Check production against the plan of ${num(F.demo.production.planPerDay)} ${F.demo.production.unit}.`, 'Read the losses. Each has a cause.', e ? `Read the open alerts. The first is “${noDot(e.title)}”.` : 'Read the open alerts.', 'Agree the actions in the morning meeting.', 'Click Download to share the document.'],
+      howToUse: ['Read the summary first. It gives the day in a few lines.', `Check production against the plan of ${num(F.demo.production.planPerDay)} ${F.demo.production.unit}.`, 'Read the losses. Each has a cause.', e ? `Read the open alerts. One of them is “${noDot(e.title)}”.` : 'Read the open alerts.', 'Agree the actions in the morning meeting.', 'Click Download to share the document.'],
       decisions: [
-        e ? { decision: `Act today: ${low(noDot(e.diagnosis.reco))}`, who: 'Head of the department that owns the asset', value: evValue(F, e) } : { decision: 'Which action to take today', who: 'Shift head', value: F.kWorth(k) },
+        e ? { decision: `Act today: ${low(rc(e))}`, who: 'Head of the department that owns the asset', value: evValue(F, e) } : { decision: 'Which action to take today', who: 'Shift head', value: F.kWorth(k) },
         { decision: 'If the plan for today must change', who: 'Production head', value: `Plan: ${num(F.demo.production.planPerDay)} ${F.demo.production.unit} a day` },
         { decision: 'What to escalate to the plant head', who: 'Function heads', value: F.kWorth(k) },
       ],
@@ -1366,7 +1381,7 @@ T.report = F => {
         'Read the summary aloud.',
         `Show production against plan. Then one KPI: ${low(F.kLine(k))}.`,
         e ? `Go to the alerts. Read: “${noDot(e.title)}”.` : 'Go to the open alerts.',
-        e ? `Read the action: ${noDot(e.diagnosis.reco)}.` : 'Read the actions for the day.',
+        e ? `Read the action: ${rc(e)}.` : 'Read the actions for the day.',
         'Open Versions. Say: one report each day, same structure, kept for audit.',
         'Close: the engineer gets one hour back each shift. The report is on time each day.',
       ],
@@ -1405,7 +1420,7 @@ T.note = F => {
       story: [
         `Open ${F.me}. Say: this is the value at ${F.co}, written for finance.`,
         `Read the largest line. ${F.kMove(k)}.`,
-        `Give its value: ${low(F.kWorth(k))}.`,
+        `Give its value: ${F.kSay(k)}.`,
         `Read the second line. ${F.kMove(k2)}${k2.lakh ? `, ${money(k2.lakh)} a year` : ''}.`,
         'Show the method: baseline before go-live, measured value now, rate from finance.',
         'Open Versions. Point to the version by the plant controller. Say: finance validated it.',

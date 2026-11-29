@@ -51,7 +51,7 @@ export function FormView({ c, a }) {
   const [subs, setSubs] = useState([]);
   const [err, setErr] = useState('');
   const [view, setView] = useState(null);
-  useEffect(() => { api.submissions(a.id).then(setSubs).catch(() => {}); }, [a.id, done]);
+  useEffect(() => { api.submissions(a.id).then(v => setSubs(Array.isArray(v) ? v : [])).catch(() => {}); }, [a.id, done]);
   if (!form) return <Card><Empty>This form has no fields yet.</Empty></Card>;
   const fields = form.sections.flatMap(s => s.fields);
   const req = fields.filter(f => f.required);
