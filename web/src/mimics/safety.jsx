@@ -158,7 +158,7 @@ function WallBody() {
   const W = 304, GAP = 12, RH = 203;
   return <g>
     <Title x={16} y={24}>Safety camera wall · Hosur Works</Title>
-    <text x={16} y={42} style={T(11, 400, MUT)}>12 priority cameras of 48 analysed streams on existing CCTV (RTSP). Faces blurred; people are anonymous IDs and groups.</text>
+    <text x={16} y={42} style={T(11, 400, MUT)}>12 of 48 analysed streams, existing CCTV (RTSP). Faces blurred; people are anonymous IDs and groups.</text>
     <Chip x={880} y={10} label={`${feed.rows.length} violations in view`} col={feed.rows.length ? 'var(--bad)' : '#2f9e5b'} fill={feed.rows.length > 0} w={150} />
     <Chip x={1038} y={10} label={`${feed.people} people in view`} w={128} />
     <Chip x={1174} y={10} label={`Shift ${shiftNow(now)}`} w={90} />

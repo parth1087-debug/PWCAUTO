@@ -1,3 +1,4 @@
+import { EXTRA } from './extra.js';
 /* Analytics for the custom widget boards (components/boards/custom.jsx).
    Pure functions over a demo database (engine.js createDB) and its demo config.
    Nothing here changes stored data. Where the model has no number (₹ value of a lost hour,
@@ -42,7 +43,7 @@ const LOSS_META = {
   ems: { unit: '₹ k', label: 'avoidable energy cost', period: 'month', inr: 0.01, basis: 'billed energy cost' },
   power: { unit: 'kcal/kWh', label: 'heat rate deviation', period: 'rate', inr: 10.8, basis: '≈ ₹10.8 L/yr of coal per kcal/kWh at 92 % PLF' },
 };
-export const lossMeta = demo => LOSS_META[demo.id] || { unit: 'h', label: 'lost hours', period: 'month', inr: 0, basis: '' };
+export const lossMeta = demo => LOSS_META[demo.id] || EXTRA[demo.id]?.loss || { unit: 'h', label: 'lost hours', period: 'month', inr: 0, basis: '' };
 
 /** Losses for the period, ranked, with cumulative share and ₹. */
 export function lossItems(demo, days = 30) {

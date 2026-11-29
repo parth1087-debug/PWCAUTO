@@ -6,7 +6,7 @@
      ems   energy & utilities: cost = energy cost & losses, quality = power quality
      power coal power plant: cost = heat rate & losses, quality = coal & combustion */
 import { hash, rng } from '../engine.js';
-import { CQ as sheetVisionCQ } from './sheet-vision.js';
+import { EXTRA } from './extra.js';
 
 const D = 864e5;
 const r = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
@@ -126,8 +126,7 @@ const CFG = {
       ['ASH-01', 'ubc_fly', 'UBC in fly ash', 2, 'max'], ['ASH-01', 'fineness', 'Coal fineness (200 mesh)', 70, 'min'], ['STK-01', 'co', 'CO at stack', 200, 'max']] },
 };
 /* demos added later keep their quality and cost reference data in their own analytics file */
-const EXTRA_CFG = { 'sheet-vision': sheetVisionCQ };
-export const cfg = demo => CFG[demo.id] || EXTRA_CFG[demo.id] || {};
+export const cfg = demo => CFG[demo.id] || EXTRA[demo.id]?.cq || {};
 
 /* loss category -> [controllable?, next action, owner] */
 const LOSS_ACT = [

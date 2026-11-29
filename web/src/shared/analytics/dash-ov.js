@@ -1,3 +1,4 @@
+import { EXTRA } from './extra.js';
 /* Analytics for the Overview and KPI scorecard boards (dash-ov).
    Pure functions over a plant database (`db`) and its demo config. Nothing here changes stored data.
    Where the model has no number (₹ value of lost output, tariff, contribution margin), PLANT_ECON gives a
@@ -31,7 +32,7 @@ export const PLANT_ECON = {
   ems: { unitValue: 0, loss: { unit: 'MWh', lakh: 0.0796 }, lossBasis: 'blended ₹7.96/kWh' },
   power: { unitValue: 1800, loss: { unit: '₹ L', lakh: 1 }, lossBasis: 'heat-rate gap × landed coal cost', capacityMW: 100 },
 };
-export const econOf = demo => PLANT_ECON[demo.id] || { unitValue: 0, loss: { unit: 'h', lakh: 0.5 }, lossBasis: 'estimate' };
+export const econOf = demo => PLANT_ECON[demo.id] || EXTRA[demo.id]?.econ || { unitValue: 0, loss: { unit: 'h', lakh: 0.5 }, lossBasis: 'estimate' };
 
 /** ₹ lakh → short text: ₹4.3 L, ₹1.24 Cr */
 export function fmtLakh(v, withSign) {
