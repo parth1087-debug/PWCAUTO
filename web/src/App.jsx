@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { MessageSquare, Inbox, Folder, Zap, Layers, Settings as Cog, Plus, Search, Bell, Sparkles, Menu, Sun, Moon, LogOut, Check, ChevronDown, LayoutDashboard, Target, Wrench, IndianRupee, Eye, Gauge, Calendar, X, Database, Box, Activity, SlidersHorizontal, ClipboardList, FileSpreadsheet, Presentation, FileText, Palette as PaletteIc, Workflow, SearchCheck, Code2, PanelLeftClose, PanelLeft, PanelLeftOpen, Lightbulb, MonitorDot } from 'lucide-react';
+import { MessageSquare, Inbox, Folder, Zap, Layers, Settings as Cog, Plus, Search, Bell, Sparkles, Menu, Sun, Moon, LogOut, Check, ChevronDown, LayoutDashboard, Target, Wrench, IndianRupee, Eye, Gauge, Calendar, X, Database, Box, Activity, SlidersHorizontal, ClipboardList, FileSpreadsheet, Presentation, FileText, Palette as PaletteIc, Workflow, SearchCheck, Code2, PanelLeftClose, PanelLeft, PanelLeftOpen, Lightbulb, MonitorDot, BookOpen, Bot, Network, ExternalLink } from 'lucide-react';
 import { LOGIN, DEFAULT_USERS } from './config.js';
 import { usePersist, uid as newId } from './lib/store.js';
 import { getDB, DEMO_LIST, RANGES, resolveRange, fmtTime, fmtDate } from './lib/data.js';
@@ -17,6 +17,7 @@ import Artefactory, { StandaloneView } from './pages/Artefactory.jsx';
 import Autopilot from './pages/Autopilot.jsx';
 import Context from './pages/Context.jsx';
 import SettingsPage from './pages/Settings.jsx';
+import Guide, { BRUCE_URL, unsUrl } from './pages/Guide.jsx';
 import Login from './pages/Login.jsx';
 
 const AppCtx = createContext(null);
@@ -149,6 +150,7 @@ export default function App() {
   else if (section === 'autopilot') page = <Autopilot />;
   else if (section === 'context') page = <Context tab={sub || 'uns'} param={sub2} />;
   else if (section === 'settings') page = <SettingsPage tab={sub || 'users'} />;
+  else if (section === 'guide' && user.master) page = <Guide />;
   else page = <CopilotPage id={sub} />;
 
   return (
@@ -177,6 +179,8 @@ function Sidebar({ section, sub, sub2, signOut }) {
   const { user, users, setUserId, unread, pins, arts, nav, actions, theme, setTheme, ctx, dbState } = useApp();
   const [menu, setMenu] = useState(false);
   const [pinMenu, setPinMenu] = useState(false);
+  const [uq, setUq] = useState('');
+  const shown = users.filter(u => { const d = DEMO_LIST.find(x => x.id === u.demos[0]); return !uq.trim() || `${u.name} ${u.role} ${d ? d.company + ' ' + d.industry : 'all plants'}`.toLowerCase().includes(uq.trim().toLowerCase()); });
   const item = (to, Icon, label, on, extra) => <a href={'#/' + to} className={`nav-i ${on ? 'on' : ''}`} title={label}><Icon /><span className="nl">{label}</span>{extra}</a>;
   const { demoId } = ctx.demo ? { demoId: ctx.demo.id } : {};
   const mine = arts.filter(a => a.demo === demoId);
@@ -197,7 +201,12 @@ function Sidebar({ section, sub, sub2, signOut }) {
         <button className="user-btn" onClick={() => setMenu(m => !m)} aria-haspopup="menu"><Av u={user} /><div className="grow"><div className="u-n ellipsis">{user.name}</div><div className="u-r ellipsis">{user.role}</div></div><ChevronDown size={15} color="var(--muted)" /></button>
         {menu && <div className="menu" style={{ left: 10, right: 10, top: 54 }} onMouseLeave={() => setMenu(false)}>
           <div className="pal-g" style={{ padding: '4px 10px' }}>Switch user</div>
-          {users.map(u => <button key={u.id} className={`mi ${u.id === user.id ? 'on' : ''}`} onClick={() => { setUserId(u.id); setMenu(false); nav('copilot'); }}><Av u={u} s={22} /><span className="grow"><span className="ellipsis" style={{ display: 'block' }}>{u.name}</span><small className="muted">{u.master ? 'All demos' : DEMO_LIST.find(d => d.id === u.demos[0])?.company}</small></span>{u.id === user.id && <Check size={15} />}</button>)}
+          <label className="search u-search"><Search size={14} /><input autoFocus value={uq} onChange={e => setUq(e.target.value)} placeholder="Search user or plant" aria-label="Search user or plant"
+            onKeyDown={e => { if (e.key === 'Enter' && shown[0]) { setUserId(shown[0].id); setMenu(false); setUq(''); nav('copilot'); } }} /></label>
+          <div className="u-list">
+          {!shown.length && <div className="muted" style={{ padding: '8px 10px', fontSize: 12.5 }}>No user matches.</div>}
+          {shown.map(u => <button key={u.id} className={`mi ${u.id === user.id ? 'on' : ''}`} onClick={() => { setUserId(u.id); setMenu(false); setUq(''); nav('copilot'); }}><Av u={u} s={22} /><span className="grow"><span className="ellipsis" style={{ display: 'block' }}>{u.name}</span><small className="muted">{u.master ? 'All demos' : DEMO_LIST.find(d => d.id === u.demos[0])?.company}</small></span>{u.id === user.id && <Check size={15} />}</button>)}
+          </div>
           <div className="sep" />
           <div className="pal-g" style={{ padding: '4px 10px' }}>Theme</div>
           <div className="theme-row">{THEMES.map(t => <button key={t.id} className={`sw ${theme === t.id ? 'on' : ''}`} title={t.name} aria-label={`${t.name} theme`} onClick={() => setTheme(t.id)} style={{ background: `linear-gradient(135deg, ${t.bg} 50%, ${t.brand} 50%)` }} />)}</div>
@@ -223,6 +232,9 @@ function Sidebar({ section, sub, sub2, signOut }) {
         {item('autopilot', Zap, 'Autopilot', section === 'autopilot')}
         {item('context/uns', Layers, 'Context', section === 'context')}
         {item('settings/users', Cog, 'Settings', section === 'settings')}
+        <a href={BRUCE_URL} target="_blank" rel="noreferrer" className="nav-i" title="Open Bruce in a new tab"><Bot /><span className="nl grow">Bruce</span><ExternalLink className="nl ext" /></a>
+        <a href={unsUrl(demoId)} target="_blank" rel="noreferrer" className="nav-i" title="Open the UNS in a new tab"><Network /><span className="nl grow">UNS</span><ExternalLink className="nl ext" /></a>
+        {user.master && <><div className="nav-sep" />{item('guide', BookOpen, 'Presenter guide', section === 'guide')}</>}
       </nav>
       <div className="side-foot"><div className="row"><span className="live" /> <span className="ellipsis"><b>{ctx.demo.company}</b></span></div><div className="row" style={{ marginTop: 2 }}><Database size={12} /> plantdb/{ctx.demo.id} · {dbState === 'server' ? 'database live' : 'offline copy'}</div></div>
     </aside>

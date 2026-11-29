@@ -677,3 +677,6 @@ table.t { font-size: 13px; }
 .rel-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 100px; background: var(--bg); font-size: 11.5px; }
 .rel-chip:hover { border-color: var(--brand); }
 @media (max-width: 900px) { .rel-flow { grid-template-columns: 1fr; } }
+.u-search { margin: 2px 8px 6px; background: var(--bg); height: 32px; } .u-search input { border: 0; outline: 0; background: transparent; width: 100%; font-size: 13px; }
+.u-list { max-height: 46vh; overflow: auto; }
+.nav-i .ext { width: 12px; height: 12px; color: var(--muted); }
