@@ -240,6 +240,9 @@ if (httpIdx > -1) {
     }
     if (req.url === '/api/chat') { chat(req, res); return; }
     if (req.url.startsWith('/api/')) { rest(req, res); return; }
+    /* This MCP server needs no sign-in. Clients probe the OAuth discovery paths first: answer 404 (not the web app),
+       so they connect without trying to sign in. */
+    if (/^\/(\.well-known\/|register\b|authorize\b|token\b|oauth\b)/.test(req.url)) { res.writeHead(404, { 'Content-Type': 'application/json' }).end(JSON.stringify({ error: 'not_found', error_description: 'This MCP server does not use OAuth. Connect without authentication.' })); return; }
     if (!req.url.startsWith('/mcp')) { serveApp(req, res); return; }
     if (req.method !== 'POST') { res.writeHead(405, { Allow: 'POST' }).end('Use POST (stateless Streamable HTTP)'); return; }
     if (process.env.PLANTDB_TOKEN && req.headers.authorization !== `Bearer ${process.env.PLANTDB_TOKEN}`) { res.writeHead(401).end('Unauthorized'); return; }
