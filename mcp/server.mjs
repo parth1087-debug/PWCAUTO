@@ -35,6 +35,14 @@ import { ARTEFACT_HELP } from '../web/src/shared/artefacts.js';
 import { assetSources, sourceSummary } from '../web/src/shared/sources.js';
 import { DEMOS, DEMO_LIST, createDB, createTools, TOOL_SPECS, POLICIES } from '../web/src/shared/index.js';
 
+/* ---------- the web app (built into web/dist), served at / ---------- */
+const DIST = process.env.WEB_DIST || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../web/dist');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
+const PUBLIC_URL = (process.env.PUBLIC_URL || 'https://pwc-plantdb.us.iosense.io').replace(/\/$/, '') + '/';
+let shotsCache = null;
+/** The screenshot manifest (web/dist/shots/index.json), or null when it was not built. */
+function shots() { if (shotsCache) return shotsCache; try { shotsCache = JSON.parse(fs.readFileSync(path.join(DIST, 'shots/index.json'), 'utf8')); } catch { return null; } return shotsCache; }
+
 const allowed = (process.env.PLANTDB_DEMOS || Object.keys(DEMOS).join(',')).split(',').map(s => s.trim()).filter(id => DEMOS[id]);
 const anchor = process.env.PLANTDB_ANCHOR || null;
 const dbFor = id => { const db = createDB(DEMOS[id], { anchor }); return { db, tools: createTools(db) }; };
@@ -77,6 +85,23 @@ function buildServer() {
     async ({ demo }) => json(store.setpointsFor(demo)));
   server.registerTool('get_ontology', { title: 'Ontology relations', description: 'How assets connect on top of the ISA-95 tree (plants with an ontology, e.g. ems): feeds (power), supplies (air, water, steam, gas), drives, compensates, backs_up, causes. With asset: its direct relations, the upstream chain (sources) and downstream chain (consumers) and confirmed causes. Without asset: all relations.', inputSchema: { demo: demoArg, asset: z.string().optional() } },
     async ({ demo, asset }) => json(asset ? ontologyFor(demo, asset) : (ONTOLOGY[demo] || []).map(r => ({ from: r[0], relation: r[1], to: r[2], note: r[3] }))));
+  /* ---------- screenshots of every screen (web/public/shots, made by web/scripts/shots.mjs) ---------- */
+  server.registerTool('list_screenshots', { title: 'List app screenshots', description: 'Screenshots of every screen of the Connected Plant app, for presentations, documents and videos: each dashboard, process view, form, report and core page (Copilot, Autopilot, Artefactory, Context, Settings) of every plant. Returns id, title, kind, plant and a public image URL (JPEG 1600×900). Filter by demo (plant id, or "app" for the sign-in page and presenter guide), kind (dashboard, process view, asset twin, real-time monitor, setpoint board, RCA board, html report, form, sheet, presentation, document, page), section (decision, monitoring) or a search text. Use get_screenshot to fetch one image.', inputSchema: { demo: z.string().optional(), kind: z.string().optional(), section: z.string().optional(), search: z.string().optional(), limit: z.number().int().min(1).max(600).optional() } },
+    async ({ demo, kind, section, search, limit }) => {
+      const m = shots(); if (!m) return json({ error: 'Screenshots are not built on this server.' });
+      const q = (search || '').toLowerCase();
+      const rows = m.screens.filter(x => (!demo || x.demo === demo) && (!kind || x.kind === kind.toLowerCase()) && (!section || x.section === section) && (!q || `${x.title} ${x.id} ${x.kind}`.toLowerCase().includes(q)));
+      return json({ generated: m.generated, total: rows.length, plants: [...new Set(m.screens.map(x => x.demo))], screens: rows.slice(0, limit || 200).map(x => ({ id: x.id, title: x.title, kind: x.kind, demo: x.demo, section: x.section, url: PUBLIC_URL + x.file, open_in_app: PUBLIC_URL + x.route })) });
+    });
+  server.registerTool('get_screenshot', { title: 'Get one app screenshot', description: 'One screenshot by id from list_screenshots (for example "ems/mimic-sld" or "cement/mimic-kiln-line"). Returns the JPEG image (1600×900) and its public URL, title and plant. Use the URL to place the picture in a deck or document; use the image to look at the screen.', inputSchema: { id: z.string(), image: z.boolean().optional().describe('false returns only the link and details, without the image data') } },
+    async ({ id, image }) => {
+      const m = shots(); const x = m && m.screens.find(s2 => s2.id === id);
+      if (!x) return json({ error: `No screenshot with id ${id}. Call list_screenshots for the ids.` });
+      const info = { id: x.id, title: x.title, kind: x.kind, demo: x.demo, plant: DEMOS[x.demo]?.company, url: PUBLIC_URL + x.file, open_in_app: PUBLIC_URL + x.route, width: x.width, height: x.height };
+      const content = [{ type: 'text', text: JSON.stringify(info, null, 2) }];
+      if (image !== false) { try { content.push({ type: 'image', data: fs.readFileSync(path.join(DIST, x.file)).toString('base64'), mimeType: 'image/jpeg' }); } catch { /* link only */ } }
+      return { content };
+    });
   server.registerTool('get_mimics', { title: 'Process and asset views', description: 'Interactive SCADA-style process and asset views (mimics) available for the plant: id, name, display level (L1 area, L2 unit, L3 equipment) and what they show. Create one in the Artefactory with create_artefact type dashboard, spec { view: "mimic", mimic: "<id>" }.', inputSchema: { demo: demoArg } },
     async ({ demo }) => json(MIMICS[demo] || []));
   server.registerTool('get_data_sources', { title: 'Data sources', description: 'Source systems feeding the plant model, or for one asset: each tag\'s source system, protocol address and historian path, plus ERP, CMMS and MES records.', inputSchema: { demo: demoArg, asset: z.string().optional() } },
@@ -144,9 +169,6 @@ async function chat(req, res) {
   }
 }
 
-/* ---------- the web app (built into web/dist), served at / ---------- */
-const DIST = process.env.WEB_DIST || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../web/dist');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 function serveApp(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }
   let rel;
