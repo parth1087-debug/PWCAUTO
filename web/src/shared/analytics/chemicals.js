@@ -114,3 +114,22 @@ export function fit(key) {
   const slope = sxy / (sxx || 1);
   return { slope, icpt: my - slope * mx, r2: sxx && syy ? (sxy * sxy) / (sxx * syy) : 0, min: Math.min(...xs), max: Math.max(...xs) };
 }
+
+/* ---------- reference data for the built-in boards (mapped in analytics/extra.js) ---------- */
+/** dash-cq.js → cost and quality board: ₹ per kg of lost output, cost of poor quality, defect weights and causes. */
+export const CHEM_CQ = {
+  perUnit: 1, contrib: 150, copq: 11.5, oeeTarget: 85,
+  w: { 'Moisture (LOD) above 0.5 %': 0.6, 'Unreacted amine above 0.5 %': 1.2, 'Particle size D50 below 90 µm': 2.2, 'Di-acylated impurity above 0.15 %': 2.6, 'Assay below 99.0 %': 3, 'Colour (APHA) above limit': 1.4, 'Residual toluene above limit': 0.8 },
+  causes: {
+    'Moisture (LOD) above 0.5 %': ['Wet, fine cake dried on a fixed 7 h time', 'End drying on the LOD soft sensor with one confirming sample', 'Production head'],
+    'Unreacted amine above 0.5 %': ['Cooling-limited dosing when the brine is above −10 °C', 'Stagger dosing and crystalliser chilling; end the hold on the soft sensor', 'Process engineering head'],
+    'Particle size D50 below 90 µm': ['Seeding below 50 °C and cooling faster than 15 °C/h', 'Seed at 52 °C; 9 °C/h for the first 20 °C', 'Process engineering head'],
+    'Di-acylated impurity above 0.15 %': ['Mass temperature at the top of the band during slow dosing', 'Keep 19–22.5 °C; do not raise dosing against the override', 'Shift in-charge'],
+    'Assay below 99.0 %': ['Carry-over of impurities with a short cake wash', 'Wash volume by cake height, displacement wash', 'QA head'],
+    'Colour (APHA) above limit': ['Pot temperature above 85 °C at poor vacuum', 'Hold top pressure at or below 130 mbar', 'Engineering head'],
+    'Residual toluene above limit': ['Lumps in the dryer from high cake moisture', 'Lump breaker on; cake moisture below 10 % before charging', 'Production head'] },
+};
+/** dash-cb.js → loss unit and ₹ per unit. */
+export const CHEM_LOSS_META = { unit: 'h', label: 'lost equipment hours', period: 'month', inr: 0.06, basis: 'contribution per train hour (190 kg/h × ₹300/kg, half of the extra output sold)' };
+/** dash-ov.js → ₹ per kg of output not made. */
+export const CHEM_ECON = { unitValue: 150, loss: { unit: 'h', lakh: 0.06 }, lossBasis: '190 kg/h × ₹300/kg contribution, half of the extra output sold' };

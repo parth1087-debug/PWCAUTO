@@ -2,8 +2,10 @@
    this file maps them for the boards: cq (cost and quality board config), loss (loss units and ₹ per unit), econ (₹ per unit of output). */
 import { CQ as sheetCQ } from './sheet-vision.js';
 import { CONVEYOR_CQ, CONVEYOR_LOSS_META, CONVEYOR_ECON } from './conveyor.js';
+import { CHEM_CQ, CHEM_LOSS_META, CHEM_ECON } from './chemicals.js';
 
 export const EXTRA = {
+  chemicals: { cq: CHEM_CQ, loss: CHEM_LOSS_META, econ: CHEM_ECON },
   'sheet-vision': { cq: sheetCQ },
   conveyor: { cq: CONVEYOR_CQ, loss: CONVEYOR_LOSS_META, econ: CONVEYOR_ECON },
 };
