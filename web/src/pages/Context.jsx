@@ -3,27 +3,128 @@ import { ChevronRight, ChevronDown, Copy, Search } from 'lucide-react';
 import { useApp } from '../App.jsx';
 import { PageHead, Tabs, Tag, Card, Empty, HealthBar, Seg } from '../components/ui.jsx';
 import { Trend } from '../components/charts.jsx';
-import { POLICIES, ENTERPRISE_CONNECTORS, fmtNum, fmtTime } from '../lib/data.js';
+import { POLICIES, fmtNum, fmtTime } from '../lib/data.js';
 import { DEPLOYED, UNS_BASE, PLANTDB_URL } from '../shared/index.js';
 import { assetSources, sourceSummary } from '../shared/sources.js';
+import { connectorsFor } from '../shared/connectors.js';
 import { ONTOLOGY, REL_LABEL, relationsOf, trace } from '../shared/ontology/index.js';
 
-const TABS = [{ id: 'uns', label: 'UNS ontology' }, { id: 'sources', label: 'Data sources' }, { id: 'skills', label: 'Skills' }, { id: 'docs', label: 'Docs' }, { id: 'connectors', label: 'Connectors' }, { id: 'policies', label: 'Policies' }];
+const LEGACY = { sources: 'historian', skills: 'bruce', docs: 'bruce', policies: 'uns' };
+const ACC = a => (a === 'Read' ? '' : 'brand');
+const MODE = { Approval: 'brand', 'Draft only': 'warn', 'Plant lists only': 'info', 'Role-based': 'info' };
 
-export default function Context({ tab, param }) {
+export default function Context({ tab: raw, param }) {
   const { ctx, nav } = useApp();
+  const cons = useMemo(() => connectorsFor(ctx.db), [ctx]);
+  const tab = LEGACY[raw] || raw;
+  const sub = raw === 'policies' ? 'policies' : raw === 'docs' ? 'docs' : raw === 'skills' ? 'skills' : null;
+  const c = cons.find(x => x.id === tab);
+  const tabs = [{ id: 'connectors', label: 'Connectors', n: cons.length }, ...cons.map(x => ({ id: x.id, label: x.name }))];
   return (
     <div className="page">
-      <PageHead title="Context" sub={`What the ${ctx.demo.agents.length} agents of ${ctx.demo.company} know and can use. Read only, managed by Faclon.`}><Tag c="line">Read only</Tag></PageHead>
-      <Tabs value={tab} onChange={t => nav('context/' + t)} tabs={TABS} />
-      {tab === 'uns' && <Uns param={param} />}
-      {tab === 'sources' && <Sources sel={param} />}
-      {tab === 'skills' && <Skills />}
-      {tab === 'docs' && <Docs />}
-      {tab === 'connectors' && <Connectors />}
-      {tab === 'policies' && <Policies sel={param} />}
+      <PageHead title="Context" sub={`How the Copilot, the Artefactory and the Autopilot of ${ctx.demo.company} reach plant context and actions. One tab for each connector.`}><Tag c="line">Managed by Faclon</Tag></PageHead>
+      <Tabs value={c ? tab : 'connectors'} onChange={t => nav('context/' + t)} tabs={tabs} />
+      {!c && <Overview cons={cons} />}
+      {c && <Connector c={c} sub={sub} param={param} />}
     </div>
   );
+}
+
+/** All connections on one screen: what each one holds and what an agent can do through it. */
+function Overview({ cons }) {
+  const { ctx, nav } = useApp();
+  const reads = cons.reduce((n, c) => n + c.read.length, 0), writes = cons.reduce((n, c) => n + c.write.length, 0), apis = cons.reduce((n, c) => n + c.apis.length, 0);
+  return <>
+    <div className="kpis" style={{ gridTemplateColumns: 'repeat(4, minmax(0,1fr))' }}>
+      <div className="kpi"><div className="l">Connectors</div><div className="v">{cons.length}</div><div className="f">one gateway, one audit trail</div></div>
+      <div className="kpi"><div className="l">Read tools</div><div className="v">{reads}</div><div className="f">context for answers and artefacts</div></div>
+      <div className="kpi"><div className="l">Write tools</div><div className="v">{writes}</div><div className="f">every one held by a policy</div></div>
+      <div className="kpi"><div className="l">APIs exposed</div><div className="v">{apis}</div><div className="f">for live dashboards</div></div>
+    </div>
+    <Card title="How the apps are connected" sub="The apps do not hold plant data. They ask the agents, and the agents use these connectors.">
+      <div className="cx-flow">
+        <div className="cx-box"><div className="lin-h">Intelligence apps</div><b>Copilot</b><b>Artefactory</b><b>Autopilot</b></div>
+        <div className="cx-arrow">ask</div>
+        <div className="cx-box brand"><div className="lin-h">Bruce agents</div><b>{ctx.demo.agents.length} agents</b><span>skills · policies · memory</span></div>
+        <div className="cx-arrow">tools and APIs</div>
+        <div className="cx-box wide"><div className="lin-h">Connectors</div><div className="chips">{cons.map(c => <button key={c.id} className="rel-chip" onClick={() => nav('context/' + c.id)}><b>{c.name}</b></button>)}</div><span>Read tools give context. Write tools do actions, with approval.</span></div>
+      </div>
+    </Card>
+    <Card className="mt" title="All connections" sub="Select a row to see its tools, data and APIs" flush>
+      <div className="scroll-x"><table className="t"><thead><tr><th>Connector</th><th>System</th><th>What it has</th><th className="r">Read</th><th className="r">Write</th><th className="r">APIs</th><th>Access</th></tr></thead><tbody>
+        {cons.map(c => <tr key={c.id} className="click" onClick={() => nav('context/' + c.id)}><td className="b">{c.label}</td><td>{c.system}<div className="muted" style={{ fontSize: 11 }}>{c.via}</div></td><td className="muted" style={{ maxWidth: 380 }}>{c.note}</td><td className="r num">{c.read.length}</td><td className="r num">{c.write.length || '—'}</td><td className="r num">{c.apis.length}</td><td><Tag c={ACC(c.access)}>{c.access}</Tag></td></tr>)}
+      </tbody></table></div>
+    </Card>
+    <div className="muted" style={{ fontSize: 12, marginTop: 10 }}>Writes to PLC, DCS and SCADA are blocked by policy P-01. An agent can recommend a setpoint; a person applies it.</div>
+  </>;
+}
+
+/** One connector: what it holds, what it controls, read tools, write tools and APIs. */
+function Connector({ c, sub, param }) {
+  const { ctx, nav } = useApp();
+  const snippet = `{\n  "mcpServers": {\n    "plantdb": {\n      "type": "http",\n      "url": "${PLANTDB_URL}/<access-key>"\n    }\n  }\n}`;
+  return <>
+    <Card>
+      <div className="row" style={{ gap: 10, flexWrap: 'wrap', marginBottom: 6 }}><b style={{ fontSize: 15 }}>{c.label}</b><Tag c="line">{c.system}</Tag><Tag c="line">{c.via}</Tag><Tag c={ACC(c.access)}>{c.access}</Tag></div>
+      <p className="muted" style={{ margin: '0 0 12px' }}>{c.note}</p>
+      <div className="row" style={{ gap: 22, flexWrap: 'wrap' }}>{c.stats.map(([l, v]) => <div key={l}><div className="num" style={{ fontSize: 20, fontWeight: 600 }}>{v}</div><div className="muted" style={{ fontSize: 11.5 }}>{l}</div></div>)}</div>
+    </Card>
+    <div className="grid g2 mt">
+      <Card title="Data and context" sub="What an agent can know through this connector"><ul className="cx-ul">{c.holds.map(x => <li key={x}>{x}</li>)}</ul></Card>
+      <Card title="Control" sub="What an agent can change or start"><ul className="cx-ul">{c.control.map(x => <li key={x}>{x}</li>)}</ul></Card>
+    </div>
+    <div className="grid g2 mt">
+      <Card title="Read tools" sub={`${c.read.length} tools · no approval needed`} flush>
+        <table className="t"><tbody>{c.read.map(t => <tr key={t.name}><td className="mono" style={{ fontSize: 12, whiteSpace: 'nowrap' }}>{t.name}</td><td className="muted">{t.what}</td></tr>)}</tbody></table>
+      </Card>
+      <Card title="Write tools" sub={c.write.length ? `${c.write.length} tools · each one held by a policy` : 'none'} flush>
+        {c.write.length ? <table className="t"><tbody>{c.write.map(t => <tr key={t.name}><td className="mono" style={{ fontSize: 12, whiteSpace: 'nowrap' }}>{t.name}</td><td className="muted">{t.what}</td><td style={{ whiteSpace: 'nowrap' }}><a href={'#/context/policies/' + t.policy} className="mono" style={{ color: 'var(--brand)', fontSize: 12 }}>{t.policy}</a> <Tag c={MODE[t.mode] || 'brand'}>{t.mode}</Tag></td></tr>)}</tbody></table>
+          : <Empty>This connector is read only.</Empty>}
+      </Card>
+    </div>
+    <Card className="mt" title="APIs exposed" sub="An agent uses these to build a live dashboard: the artefact calls the API and refreshes by itself" flush>
+      <table className="t"><tbody>{c.apis.map(a => <tr key={a.method + a.path}><td style={{ width: 60 }}><Tag c={a.method === 'GET' ? '' : a.method === 'WS' ? 'info' : 'brand'}>{a.method}</Tag></td><td className="mono" style={{ fontSize: 12 }}>{a.path}</td><td className="muted">{a.what}</td></tr>)}</tbody></table>
+    </Card>
+    {c.id === 'uns' && <UnsDetail sub={sub} param={param} />}
+    {c.id === 'historian' && <TagSources sel={param} />}
+    {c.id === 'bruce' && <BruceDetail sub={sub || param} />}
+    {c.id === 'forge' && <ForgeDetail snippet={snippet} />}
+  </>;
+}
+
+function UnsDetail({ sub, param }) {
+  const { nav } = useApp();
+  const v = sub === 'policies' ? 'policies' : 'ontology';
+  return <div className="mt">
+    <div style={{ marginBottom: 12 }}><Seg value={v} onChange={x => nav(x === 'policies' ? 'context/policies' : 'context/uns')} options={[{ id: 'ontology', label: 'Ontology' }, { id: 'policies', label: 'Policies' }]} /></div>
+    {v === 'ontology' ? <Uns param={param} /> : <Policies sel={param} />}
+  </div>;
+}
+
+function BruceDetail({ sub }) {
+  const { ctx, nav } = useApp();
+  const v = ['skills', 'graphs', 'docs'].includes(sub) ? sub : 'skills';
+  const dep = DEPLOYED[ctx.demo.id]; const onto = ONTOLOGY[ctx.demo.id];
+  return <div className="mt">
+    <div style={{ marginBottom: 12 }}><Seg value={v} onChange={x => nav('context/bruce/' + x)} options={[{ id: 'skills', label: 'Skills' }, { id: 'graphs', label: 'Knowledge graphs' }, { id: 'docs', label: 'Embedded documents' }]} /></div>
+    {v === 'skills' && <Skills />}
+    {v === 'docs' && <Docs />}
+    {v === 'graphs' && <Card title={dep ? dep.uns.name : `${ctx.demo.company} · plant graph`} sub="Built on the UNS: assets and tags are nodes, relations are edges">
+      <dl className="kv"><dt>Nodes</dt><dd>{dep ? dep.uns.nodes : ctx.db.assets.length + ctx.db.stats().tags}</dd><dt>Relations</dt><dd>{dep ? dep.uns.edges : onto ? onto.length : 'ISA-95 parent and child'}</dd><dt>Levels</dt><dd>Enterprise · Site · Area · Line · Asset · Tag</dd><dt>Used for</dt><dd>Impact questions: what feeds this asset, and what stops if it stops</dd>
+        {dep && <><dt>Workspace</dt><dd><a href={UNS_BASE + dep.uns.workspace} target="_blank" rel="noreferrer" className="mono" style={{ color: 'var(--brand)' }}>{dep.uns.workspace}</a></dd></>}</dl>
+      <div style={{ marginTop: 12 }}><button className="btn sm" onClick={() => nav('context/uns')}>Open the ontology</button></div>
+    </Card>}
+  </div>;
+}
+
+function ForgeDetail({ snippet }) {
+  const { ctx } = useApp();
+  return <div className="grid g2 mt">
+    <Card title="This deployment" sub="Connected Plant app, database and MCP server">
+      <dl className="kv"><dt>Service</dt><dd>plantdb · app + REST + MCP in one container</dd><dt>URL</dt><dd><a className="mono" style={{ color: 'var(--brand)' }} href={PLANTDB_URL.replace('/mcp', '/')} target="_blank" rel="noreferrer">{PLANTDB_URL.replace('/mcp', '/')}</a></dd><dt>Source</dt><dd>Git, branch <span className="mono">main</span></dd><dt>Database</dt><dd>plantdb/{ctx.demo.id}, one for each plant</dd><dt>Secrets</dt><dd>Agent keys are stored on Forge and are never shown</dd></dl>
+    </Card>
+    <Card title="Connect an MCP client" sub="The link needs an access key. Ask Faclon Labs."><pre className="code">{snippet}</pre><div className="muted" style={{ fontSize: 12, marginTop: 8 }}>Pass <span className="mono">demo: "{ctx.demo.id}"</span> on every call.</div></Card>
+  </div>;
 }
 
 function Uns({ param }) {
@@ -102,24 +203,6 @@ function Docs() {
   </div>;
 }
 
-function Connectors() {
-  const { ctx } = useApp();
-  const used = new Set(ctx.demo.agents.flatMap(a => a.tools.map(t => t.split('.')[0])));
-  const list = ENTERPRISE_CONNECTORS.filter(c => c.id === 'plantdb' || c.id === 'ot' || used.has(c.id) || (c.id === 'msg' && used.has('msg')));
-  const snippet = `{\n  "mcpServers": {\n    "plantdb": {\n      "type": "http",\n      "url": "${PLANTDB_URL}/<access-key>"\n    }\n  }\n}`;
-  return <>
-    <Card title="Connectors used by the agents" sub="Bruce MCP gateway and I/O Connect" flush>
-      <table className="t"><thead><tr><th>Connector</th><th>Type</th><th>System</th><th className="r">Tools</th><th>Access</th><th>Policy</th></tr></thead><tbody>
-        {list.map(c => <tr key={c.id}><td className="b">{c.name}</td><td className="muted">{c.kind}</td><td className="muted">{c.system}</td><td className="r num">{c.tools}</td><td><Tag c={c.access === 'Read only' ? '' : c.access === 'Write disabled' ? 'bad' : 'brand'}>{c.access}</Tag></td><td className="mono muted">{c.note}</td></tr>)}
-      </tbody></table>
-    </Card>
-    <div className="grid g2 mt">
-      <Card title="plantdb MCP · this demo's database" sub={`one connector, database plantdb/${ctx.demo.id}`}><pre className="code">{snippet}</pre><div className="muted" style={{ fontSize: 12, marginTop: 8 }}>Live on Forge: <a className="mono" href={PLANTDB_URL.replace('/mcp', '/')} target="_blank" rel="noreferrer">{PLANTDB_URL}</a> · the link needs an access key (ask Faclon Labs) · pass <span className="mono">demo: "{ctx.demo.id}"</span> on every call</div></Card>
-      <Card title="Tools agents can call" sub="from the agent configurations"><div className="chips">{[...new Set(ctx.demo.agents.flatMap(a => a.tools))].map(t => <span key={t} className="tag line mono" style={{ fontSize: 11 }}>{t}</span>)}</div></Card>
-    </div>
-  </>;
-}
-
 function Policies({ sel }) {
   const { ctx, nav } = useApp();
   const [cat, setCat] = useState('All');
@@ -149,7 +232,7 @@ function Binding({ a, tag }) {
   const src = assetSources(ctx.db, a); if (!src) return null;
   const rows = tag ? src.tags.filter(t => t.tag === tag) : src.tags;
   return <div style={{ marginTop: 16 }}>
-    <div className="row" style={{ marginBottom: 6 }}><b style={{ fontSize: 12.5 }}>Data sources</b><span className="muted" style={{ fontSize: 12 }}>· mapped to this node</span><button className="btn sm ghost right" onClick={() => nav('context/sources/' + a)}>Lineage</button></div>
+    <div className="row" style={{ marginBottom: 6 }}><b style={{ fontSize: 12.5 }}>Data sources</b><span className="muted" style={{ fontSize: 12 }}>· mapped to this node</span><button className="btn sm ghost right" onClick={() => nav('context/historian/' + a)}>Historian</button></div>
     <div className="scroll-x"><table className="t"><thead><tr><th>Tag</th><th>Source system</th><th>Protocol · address</th><th>Historian</th></tr></thead><tbody>
       {rows.map(t => <tr key={t.tag}><td className="mono">{t.tag}</td><td>{t.system}<div className="muted" style={{ fontSize: 11 }}>{t.system_kind}</div></td><td><span className="muted" style={{ fontSize: 11 }}>{t.via}</span><div className="mono" style={{ fontSize: 11 }}>{t.address}</div></td><td className="mono muted" style={{ fontSize: 11 }}>{t.historian} · {t.sampling}</td></tr>)}
     </tbody></table></div>
@@ -157,45 +240,24 @@ function Binding({ a, tag }) {
   </div>;
 }
 
-/** Plant-wide data-source map: source systems → connectivity → historian → UNS → agents and apps. */
-function Sources({ sel }) {
+/** Where the time series come from: source systems and the address of each tag. */
+function TagSources({ sel }) {
   const { ctx, nav } = useApp();
   const sum = useMemo(() => sourceSummary(ctx.db), [ctx]);
-  const ot = sum.filter(x => x.tags > 0); const biz = sum.filter(x => !x.tags);
   const asset = ctx.db.assetById[sel] || ctx.db.assetById[ctx.demo.maintenance.spotlight] || ctx.db.assets[0];
   const src = assetSources(ctx.db, asset.id);
-  const totalTags = ot.reduce((n, x) => n + x.tags, 0);
-  const col = (title, items) => <div className="lin-col"><div className="lin-h">{title}</div>{items}</div>;
-  return <>
-    <div className="kpis" style={{ gridTemplateColumns: 'repeat(4, minmax(0,1fr))' }}>
-      <div className="kpi"><div className="l">Source systems</div><div className="v">{sum.length}</div><div className="f">{ot.length} live OT · {biz.length} business and context</div></div>
-      <div className="kpi"><div className="l">Tags mapped</div><div className="v">{totalTags}</div><div className="f">every tag bound to a UNS path</div></div>
-      <div className="kpi"><div className="l">Assets mapped</div><div className="v">{ctx.db.assets.length}</div><div className="f">with ERP, CMMS and MES records</div></div>
-      <div className="kpi"><div className="l">Sites</div><div className="v">{ctx.db.sites.length}</div><div className="f">{ctx.db.sites.map(x => x.name).join(' · ')}</div></div>
-    </div>
-    <Card title="Lineage" sub="How plant data reaches the namespace, the agents and the Artefactory">
-      <div className="lin">
-        {col('Source systems', ot.map(x => <div key={x.key} className="lin-n"><b>{x.name}</b><span>{x.kind} · {x.tags} tags</span></div>))}
-        {col('Connectivity', [...new Set(ot.map(x => x.via.split('·')[0].trim()))].map(v => <div key={v} className="lin-n"><b>{v}</b><span>{ot.filter(x => x.via.startsWith(v)).map(x => x.via.split('·')[1]?.trim()).filter(Boolean).filter((y, i, a) => a.indexOf(y) === i).join(', ')}</span></div>))}
-        {col('Store', [<div key="h" className="lin-n"><b>{sum.find(x => x.key === 'historian')?.name || 'Historian'}</b><span>History for every tag</span></div>, <div key="u" className="lin-n brand"><b>UNS · ISA-95</b><span>{ctx.demo.company}/{ctx.db.sites.length > 1 ? 'sites' : ctx.demo.siteSlug}/…</span></div>])}
-        {col('Context', biz.filter(x => x.key !== 'historian').map(x => <div key={x.key} className="lin-n"><b>{x.name}</b><span>{x.kind} · {x.role}</span></div>))}
-        {col('Consumers', [<div key="a" className="lin-n"><b>{ctx.demo.agents.length} Bruce agents</b><span>plantdb MCP · UNS Graph</span></div>, <div key="b" className="lin-n"><b>Artefactory</b><span>dashboards, twins, forms</span></div>, <div key="c" className="lin-n"><b>Copilot</b><span>answers with evidence</span></div>])}
-      </div>
+  return <div className="grid g2 mt">
+    <Card title="Source systems" sub="What each system feeds into the historian" flush>
+      <div className="scroll-x"><table className="t"><thead><tr><th>System</th><th>Kind</th><th>Via</th><th className="r">Tags</th><th className="r">Assets</th></tr></thead><tbody>
+        {sum.map(x => <tr key={x.key}><td className="b">{x.name}</td><td className="muted">{x.kind}</td><td className="muted" style={{ fontSize: 12 }}>{x.via}</td><td className="r num">{x.tags || '—'}</td><td className="r num">{x.assets || (x.tags ? '' : x.role)}</td></tr>)}
+      </tbody></table></div>
     </Card>
-    <div className="grid g2 mt">
-      <Card title="Source systems" sub="What each system feeds" flush>
-        <div className="scroll-x"><table className="t"><thead><tr><th>System</th><th>Kind</th><th>Via</th><th className="r">Tags</th><th className="r">Assets</th></tr></thead><tbody>
-          {sum.map(x => <tr key={x.key}><td className="b">{x.name}</td><td className="muted">{x.kind}</td><td className="muted" style={{ fontSize: 12 }}>{x.via}</td><td className="r num">{x.tags || '—'}</td><td className="r num">{x.assets || (x.tags ? '' : x.role)}</td></tr>)}
-        </tbody></table></div>
-      </Card>
-      <Card title={`${asset.id} · ${asset.name}`} sub={src.uns} actions={<select className="inp" style={{ height: 30, width: 180 }} value={asset.id} onChange={e => nav('context/sources/' + e.target.value)}>{ctx.db.assets.map(a => <option key={a.id} value={a.id}>{a.id} · {a.name}</option>)}</select>} flush>
-        <div className="scroll-x"><table className="t"><thead><tr><th>Tag</th><th>Source</th><th>Address</th><th>UNS path</th></tr></thead><tbody>
-          {src.tags.map(t => <tr key={t.tag}><td><b style={{ fontWeight: 600 }}>{t.name}</b><div className="muted" style={{ fontSize: 11 }}>{t.unit} · {t.sampling}</div></td><td>{t.system}</td><td className="mono" style={{ fontSize: 11 }}>{t.address}</td><td className="mono muted" style={{ fontSize: 10.5 }}>{t.uns}</td></tr>)}
-          {src.records.map(r => <tr key={r.object}><td className="muted">{r.object}</td><td>{r.system}</td><td className="mono" style={{ fontSize: 11 }}>{r.id}</td><td className="muted" style={{ fontSize: 11 }}>asset record</td></tr>)}
-        </tbody></table></div>
-      </Card>
-    </div>
-  </>;
+    <Card title={`${asset.id} · ${asset.name}`} sub={src.uns} actions={<select className="inp" style={{ height: 30, width: 180 }} value={asset.id} onChange={e => nav('context/historian/' + e.target.value)}>{ctx.db.assets.map(a => <option key={a.id} value={a.id}>{a.id} · {a.name}</option>)}</select>} flush>
+      <div className="scroll-x"><table className="t"><thead><tr><th>Tag</th><th>Source</th><th>Address</th><th>UNS path</th></tr></thead><tbody>
+        {src.tags.map(t => <tr key={t.tag}><td><b style={{ fontWeight: 600 }}>{t.name}</b><div className="muted" style={{ fontSize: 11 }}>{t.unit} · {t.sampling}</div></td><td>{t.system}</td><td className="mono" style={{ fontSize: 11 }}>{t.address}</td><td className="mono muted" style={{ fontSize: 10.5 }}>{t.uns}</td></tr>)}
+      </tbody></table></div>
+    </Card>
+  </div>;
 }
 
 /** Ontology relations of one asset: what it gets from, what it gives to, and confirmed causes. */

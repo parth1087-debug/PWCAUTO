@@ -52,7 +52,7 @@ export default function Guide() {
           <li><b>Recommend, do not just report (2 min).</b> Open the setpoint board. Show current against recommended, the ₹ gain and Approve.</li>
           <li><b>Create something live (2 min).</b> Ask the Copilot: “Create a real-time monitor for …” or “Create a shift checklist form”. Open it from the answer. It is now in the <Go to="artefactory">Artefactory</Go>.</li>
           <li><b>It runs by itself (2 min).</b> Open <Go to="autopilot">Autopilot</Go>. Show the trigger groups. Open one workflow and click “Run now”.</li>
-          <li><b>Why you can trust it (1 min).</b> Open <Go to="context/uns">Context</Go>: the plant model, data sources and policies.</li>
+          <li><b>Why you can trust it (1 min).</b> Open <Go to="context/connectors">Context</Go>: every connector, what it can read and do, the plant model and the policies.</li>
         </ol>
         <p className="muted">Every artefact has a <b>Help</b> button with a “Demo story” tab. Use it when you are not sure what to say on a screen.</p>
       </Sec>

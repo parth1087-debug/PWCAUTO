@@ -15,7 +15,7 @@ export default function Palette({ close }) {
     const out = [];
     if (s) out.push({ g: 'Ask', icon: Sparkles, label: `Ask Copilot: “${q}”`, go: () => { close(); nav('copilot'); setTimeout(() => window.dispatchEvent(new CustomEvent('copilot-ask', { detail: q })), 50); } });
     arts.filter(a => a.demo === ctx.demo.id && (s ? m(a.name) : sectionOf(a))).slice(0, s ? 8 : 10).forEach(a => out.push({ g: 'Artefactory', icon: artIcon(a), label: a.name, go: () => nav('artefactory/' + a.id) }));
-    [['Copilot', 'copilot'], ['Messages', 'messages'], ['Artefactory', 'artefactory'], ['Autopilot', 'autopilot'], ['Context · UNS', 'context/uns'], ['Context · Skills', 'context/skills'], ['Context · Docs', 'context/docs'], ['Context · Connectors', 'context/connectors'], ['Context · Policies', 'context/policies'], ['Settings · Users', 'settings/users'], ['Settings · Agents', 'settings/agents'], ['Settings · Data', 'settings/data'], ['Settings · Logs', 'settings/logs']]
+    [['Copilot', 'copilot'], ['Messages', 'messages'], ['Artefactory', 'artefactory'], ['Autopilot', 'autopilot'], ['Context · Connectors', 'context/connectors'], ['Context · UNS', 'context/uns'], ['Context · Policies', 'context/policies'], ['Context · Historian', 'context/historian'], ['Context · ERP', 'context/erp'], ['Context · Bruce', 'context/bruce'], ['Settings · Users', 'settings/users'], ['Settings · Agents', 'settings/agents'], ['Settings · Data', 'settings/data'], ['Settings · Logs', 'settings/logs']]
       .filter(p => m(p[0])).forEach(p => out.push({ g: 'Pages', icon: p[1].startsWith('settings') ? Settings : Layers, label: p[0], go: () => nav(p[1]) }));
     if (s) {
       ctx.db.assets.filter(a => m(a.id + ' ' + a.name)).slice(0, 6).forEach(a => out.push({ g: 'Assets', icon: Box, label: `${a.id} · ${a.name}`, hint: a.line.name, go: () => nav(`context/uns/${encodeURIComponent(ctx.db.unsPath(a))}`) }));
@@ -23,7 +23,7 @@ export default function Palette({ close }) {
       ctx.demo.kpis.filter(k => m(k.name)).forEach(k => out.push({ g: 'KPIs', icon: Target, label: k.name, hint: k.unit, go: () => nav('d/kpis/' + k.id) }));
       arts.filter(a => a.demo !== ctx.demo.id && m(a.name)).slice(0, 4).forEach(a => out.push({ g: 'Other plants', icon: Folder, label: a.name, hint: a.demo, go: () => nav('artefactory/' + a.id) }));
       messages.filter(x => m(x.title)).slice(0, 5).forEach(x => out.push({ g: 'Messages', icon: Inbox, label: x.title, go: () => nav('messages/' + x.id) }));
-      ctx.demo.docs.filter(d => m(d.name + d.obj)).forEach(d => out.push({ g: 'Docs', icon: BookOpen, label: d.name, go: () => nav('context/docs') }));
+      ctx.demo.docs.filter(d => m(d.name + d.obj)).forEach(d => out.push({ g: 'Docs', icon: BookOpen, label: d.name, go: () => nav('context/bruce/docs') }));
       POLICIES.filter(p => m(p.id + ' ' + p.name)).forEach(p => out.push({ g: 'Policies', icon: Shield, label: `${p.id} · ${p.name}`, go: () => nav('context/policies/' + p.id) }));
     }
     return out.slice(0, 40);

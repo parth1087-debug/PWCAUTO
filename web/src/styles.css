@@ -680,3 +680,12 @@ table.t { font-size: 13px; }
 .u-search { margin: 2px 8px 6px; background: var(--bg); height: 32px; } .u-search input { border: 0; outline: 0; background: transparent; width: 100%; font-size: 13px; }
 .u-list { max-height: 46vh; overflow: auto; }
 .nav-i .ext { width: 12px; height: 12px; color: var(--muted); }
+
+/* Context · connectors */
+.cx-flow { display: grid; grid-template-columns: auto auto auto auto 1fr; gap: 12px; align-items: stretch; }
+.cx-box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg-2); display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; min-width: 130px; }
+.cx-box b { font-weight: 600; } .cx-box span { color: var(--muted); font-size: 11.5px; }
+.cx-box.brand { border-color: var(--brand); background: var(--brand-soft); }
+.cx-arrow { align-self: center; color: var(--muted); font-size: 11.5px; white-space: nowrap; } .cx-arrow::after { content: " →"; }
+.cx-ul { margin: 0; padding-left: 18px; line-height: 1.8; font-size: 13px; }
+@media (max-width: 900px) { .cx-flow { grid-template-columns: 1fr; } .cx-arrow::after { content: " ↓"; } }

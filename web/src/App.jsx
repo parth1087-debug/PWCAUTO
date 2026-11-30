@@ -148,7 +148,7 @@ export default function App() {
   if (section === 'messages') page = <Messages id={sub} />;
   else if (section === 'artefactory') page = <Artefactory id={sub} sel={sub2} />;
   else if (section === 'autopilot') page = <Autopilot />;
-  else if (section === 'context') page = <Context tab={sub || 'uns'} param={sub2} />;
+  else if (section === 'context') page = <Context tab={sub || 'connectors'} param={sub2} />;
   else if (section === 'settings') page = <SettingsPage tab={sub || 'users'} />;
   else if (section === 'guide' && user.master) page = <Guide />;
   else page = <CopilotPage id={sub} />;
@@ -230,7 +230,7 @@ function Sidebar({ section, sub, sub2, signOut }) {
 
         {item('artefactory', Folder, 'Artefactory', section === 'artefactory')}
         {item('autopilot', Zap, 'Autopilot', section === 'autopilot')}
-        {item('context/uns', Layers, 'Context', section === 'context')}
+        {item('context/connectors', Layers, 'Context', section === 'context')}
         {item('settings/users', Cog, 'Settings', section === 'settings')}
         <a href={BRUCE_URL} target="_blank" rel="noreferrer" className="nav-i" title="Open Bruce in a new tab"><Bot /><span className="nl grow">Bruce</span><ExternalLink className="nl ext" /></a>
         <a href={unsUrl(demoId)} target="_blank" rel="noreferrer" className="nav-i" title="Open the UNS in a new tab"><Network /><span className="nl grow">UNS</span><ExternalLink className="nl ext" /></a>
