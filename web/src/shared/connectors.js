@@ -10,7 +10,7 @@ const R = (name, what) => ({ name, what });
 const W = (name, what, policy, mode = 'Approval') => ({ name, what, policy, mode });
 const A = (method, path, what) => ({ method, path, what });
 
-export const CONNECTOR_ORDER = ['uns', 'erp', 'historian', 'lims', 'mes', 'cmms', 'm365', 'bruce', 'forge'];
+export const CONNECTOR_ORDER = ['uns', 'erp', 'historian', 'lims', 'mes', 'cmms', 'm365', 'deepsense', 'bruce', 'forge'];
 
 export function connectorsFor(db) {
   const d = db.demo; const S = sourcesOf(d); const dep = DEPLOYED[d.id]; const st = db.stats();
@@ -89,6 +89,16 @@ export function connectorsFor(db) {
       read: [R('m365.search_mail', 'Find and read mails in the allowed mailboxes'), R('m365.get_thread', 'Read one mail thread'), R('m365.search_files', 'Find a file in SharePoint'), R('m365.get_calendar', 'Free time and booked meetings'), R('list_messages', 'Messages the agents sent and their status')],
       write: [W('m365.send_mail', 'Send a mail with the evidence attached', 'P-11', 'Plant lists only'), W('m365.post_teams_message', 'Post an alert or summary in a channel', 'P-11', 'Plant lists only'), W('m365.create_event', 'Book a review or shutdown meeting', 'P-11', 'Plant lists only'), W('m365.upload_file', 'Save a report or sheet', 'P-11', 'Plant lists only')],
       apis: [A('GET', '/api/v1/m365/messages?channel=', 'Message feed widget'), A('POST', '/api/v1/m365/mail', 'Share a board by mail'), A('POST', '/api/v1/m365/teams/{channel}', 'Post a board snapshot')],
+    },
+    {
+      id: 'deepsense', name: 'Deepsense', label: 'Deepsense connector', system: 'Faclon Deepsense', via: 'MCP · Deepsense', access: 'Read + run models',
+      note: 'ML models and algorithms: prediction, forecasting and optimization on plant data.',
+      stats: [['Model families', 3], ['Assets covered', db.assets.length], ['Write actions', 3]],
+      holds: ['Model registry: version, owner, training data and accuracy', 'Prediction models: failure risk, remaining life, quality, anomaly score', 'Forecast models: demand, load, generation, energy and output', 'Optimization models: setpoints, schedules and golden batch', 'Results with confidence and the tags that drive them'],
+      control: ['Run a model on new data', 'Start a retraining job', 'Promote a model from shadow to live'],
+      read: [R('deepsense.list_models', 'Models with status, version and accuracy'), R('deepsense.predict', 'Failure risk, remaining life or quality for an asset'), R('deepsense.forecast', 'Forecast of a tag or KPI with a confidence band'), R('deepsense.detect_anomalies', 'Anomaly score and the tags that explain it'), R('deepsense.explain', 'Top drivers behind one result')],
+      write: [W('deepsense.optimize', 'Compute best setpoints or schedule; the result is a recommendation', 'P-02', 'Draft only'), W('deepsense.retrain', 'Retrain a model on recent data', 'P-09'), W('deepsense.promote_model', 'Move a model from shadow to live', 'P-09')],
+      apis: [A('GET', '/api/v1/deepsense/models', 'Model health board'), A('GET', '/api/v1/deepsense/forecast/{asset}/{tag}?horizon=', 'Forecast line on a trend chart'), A('GET', '/api/v1/deepsense/predict/{asset}', 'Risk and remaining-life tiles'), A('GET', '/api/v1/deepsense/anomalies?line=', 'Anomaly list for an RCA board'), A('POST', '/api/v1/deepsense/optimize', 'What-if and setpoint advisor widgets')],
     },
     {
       id: 'bruce', name: 'Bruce', label: 'Bruce connector', system: 'Faclon Bruce', via: 'MCP · Bruce Gateway', access: 'Read',
