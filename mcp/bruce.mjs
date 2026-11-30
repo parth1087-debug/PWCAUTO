@@ -39,6 +39,11 @@ const DEFAULTS = {
   cement: { id: '6b093961bee99942f628db1b', name: 'Faclon Cement · Plant Copilot' },
   steel: { id: '6b093961bee99942f628db1f', name: 'Faclon Steel · Plant Copilot' },
   ems: { id: '6b099042bee99942f628ddd9', name: 'Faclon Energy · Plant Copilot' },
+  solar: { id: '6b0d73e6bee99942f628dfbc', name: 'Faclon Solar · Plant Copilot' },
+  wind: { id: '6b0d73e7bee99942f628dfc0', name: 'Faclon Wind · Plant Copilot' },
+  chemicals: { id: '6b0d73e7bee99942f628dfc4', name: 'Faclon Chemicals · Plant Copilot' },
+  power: { id: '6b0d73e7bee99942f628dfc8', name: 'Faclon Power · Plant Copilot' },
+  pipes: { id: '6b0d73e8bee99942f628dfcc', name: 'Faclon Pipes · Plant Copilot' },
 };
 export const COPILOTS = Object.fromEntries(Object.entries(DEFAULTS).map(([demo, a]) => [demo, {
   id: process.env[`BRUCE_AGENT_${demo.toUpperCase()}`] || a.id,
