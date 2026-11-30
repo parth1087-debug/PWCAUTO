@@ -27,7 +27,7 @@ export default function Guide() {
   useEffect(() => { liveStatus().then(setSt).catch(() => setSt({})); }, []);
   const bruce = id => st?.provider?.[id] === 'bruce';
   const liveNames = DEMO_LIST.filter(d => bruce(d.id)).map(d => d.name);
-  const toc = [['what', 'What this is'], ['flow', 'A 15-minute demo flow'], ['copilot', 'Copilot'], ['boards', 'Decision boards and Monitoring'], ['artefactory', 'Artefactory'], ['autopilot', 'Autopilot'], ['context', 'Context'], ['settings', 'Settings'], ['nuances', 'Things to know'], ['plants', 'The plants'], ['honest', 'What is real and what is demo']];
+  const toc = [['what', 'What this is'], ['flow', 'A 15-minute demo flow'], ['copilot', 'Copilot'], ['boards', 'Decision boards and Monitoring'], ['artefactory', 'Artefactory'], ['autopilot', 'Autopilot'], ['context', 'Context'], ['mcp', 'Claude and MCP'], ['settings', 'Settings'], ['nuances', 'Things to know'], ['plants', 'The plants'], ['honest', 'What is real and what is demo']];
   return (
     <div className="page gd">
       <PageHead title="Presenter guide" sub="The master read-me for the Faclon person who gives the demo. Only the Master user sees this page.">
@@ -65,7 +65,7 @@ export default function Guide() {
           <li><b>Search</b> (top bar, or Ctrl/⌘ + K) finds assets, tags, KPIs, artefacts and policies.</li>
         </ul>
         <div className="gd-note"><Bot size={15} /><div><b>How to know the Copilot is connected to Bruce.</b> Look at the line above the answer. If it says <Tag c="good">Live</Tag> and “Live on Bruce”, a real Bruce agent on Claude wrote the answer. If it says “Routed to Plant Copilot · I/O Sense” with no Live tag, the in-app demo engine answered. You can also check <Go to="settings/agents">Settings › Agents</Go>.
-          <div style={{ marginTop: 6 }}>Connected to Bruce now: <b>{st == null ? 'checking…' : liveNames.length ? liveNames.join(', ') : 'none (server not reachable from this browser)'}</b>. The other plants answer from the in-app engine. Both use the same plant data.</div></div></div>
+          <div style={{ marginTop: 6 }}>Connected to Bruce now: <b>{st == null ? 'checking…' : liveNames.length ? liveNames.join(', ') : 'none (server not reachable from this browser)'}</b>. Any plant not in this list answers from the in-app engine. Both use the same plant data.</div></div></div>
       </Sec>
 
       <Sec id="boards" icon={MonitorDot} title="Decision boards and Monitoring" lead="The two groups in the sidebar. They are shortcuts to artefacts.">
@@ -96,13 +96,23 @@ export default function Guide() {
         <Say>Today an engineer notices the alarm, finds the cause, raises the work order and follows up. Here the system does those steps and waits for the engineer's approval.</Say>
       </Sec>
 
-      <Sec id="context" icon={Layers} title="Context" lead="What the agents know. This is why the answers are specific to the plant and can be trusted.">
+      <Sec id="context" icon={Layers} title="Context" lead="How the apps reach plant context and actions. The Copilot, the Artefactory and the Autopilot do not hold plant data: they ask the agents, and the agents use connectors. This is why the answers are specific to the plant and can be trusted.">
         <ul>
-          <li><b>UNS ontology:</b> the plant model as a tree (enterprise, site, area, line, machine, tag). Some plants also show relationships: what feeds, supplies or affects what.</li>
-          <li><b>Data sources:</b> where each tag comes from (PLC, DCS, meters, LIMS, ERP…), with its address and the path into the model.</li>
-          <li><b>Skills and Docs:</b> the methods agents follow, and the manuals, SOPs and past RCAs they cite.</li>
-          <li><b>Connectors:</b> the systems agents can read, and the MCP link for this plant's data.</li>
-          <li><b>Policies:</b> what agents may and may not do. P-01: never write to control systems. P-03 and P-04: work orders and purchases need approval. P-10: every number needs a source.</li>
+          <li><b>Connectors (first tab):</b> all connections in one table, with a note on what each one has and its count of read tools, write tools and APIs. Start here.</li>
+          <li><b>One tab for each connector,</b> always with the same five blocks: data and context, control, read tools, write tools (each with the policy that holds it) and the APIs an agent uses to build a live dashboard.</li>
+          <li><b>UNS:</b> the plant model as a tree (enterprise, site, area, line, machine, tag), the relationships between assets, and the policies. <b>Historian:</b> time series of every tag and where each tag comes from. <b>ERP, LIMS, MES, CMMS:</b> business, lab, production and maintenance data and their gated actions.</li>
+          <li><b>Microsoft 365:</b> send and find mail, Teams and files. <b>Deepsense:</b> ML models for prediction, forecasting and optimization. <b>Bruce:</b> skills, knowledge graphs and embedded documents. <b>Forge:</b> where the app runs.</li>
+          <li><b>Policies to quote:</b> P-01 never write to control systems. P-03 and P-04: work orders and purchases need approval. P-09: a new model runs in shadow first. P-10: every number needs a source.</li>
+        </ul>
+        <Say>Read tools give the agent context. Write tools let it act, and each one is held by a policy. So the agent can prepare a work order or a setpoint, and your person approves it.</Say>
+      </Sec>
+
+      <Sec id="mcp" icon={Database} title="Using Claude with this demo (MCP)" lead="The same plant data, artefacts and screenshots are open to Claude through one MCP link. Use it to make a customer presentation, an Excel sheet or a video script from the demo.">
+        <ul>
+          <li><b>The link needs an access key.</b> It has the form <span className="mono">…/mcp/&lt;access-key&gt;</span>. Ask the demo owner for the full link and treat it like a password. Do not show it on a shared screen.</li>
+          <li><b>Add it in Claude</b> as a custom connector, with no sign-in. Then ask, for example: “List the plants”, “Make a 6-slide deck on the cement plant with screenshots”, “Put the energy KPIs in an Excel sheet”.</li>
+          <li><b>Screenshots:</b> every screen of every plant is available as an image (tools <span className="mono">list_screenshots</span> and <span className="mono">get_screenshot</span>). They are captured after each change of the app, so they can be a little behind the live app.</li>
+          <li><b>Claude can also create artefacts</b> in the Artefactory through the MCP (dashboard, form, sheet, document, HTML page).</li>
         </ul>
       </Sec>
 
@@ -124,7 +134,7 @@ export default function Guide() {
           <li><b>Themes:</b> six themes in the user menu. Dark themes look good on a projector for process views.</li>
           <li><b>Live values</b> change every 10 seconds. The “Live” dot and time are at the top right.</li>
           <li><b>Approvals</b> go to <Go to="messages">Messages</Go>. Approving there completes the story of “a person decides”.</li>
-          <li><b>If a live Copilot answer is slow</b> (30–60 s on Bruce), talk through the tool calls while it runs, or use the in-app plants.</li>
+          <li><b>If a live Copilot answer is slow</b> (30–60 s on Bruce), talk through the tool calls while it runs.</li>
           <li><b>Open in new tab</b> on any artefact gives a clean full-screen page for a second monitor.</li>
         </ul>
       </Sec>
@@ -140,8 +150,8 @@ export default function Guide() {
       <Sec id="honest" icon={Inbox} title="What is real and what is demo" lead="Say this plainly if asked. It builds trust.">
         <ul>
           <li><b>Demo:</b> all plant data is generated. Company names are invented, except where a customer example was asked for. Camera views are drawn scenes, not footage. Run counts, savings and tariffs are illustrative.</li>
-          <li><b>Real:</b> the app, the artefact database, the MCP server, the Bruce agents on Claude (for the connected plants) and the UNS workspaces are real and running.</li>
-          <li><b>Not connected in the demo:</b> ERP, CMMS and control systems. “Raise work order” and “Approve” record the step; they do not call SAP. In a project these go through I/O Connect and the MCP gateway.</li>
+          <li><b>Real:</b> the app, the artefact database, the MCP server, the Bruce Copilot agents on Claude (see the table above) and the UNS workspaces of four plants are real and running.</li>
+          <li><b>Not connected in the demo:</b> ERP, LIMS, MES, CMMS, Microsoft 365, Deepsense and control systems. Their tabs in Context show what such a connector gives; the tool names and API paths there are examples. “Raise work order” and “Approve” record the step; they do not call SAP. In a project these go through I/O Connect and the MCP gateway.</li>
           <li><b>In a real project:</b> data comes from the customer's systems through I/O Connect into the UNS. The same agents and boards then work on real data.</li>
         </ul>
       </Sec>
