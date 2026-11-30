@@ -11,6 +11,7 @@
  * Env:
  *   PLANTDB_DEMOS=auto,cement       limit which demo databases this connector can read
  *   PLANTDB_ANCHOR=2026-11-26T10:00 fix the "now" used for timestamps
+ *   PLANTDB_MCP_KEY=key             serve MCP only at /mcp/<key> (access key in the link)
  *   PLANTDB_TOKEN=secret            require "Authorization: Bearer secret" in HTTP mode
  *   BRUCE_KEY_AUTO=agv2_...         enables /api/chat through the demo's Bruce Plant Copilot agent, see bruce.mjs
  *   ANTHROPIC_API_KEY=...           fallback runtime: the agents on Claude directly, see agent.mjs
@@ -22,6 +23,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { z } from 'zod';
 import http from 'node:http';
+import { timingSafeEqual } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,6 +40,7 @@ import { DEMOS, DEMO_LIST, createDB, createTools, TOOL_SPECS, POLICIES } from '.
 /* ---------- the web app (built into web/dist), served at / ---------- */
 const DIST = process.env.WEB_DIST || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../web/dist');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
+const MCP_KEY = (process.env.PLANTDB_MCP_KEY || '').trim();
 const PUBLIC_URL = (process.env.PUBLIC_URL || 'https://pwc-plantdb.us.iosense.io').replace(/\/$/, '') + '/';
 let shotsCache = null;
 /** The screenshot manifest (web/dist/shots/index.json), or null when it was not built. */
@@ -246,6 +249,12 @@ if (httpIdx > -1) {
     if (!req.url.startsWith('/mcp')) { serveApp(req, res); return; }
     if (req.method !== 'POST') { res.writeHead(405, { Allow: 'POST' }).end('Use POST (stateless Streamable HTTP)'); return; }
     if (process.env.PLANTDB_TOKEN && req.headers.authorization !== `Bearer ${process.env.PLANTDB_TOKEN}`) { res.writeHead(401).end('Unauthorized'); return; }
+    /* Access key in the link: with PLANTDB_MCP_KEY set, only /mcp/<key> is served. */
+    if (MCP_KEY) {
+      const given = Buffer.from(req.url.split('?')[0].replace(/^\/mcp\/?/, '').replace(/\/$/, ''));
+      const want = Buffer.from(MCP_KEY);
+      if (given.length !== want.length || !timingSafeEqual(given, want)) { res.writeHead(401, { 'Content-Type': 'application/json' }).end(JSON.stringify({ error: 'unauthorized', error_description: 'This MCP link needs its access key: /mcp/<key>. Ask Faclon Labs for the full link.' })); return; }
+    }
     let body = '';
     req.on('data', c => (body += c));
     req.on('end', async () => {
