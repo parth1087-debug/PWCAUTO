@@ -49,6 +49,7 @@ const DEFAULTS = {
   conveyor: { id: '6b0d7969bee99942f628dfe4', name: 'Faclon Conveyor · Plant Copilot' },
   'pharma-api': { id: '6b0d7969bee99942f628dfe8', name: 'Faclon Pharma API · Plant Copilot' },
   'pharma-formulation': { id: '6b0d796abee99942f628dfec', name: 'Faclon Pharma Formulation · Plant Copilot' },
+  textiles: { id: '6b10ffdfbd3cbb3e0c8f98fa', name: 'Faclon Textiles · Plant Copilot' },
 };
 export const COPILOTS = Object.fromEntries(Object.entries(DEFAULTS).map(([demo, a]) => [demo, {
   id: process.env[`BRUCE_AGENT_${demo.toUpperCase()}`] || a.id,
