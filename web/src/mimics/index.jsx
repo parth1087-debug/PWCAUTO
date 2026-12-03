@@ -18,8 +18,9 @@ import sheetVision from './sheet-vision.jsx';
 import safety from './safety.jsx';
 import chemicals from './chemicals.jsx';
 import logbook from './logbook.jsx';
+import textiles from './textiles.jsx';
 
-export const DRAWINGS = { ...auto, ...cement, ...steel, ...pharma, ...solar, ...wind, ...ems, ...emsUtil, ...pipes, ...powerUnit, ...powerOps, ...conveyor, ...sheetVision, ...safety, ...chemicals, ...logbook };
+export const DRAWINGS = { ...auto, ...cement, ...steel, ...pharma, ...solar, ...wind, ...ems, ...emsUtil, ...pipes, ...powerUnit, ...powerOps, ...conveyor, ...sheetVision, ...safety, ...chemicals, ...logbook, ...textiles };
 
 /** Body of a mimic artefact: spec { view: 'mimic', mimic: '<id>' }. */
 export function MimicView({ c, id }) {

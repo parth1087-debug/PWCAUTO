@@ -19,4 +19,5 @@ export const DEFAULT_USERS = [
   { id: 'sheet-vision', name: 'Sheet surface vision', role: 'Demo · Narmada Flat Products', demos: ['sheet-vision'], color: '#5a6b7d' },
   { id: 'conveyor', name: 'Conveyor health', role: 'Demo · Utkal Ispat', demos: ['conveyor'], color: '#4a6a82' },
   { id: 'logbook', name: 'Digital logbook', role: 'Demo · Kaveri Forge & Engineering', demos: ['logbook'], color: '#3d6b5c' },
+  { id: 'textiles', name: 'Textiles · yarn', role: 'Demo · Sanathan Textiles', demos: ['textiles'], color: '#7b4a8c' },
 ];

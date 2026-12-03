@@ -103,6 +103,25 @@ export const CATALOGUE = {
     'mimic-paper-vs-digital': ['decision', 'Briefings and reports', 7],
     'page': ['decision', 'Briefings and reports', 8],
   },
+  textiles: {
+    'page': ['decision', 'Briefing for promoters', 1, 'Promoter briefing · the complex on one page'],
+    'rca': ['decision', 'Act now', 2, 'Alerts · root cause and recommendation'],
+    'maintenance': ['decision', 'Act now', 3, 'Maintenance recommendations'],
+    'setpoints': ['decision', 'Optimise', 4, 'Setpoint advisor · spinning, texturising and utilities'],
+    'quality': ['decision', 'Optimise', 5, 'Grade loss, waste and package quality'],
+    'cost': ['decision', 'Optimise', 6, 'Conversion cost and losses in ₹'],
+    'energy': ['decision', 'Optimise', 7, 'Energy · power, air and utilities cost'],
+    'overview': ['monitoring', 'Live dashboards', 1, 'Complex overview · live'],
+    'kpis': ['monitoring', 'Live dashboards', 2],
+    'realtime': ['monitoring', 'Live dashboards', 3],
+    'twin': ['monitoring', 'Live dashboards', 4],
+    'mimic-poly-spinning': ['monitoring', 'Process views', 5],
+    'mimic-dty-hall': ['monitoring', 'Process views', 6],
+    'mimic-cotton-spinning': ['monitoring', 'Process views', 7],
+    'mimic-utilities': ['monitoring', 'Process views', 8],
+    'mimic-package-vision': ['monitoring', 'Vision', 9],
+    'mimic-vision-wall': ['monitoring', 'Vision', 10],
+  },
 };
 
 /** Extra EMS decision artefacts (seeded only for plants that list them). key → { type, name, spec } */

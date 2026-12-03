@@ -80,4 +80,12 @@ export const MIMICS = {
     { id: 'workflow-tracker', name: 'Workflow tracker · from entry to closure', level: 'L2', desc: 'Each entry that started a workflow: abnormal reading, failed check, breakdown RCA or lab out-of-spec, with stage, owner, age and escalation.' },
     { id: 'paper-vs-digital', name: 'Paper to digital · adoption and value', level: 'L1', desc: 'Registers digitised, compliance before and after, time saved, errors caught at entry and audit readiness.' },
   ],
+  textiles: [
+    { id: 'poly-spinning', name: 'Polymer to POY · CP and spinning line', level: 'L2', desc: 'Esterifier, prepolymeriser, finisher and melt pumps to the spin beam, quench, godets and winders, with pack pressure and pack life by position.' },
+    { id: 'dty-hall', name: 'Texturising hall · machines and positions', level: 'L1', desc: 'Every DTY and ATY machine as blocks of positions coloured by state, with breaks per tonne, efficiency, heater zones and tension faults.' },
+    { id: 'cotton-spinning', name: 'Cotton spinning · blow room to cone', level: 'L2', desc: 'Blow room, carding, draw frames, combers, simplex, ring frames and cone winders with end breaks, humidity and temperature of each department and UKG.' },
+    { id: 'package-vision', name: 'Yarn package inspection · camera and grading', level: 'L3', desc: 'Camera view of the packages on the conveyor before packing, with each defect found, the A, B or C grade decision, counts by defect class and the grade mix of the day.' },
+    { id: 'vision-wall', name: 'Vision wall · quality, safety and fire cameras', level: 'L1', desc: 'Camera tiles for the spinneret check, cotton contamination, forklift zones and PPE, godown smoke and fire, label and carton count, and sliver check.' },
+    { id: 'utilities', name: 'Utilities · air, chilled water, humidification and power', level: 'L2', desc: 'Compressors, dryers and the air header, chillers and humidification, the 66 kV incomer and ZLD, with specific energy, dew point and leak load.' },
+  ],
 };
