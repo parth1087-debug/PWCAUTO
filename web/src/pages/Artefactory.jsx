@@ -3,6 +3,7 @@ import { Search, Download, Sparkles, Star, RotateCcw, Share2, ArrowLeft, Externa
 import { useApp } from '../App.jsx';
 import { PageHead, Tabs, Tag, Empty, Av, Seg } from '../components/ui.jsx';
 import { ReportDoc, WorkbookView, DeckView, DocView } from '../components/Docs.jsx';
+import { MIMICS } from '../shared/mimics.js';
 import { CustomDashBody, DashBody } from './Dashboards.jsx';
 import { TwinView, RealtimeView, SetpointView, CustomBoard, FormView, RcaView } from '../components/Boards.jsx';
 import { MimicView } from '../mimics/index.jsx';
@@ -33,7 +34,8 @@ const TINT = {
 const VIEW_TINT = { mimic: { tint: '#eef0f3', ink: '#40566d' }, rca: { tint: '#fdf0ef', ink: '#b42318' }, twin: { tint: '#e8f6f8', ink: '#0e7490' }, realtime: { tint: '#eafaf1', ink: '#008542' }, setpoints: { tint: '#fff6e5', ink: '#b45309' } };
 const VIEW_LABEL = { mimic: 'Process view', rca: 'RCA', twin: 'Asset twin', realtime: 'Real-time', setpoints: 'Setpoints', kpis: 'KPIs', custom: 'Custom' };
 const look = a => ({ icon: artIcon(a), ...((a.type === 'dash' && VIEW_TINT[a.spec?.view]) || TINT[a.type] || TINT.docx) });
-const kindLabel = a => (a.type === 'dash' && VIEW_LABEL[a.spec?.view] ? `${TYPES.dash.label} · ${VIEW_LABEL[a.spec.view]}` : TYPES[a.type]?.label || a.type);
+const isBoard = a => a.spec?.view === 'mimic' && (MIMICS[a.demo] || []).find(m => m.id === a.spec.mimic)?.board;
+const kindLabel = a => isBoard(a) ? `${TYPES.dash.label} · Agent board` : (a.type === 'dash' && VIEW_LABEL[a.spec?.view] ? `${TYPES.dash.label} · ${VIEW_LABEL[a.spec.view]}` : TYPES[a.type]?.label || a.type);
 export const openInNewTab = id => window.open(`${location.pathname}#/view/${id}`, '_blank', 'noopener');
 
 /** #/artefactory → library · #/artefactory/<id> → full view with Back */

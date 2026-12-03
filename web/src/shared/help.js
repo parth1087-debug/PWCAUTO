@@ -731,11 +731,11 @@ function mimicHelp(F, m, o = {}) {
     other ? `Say: when a value drifts, the unit changes colour here and the agent adds the cause. The urgent item of the plant now is on a different screen: “${noDot(other.title)}”.` : 'Say: when a value drifts, the unit changes colour here and the agent adds the cause.',
     s ? `Show the open recommendation for this unit: ${low(F.spLine(s))}. The gain is ${low(noDot(s.gain))}.` : `Give the value: ${F.kSay(k)}.`];
   return {
-    kind: `Process view · ${m.level}`,
+    kind: g(o.kind) || `Process view · ${m.level}`,
     user: {
       purpose: g(o.purpose) || `${F.me} is the ${LVL[m.level] || 'process view'} of ${F.where}. It shows ${low(what)}. ${m.level === 'L1' ? 'Managers and shift heads use it to see the full area and find where to look.' : m.level === 'L3' ? 'Engineers and technicians use it to check one machine in detail.' : 'Operators and process engineers use it during the shift to see the process as one system.'}`,
       questions: g(o.questions) || ['Is each unit in its normal state?', 'Which value is outside its limit, and where in the process?', 'What is upstream and downstream of a problem?', e ? `What do we do about ${e.asset}?` : 'Which asset needs a closer look?'],
-      howToUse: [...(g(o.see) || ['Read the drawing in the direction of the flow, from the inlet to the outlet.', 'Look at the colours. Red is an alarm. Amber is a warning.']), e ? `Click ${e.asset}. The inspector shows its live tags, health, remaining life and the open alert.` : `Click an asset${ids[0] ? `, for example ${ids[0]}` : ''}. The inspector shows its live tags, health and remaining life.`, e ? 'Read the recommendation in the inspector.' : 'If an asset has an open alert, the inspector shows the recommendation.', 'Select Asset twin for the trend and the evidence, or Ask to question the Copilot.', 'Compare the values upstream and downstream to confirm the cause.'].slice(0, 6),
+      howToUse: g(o.howToUse) || [...(g(o.see) || ['Read the drawing in the direction of the flow, from the inlet to the outlet.', 'Look at the colours. Red is an alarm. Amber is a warning.']), e ? `Click ${e.asset}. The inspector shows its live tags, health, remaining life and the open alert.` : `Click an asset${ids[0] ? `, for example ${ids[0]}` : ''}. The inspector shows its live tags, health and remaining life.`, e ? 'Read the recommendation in the inspector.' : 'If an asset has an open alert, the inspector shows the recommendation.', 'Select Asset twin for the trend and the evidence, or Ask to question the Copilot.', 'Compare the values upstream and downstream to confirm the cause.'].slice(0, 6),
       decisions: g(o.decisions) || [
         e ? { decision: `Act on ${F.aName(e.asset)}: ${low(rc(e))}`, who: g(o.who) || 'Shift engineer with the department head', value: evValue(F, e) } : { decision: 'Which unit to check first when a value drifts', who: g(o.who) || 'Shift engineer', value: F.kWorth(k) },
         s ? { decision: `Approve the change: ${low(noDot(s.name))}`, who: 'Process in-charge', value: noDot(s.gain) } : { decision: 'If the load or the rate must change', who: 'Shift head', value: 'The limits of each tag are on the drawing. Stay inside them' },
@@ -754,7 +754,7 @@ function mimicHelp(F, m, o = {}) {
     presenter: {
       audience: g(o.audience) || (m.level === 'L1' ? 'Plant head and operations head.' : 'Operations head, process engineers and the control room.'),
       hook: g(o.hook) || 'The control system shows values. It does not show health, cause or the next action. This view adds them on the same drawing the operator knows.',
-      story: [
+      story: g(o.story) || [
         ...(g(o.beats) || [`Open ${F.me}. Say: this is the ${LVL[m.level] || 'process view'} of ${F.co}, drawn from the plant P&ID.`, `Follow the flow with the pointer: ${low(what)}.`, 'Say: the screen is grey when all is normal. Colour appears only where action is necessary.']),
         ...evBeats,
         g(o.close) || (e ? 'Close: the operator sees the process, the problem and the action on one screen. Nothing is written to the control system.' : 'Close: the operator sees the process and its health on one screen. Nothing is written to the control system.'),
@@ -766,6 +766,16 @@ function mimicHelp(F, m, o = {}) {
     },
   };
 }
+
+/* Agent boards (charts and one agent finding, not a drawing): the same help frame with board words. */
+const AB = o => ({ ...o, kind: 'Decision board · agent', time: '3 minutes',
+  purpose: ({ F }) => `${F.me} is the board of the ${o.agent} at ${F.where}. It shows ${o.shows}. ${o.who} uses it ${o.when}.`,
+  howToUse: ['Read the tiles first. A red or amber number needs action.', o.read, 'Read the Agent finding card: the cause and the facts.', 'Select an action on the card to send it for approval.', 'Compare the blue series with the grey series. Grey is the best case or the baseline.'],
+  story: ({ F }) => [`Open ${F.me}. Say: ${o.say}`, ...o.pts, 'Read the Agent finding card. Select the first action.', 'Close: the agent finds the cause and prepares the action. A person approves it.'],
+  tips: ['Blue is the value now. Grey is the best case or the baseline. Red, amber and green show a status only.', 'Move the pointer over a bar or a line to read the exact value.'],
+  agents: `The ${o.agent} compares each value with its band, its limit or the best case, and writes the finding card. The charts show data only.`,
+  next: ({ F }) => `Open ${F.nm('rca')} for the full root cause. Or open ${F.nm('setpoints')} for the recommended changes.`,
+  objections: ({ F }) => [OBJ.live(F), OBJ.write(), { q: 'Who decides, the agent or our people?', a: 'Your people decide. The agent finds the cause, gives the facts and prepares the action. A person approves each action.' }] });
 
 /* Flagship screens: what is special on each drawing. Functions get { F, e, s, k, m }. */
 const MIMIC = {
@@ -929,6 +939,48 @@ const MIMIC = {
     see: ['Read the map: one cell is one position, and the colour is its state.', 'Read the amber block on the machine with the heater deviation, and the alert card.'],
     beats: ({ F }) => [`Open ${F.me}. Say: every texturising position of ${F.co} on one screen.`, 'Point to the amber block. Say: these positions ran above the heater limit, so their packages are on hold.', 'Read the alert card. Say: the hold is by position and hour, not the whole day of production.'],
     measured: 'Machine values are measured. The state of each position on the map is drawn from machine efficiency and is an illustration in this demo. The hold list is a finding of the agent.' },
+  'textiles/polymer-stability': AB({ assets: ['FN-103', 'VJ-104', 'HTM-105', 'MP-106'], kpi: 'waste', agent: 'polymer stability agent', audience: 'Promoters, the plant head and the CP plant manager.', who: 'The CP plant manager', when: 'in each shift',
+    shows: 'IV and COOH of the melt against the band, the finisher values behind a drift, and the off-grade tonnes at rate changes',
+    hook: 'A drift in polymer viscosity is seen hours later as breaks in spinning, and days later as a downgraded package. The DCS trend shows it, but nobody reads it in time.',
+    questions: ['Is IV inside its band now?', 'What caused the last drift: vacuum or temperature?', 'How many tonnes go off-grade at a rate change?', 'Which shift holds IV best?'],
+    read: 'Read the IV chart. The grey block is the drift, and the two marks show the agent flag and the effect in spinning.',
+    say: 'the melt quality of the CP line for 72 hours, against its band.', pts: ['Point to the grey block. Say: the vacuum of the finisher rose, and IV fell.', 'Point to the two marks. Say: the flag came hours before spinning could feel it.', 'Show the off-grade bars. Say: the best rate change is the target for each one.'],
+    measured: 'IV comes from the online viscometer. COOH comes from the LIMS. Vacuum and melt temperature come from the DCS. The cause and the lead time are findings of the agent.' }),
+  'textiles/spinning-breaks': AB({ assets: ['SB-201', 'QA-201', 'WB-201A', 'SB-202'], kpi: 'brk', agent: 'spinning breaks agent', audience: 'Promoters, the plant head and the spinning manager.', who: 'The spinning manager', when: 'at the start of each shift',
+    shows: 'breaks per tonne by line, breaks by position and day, breaks against spin pack age, full doff and the causes of downgrade',
+    hook: 'A line average hides the bad positions. Nine positions can make most of the breaks of a line, and people find them only on rounds.',
+    questions: ['Which line is above the break limit?', 'Which positions make most of the breaks?', 'Do the breaks follow the age of the spin packs?', 'How much full doff do we lose?'],
+    read: 'Read the map: one column is one position, one row is one day. A dark cell has many breaks.',
+    say: 'every break of POY line 1 in 7 days, by position.', pts: ['Point to the dark columns. Say: positions 9 to 17 make most of the breaks.', 'Show the dots. Say: these positions have the oldest spin packs.', 'Show the full doff line. Say: each break makes waste and one short package.'],
+    measured: 'Breaks and doffs come from the MES and the winder controllers. Pack age comes from the pack change history. The cause is a finding of the agent.' }),
+  'textiles/texturising-quality': AB({ assets: ['DTY-04', 'DTY-01', 'DTY-02', 'LAB-01'], kpi: 'agrade', agent: 'texturising quality agent', audience: 'Promoters, the plant head and the texturising manager.', who: 'The texturising manager', when: 'in each shift',
+    shows: 'A grade, broken filaments and T2 tension of each machine against the best machine on the same merge and denier, the heater zones and the packages on hold',
+    hook: 'Two machines make the same merge and denier, but not the same A grade. The difference is in the settings and the condition, and it is money.',
+    questions: ['Which machine is below the best machine on the same merge?', 'Is the gap from tension, heater or broken filaments?', 'Which heater zone is outside its band?', 'Which packages are on hold?'],
+    read: 'Read the A grade chart. The grey bar is the best machine on the same merge and denier.',
+    say: 'each texturising machine against the best machine on the same merge.', pts: ['Point to DTY-04. Say: it is 3 points below DTY-01 on the same product.', 'Show the heater chart. Say: zone 7 is hot, so its yarn dyes darker.', 'Show the hold table. Say: the hold is by pallet and position, not the full lot.'],
+    measured: 'Heater, tension and broken filament values are measured on the machines. A grade comes from the inspection station and the lab. The hold list is a finding of the agent.' }),
+  'textiles/grade-change': AB({ assets: ['SB-211', 'GD-211', 'WB-211A', 'SB-201'], kpi: 'waste', agent: 'grade-change and recipe agent', audience: 'Promoters, the plant head and the production head.', who: 'The shift in-charge', when: 'before each product change',
+    shows: 'transition waste and changeover time by product pair against the best past change, the steps of the best changeover and the recipes kept',
+    hook: 'The waste at a product change depends on who is on shift. The best changeover is in the data, but the next shift does not have it.',
+    questions: ['How much waste did the last change make?', 'What was the best past change for the same product pair?', 'Which steps did the best changeover use?', 'Does the waste fall month by month?'],
+    read: 'Read the waste chart. Blue is the last change and grey is the best past change of the same product pair.',
+    say: 'each product change against the best change of the same pair.', pts: ['Point to the largest gap between blue and grey. Say: this is waste we can avoid.', 'Show the step table. Say: these are the steps of the best changeover, with the minute of each.', 'Show the months. Say: the waste falls when each shift follows the best steps.'],
+    measured: 'Waste and changeover time come from the MES and the weigh scale. The recipes are the set points saved from past runs. The best changeover is chosen by the agent.' }),
+  'textiles/energy-per-kg': AB({ assets: ['CMP-01', 'CHL-01', 'HTM-105', 'TR-01'], kpi: 'sec', agent: 'energy per kg agent', audience: 'Promoters, the plant head and the utilities head.', who: 'The utilities head', when: 'each day',
+    shows: 'power and fuel for each kg of each product family, the split by utility, the daily value against the best week, idle running and the renewable share',
+    hook: 'The power bill is known for the plant and for the month. The cost of a kg of each product is not known, so nobody can price or plan with it.',
+    questions: ['How many kWh does one kg of each product use?', 'Which utility takes the largest share?', 'How far is today from the best week?', 'Where do machines run idle?'],
+    read: 'Read the daily chart against the green line of the best week. Then read the bars by product and by utility.',
+    say: 'power and fuel for one kg of each product, not for the plant.', pts: ['Point to ATY. Say: compressed air is almost half of its power.', 'Show the daily line. Say: the best week on the same mix is the target.', 'Show the idle hours. Say: these hours give no yarn.'],
+    measured: 'Power comes from the feeder meters and gas from the flow meter. The split by product uses running hours and production from the MES, and is a calculation.' }),
+  'textiles/margin-per-kg': AB({ assets: ['PK-01', 'DSP-01', 'SB-201', 'DTY-01'], kpi: 'conv', agent: 'margin per kg agent', audience: 'Promoters, the CFO and the sales head.', who: 'The sales head with the CFO', when: 'each morning and before each quotation',
+    shows: 'contribution in ₹ per kg by product family and customer segment at the PTA and MEG prices of today, the price trend and the open orders that lose money',
+    hook: 'PTA and MEG prices move each week. An order booked last month can lose money today, and nobody sees it until the month closes.',
+    questions: ['What is the contribution of each product family today?', 'How did PTA and MEG move in this week?', 'Which open orders lose money at the prices of today?', 'Which customer segment pays best?'],
+    read: 'Read the price split: grey is raw material, light blue is conversion and blue is contribution.',
+    say: 'the money left from each kg, at the raw material prices of today.', pts: ['Point to the blue end of each bar. Say: this thin part is what we keep.', 'Show the price lines. Say: PTA rose, so the contribution fell.', 'Show the order table. Say: these orders lose money if they run at the booked price.'],
+    measured: 'Prices and orders come from the ERP. Conversion cost comes from the cost board. Contribution is a calculation, and all values on this board are demo data.' }),
   'cables/cable-extrusion': { assets: ['SH-02', 'EX-02', 'EX-01', 'SH-01'], kpi: 'give', audience: 'Directors, the plant head and the extrusion manager.', who: 'Extrusion manager', time: '3 minutes',
     hook: 'The standard gives a minimum thickness. To be safe, each line runs thicker than it must. The extra compound is in every metre, and nobody sees its cost.',
     questions: ['How far above nominal is each line now?', 'How much compound does the plant give away in a day?', 'How near is the thinnest point to the standard minimum?', 'Which line must be corrected first?'],
