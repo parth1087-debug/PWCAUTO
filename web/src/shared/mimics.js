@@ -88,4 +88,12 @@ export const MIMICS = {
     { id: 'vision-wall', name: 'Vision wall · quality, safety and fire cameras', level: 'L1', desc: 'Camera tiles for the spinneret check, cotton contamination, forklift zones and PPE, godown smoke and fire, label and carton count, and sliver check.' },
     { id: 'utilities', name: 'Utilities · air, chilled water, humidification and power', level: 'L2', desc: 'Compressors, dryers and the air header, chillers and humidification, the 66 kV incomer and ZLD, with specific energy, dew point and leak load.' },
   ],
+  cables: [
+    { id: 'rod-mill', name: 'Aluminium rod mill · casting and rolling line', level: 'L2', desc: 'Melting and holding furnaces, casting wheel, 15-stand rolling mill, quench tube and coiler, with metal temperature, gearbox health, and rod diameter, tensile strength and conductivity.' },
+    { id: 'conductor-stranding', name: 'Wire drawing and conductor stranding · ACSR, AAAC and HTLS', level: 'L2', desc: 'Rod breakdown machines, the ageing furnace and the three stranders with bobbin cages, lay ratio, bobbin tension, missing wire stops, drum winding and conductor test results.' },
+    { id: 'cable-extrusion', name: 'Insulation and sheath lines · give-away against nominal', level: 'L2', desc: 'Pay-off, extruder, crosshead, cooling trough, gauge, spark tester, capstan and take-up of one line, with the thickness bar: actual against nominal and the standard minimum, and the cost of the give-away.' },
+    { id: 'ccv-line', name: 'CCV line · MV XLPE curing and drum status', level: 'L2', desc: 'Triple extrusion, the catenary curing tube with its heating zones and nitrogen pressure, cooling, and the hot-set and partial discharge status of each drum.' },
+    { id: 'surface-vision', name: 'Cable surface and print inspection · camera and decision', level: 'L3', desc: 'Camera view of the cable after the sheath line, with each surface defect found, the print read by OCR, the pass or hold decision, counts by defect class and defects per km.' },
+    { id: 'vision-wall', name: 'Vision wall · strander, drums, yard and safety cameras', level: 'L1', desc: 'Camera tiles for missing wire at the strander, drum winding quality, drum label OCR in the yard, furnace PPE, rotating-cage zones and the loading bay.' },
+  ],
 };

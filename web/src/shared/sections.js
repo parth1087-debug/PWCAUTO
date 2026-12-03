@@ -122,6 +122,25 @@ export const CATALOGUE = {
     'mimic-package-vision': ['monitoring', 'Vision', 9],
     'mimic-vision-wall': ['monitoring', 'Vision', 10],
   },
+  cables: {
+    'page': ['decision', 'Briefing for management', 1, 'Management briefing · the works on one page'],
+    'rca': ['decision', 'Act now', 2, 'Alerts · root cause and recommendation'],
+    'maintenance': ['decision', 'Act now', 3, 'Maintenance recommendations'],
+    'setpoints': ['decision', 'Optimise', 4, 'Setpoint advisor · give-away, metal and energy'],
+    'quality': ['decision', 'Optimise', 5, 'Defects, test yield and rework'],
+    'cost': ['decision', 'Optimise', 6, 'Conversion cost, scrap and give-away in ₹'],
+    'energy': ['decision', 'Optimise', 7, 'Energy · power, furnace gas and utilities cost'],
+    'overview': ['monitoring', 'Live dashboards', 1, 'Works overview · live'],
+    'kpis': ['monitoring', 'Live dashboards', 2],
+    'realtime': ['monitoring', 'Live dashboards', 3],
+    'twin': ['monitoring', 'Live dashboards', 4],
+    'mimic-rod-mill': ['monitoring', 'Process views', 5],
+    'mimic-conductor-stranding': ['monitoring', 'Process views', 6],
+    'mimic-cable-extrusion': ['monitoring', 'Process views', 7],
+    'mimic-ccv-line': ['monitoring', 'Process views', 8],
+    'mimic-surface-vision': ['monitoring', 'Vision', 9],
+    'mimic-vision-wall': ['monitoring', 'Vision', 10],
+  },
 };
 
 /** Extra EMS decision artefacts (seeded only for plants that list them). key → { type, name, spec } */

@@ -20,4 +20,5 @@ export const DEFAULT_USERS = [
   { id: 'conveyor', name: 'Conveyor health', role: 'Demo · Utkal Ispat', demos: ['conveyor'], color: '#4a6a82' },
   { id: 'logbook', name: 'Digital logbook', role: 'Demo · Kaveri Forge & Engineering', demos: ['logbook'], color: '#3d6b5c' },
   { id: 'textiles', name: 'Textiles · yarn', role: 'Demo · Sanathan Textiles', demos: ['textiles'], color: '#7b4a8c' },
+  { id: 'cables', name: 'Conductors and cables', role: 'Demo · Satmala Conductors & Cables', demos: ['cables'], color: '#a8562a' },
 ];

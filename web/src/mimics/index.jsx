@@ -19,13 +19,16 @@ import safety from './safety.jsx';
 import chemicals from './chemicals.jsx';
 import logbook from './logbook.jsx';
 import textiles from './textiles.jsx';
+import cables from './cables.jsx';
 
 export const DRAWINGS = { ...auto, ...cement, ...steel, ...pharma, ...solar, ...wind, ...ems, ...emsUtil, ...pipes, ...powerUnit, ...powerOps, ...conveyor, ...sheetVision, ...safety, ...chemicals, ...logbook, ...textiles };
+/* Drawings of a demo that reuses a mimic id of another demo (cables has its own 'vision-wall'). Looked up first for that demo. */
+const BY_DEMO = { cables };
 
 /** Body of a mimic artefact: spec { view: 'mimic', mimic: '<id>' }. */
 export function MimicView({ c, id }) {
   const meta = (MIMICS[c.demo.id] || []).find(m => m.id === id) || Object.values(MIMICS).flat().find(m => m.id === id);
-  const Draw = DRAWINGS[id];
+  const Draw = BY_DEMO[c.demo.id]?.[id] || DRAWINGS[id];
   if (!Draw) return <Card><Empty>The drawing “{id}” is not available yet.</Empty></Card>;
   return <div>
     {meta && <div className="mimic-head"><Tag c="line">{meta.level} · {meta.level === 'L1' ? 'area overview' : meta.level === 'L2' ? 'process unit' : 'equipment'}</Tag><span className="muted" style={{ fontSize: 12.5 }}>{meta.desc}</span></div>}
