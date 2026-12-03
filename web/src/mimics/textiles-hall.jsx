@@ -44,12 +44,10 @@ function Machine({ mc, y, tick }) {
         return <rect key={p} x={px} y={y + 12 + side * 26} width={w} height={20} rx="1.5" style={{ fill: COL[s], opacity: s === 'run' ? 0.9 : 1, cursor: 'pointer' }} onClick={() => m.select(mc.id)}><title>{`${mc.id} position ${p}: ${NAME[s]}`}</title></rect>; })}
     </g>)}
     {!aty && [1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => <line key={k} x1={x0 + k * 12 * pitch - 0.6} y1={y + 9} x2={x0 + k * 12 * pitch - 0.6} y2={y + 61} style={{ stroke: 'var(--bg)', strokeWidth: 2 }} />)}
-    {!aty && [1, 61, 120].map(p => <text key={p} x={x0 + (p - 1) * pitch + (p === 120 ? cw : 0)} y={y + 70} textAnchor={p === 120 ? 'end' : 'start'} style={T(8.5, 400, MUT)}>{p === 1 ? '1 / 121' : p === 61 ? '61 / 181' : '120 / 240'}</text>)}
+    {!aty && !(hot && mc.hotFrom) && [1, 61, 120].map(p => <text key={p} x={x0 + (p - 1) * pitch + (p === 120 ? cw : 0)} y={y + 70} textAnchor={p === 120 ? 'end' : 'start'} style={T(8.5, 400, MUT)}>{p === 1 ? '1 / 121' : p === 61 ? '61 / 181' : '120 / 240'}</text>)}
     {hot && mc.hotFrom && <text x={x0 + (mc.hotFrom - half - 1) * pitch} y={y + 70} style={T(9, 700, '#b7791f')}>Positions {mc.hotFrom}–{mc.hotTo}: heater zone 7 above 208 °C</text>}
-    {aty && <text x={x0 + 48 * pitch * 2.5 + 16} y={y + 28} style={T(10, 400, MUT)}>Air-jet machine. Largest single user of compressed air:</text>}
-    {aty && <text x={x0 + 48 * pitch * 2.5 + 16} y={y + 44} style={T(10, 400, MUT)}>each 10 Nm³/h of leak costs about ₹0.9 lakh a year.</text>}
-    {vals.map(([l, t, d], i) => { const col = i % 2, row = Math.floor(i / 2); const bx = 1056 + col * 106;
-      return <g key={t}><text x={bx} y={y + 17 + row * 22} style={T(8.8, 400, MUT)}>{l}</text><TVal a={mc.id} t={t} x={bx} y={y + 29 + row * 22} anchor="start" dec={d} size={12} /></g>; })}
+    {aty && <text x={x0} y={y + 70} style={T(9, 400, MUT)}>Air-jet machine: the largest single user of compressed air in the complex.</text>}
+    {vals.map(([l, t, d], i) => <g key={t}><text x={1058} y={y + 17 + i * 13.4} style={T(9.6, 400, MUT)}>{l}</text><TVal a={mc.id} t={t} x={1256} y={y + 17 + i * 13.4} dec={d} size={11.5} /></g>)}
   </g>;
 }
 
@@ -82,6 +80,5 @@ export default function DtyHall({ c }) {
     <text x={250} y={689} style={T(10, 400, MUT)}>Hold rule</text><text x={250} y={703} style={T(11, 600)}>above 30 minutes</text>
     <Btn x={250} y={714} w={160} h={26} label="Open package inspection" pri onClick={() => app.nav('artefactory/textiles-mimic-package-vision')} />
     <EventCard c={c} a="DTY-04" x={434} y={612} w={834} h={136} n={120} />
-    <circle cx={0} cy={0} r={0} style={{ fill: GOOD }} />
   </Mimic>;
 }

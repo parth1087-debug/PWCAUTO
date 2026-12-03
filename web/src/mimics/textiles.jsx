@@ -110,7 +110,7 @@ function PolySpinning({ c }) {
     <Pipe pts={[[99, 104], [99, 130]]} kind="hot" w={3} dashed /><Pipe pts={[[99, 116], [225, 116], [225, 130]]} kind="hot" w={3} dashed />
     <Equip a="HTM-105" x={36} y={70} w={132} h={34} noId><Box x={36} y={70} w={132} h={34} title="HTM-105 · heaters" /><Flame x={52} y={98} s={10} /></Equip>
     <Val a="HTM-105" t="supply_temp" x={180} y={68} w={110} label="HTM supply" />
-    <Pipe pts={[[14, 182], [64, 182]]} kind="material" arrow /><Lbl x={14} y={172} size={10} muted>Paste</Lbl><Lbl x={14} y={200} size={9.5} muted>PTA+MEG</Lbl>
+    <Pipe pts={[[14, 182], [64, 182]]} kind="material" arrow /><Lbl x={18} y={164} size={10} muted>Paste</Lbl>
     <Equip a="ES-101" x={64} y={132} w={70} h={100} label="ES-101 · esterifier" noId><Reactor x={64} y={132} /></Equip>
     <Pipe pts={[[134, 182], [190, 182]]} arrow />
     <Equip a="PP-102" x={190} y={132} w={70} h={100} label="PP-102 · prepoly" noId><Reactor x={190} y={132} level={0.48} /></Equip>
@@ -118,7 +118,7 @@ function PolySpinning({ c }) {
     <Pipe pts={[[418, 150], [418, 104]]} kind="gas" w={4} />
     <Equip a="VJ-104" x={356} y={70} w={124} h={34} noId><Box x={356} y={70} w={124} h={34} title="VJ-104 · vacuum" /></Equip>
     <Val a="VJ-104" t="suction" x={492} y={68} w={110} label="Vacuum suction" />
-    <Equip a="FN-103" x={312} y={150} w={204} h={64} label="FN-103 · finisher" noId><Finisher x={312} y={150} /></Equip>
+    <Equip a="FN-103" x={312} y={150} w={204} h={76} label="FN-103 · finisher" noId><Finisher x={312} y={150} /></Equip>
     <Pipe pts={[[516, 198], [548, 198]]} />
     <Pipe pts={[[564, 198], [660, 198], [660, 109], [700, 109]]} arrow /><Pipe pts={[[606, 198], [606, 322]]} w={4} arrow />
     <Equip a="MP-106" x={530} y={180} w={38} h={36} label="MP-106" noId><Pump x={548} y={198} r={16} /></Equip>
@@ -249,10 +249,10 @@ function CottonSpinning({ c }) {
     <g onClick={() => null}><Camera x={34} y={72} /><Lbl x={64} y={81} size={9.5} muted>BRV-01 camera</Lbl></g>
     <Lbl x={28} y={292} size={10} muted>Lap → card sliver → drawn sliver → combed sliver → roving</Lbl>
     <Pipe pts={[[740, 132], [784, 132], [784, 112], [800, 112]]} kind="material" arrow /><Pipe pts={[[784, 132], [784, 224], [800, 224]]} kind="material" arrow />
-    <Equip a="RF-01" x={800} y={84} w={150} h={56} label="Ring frames 1–12"><Stage x={800} y={84} w={150} h={56}>{G.ring(800, 84)}</Stage></Equip>
-    <Equip a="RF-02" x={800} y={196} w={150} h={56} label="Ring frames 13–24"><Stage x={800} y={196} w={150} h={56}>{G.ring(800, 196)}</Stage></Equip>
+    <Equip a="RF-01" x={800} y={84} w={150} h={56} label="RF-01 · ring frames 1–12" noId><Stage x={800} y={84} w={150} h={56}>{G.ring(800, 84)}</Stage></Equip>
+    <Equip a="RF-02" x={800} y={196} w={150} h={56} label="RF-02 · ring frames 13–24" noId><Stage x={800} y={196} w={150} h={56}>{G.ring(800, 196)}</Stage></Equip>
     <Pipe pts={[[950, 112], [976, 112], [976, 168], [1000, 168]]} kind="material" arrow /><Pipe pts={[[950, 224], [976, 224], [976, 168]]} kind="material" />
-    <Equip a="AW-01" x={1000} y={136} w={116} h={64} label="Cone winders 1–6"><Stage x={1000} y={136} w={116}>{G.cone(1000, 136)}</Stage></Equip>
+    <Equip a="AW-01" x={1000} y={136} w={116} h={64} label="AW-01 · cone winders" noId><Stage x={1000} y={136} w={116}>{G.cone(1000, 136)}</Stage></Equip>
     <Val a="AW-01" t="clearer_cuts" x={996} y={226} w={124} label="Clearer cuts /100 km" />
     <Val a="AW-01" t="efficiency" x={996} y={266} w={124} label="Winding efficiency" />
     <Val a="RF-01" t="end_breaks" x={1134} y={72} w={122} label="RF-01 end breaks" />
@@ -307,7 +307,7 @@ function UtilTiles({ c }) {
   return <g key={m.tick}>
     <Tile x={800} y={486} w={148} label="Plant specific power" value={nf(k.cur, 0)} unit="kWh/t" sub={`target ${k.target} · was ${k.base}`} />
     <Tile x={956} y={486} w={148} label="Air station, both machines" value={nf(stn, 3)} unit="kWh/Nm³" sub="limit 0.125 per machine" st={c1.st === 'bad' ? 'warn' : 'good'} onClick={() => m.select('CMP-01')} />
-    <Tile x={1112} y={486} w={148} label="Leak load, ATY hall" value={nf(leak, 0)} unit="Nm³/h" sub="58 on Sunday with no production" st={af.st} onClick={() => m.select('ATY-01')} />
+    <Tile x={1112} y={486} w={148} label="Leak load, ATY hall" value={nf(leak, 0)} unit="Nm³/h" sub="58 on a no-production day" st={af.st} onClick={() => m.select('ATY-01')} />
   </g>;
 }
 
@@ -332,12 +332,11 @@ function Utilities({ c }) {
     <Pipe pts={[[420, 167], [452, 167]]} kind="air" />
     <Tank x={452} y={112} w={50} h={110} /><Lbl x={477} y={104} size={10} muted anchor="middle">Receiver</Lbl>
     <Pipe pts={[[502, 167], [540, 167]]} kind="air" /><Pipe pts={[[540, 96], [540, 250]]} kind="air" />
-    {[[96, 'POY and FDY lines'], [167, 'DTY hall 1'], [250, 'ATY hall (booster)']].map(([y, l]) => <g key={y}><Pipe pts={[[540, y], [566, y]]} kind="air" arrow /><Lbl x={572} y={y - 8} size={9.5} muted>{l.split(' (')[0]}</Lbl>{l.includes('(') && <Lbl x={572} y={y + 14} size={9.5} muted>with booster</Lbl>}</g>)}
+    {[[96, 'POY, FDY'], [167, 'DTY hall 1'], [250, 'ATY hall']].map(([y, l]) => <g key={y}><Pipe pts={[[540, y], [560, y]]} kind="air" arrow /><Lbl x={574} y={y + 4} size={9.5} muted>{l}</Lbl></g>)}
     <Val a="DRY-01" t="dew_point" x={300} y={216} w={124} label="Pressure dew point" />
     <Val a="DRY-01" t="dp" x={300} y={256} w={124} label="Dryer pressure drop" dec={2} />
     <Val a="DRY-01" t="header_pressure" x={300} y={296} w={124} label="Header pressure" />
     <Val a="ATY-01" t="air_flow" x={500} y={290} w={124} label="ATY-01 air flow" />
-    <Val a="ATY-01" t="air_pressure" x={500} y={196} w={0.1} label="" />
 
     {/* ---- chilled water ---- */}
     <Equip a="CHL-01" x={668} y={72} w={262} h={84} label="CHL-01 · chillers 3 × 1,200 TR and cooling towers" noId>
@@ -370,7 +369,7 @@ function Utilities({ c }) {
     <Val a="TR-01" t="thd" x={700} y={398} w={62} label="THD" />
     <Bus x1={40} x2={748} y={492} label="" kind="lv" a="TR-01" />
     <Feeders c={c} x0={80} y={492} pitch={102} />
-    <Lbl x={40} y={690} size={10} muted>Each 1 % of plant power is worth about ₹14 lakh a year at ₹7.2 per kWh.</Lbl>
+    <Lbl x={40} y={690} size={10} muted>Each 1 % of plant power is worth about ₹1.5 crore a year at ₹7.2 per kWh.</Lbl>
 
     {/* ---- water and specific energy ---- */}
     <Equip a="ZLD-01" x={800} y={404} w={270} h={40} label="ZLD-01 · ETP, RO and evaporator" noId>

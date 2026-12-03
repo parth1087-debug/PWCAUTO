@@ -85,7 +85,7 @@ export function EventCard({ c, a, x, y, w, h, n = 62, onOpen }) {
   const maxR = Math.max(2, Math.floor((h - 66 - tl.length * 15) / 13.5));
   return <g onClick={() => (onOpen ? onOpen() : m.select(a))} style={{ cursor: 'pointer' }} role="button">
     <rect x={x} y={y} width={w} height={h} rx="8" style={{ fill: 'var(--bad-soft)', stroke: BAD, strokeWidth: 1.4 }} />
-    <text x={x + 12} y={y + 19} style={T(10.5, 700, BAD, { letterSpacing: '.07em', textTransform: 'uppercase' })}>Open alert · {ev.agent} · {Math.round(ev.diagnosis.confidence * 100)} % confidence</text>
+    <text x={x + 12} y={y + 19} style={T(10.5, 700, BAD, { letterSpacing: '.07em', textTransform: 'uppercase' })}>{w < 420 ? `Open alert · ${Math.round(ev.diagnosis.confidence * 100)} % confidence` : `Open alert · ${ev.agent} · ${Math.round(ev.diagnosis.confidence * 100)} % confidence`}</text>
     {tl.map((l, i) => <text key={i} x={x + 12} y={y + 40 + i * 15} style={T(12, 650)}>{l}</text>)}
     <text x={x + 12} y={y + 46 + tl.length * 15} style={T(10, 700, MUT, { letterSpacing: '.06em', textTransform: 'uppercase' })}>Recommendation</text>
     <Para x={x + 12} y={y + 62 + tl.length * 15} text={ev.diagnosis.reco} n={n + 6} lh={13.5} size={10.8} max={Math.min(maxR, rl.length)} />
