@@ -152,7 +152,12 @@ function ArtefactView({ a, sel }) {
   );
 }
 
-export function ArtefactBody({ a, c, sel }) {
+export function ArtefactBody(props) {
+  const body = ArtefactInner(props);
+  return props.c?.demo?.look === 'infographic' ? <div className="ig">{body}</div> : body;
+}
+
+function ArtefactInner({ a, c, sel }) {
   if (a.type === 'form') return <FormView c={c} a={a} />;
   if (a.type === 'html') return <HtmlFrame a={a} c={c} />;
   if (a.type === 'docx' && a.spec?.kind === 'report') return <ReportDoc c={c} kind="daily" title={a.name} />;

@@ -6,6 +6,7 @@ import { fmtNum, getDB } from '../lib/data.js';
 import { D, KpiRow } from './dash/common.jsx';
 import Overview from './dash/overview.jsx';
 import Kpis from './dash/kpis.jsx';
+import KpisIg from './dash/kpis-ig.jsx';
 import Maintenance from './dash/maintenance.jsx';
 import Cost from './dash/cost.jsx';
 import Quality from './dash/quality.jsx';
@@ -17,7 +18,7 @@ export function DashBody({ view = 'overview', sel, c: cIn }) {
   const c = cIn || app.ctx; const R = { ...app.rng, from: c.db.anchor - app.rng.days * D, to: c.db.anchor };
   return <>
     {view === 'overview' && <Overview c={c} R={R} />}
-    {view === 'kpis' && <Kpis c={c} R={R} sel={sel} />}
+    {view === 'kpis' && (c.demo.look === 'infographic' ? <KpisIg c={c} R={R} sel={sel} /> : <Kpis c={c} R={R} sel={sel} />)}
     {view === 'maintenance' && <Maintenance c={c} R={R} sel={sel} />}
     {view === 'cost' && <Cost c={c} R={R} />}
     {view === 'quality' && <Quality c={c} R={R} />}

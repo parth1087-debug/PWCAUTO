@@ -87,9 +87,9 @@ export function DemandBars({ data, contract, hourly, height = 240 }) {
 }
 
 /** KPI trend: faint daily values, bold 7-day mean, baseline and target lines, go-live marker, selected period shaded. */
-export function KpiTrend({ data, k, goLive, baseFrom, baseTo, from, to, height = 260 }) {
+export function KpiTrend({ data, k, goLive, baseFrom, baseTo, from, to, height = 260, bench, color }) {
   const p = usePalette();
-  const vals = data.map(d => d.v).concat([k.base, k.target]);
+  const vals = data.map(d => d.v).concat([k.base, k.target], bench != null ? [bench] : []);
   const mn = Math.min(...vals), mx = Math.max(...vals), pad = (mx - mn) * 0.08 || 1;
   return (
     <ResponsiveContainer width="100%" height={height}>
@@ -103,8 +103,9 @@ export function KpiTrend({ data, k, goLive, baseFrom, baseTo, from, to, height =
         <ReferenceLine key="go" x={goLive} stroke={p.c1} strokeDasharray="2 2" label={{ value: 'Go-live', position: 'insideBottomLeft', fontSize: 10, fill: p.c1 }} />
         <ReferenceLine key="b" y={k.base} stroke={p.axis} strokeDasharray="4 3" label={{ value: `Baseline ${fmtNum(k.base, k.dec)}`, position: 'insideBottomRight', fontSize: 10, fill: p.axis }} />
         <ReferenceLine key="tg" y={k.target} stroke={p.good} strokeDasharray="4 3" label={{ value: `Target ${fmtNum(k.target, k.dec)}`, position: 'insideTopRight', fontSize: 10, fill: p.good }} />
+        {bench != null && <ReferenceLine key="bm" y={bench} stroke="#7c3aed" strokeDasharray="6 3" label={{ value: `Benchmark ${fmtNum(bench, k.dec)}`, position: 'insideTopLeft', fontSize: 10, fill: '#7c3aed' }} />}
         <Line dataKey="v" name="Daily" stroke={p.axis} strokeOpacity={0.45} strokeWidth={1} dot={false} isAnimationActive={false} />
-        <Line dataKey="avg" name="7-day mean" stroke={p.c1} strokeWidth={2} dot={false} isAnimationActive={false} connectNulls />
+        <Line dataKey="avg" name="7-day mean" stroke={color || p.c1} strokeWidth={color ? 2.5 : 2} dot={false} isAnimationActive={false} connectNulls />
       </ComposedChart>
     </ResponsiveContainer>
   );
