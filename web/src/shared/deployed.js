@@ -41,4 +41,9 @@ export const DEPLOYED = {
       'steel.energy': '6b092502bee99942f628d5db', 'steel.shift-report': '6b092503bee99942f628d5df',
     },
   },
+  textiles: {
+    uns: { workspace: 'ws_89I0k4ocrN', name: 'Faclon demo · Sanathan Textiles', nodes: 328, edges: 117 },
+    copilot: '6b10ffdfbd3cbb3e0c8f98fa', // Plant Copilot on Bruce
+    agents: {},
+  },
 };

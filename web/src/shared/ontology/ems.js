@@ -33,4 +33,4 @@ export const RELATIONS = [
   ['AR-01', 'causes', 'AC-03', 'air leaks keep the VSD compressor loaded'], ['CT-02', 'causes', 'CH-02', 'high condenser water temperature and fouling raise kW/TR'],
   ['STZ-01', 'causes', 'BLR-01', 'failed traps raise steam and gas demand'], ['BB-01', 'causes', 'MCC-01', 'hot Y-phase joint is a trip risk for the process block'],
 ];
-export const REL_LABEL = { feeds: 'feeds power to', supplies: 'supplies', drives: 'drives', compensates: 'compensates', backs_up: 'backs up', causes: 'affects' };
+export const REL_LABEL = { feeds: 'feeds power to', supplies: 'supplies', drives: 'drives', compensates: 'compensates', backs_up: 'backs up', causes: 'affects', flows: 'sends material to', inspects: 'inspects', tests: 'tests' };
