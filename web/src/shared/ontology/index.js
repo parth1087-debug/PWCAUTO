@@ -1,8 +1,9 @@
 /* Ontology relations per plant (on top of the ISA-95 tree). */
 import { RELATIONS as ems, REL_LABEL } from './ems.js';
 import { RELATIONS as textiles } from './textiles.js';
+import { RELATIONS as pipes } from './pipes.js';
 export { REL_LABEL };
-export const ONTOLOGY = { ems, textiles };
+export const ONTOLOGY = { ems, textiles, pipes };
 /** Relations of one asset: { up: [...], down: [...] } each { asset, rel, note }. */
 export function relationsOf(demoId, assetId) {
   const all = ONTOLOGY[demoId] || [];
