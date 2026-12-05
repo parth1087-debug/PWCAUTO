@@ -125,6 +125,14 @@ export const EXTRA = {
     B('d-giveaway', 'Material give-away war room', [{ type: 'headline', ids: ['giveaway', 'rej', 'oee', 'sec'] }, { type: 'kpis', ids: ['giveaway', 'rej', 'util', 'mcpt'] },
       { type: 'tag_trend', asset: 'UTG-L05', tag: 'weight_m' }, { type: 'table', of: 'tags', tag: 'weight_m', span: 'half' }, { type: 'pareto', source: 'defects' }, { type: 'setpoints' }]),
   ],
+  biscuits: [
+    /* Shift in-charge: output on plan, which oven or packer is drifting, what to act on this shift. */
+    B('d-shift', 'Bakery shift board', [{ type: 'kpis', ids: ['oee', 'giveaway', 'waste', 'ftr', 'udt', 'chg'] }, { type: 'production' }, { type: 'table', of: 'lines' },
+      { type: 'tag_trend', asset: 'OVN-L2', tag: 'z2_temp' }, { type: 'live', assets: ['OVN-L1', 'OVN-L2', 'VIS-L2', 'MLD-L1', 'CW-L1', 'PK-L2'] }, { type: 'alerts' }]),
+    /* Plant head: pack weight give-away and waste are the biggest money leak; how big and which line. */
+    B('d-giveaway', 'Give-away and waste war room', [{ type: 'headline', ids: ['giveaway', 'waste', 'oee', 'gas'] }, { type: 'kpis', ids: ['giveaway', 'waste', 'ftr', 'cpt'] },
+      { type: 'tag_trend', asset: 'CW-L1', tag: 'pack_wt' }, { type: 'table', of: 'tags', tag: 'pack_wt', span: 'half' }, { type: 'pareto', source: 'defects' }, { type: 'setpoints' }]),
+  ],
   ems: [
     /* Utility manager: specific power of air, chillers, boilers and DG vs target, and the setpoint to fix each. */
     B('d-spec', 'Specific power and efficiency', [{ type: 'kpis', ids: ['sec', 'air', 'kwtr', 'blreff', 'dgsfc', 'cond'] }, { type: 'kpi_compare', ids: ['sec', 'air', 'kwtr', 'blreff', 'dgsfc', 'cond', 're', 'pf'] },

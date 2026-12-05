@@ -297,6 +297,23 @@ const PLANT = {
         do: 'Re-prices give-away and scrap by line and re-ranks the open improvement actions.', act: 'Priority list to the plant head.' }),
     ],
   },
+  biscuits: {
+    wf: [['alert', null, 'notify', 'production'], ['alert', 'bk2', 'setpoint', 'quality'], ['alert', 'bk1', 'wo', 'maintenance'], ['kpi', 'bk4', 'wo', 'maintenance']],
+    x: [
+      W('vision', 'Oven-exit vision: pale bake → band speed', { src: 'vision', ag: 'Baking Process Agent', flow: 'hold', dom: 'quality',
+        p: 'A pale or wet bake gets a band speed correction and a check on what was already baked.', c: ['Bake colour L* | > | 66', 'Moisture | > | 2.8 %'], lg: 'OR', dur: '10 min',
+        do: 'Reads colour and moisture per lane, finds the zone that lost heat and computes the band speed step.', act: 'Band speed instruction to the oven operator; product since the drift put on QC hold.' }),
+      W('business', 'Process order to non-allergen SKU → clean-down checklist', { src: 'erp', ag: 'Biscuit Quality Agent', flow: 'notify', dom: 'quality',
+        p: 'An allergen changeover cannot start without the clean-down and swab.', c: ['Process order | status = | Released', 'Allergen family | changes to | none'], lg: 'AND',
+        do: 'Opens the clean-down checklist for the line and blocks release in SAP until the swab is negative.', act: 'Checklist opened; QA notified.' }),
+      W('kpi', 'Pack weight give-away above limit → moulder steps', { ag: 'Packing & Give-away Agent', flow: 'setpoint', dom: 'production',
+        p: 'Turns biscuit given away above declared weight into safe moulder or cutter steps.', c: ['Pack weight give-away | > | 5 %'], dur: '1 day',
+        do: 'Ranks lines by kg given away and proposes moulder roll or checkweigher settings that stay legal.', act: 'Setting change notices by line.' }),
+      W('external', 'Wheat flour and palm oil price change → loss priorities', { rate: 2, sys: 'Supplier price circular', ag: 'Packing & Give-away Agent', flow: 'plan', dom: 'production',
+        p: 'When flour or fat prices move, give-away and waste are re-priced and the action list re-ranked.', c: ['Flour or palm oil price | changes by more than | ₹2 per kg'],
+        do: 'Re-prices give-away and waste by line and re-ranks the open improvement actions.', act: 'Priority list to the plant head.' }),
+    ],
+  },
   ems: {
     own: { maintenance: 'Electrical head', production: 'Utilities manager', energy: 'Energy manager' },
     wf: [['kpi', null, 'notify', 'energy'], ['alert', 'm1', 'wo', 'maintenance'], ['kpi', 'm3', 'setpoint', 'energy'], ['alert', 'm5', 'wo', 'energy']],
