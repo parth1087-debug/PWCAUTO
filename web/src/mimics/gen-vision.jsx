@@ -54,7 +54,7 @@ export const SCENES = {
   },
   /* products on a conveyor seen from above. o: { shape: 'gear' | 'block' | 'tablet' | 'can' | 'carton' | 'blister' | 'bag' | 'coil' | 'casting', colour } */
   parts(s) {
-    const { shape = 'block', colour = '#b9c2cc' } = s.o; const n = 5; const badI = 2 + (s.e.length % 2);
+    const { shape = 'block', colour = '#b9c2cc', mark = '50 kg' } = s.o; const n = 5; const badI = 2 + (s.e.length % 2);
     const draw = (x, y, i) => {
       const def = s.on && i === badI;
       switch (shape) {
@@ -63,7 +63,7 @@ export const SCENES = {
         case 'can': return <g><circle cx={x} cy={y} r="20" fill="#d4d9de" stroke="#9aa3ad" strokeWidth="3" /><circle cx={x} cy={y} r={def ? 9 : 14} fill="#b9c2cc" /></g>;
         case 'carton': return <g><rect x={x - 22} y={y - 26} width="44" height="52" rx="2" fill="#c9a26b" /><rect x={x - 22} y={y - 4} width="44" height="6" fill={def ? 'none' : '#e8d6b0'} /><rect x={x - 14} y={y + 10} width="28" height="10" fill="#fff" opacity={def ? 0.2 : 0.9} /></g>;
         case 'blister': return <g><rect x={x - 22} y={y - 28} width="44" height="56" rx="3" fill="#cfd6de" />{Array.from({ length: 10 }).map((_, k) => <circle key={k} cx={x - 10 + (k % 2) * 20} cy={y - 20 + Math.floor(k / 2) * 10} r="4" fill={def && k === 5 ? '#cfd6de' : '#f8fafc'} stroke="#9aa3ad" />)}</g>;
-        case 'bag': return <g><rect x={x - 22} y={y - 28} width="44" height="56" rx="8" fill={colour} /><text x={x} y={y + 4} textAnchor="middle" style={cam(7, '#2a2f35', 700)}>50 kg</text>{def && <path d={`M${x + 8} ${y - 20} l6 8 l-4 4`} stroke="#2a2f35" strokeWidth="2" fill="none" />}</g>;
+        case 'bag': return <g><rect x={x - 22} y={y - 28} width="44" height="56" rx="8" fill={colour} /><text x={x} y={y + 4} textAnchor="middle" style={cam(7, '#2a2f35', 700)}>{mark}</text>{def && <path d={`M${x + 8} ${y - 20} l6 8 l-4 4`} stroke="#2a2f35" strokeWidth="2" fill="none" />}</g>;
         case 'coil': return <g><circle cx={x} cy={y} r="24" fill={colour} /><circle cx={x} cy={y} r="9" fill="#2a2f35" />{[14, 18].map(r => <circle key={r} cx={x} cy={y} r={r} fill="none" stroke="#00000033" />)}{def && <path d={`M${x + 16} ${y - 18} l10 -8`} stroke="#e8edf2" strokeWidth="2" />}</g>;
         case 'casting': return <g><path d={`M${x - 24} ${y - 14} h48 v28 h-48 z M${x - 10} ${y - 24} h20 v10 h-20 z`} fill={colour} /><circle cx={x} cy={y} r="6" fill="#2a2f35" />{def && <circle cx={x + 14} cy={y + 6} r="3" fill="#2a2f35" />}</g>;
         default: return <g><rect x={x - 22} y={y - 22} width="44" height="44" rx="4" fill={colour} /><circle cx={x} cy={y} r="8" fill="#2a2f35" />{def && <path d={`M${x - 16} ${y + 12} l12 -6`} stroke="#ff5a5f" strokeWidth="1.5" />}</g>;

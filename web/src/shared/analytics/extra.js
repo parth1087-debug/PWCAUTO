@@ -13,6 +13,7 @@ import { COPPER_CQ, COPPER_LOSS_META, COPPER_ECON } from './copper.js';
 import { ALU_CQ, ALU_LOSS_META, ALU_ECON } from './aluminium.js';
 import { REF_CQ, REF_LOSS_META, REF_ECON } from './refinery.js';
 import { AUTOM_CQ, AUTOM_LOSS_META, AUTOM_ECON } from './automobile.js';
+import { PFIB_CQ, PFIB_LOSS_META, PFIB_ECON } from './pulp-fibre.js';
 
 export const EXTRA = {
   logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
@@ -28,4 +29,5 @@ export const EXTRA = {
   aluminium: { cq: ALU_CQ, loss: ALU_LOSS_META, econ: ALU_ECON },
   refinery: { cq: REF_CQ, loss: REF_LOSS_META, econ: REF_ECON },
   automobile: { cq: AUTOM_CQ, loss: AUTOM_LOSS_META, econ: AUTOM_ECON },
+  'pulp-fibre': { cq: PFIB_CQ, loss: PFIB_LOSS_META, econ: PFIB_ECON },
 };

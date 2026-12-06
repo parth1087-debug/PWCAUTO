@@ -173,6 +173,14 @@ export const EXTRA = {
     B('d-quality', 'Quality watch · body, paint and torque', [{ type: 'headline', ids: ['ftt', 'dpu', 'warranty', 'kwh'] }, { type: 'tag_trend', asset: 'BW-R12', tag: 'expel' }, { type: 'tag_trend', asset: 'PT-INSP', tag: 'dirt' },
       { type: 'tag_trend', asset: 'TQ-07', tag: 'nok' }, { type: 'tag_trend', asset: 'BW-GF', tag: 'flush' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
   ],
+  'pulp-fibre': [
+    /* Spinning manager: breaks, bath and viscose each shift. */
+    B('d-spin', 'Spinning shift board', [{ type: 'kpis', ids: ['fibre', 'agrade', 'breaks', 'cs2'] }, { type: 'tag_trend', asset: 'SP-02', tag: 'breaks' }, { type: 'tag_trend', asset: 'VP-01', tag: 'kw' },
+      { type: 'tag_trend', asset: 'SP-01', tag: 'acid' }, { type: 'live', assets: ['SP-01', 'SP-02', 'VP-01', 'AT-01'] }, { type: 'alerts' }]),
+    /* Environment head: CS₂ recovery, stack and water. */
+    B('d-recovery', 'Recovery and emissions watch', [{ type: 'headline', ids: ['emission', 'cs2', 'water', 'steam'] }, { type: 'tag_trend', asset: 'CS2-01', tag: 'stack' }, { type: 'tag_trend', asset: 'CS2-01', tag: 'rec' },
+      { type: 'tag_trend', asset: 'ACID-01', tag: 'dt' }, { type: 'tag_trend', asset: 'DRY-01', tag: 'moist' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
   cmms: [
     /* Maintenance head, morning meeting: what broke, what is predicted, what is planned today. */
     B('d-maint', 'Maintenance morning board', [{ type: 'kpis', ids: ['mtbf', 'mttr', 'pmc', 'udt', 'backlog', 'jh'] }, { type: 'asset_health' }, { type: 'alerts' },
