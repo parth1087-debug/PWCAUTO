@@ -6,6 +6,7 @@ import { CHEM_CQ, CHEM_LOSS_META, CHEM_ECON } from './chemicals.js';
 import { LOGBOOK_CQ, LOGBOOK_LOSS_META, LOGBOOK_ECON } from './logbook.js';
 import { TEXTILES_CQ, TEXTILES_LOSS_META, TEXTILES_ECON } from './textiles.js';
 import { CABLES_CQ, CABLES_LOSS_META, CABLES_ECON } from './cables.js';
+import { BISCUITS_CQ, BISCUITS_LOSS_META, BISCUITS_ECON } from './biscuits.js';
 
 export const EXTRA = {
   logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
@@ -14,4 +15,5 @@ export const EXTRA = {
   conveyor: { cq: CONVEYOR_CQ, loss: CONVEYOR_LOSS_META, econ: CONVEYOR_ECON },
   textiles: { cq: TEXTILES_CQ, loss: TEXTILES_LOSS_META, econ: TEXTILES_ECON },
   cables: { cq: CABLES_CQ, loss: CABLES_LOSS_META, econ: CABLES_ECON },
+  biscuits: { cq: BISCUITS_CQ, loss: BISCUITS_LOSS_META, econ: BISCUITS_ECON },
 };
