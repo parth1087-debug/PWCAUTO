@@ -133,6 +133,14 @@ export const EXTRA = {
     B('d-giveaway', 'Give-away and waste war room', [{ type: 'headline', ids: ['giveaway', 'waste', 'oee', 'gas'] }, { type: 'kpis', ids: ['giveaway', 'waste', 'ftr', 'cpt'] },
       { type: 'tag_trend', asset: 'CW-L1', tag: 'pack_wt' }, { type: 'table', of: 'tags', tag: 'pack_wt', span: 'half' }, { type: 'pareto', source: 'defects' }, { type: 'setpoints' }]),
   ],
+  cmms: [
+    /* Maintenance head, morning meeting: what broke, what is predicted, what is planned today. */
+    B('d-maint', 'Maintenance morning board', [{ type: 'kpis', ids: ['mtbf', 'mttr', 'pmc', 'udt', 'backlog', 'jh'] }, { type: 'asset_health' }, { type: 'alerts' },
+      { type: 'live', assets: ['IDF-01', 'PCC-01', 'AC-02', 'EXT-01', 'HT-01', 'CNV-01'] }, { type: 'tag_trend', asset: 'IDF-01', tag: 'vib' }, { type: 'losses' }]),
+    /* Reliability engineer: condition monitoring of the critical rotating and electrical assets. */
+    B('d-cbm', 'Condition monitoring watch', [{ type: 'headline', ids: ['mtbf', 'udt', 'oee', 'mcost'] }, { type: 'tag_trend', asset: 'IDF-01', tag: 'vib' }, { type: 'tag_trend', asset: 'PCC-01', tag: 'bb_y' },
+      { type: 'tag_trend', asset: 'EXT-01', tag: 'oil_moist' }, { type: 'tag_trend', asset: 'HT-01', tag: 'pd' }, { type: 'table', of: 'tags', tag: 'vib', span: 'half' }, { type: 'pareto', source: 'defects' }]),
+  ],
   ems: [
     /* Utility manager: specific power of air, chillers, boilers and DG vs target, and the setpoint to fix each. */
     B('d-spec', 'Specific power and efficiency', [{ type: 'kpis', ids: ['sec', 'air', 'kwtr', 'blreff', 'dgsfc', 'cond'] }, { type: 'kpi_compare', ids: ['sec', 'air', 'kwtr', 'blreff', 'dgsfc', 'cond', 're', 'pf'] },

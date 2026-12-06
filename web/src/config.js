@@ -22,4 +22,5 @@ export const DEFAULT_USERS = [
   { id: 'textiles', name: 'Textiles · yarn', role: 'Demo · Sanathan Textiles', demos: ['textiles'], color: '#7b4a8c' },
   { id: 'cables', name: 'Conductors and cables', role: 'Demo · Satmala Conductors & Cables', demos: ['cables'], color: '#a8562a' },
   { id: 'biscuits', name: 'FMCG · Biscuits', role: 'Demo · Kesar Valley Foods', demos: ['biscuits'], color: '#c0782a' },
+  { id: 'cmms', name: 'Smart CMMS · plant maintenance', role: 'Demo · Aravali Polymers & Engineering', demos: ['cmms'], color: '#2f7a6d' },
 ];

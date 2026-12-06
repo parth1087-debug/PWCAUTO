@@ -156,9 +156,9 @@ export function Dots({ groups, x, y, xName, yName, xUnit = '', yUnit = '', heigh
 }
 
 /** Heat map: one row for each day, one column for each position. One colour, darker for a higher count. */
-export function HeatMap({ rows, cols, values, max, unit = '', every = 4, mark }) {
+export function HeatMap({ rows, cols, values, max, unit = '', every = 4, mark, label = 50 }) {
   const p = useTones();
-  return <div className="txa-heat" style={{ gridTemplateColumns: `50px repeat(${cols.length}, minmax(0, 1fr))` }}>
+  return <div className="txa-heat" style={{ gridTemplateColumns: `${label}px repeat(${cols.length}, minmax(0, 1fr))` }}>
     {rows.map((rw, ri) => <React.Fragment key={rw}><div className="rn">{rw}</div>
       {values[ri].map((v, ci) => <div key={ci} className="c" title={`${rw} · position ${cols[ci]}: ${v} ${unit}`} style={{ background: p.heat(v, max) }} />)}</React.Fragment>)}
     <div />{cols.map((cn, i) => <div key={cn} className="hd" style={mark && cn >= mark[0] && cn <= mark[1] ? { color: 'var(--text)', fontWeight: 650 } : undefined}>{(i + 1) % every === 0 || i === 0 ? cn : ''}</div>)}

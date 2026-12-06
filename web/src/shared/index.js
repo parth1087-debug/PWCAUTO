@@ -16,6 +16,7 @@ import logbook from './demos/logbook.js';
 import textiles from './demos/textiles.js';
 import cables from './demos/cables.js';
 import biscuits from './demos/biscuits.js';
+import cmms from './demos/cmms.js';
 export { createDB, DAYS, HOURS, GO_LIVE_DAYS_AGO } from './engine.js';
 export { POLICIES, ENTERPRISE_CONNECTORS } from './common.js';
 export { createTools, TOOL_SPECS } from './tools.js';
@@ -25,5 +26,5 @@ export { ONTOLOGY, REL_LABEL, relationsOf, trace } from './ontology/index.js';
 export { plantBrief, plantDocs, policiesText, skillSteps } from './knowledge.js';
 
 /** Add a new industry demo by creating shared/demos/<id>.js and listing it here. */
-export const DEMOS = { auto, cement, steel, 'pharma-api': pharmaApi, 'pharma-formulation': pharmaFormulation, solar, wind, pipes, ems, power, chemicals,safety,'sheet-vision': sheetVision,conveyor, logbook, textiles, cables, biscuits };
+export const DEMOS = { auto, cement, steel, 'pharma-api': pharmaApi, 'pharma-formulation': pharmaFormulation, solar, wind, pipes, ems, power, chemicals,safety,'sheet-vision': sheetVision,conveyor, logbook, textiles, cables, biscuits, cmms };
 export const DEMO_LIST = Object.values(DEMOS).map(d => ({ id: d.id, name: d.name, industry: d.industry, company: d.company, site: d.site }));
