@@ -25,4 +25,5 @@ export const DEFAULT_USERS = [
   { id: 'cmms', name: 'Smart CMMS · plant maintenance', role: 'Demo · Aravali Polymers & Engineering', demos: ['cmms'], color: '#2f7a6d' },
   { id: 'oee', name: 'Smart OEE · multi-line factory', role: 'Demo · Vardhan Industries, Chakan', demos: ['oee'], color: '#3a6ea5' },
   { id: 'copper', name: 'Smart Copper · smelter and refinery', role: 'Demo · Tamravati Copper, Kakinada', demos: ['copper'], color: '#b5652d' },
+  { id: 'aluminium', name: 'Smart Aluminium · potline and anode current', role: 'Demo · Vindhya Aluminium, Bargarh', demos: ['aluminium'], color: '#6b7f99' },
 ];

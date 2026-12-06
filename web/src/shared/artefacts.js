@@ -149,6 +149,14 @@ export const EXTRA = {
     B('d-smelter', 'Smelter watch', [{ type: 'headline', ids: ['recovery', 'so2fix', 'anode_ok', 'oee'] }, { type: 'tag_trend', asset: 'PSC-02', tag: 'shell' }, { type: 'tag_trend', asset: 'ACP-01', tag: 'stack' },
       { type: 'tag_trend', asset: 'CW-01', tag: 'wt_dev' }, { type: 'tag_trend', asset: 'FSF-01', tag: 'matte_grade' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
   ],
+  aluminium: [
+    /* Potroom manager: anode current imbalance and localised anode effects, shift by shift. */
+    B('d-acd', 'Anode current shift board', [{ type: 'kpis', ids: ['imb', 'aef', 'ce', 'kwh', 'metal'] }, { type: 'tag_trend', asset: 'POT-134', tag: 'imb' }, { type: 'tag_trend', asset: 'POT-279', tag: 'lae' },
+      { type: 'live', assets: ['POT-112', 'POT-127', 'POT-134', 'POT-148', 'POT-263', 'POT-279'] }, { type: 'table', of: 'tags', tag: 'imb', span: 'half' }, { type: 'alerts' }]),
+    /* Carbon plant head: rodding and anode quality that decides the anode current in the pots. */
+    B('d-carbon', 'Carbon and rodding watch', [{ type: 'headline', ids: ['netcarbon', 'imb', 'kwh', 'hf'] }, { type: 'tag_trend', asset: 'RSH-01', tag: 'vdrop' }, { type: 'tag_trend', asset: 'RSH-01', tag: 'iron' },
+      { type: 'tag_trend', asset: 'ABF-01', tag: 'fire' }, { type: 'tag_trend', asset: 'FTP-01', tag: 'dp' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
   cmms: [
     /* Maintenance head, morning meeting: what broke, what is predicted, what is planned today. */
     B('d-maint', 'Maintenance morning board', [{ type: 'kpis', ids: ['mtbf', 'mttr', 'pmc', 'udt', 'backlog', 'jh'] }, { type: 'asset_health' }, { type: 'alerts' },
