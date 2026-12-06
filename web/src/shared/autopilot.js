@@ -221,8 +221,14 @@ const PLANT = {
     ],
   },
   'pharma-api': {
-    wf: [['alert', 'p1', 'setpoint', 'production'], ['business', null, 'hold', 'quality'], ['alert', 'p2', 'wo', 'maintenance']],
+    wf: [['alert', 'p1', 'setpoint', 'production'], ['business', null, 'hold', 'quality'], ['alert', 'p2', 'wo', 'maintenance'], ['alert', 'p6', 'setpoint', 'quality'], ['alert', 'p7', 'wo', 'maintenance']],
     x: [
+      W('vision', 'Gas camera and LEL detectors: vapour at a pump seal → change over and repair', { src: 'vision', ag: 'Asset Health Agent', flow: 'wo', dom: 'safety', ev: 'p7',
+        p: 'A leaking solvent pump seal is found by the detectors and confirmed on the gas camera before the area trips.', c: ['LEL beside a pump | > | 15 %', 'Seal pot level | falling'], lg: 'AND', dur: '30 min',
+        do: 'Joins the detector readings with the seal pot, pump temperature and the gas camera images to find the leaking pump.', act: 'Change over to the standby pump; seal change under permit.' }),
+      W('alert', 'PAT impurity rising during the hold → quench on the end point', { src: 'pat', ag: 'Process Agent', flow: 'setpoint', dom: 'quality', ev: 'p6',
+        p: 'A batch is quenched on the Raman end point before the impurity grows past its limit.', c: ['Conversion | flat for | 30 min', 'Impurity | > | 0.10 %'], lg: 'AND',
+        do: 'Compares the batch with the golden band, predicts when the impurity reaches the limit and prepares the comparability data for QA.', act: 'Quench request to the shift chemist with QA approval.' }),
       W('business', 'LIMS in-process result out of spec → impact and hold', { src: 'lims', ag: 'Quality & Compliance Agent', flow: 'hold', dom: 'quality',
         p: 'An out-of-spec IPC result gets an impact assessment and a hold before the next stage starts.', c: ['IPC result | outside | specification', 'Batch status | = | In process'], lg: 'AND',
         do: 'Checks the result against the batch trend, the reactor profile and the last 20 batches, and lists what else the batch touched.', act: 'QA hold in SAP QM and an OOS investigation draft.' }),

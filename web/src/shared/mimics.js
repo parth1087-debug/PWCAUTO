@@ -43,6 +43,13 @@ export const MIMICS = {
     { id: 'rolling-mill', name: 'Bar mill · reheating to cooling bed', level: 'L2', desc: 'Reheating furnace, roughing, intermediate and finishing stands with loads.' },
   ],
   'pharma-api': [
+    { id: 'golden-batch', name: 'Golden batch · R-101 against the best batches, with the Raman probe', level: 'L1', desc: 'Batch phases, mass temperature, conversion and impurity of the running batch against the golden band, the critical process parameters, and the batches of this campaign.' },
+    { id: 'plant-flow', name: 'API plant flow · reaction to packed drums', level: 'L1', desc: 'Reactors, Raman probe, centrifuge, ANFD, dryer, mill, drum filling, solvent recovery, gas detectors, scrubber, chiller and ETP with key values.' },
+    { id: 'api-vision', name: 'Plant vision · sight glass, gas camera, centrifuge, drum labels, gowning and scrubber', level: 'L1', desc: 'The reactor sight-glass camera, the gas camera round at the SRP pumps, the centrifuge panel camera, drum label camera, gowning camera and scrubber stack camera.' },
+    { id: 'drum-inspection', name: 'Drum label camera · label, batch, weight and seal', level: 'L2', desc: 'The drum filling and label camera with label checks against the batch record, the accept decision, live values and how the camera decides.' },
+    { id: 'batch-yield', name: 'Batch yield · yield, impurity, phases and deviations', level: 'L1', board: true, desc: 'Stage 3 yield and impurity by batch, cycle time by phase against golden, deviations by type and dryer end point by batch.' },
+    { id: 'solvent-recovery', name: 'Solvent recovery · column, losses and vapour', level: 'L2', board: true, desc: 'Methanol column ΔP and purity for 48 hours, recovery by solvent, where solvent is lost and vapour at the SRP.' },
+    { id: 'api-utilities', name: 'Utilities · chiller, steam and MEE', level: 'L2', board: true, desc: 'Chiller COP for 10 days, energy by area, steam use and MEE steam economy.' },
     { id: 'reactor-train', name: 'API block · reactor train SCADA', level: 'L2', desc: 'Glass-lined reactors with jackets, condenser, receivers, centrifuge and ANFD.' },
   ],
   'pharma-formulation': [
