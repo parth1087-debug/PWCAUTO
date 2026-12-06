@@ -181,6 +181,14 @@ export const EXTRA = {
     B('d-recovery', 'Recovery and emissions watch', [{ type: 'headline', ids: ['emission', 'cs2', 'water', 'steam'] }, { type: 'tag_trend', asset: 'CS2-01', tag: 'stack' }, { type: 'tag_trend', asset: 'CS2-01', tag: 'rec' },
       { type: 'tag_trend', asset: 'ACID-01', tag: 'dt' }, { type: 'tag_trend', asset: 'DRY-01', tag: 'moist' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
   ],
+  'pulp-paper': [
+    /* PM-3 manager: breaks, profile and reels each shift. */
+    B('d-pm3', 'PM-3 shift board', [{ type: 'kpis', ids: ['paper', 'eff', 'breaks', 'prime'] }, { type: 'tag_trend', asset: 'PM-3', tag: 'breaks' }, { type: 'tag_trend', asset: 'PM-3', tag: 'cd2s' },
+      { type: 'tag_trend', asset: 'WND-01', tag: 'waste' }, { type: 'live', assets: ['PM-3', 'PM3-DRY', 'SP-01', 'WND-01'] }, { type: 'alerts' }]),
+    /* Recovery head: boiler, kiln and effluent. */
+    B('d-recovery', 'Recovery and environment watch', [{ type: 'headline', ids: ['kiln', 'steam', 'water', 'clo2'] }, { type: 'tag_trend', asset: 'RB-01', tag: 'dp' }, { type: 'tag_trend', asset: 'LK-01', tag: 'resid' },
+      { type: 'tag_trend', asset: 'LK-01', tag: 'shell' }, { type: 'tag_trend', asset: 'ETP-01', tag: 'cod' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
   cmms: [
     /* Maintenance head, morning meeting: what broke, what is predicted, what is planned today. */
     B('d-maint', 'Maintenance morning board', [{ type: 'kpis', ids: ['mtbf', 'mttr', 'pmc', 'udt', 'backlog', 'jh'] }, { type: 'asset_health' }, { type: 'alerts' },
