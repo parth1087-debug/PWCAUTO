@@ -21,7 +21,15 @@ export const MIMICS = {
     { id: 'reactor-train', name: 'API block · reactor train SCADA', level: 'L2', desc: 'Glass-lined reactors with jackets, condenser, receivers, centrifuge and ANFD.' },
   ],
   'pharma-formulation': [
+    { id: 'pack-oee', name: 'Packaging line OEE · both blister lines, machine by machine', level: 'L1', desc: 'Pack lines 1 and 2 from blister machine to case packer with each machine state, line OEE split into availability, speed and quality, where line 1 lost its shift, line 2 micro-stops by reason and OEE by hour.' },
     { id: 'osd-line', name: 'OSD line · granulation to coating SCADA', level: 'L2', desc: 'RMG, FBD, blender, tablet press and coater with critical process parameters.' },
+    { id: 'osd-flow', name: 'OSD plant flow · granulation to packaging', level: 'L1', desc: 'Granulator, fluid bed dryer, blender, tablet press, coater, blister lines and cartonator with key values.' },
+    { id: 'packaging-flow', name: 'Packaging hall · blister to shipper', level: 'L2', desc: 'Both pack lines with blister, camera, cartonator, serialisation and case packer values.' },
+    { id: 'pharma-vision', name: 'Plant vision · blisters, tablets, coating, carton codes, gowning and line clearance', level: 'L1', desc: 'The blister camera, tablet camera at TP-02, coater spray zone, carton print and code, gowning room and line clearance cameras.' },
+    { id: 'blister-inspection', name: 'Blister camera · pockets, tablets and seal on line 1', level: 'L2', desc: 'The blister camera after sealing with rejects by class this shift, the accept decision, live values and how the camera decides.' },
+    { id: 'pack-oee-board', name: 'Packaging OEE · losses, changeovers and formats', level: 'L1', board: true, desc: 'OEE of both lines for 14 days, losses by category today, changeover times and OEE by pack format.' },
+    { id: 'tablet-quality', name: 'Tablet quality · weight, force and dissolution', level: 'L2', board: true, desc: 'Weight RSD of TP-02 against TP-01 for 48 hours, force spread by station, tablet defects and dissolution by batch.' },
+    { id: 'cleanroom-hvac', name: 'Cleanrooms · DP, filters and HVAC power', level: 'L2', board: true, desc: 'Compression suite DP and AHU-03 filter for 4 days, room DP by suite, HVAC power by AHU and room RH.' },
   ],
   solar: [
     { id: 'solar-portfolio', name: 'Solar portfolio · three plants', level: 'L1', desc: 'Map of the plants with export, PR and irradiance.' },

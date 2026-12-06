@@ -220,8 +220,11 @@ const PLANT = {
     ],
   },
   'pharma-formulation': {
-    wf: [['alert', 'p1', 'hold', 'quality'], ['alert', 'p3', 'hold', 'quality'], ['alert', 'p4', 'wo', 'maintenance'], ['business', null, 'hold', 'quality']],
+    wf: [['alert', 'p1', 'hold', 'quality'], ['alert', 'p3', 'hold', 'quality'], ['alert', 'p4', 'wo', 'maintenance'], ['alert', 'p6', 'wo', 'production'], ['business', null, 'hold', 'quality']],
     x: [
+      W('kpi', 'Pack line OEE below 60 % for an hour → loss breakdown and fix', { ag: 'Packaging OEE Agent', flow: 'wo', dom: 'production', ev: 'p6',
+        p: 'A falling pack line is split into availability, speed and quality losses and the worst machine is fixed first.', c: ['Pack line OEE | < | 60 %'], dur: '1 h',
+        do: 'Splits OEE by machine and stop reason, and checks material lots and change parts.', act: 'Fix list for the line fitter and the shift report.' }),
       W('vision', 'Blister camera rejects rising → cause and containment', { src: 'vision', ag: 'Packaging OEE Agent', flow: 'wo', dom: 'quality', asset: 'BL-01',
         p: 'Repeated camera rejects are grouped by pocket and feeder channel to find the cause.', c: ['Camera reject rate on a blister line | > | 1.5 %', 'Same pocket position | repeats | 5 times'], lg: 'OR', dur: '10 min',
         do: 'Groups rejects by pocket, defect class (missing, broken, colour) and feeder channel, and checks forming and sealing temperatures.', act: 'Work order draft for the feeder channel; stop request to the packing supervisor.' }),
