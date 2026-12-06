@@ -189,6 +189,14 @@ export const EXTRA = {
     B('d-recovery', 'Recovery and environment watch', [{ type: 'headline', ids: ['kiln', 'steam', 'water', 'clo2'] }, { type: 'tag_trend', asset: 'RB-01', tag: 'dp' }, { type: 'tag_trend', asset: 'LK-01', tag: 'resid' },
       { type: 'tag_trend', asset: 'LK-01', tag: 'shell' }, { type: 'tag_trend', asset: 'ETP-01', tag: 'cod' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
   ],
+  fertilizers: [
+    /* NPK and dispatch manager: granules and bagging each shift. */
+    B('d-npk', 'NPK and bagging shift board', [{ type: 'kpis', ids: ['npk', 'onspec', 'bagoee', 'urea'] }, { type: 'tag_trend', asset: 'GRN-01', tag: 'onspec' }, { type: 'tag_trend', asset: 'GRN-01', tag: 'recycle' },
+      { type: 'tag_trend', asset: 'BAG-02', tag: 'rej' }, { type: 'live', assets: ['GRN-01', 'DRY-01', 'BAG-01', 'BAG-02'] }, { type: 'alerts' }]),
+    /* Ammonia plant head: compressor, reformer and energy. */
+    B('d-ammonia', 'Ammonia plant watch', [{ type: 'headline', ids: ['energy', 'onstream', 'gas', 'dust'] }, { type: 'tag_trend', asset: 'SGC-01', tag: 'vib' }, { type: 'tag_trend', asset: 'REF-01', tag: 'skin' },
+      { type: 'tag_trend', asset: 'NH3-01', tag: 'conv' }, { type: 'tag_trend', asset: 'PRL-01', tag: 'dust' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
   cmms: [
     /* Maintenance head, morning meeting: what broke, what is predicted, what is planned today. */
     B('d-maint', 'Maintenance morning board', [{ type: 'kpis', ids: ['mtbf', 'mttr', 'pmc', 'udt', 'backlog', 'jh'] }, { type: 'asset_health' }, { type: 'alerts' },
