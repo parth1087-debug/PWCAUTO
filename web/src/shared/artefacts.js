@@ -133,6 +133,14 @@ export const EXTRA = {
     B('d-giveaway', 'Give-away and waste war room', [{ type: 'headline', ids: ['giveaway', 'waste', 'oee', 'gas'] }, { type: 'kpis', ids: ['giveaway', 'waste', 'ftr', 'cpt'] },
       { type: 'tag_trend', asset: 'CW-L1', tag: 'pack_wt' }, { type: 'table', of: 'tags', tag: 'pack_wt', span: 'half' }, { type: 'pareto', source: 'defects' }, { type: 'setpoints' }]),
   ],
+  oee: [
+    /* Plant head, morning meeting: OEE of every line, the top losses and what is being done. */
+    B('d-oee', 'OEE morning board', [{ type: 'kpis', ids: ['oee', 'avail', 'perf', 'qual', 'chg', 'minor'] }, { type: 'losses' }, { type: 'alerts' },
+      { type: 'live', assets: ['CNC-03', 'IMM-02', 'EXL-01', 'FIL-01', 'PK-01', 'CPK-01'] }, { type: 'tag_trend', asset: 'CNC-03', tag: 'cycle' }, { type: 'asset_health' }]),
+    /* Line managers: speed, stops and rejects of the bottle and packaging lines. */
+    B('d-lines', 'Bottle and packaging line watch', [{ type: 'headline', ids: ['oee', 'perf', 'minor', 'scrap'] }, { type: 'tag_trend', asset: 'FIL-01', tag: 'minor_stops' }, { type: 'tag_trend', asset: 'PK-01', tag: 'seal_temp' },
+      { type: 'tag_trend', asset: 'IMM-02', tag: 'rejects' }, { type: 'tag_trend', asset: 'VIS-04', tag: 'reject_rate' }, { type: 'table', of: 'tags', tag: 'oee', span: 'half' }, { type: 'pareto', source: 'defects' }]),
+  ],
   cmms: [
     /* Maintenance head, morning meeting: what broke, what is predicted, what is planned today. */
     B('d-maint', 'Maintenance morning board', [{ type: 'kpis', ids: ['mtbf', 'mttr', 'pmc', 'udt', 'backlog', 'jh'] }, { type: 'asset_health' }, { type: 'alerts' },

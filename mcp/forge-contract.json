@@ -7,7 +7,7 @@
     "git": { "repository": "parth1087-debug/PWCAUTO", "ref": "main", "path": "", "dockerfile": "mcp/Dockerfile", "deploy_on_push": true },
     "ports": [{ "container": 8787, "protocol": "tcp" }],
     "exposure": { "public": true, "tls": true, "port": 8787, "hostname": "pwc-plantdb.us.iosense.io", "cidrs": ["0.0.0.0/0"] },
-    "env": { "PLANTDB_DEMOS": "auto,cement,steel,pharma-api,pharma-formulation,solar,wind,pipes,ems,power,conveyor,sheet-vision,safety,chemicals,logbook,textiles,cables,biscuits,cmms" },
+    "env": { "PLANTDB_DEMOS": "auto,cement,steel,pharma-api,pharma-formulation,solar,wind,pipes,ems,power,conveyor,sheet-vision,safety,chemicals,logbook,textiles,cables,biscuits,cmms,oee" },
     "sizing": { "cpus": 1, "gpus": 0, "memory_mb": 512 },
     "placement": { "region": "us-east-1", "provider_id": "prv-aws-us-east-1-0ae94c", "architecture": "x86_64" },
     "restart": "unless-stopped",
