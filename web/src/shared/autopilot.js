@@ -189,7 +189,7 @@ const PLANT = {
     ],
   },
   steel: {
-    wf: [['alert', 's2', 'notify', 'quality'], ['alert', 's1', 'wo', 'maintenance']],
+    wf: [['alert', 's2', 'notify', 'quality'], ['alert', 's1', 'wo', 'maintenance'], ['alert', 's6', 'wo', 'maintenance'], ['alert', 's7', 'setpoint', 'energy']],
     x: [
       W('business', 'Heat chemistry off grade → trim or divert', { src: 'lims', ag: 'Quality Agent', flow: 'hold', dom: 'quality',
         p: 'A spectro result outside the grade window gets a trim addition or a grade diversion while the heat is still in the ladle.', c: ['Spectro result | outside | grade window (C, Mn, S, P)', 'Heat status | = | In ladle'], lg: 'AND',
@@ -197,6 +197,12 @@ const PLANT = {
       W('business', 'Rolling campaign change → roll and pass readiness', { src: 'erp', ag: 'Yield Agent', flow: 'notify', dom: 'production',
         p: 'A section change in the order book prepares rolls, guides and pass schedule ahead of the change.', c: ['Production order | section change within | 8 h'],
         do: 'Checks roll stock, pass schedule, guide settings and the last cobble history for the new section.', act: 'Changeover checklist to the mill crew.' }),
+      W('vision', 'Ladle shell IR: hot band at the slag line → take the ladle out', { src: 'vision', ag: 'Asset Health Agent', flow: 'wo', dom: 'maintenance', ev: 's6',
+        p: 'A ladle with a thinning lining is taken out of the fleet before it breaks out.', c: ['Ladle shell | > | 350 °C', 'Rise over 10 heats | > | 40 °C'], lg: 'OR',
+        do: 'Reads the IR scan at every pass, tracks each ladle by heat, and compares the hot band with the lining history.', act: 'Ladle out of the fleet after this heat; repair order and the standby ladle called in.' }),
+      W('vision', 'Scrap bucket camera: light mix → crane loading pattern', { src: 'vision', ag: 'Energy Agent', flow: 'setpoint', dom: 'energy', ev: 's7',
+        p: 'The scrap mix is graded in every bucket, so the EAF gets a charge that melts on two buckets.', c: ['Heavy melting scrap | < | 38 % of the charge'], dur: '6 heats',
+        do: 'Grades every bucket by scrap class and density, and drafts the crane loading pattern by bay.', act: 'Loading pattern to the yard supervisor for approval.' }),
       W('vision', 'Billet surface defect → trace to strand', { sys: 'Billet inspection bed (QC entry)', ag: 'Quality Agent', flow: 'hold', dom: 'quality',
         p: 'Cracks or pinholes found at inspection are traced back to the strand and the mould condition.', c: ['Longitudinal crack or pinhole | found on | 3 billets of one heat'],
         do: 'Traces the billets to strand, mould and casting speed, and checks mould level and powder.', act: 'Billets held for grinding; advice to the caster pulpit.' }),
