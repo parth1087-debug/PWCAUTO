@@ -11,6 +11,7 @@ import { CMMS_CQ, CMMS_LOSS_META, CMMS_ECON } from './cmms.js';
 import { OEE_CQ, OEE_LOSS_META, OEE_ECON } from './oee.js';
 import { COPPER_CQ, COPPER_LOSS_META, COPPER_ECON } from './copper.js';
 import { ALU_CQ, ALU_LOSS_META, ALU_ECON } from './aluminium.js';
+import { REF_CQ, REF_LOSS_META, REF_ECON } from './refinery.js';
 
 export const EXTRA = {
   logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
@@ -24,4 +25,5 @@ export const EXTRA = {
   oee: { cq: OEE_CQ, loss: OEE_LOSS_META, econ: OEE_ECON },
   copper: { cq: COPPER_CQ, loss: COPPER_LOSS_META, econ: COPPER_ECON },
   aluminium: { cq: ALU_CQ, loss: ALU_LOSS_META, econ: ALU_ECON },
+  refinery: { cq: REF_CQ, loss: REF_LOSS_META, econ: REF_ECON },
 };

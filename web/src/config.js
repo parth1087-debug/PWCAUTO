@@ -26,4 +26,5 @@ export const DEFAULT_USERS = [
   { id: 'oee', name: 'Smart OEE · multi-line factory', role: 'Demo · Vardhan Industries, Chakan', demos: ['oee'], color: '#3a6ea5' },
   { id: 'copper', name: 'Smart Copper · smelter and refinery', role: 'Demo · Tamravati Copper, Kakinada', demos: ['copper'], color: '#b5652d' },
   { id: 'aluminium', name: 'Smart Aluminium · potline and anode current', role: 'Demo · Vindhya Aluminium, Bargarh', demos: ['aluminium'], color: '#6b7f99' },
+  { id: 'refinery', name: 'Smart Refinery · crude to products', role: 'Demo · Sagartat Refining, Dahej', demos: ['refinery'], color: '#7a5c3e' },
 ];

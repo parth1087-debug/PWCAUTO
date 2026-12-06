@@ -247,7 +247,7 @@ export function makeInspect(spec) {
       <text x={828} y={88} style={T(10, 700, MUT, { letterSpacing: '.06em', textTransform: 'uppercase' })}>Decision</text>
       <text x={828} y={106} style={T(13, 700, kind === 'good' ? '#2f9e5b' : BAD)}>{kind === 'good' ? spec.decision[0] : spec.decision[1]}</text>
       {spec.tiles.slice(0, 4).map(([a, t, label, sub], i) => <LiveTile key={i} a={a} t={t} x={816 + (i % 2) * 224} y={124 + Math.floor(i / 2) * 82} w={216} h={72} label={label} sub={sub} />)}
-      <Panel x={804} y={304} w={464} h={214} title="Defects found today" sub="by class · camera count" />
+      <Panel x={804} y={304} w={464} h={214} title={spec.defTitle || "Defects found today"} sub={spec.defSub || "by class · camera count"} />
       {spec.defects.slice(0, 7).map(([n, v, lim], i) => { const yy = 338 + i * 25; const over = lim != null && v > lim;
         return <g key={n}><text x={816} y={yy + 9} style={T(11)}>{n}</text><HBar x={1000} y={yy} w={190} h={10} f={v / max} col={over ? BAD : 'var(--brand)'} />
           <text x={1256} y={yy + 10} textAnchor="end" style={{ ...T(11, 700, over ? BAD : 'var(--m-text)'), ...NUM }}>{v}</text></g>; })}

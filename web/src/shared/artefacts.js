@@ -157,6 +157,14 @@ export const EXTRA = {
     B('d-carbon', 'Carbon and rodding watch', [{ type: 'headline', ids: ['netcarbon', 'imb', 'kwh', 'hf'] }, { type: 'tag_trend', asset: 'RSH-01', tag: 'vdrop' }, { type: 'tag_trend', asset: 'RSH-01', tag: 'iron' },
       { type: 'tag_trend', asset: 'ABF-01', tag: 'fire' }, { type: 'tag_trend', asset: 'FTP-01', tag: 'dp' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
   ],
+  refinery: [
+    /* Crude unit manager: preheat fouling, heater skin and overhead corrosion, every shift. */
+    B('d-crude', 'Crude unit shift board', [{ type: 'kpis', ids: ['feed', 'eii', 'fl', 'dist'] }, { type: 'tag_trend', asset: 'E-107', tag: 'ua' }, { type: 'tag_trend', asset: 'HTR-01', tag: 'skin' },
+      { type: 'tag_trend', asset: 'COR-01', tag: 'rate' }, { type: 'live', assets: ['DES-01', 'E-101', 'E-104', 'E-107', 'E-110', 'HTR-01'] }, { type: 'alerts' }]),
+    /* Technical services: secondary units, sulphur and flaring. */
+    B('d-units', 'Secondary units and emissions watch', [{ type: 'headline', ids: ['grm', 'sulphur', 'flaring', 'avail'] }, { type: 'tag_trend', asset: 'DHDT-01', tag: 's' }, { type: 'tag_trend', asset: 'FLR-01', tag: 'flow' },
+      { type: 'tag_trend', asset: 'FCC-01', tag: 'conv' }, { type: 'tag_trend', asset: 'SRU-01', tag: 'so2' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
   cmms: [
     /* Maintenance head, morning meeting: what broke, what is predicted, what is planned today. */
     B('d-maint', 'Maintenance morning board', [{ type: 'kpis', ids: ['mtbf', 'mttr', 'pmc', 'udt', 'backlog', 'jh'] }, { type: 'asset_health' }, { type: 'alerts' },

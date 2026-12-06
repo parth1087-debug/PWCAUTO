@@ -49,7 +49,7 @@ export default {
     { id: 'ce', name: 'Current efficiency, potline', unit: '%', group: 'energy', base: 93.6, cur: 94.6, target: 95.3, better: 'up', dec: 1, lakh: 610, owner: 'Potline head' },
     { id: 'kwh', name: 'DC energy per tonne', unit: 'kWh/t', group: 'energy', base: 13650, cur: 13420, target: 13250, better: 'down', dec: 0, lakh: 780, owner: 'Energy manager' },
     { id: 'aef', name: 'Anode effect frequency', unit: 'per pot-day', group: 'quality', base: 0.12, cur: 0.06, target: 0.03, better: 'down', dec: 2, lakh: 90, owner: 'Potline head' },
-    { id: 'imb', name: 'Pots with anode current imbalance above 12 %', unit: 'pots', group: 'quality', base: 21, cur: 9, target: 4, better: 'down', dec: 0, lakh: 140, owner: 'Process engineer' },
+    { id: 'imb', name: 'Pots with anode current imbalance above 12 %', unit: 'pots', group: 'quality', base: 21, cur: 6, target: 4, better: 'down', dec: 0, lakh: 140, owner: 'Process engineer' },
     { id: 'metal', name: 'Metal produced', unit: 't/day', group: 'quality', base: 1610, cur: 1655, target: 1680, better: 'up', dec: 0, lakh: 400, owner: 'Plant head' },
     { id: 'purity', name: 'Metal P1020 or better', unit: '%', group: 'quality', base: 91, cur: 94.2, target: 96, better: 'up', dec: 1, lakh: 120, owner: 'QA head' },
     { id: 'netcarbon', name: 'Net carbon consumption', unit: 'kg/t', group: 'cost', base: 418, cur: 409, target: 400, better: 'down', dec: 0, lakh: 160, owner: 'Carbon plant head' },
