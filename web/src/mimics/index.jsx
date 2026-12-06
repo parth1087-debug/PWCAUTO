@@ -24,10 +24,11 @@ import textilesAgents from './textiles-agents.jsx';
 import biscuits from './biscuits.jsx';
 import cmms from './cmms.jsx';
 import oee from './oee.jsx';
+import copperM from './copper.jsx';
 
 export const DRAWINGS = { ...auto, ...cement, ...steel, ...pharma, ...solar, ...wind, ...ems, ...emsUtil, ...pipes, ...powerUnit, ...powerOps, ...conveyor, ...sheetVision, ...safety, ...chemicals, ...logbook, ...textiles, ...textilesAgents };
 /* Drawings of a demo that reuses a mimic id of another demo (cables has its own 'vision-wall'). Looked up first for that demo. */
-const BY_DEMO = { cables, biscuits, cmms, oee };
+const BY_DEMO = { cables, biscuits, cmms, oee, copper: copperM };
 
 /** Body of a mimic artefact: spec { view: 'mimic', mimic: '<id>' }. */
 export function MimicView({ c, id }) {

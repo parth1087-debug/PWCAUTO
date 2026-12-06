@@ -60,7 +60,7 @@ function Unit({ u, x, y, vw }) {
   const vals = (u.vals || []).map(v => (Array.isArray(v) ? v : [v]));
   return <g>
     <Equip a={u.a} x={x} y={y} w={IW} h={IH} label={u.label} noId={false}><Icon kind={u.kind} x={x} y={y} on={st !== 'off'} hot={u.hot} /></Equip>
-    {vals.slice(0, 3).map(([t, label], i) => <Val key={t} a={u.a} t={t} x={x + IW / 2} y={y + IH + 26 + i * 40} w={vw} anchor="middle" label={label || short(m.read(u.a, t).def?.name, t)} />)}
+    {vals.slice(0, 3).map(([t, label], i) => <Val key={t} a={u.a} t={t} x={x + IW / 2} y={y + IH + 26 + i * 40} w={vw} anchor="middle" label={label || short(m.read(u.a, t).def?.name, t)} dec={m.read(u.a, t).def?.unit === 'count' ? 0 : undefined} />)}
   </g>;
 }
 

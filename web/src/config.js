@@ -24,4 +24,5 @@ export const DEFAULT_USERS = [
   { id: 'biscuits', name: 'FMCG · Biscuits', role: 'Demo · Kesar Valley Foods', demos: ['biscuits'], color: '#c0782a' },
   { id: 'cmms', name: 'Smart CMMS · plant maintenance', role: 'Demo · Aravali Polymers & Engineering', demos: ['cmms'], color: '#2f7a6d' },
   { id: 'oee', name: 'Smart OEE · multi-line factory', role: 'Demo · Vardhan Industries, Chakan', demos: ['oee'], color: '#3a6ea5' },
+  { id: 'copper', name: 'Smart Copper · smelter and refinery', role: 'Demo · Tamravati Copper, Kakinada', demos: ['copper'], color: '#b5652d' },
 ];

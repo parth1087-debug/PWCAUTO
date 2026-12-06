@@ -40,7 +40,7 @@ export const SCENES = {
           {isHot && <ellipse cx={10 + c * cw + cw / 2} cy={20 + r * ch + ch / 2} rx={cw * 0.32} ry={ch * 0.3} fill={ironbow(1)} opacity="0.85" />}</g>;
       }))}
       {s.on ? hot.slice(0, 2).map(([r, c], i) => <Det key={i} x={10 + c * cw} y={20 + r * ch} w={cw} h={ch} label={i === 0 ? s.det : 'watch'} col={i === 0 ? col(s) : C_WARN} below={r < rows - 1} />)
-        : <Det x={12} y={24} w={296} h={146} label={s.det} col={C_OK} below={false} />}</g>;
+        : <Det x={12} y={24} w={296} h={146} label={s.det} col={C_OK} below />}</g>;
   },
   /* thermal side view of a long shell: kiln, ladle, pipe, furnace wall. o: { at: 0…1 } */
   thermalShell(s) {

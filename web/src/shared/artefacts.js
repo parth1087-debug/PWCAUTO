@@ -141,6 +141,14 @@ export const EXTRA = {
     B('d-lines', 'Bottle and packaging line watch', [{ type: 'headline', ids: ['oee', 'perf', 'minor', 'scrap'] }, { type: 'tag_trend', asset: 'FIL-01', tag: 'minor_stops' }, { type: 'tag_trend', asset: 'PK-01', tag: 'seal_temp' },
       { type: 'tag_trend', asset: 'IMM-02', tag: 'rejects' }, { type: 'tag_trend', asset: 'VIS-04', tag: 'reject_rate' }, { type: 'table', of: 'tags', tag: 'oee', span: 'half' }, { type: 'pareto', source: 'defects' }]),
   ],
+  copper: [
+    /* Cell house manager: shorts and current efficiency by section, and what the cameras found. */
+    B('d-cellhouse', 'Cell house shift board', [{ type: 'kpis', ids: ['shorts', 'ce', 'kwht', 'grade', 'cathode'] }, { type: 'tag_trend', asset: 'SEC-C', tag: 'shorts' }, { type: 'tag_trend', asset: 'THC-02', tag: 'max' },
+      { type: 'live', assets: ['SEC-A', 'SEC-B', 'SEC-C', 'SEC-D', 'SEC-E', 'SEC-F'] }, { type: 'table', of: 'tags', tag: 'shorts', span: 'half' }, { type: 'alerts' }]),
+    /* Smelter head: furnace, converters, acid plant and anode quality. */
+    B('d-smelter', 'Smelter watch', [{ type: 'headline', ids: ['recovery', 'so2fix', 'anode_ok', 'oee'] }, { type: 'tag_trend', asset: 'PSC-02', tag: 'shell' }, { type: 'tag_trend', asset: 'ACP-01', tag: 'stack' },
+      { type: 'tag_trend', asset: 'CW-01', tag: 'wt_dev' }, { type: 'tag_trend', asset: 'FSF-01', tag: 'matte_grade' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
   cmms: [
     /* Maintenance head, morning meeting: what broke, what is predicted, what is planned today. */
     B('d-maint', 'Maintenance morning board', [{ type: 'kpis', ids: ['mtbf', 'mttr', 'pmc', 'udt', 'backlog', 'jh'] }, { type: 'asset_health' }, { type: 'alerts' },

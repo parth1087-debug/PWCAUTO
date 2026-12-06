@@ -63,7 +63,7 @@ export function Tile({ x, y, w = 190, h = 62, label, value, unit, sub, st = 'goo
 /** Stat tile bound to a live tag. */
 export function LiveTile({ a, t, x, y, w = 190, h = 62, label, sub, dec }) {
   const m = useMimic(); const r = m.read(a, t);
-  return <g key={m.tick}><Tile x={x} y={y} w={w} h={h} label={label || r.def?.name} value={r.v == null ? '—' : dec != null ? r.v.toFixed(dec) : fmtNum(r.v)} unit={r.unit} sub={sub} st={r.st} onClick={() => m.select(a)} /></g>;
+  return <g key={m.tick}><Tile x={x} y={y} w={w} h={h} label={label || r.def?.name} value={r.v == null ? '—' : dec != null ? r.v.toFixed(dec) : r.unit === 'count' ? Math.round(r.v).toLocaleString('en-IN') : fmtNum(r.v)} unit={r.unit} sub={sub} st={r.st} onClick={() => m.select(a)} /></g>;
 }
 /** Compact live number, coloured by state, opens the asset. */
 export function TVal({ a, t, x, y, anchor = 'end', dec, size = 11.5, unit }) {
