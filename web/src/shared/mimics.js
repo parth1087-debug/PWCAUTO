@@ -3,6 +3,13 @@
    level: L1 area overview · L2 unit / process · L3 equipment (ISA-101 display hierarchy). */
 export const MIMICS = {
   auto: [
+    { id: 'lot-trace', name: 'Lot genealogy · a chain kit lot through every machine and check', level: 'L1', desc: 'Lot C-2611-118 from blanking to kit packing with the live values at each step, pin case depth by furnace batch, where the lot went and what is held, and the causes the agent checked.' },
+    { id: 'plant-flow', name: 'Plant flow · blanking to kit packing', level: 'L1', desc: 'Press, hobbers, induction cells, sealed quench furnace, hardness lab, chain assembly, wear gauge, sprocket vision and kit packing with key values.' },
+    { id: 'auto-vision', name: 'Plant vision · sprockets, chains, induction, kits, press safety and the furnace', level: 'L1', desc: 'The sprocket vision station, chain wear gauge, induction IR camera, kit packing camera, press shop safety camera and the furnace door camera.' },
+    { id: 'sprocket-inspection', name: 'Sprocket vision · teeth, bore and hardening', level: 'L2', desc: 'The sprocket vision station after induction hardening with rejects by class, the accept decision, live values and how the camera decides.' },
+    { id: 'machining-board', name: 'Machining · spindles, hob life and losses', level: 'L1', board: true, desc: 'Spindle vibration by hobber for 7 days, hob life, machining losses and cycle time.' },
+    { id: 'heat-treat-board', name: 'Heat treatment · carbon potential, case depth and quench', level: 'L1', board: true, desc: 'Carbon potential and case depth by batch, hardness, quench flow of both induction cells and heat treatment rejects.' },
+    { id: 'quality-ppm', name: 'Quality · customer PPM, rejects and complaints', level: 'L2', board: true, desc: 'Customer PPM for 12 months, internal rejects by defect, rejects by line and complaints by customer.' },
     { id: 'cnc-twin', name: 'CNC hobber HB-04 · machine twin', level: 'L3', desc: 'Spindle, axes, coolant and tool with live loads and the bearing alarm.' },
     { id: 'ht-line', name: 'Heat treatment line · process view', level: 'L2', desc: 'Mesh belt furnace, quench and induction hardening with zone temperatures.' },
   ],

@@ -143,7 +143,7 @@ const W = (f, n, o) => ({ f, n, ...o });
 const IMD = 'Weather service (IMD)';
 const PLANT = {
   auto: {
-    wf: [['alert', 'e1', 'wo', 'maintenance'], ['vision', 'e2', 'hold', 'quality'], ['kpi', null, 'notify', 'production'], ['schedule', null, 'report', 'energy']],
+    wf: [['alert', 'e1', 'wo', 'maintenance'], ['vision', 'e2', 'hold', 'quality'], ['kpi', null, 'notify', 'production'], ['schedule', null, 'report', 'energy'], ['alert', 'e5', 'hold', 'quality'], ['alert', 'e6', 'hold', 'quality']],
     x: [
       W('copilot', 'Changeover (SMED) improvement case', { ask: 'Build the SMED case for changeovers on Sprocket Line 2', ag: 'Cost Conversion Agent', flow: 'pr', dom: 'production',
         p: 'Turns a changeover request into a loss study, a kit list and a costed purchase request.', c: ['Request in Copilot | mentions | changeover, SMED or setup time'],
@@ -151,6 +151,12 @@ const PLANT = {
       W('business', 'Production order released → first-piece readiness', { src: 'mes', ag: 'Quality Agent', flow: 'notify', dom: 'quality',
         p: 'When a new part starts on a line, the first-piece check is ready before the first part is made.', c: ['Production order | status = | Released', 'Part number | ≠ | last part on the line'], lg: 'AND',
         do: 'Checks tool life, the last first-piece results and open deviations for the part and the line.', act: 'First-piece inspection form opened for the line leader, with the critical dimensions filled in.' }),
+      W('vision', 'Kit packing camera: wrong sprocket in the kit → quarantine the bin', { src: 'vision', ag: 'Quality Agent', flow: 'hold', dom: 'quality', ev: 'e6',
+        p: 'A look-alike part in the wrong bin is caught at the kit camera and traced to the pallet before more kits are packed.', c: ['Wrong kits | > | 2 per 1,000'], dur: '30 min',
+        do: 'Counts teeth and reads the part mark in every kit, then finds the bin refill and pallet behind the wrong parts.', act: 'Bin and pallet quarantined; stores asked for a recount.' }),
+      W('business', 'Lab case depth near the minimum → trace and hold the batches', { src: 'lims', ag: 'Quality Agent', flow: 'hold', dom: 'quality', ev: 'e5',
+        p: 'A low case depth result is traced to its furnace batches and every part made from them before they ship.', c: ['Effective case depth | < | 0.55 mm'],
+        do: 'Traces the batches through MES genealogy, checks carbon potential, probe calibration and temperatures, and lists the stock to hold.', act: 'Batches and kits blocked in SAP; furnace probe calibration order.' }),
       W('business', 'Customer complaint → trace and containment', { rate: 4, src: 'erp', ag: 'Quality Agent', flow: 'hold', dom: 'quality',
         p: 'A customer complaint is traced to machine, shift and heat-treatment batch, and suspect stock is held.', c: ['SAP QM notification | type = | Customer complaint (Q1)'],
         do: 'Traces the lot through MES genealogy to machine, shift and furnace batch, and lists the suspect stock in the plant and in transit.', act: 'Quality hold on the suspect lots and an 8D draft.' }),
