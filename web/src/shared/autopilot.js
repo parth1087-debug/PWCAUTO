@@ -301,7 +301,7 @@ const PLANT = {
     ],
   },
   biscuits: {
-    wf: [['alert', null, 'notify', 'production'], ['alert', 'bk2', 'setpoint', 'quality'], ['alert', 'bk1', 'wo', 'maintenance'], ['kpi', 'bk4', 'wo', 'maintenance']],
+    wf: [['alert', null, 'notify', 'production'], ['alert', 'bk2', 'setpoint', 'quality'], ['alert', 'bk1', 'wo', 'maintenance'], ['kpi', 'bk4', 'wo', 'maintenance'], ['alert', 'bk5', 'wo', 'production']],
     x: [
       W('vision', 'Oven-exit vision: pale bake → band speed', { src: 'vision', ag: 'Baking Process Agent', flow: 'hold', dom: 'quality',
         p: 'A pale or wet bake gets a band speed correction and a check on what was already baked.', c: ['Bake colour L* | > | 66', 'Moisture | > | 2.8 %'], lg: 'OR', dur: '10 min',
@@ -309,6 +309,9 @@ const PLANT = {
       W('business', 'Process order to non-allergen SKU → clean-down checklist', { src: 'erp', ag: 'Biscuit Quality Agent', flow: 'notify', dom: 'quality',
         p: 'An allergen changeover cannot start without the clean-down and swab.', c: ['Process order | status = | Released', 'Allergen family | changes to | none'], lg: 'AND',
         do: 'Opens the clean-down checklist for the line and blocks release in SAP until the swab is negative.', act: 'Checklist opened; QA notified.' }),
+      W('kpi', 'Packing line OEE below 62 % for an hour → loss breakdown and fix', { ag: 'Packing & Give-away Agent', flow: 'wo', dom: 'production', ev: 'bk5',
+        p: 'A packing line that falls below its OEE floor gets its losses split into availability, speed and quality, with the cause behind the biggest one.', c: ['Packing line OEE | < | 62 %', 'Micro-stops | > | 8 an hour'], lg: 'OR', dur: '1 h',
+        do: 'Splits the lost minutes by stop code, ties micro-stops to film reels, splices and infeed jams, and costs the packs lost.', act: 'Work order for the cause and a film or setting change for the shift lead.' }),
       W('kpi', 'Pack weight give-away above limit → moulder steps', { ag: 'Packing & Give-away Agent', flow: 'setpoint', dom: 'production',
         p: 'Turns biscuit given away above declared weight into safe moulder or cutter steps.', c: ['Pack weight give-away | > | 5 %'], dur: '1 day',
         do: 'Ranks lines by kg given away and proposes moulder roll or checkweigher settings that stay legal.', act: 'Setting change notices by line.' }),
