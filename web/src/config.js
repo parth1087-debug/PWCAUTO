@@ -27,4 +27,5 @@ export const DEFAULT_USERS = [
   { id: 'copper', name: 'Smart Copper · smelter and refinery', role: 'Demo · Tamravati Copper, Kakinada', demos: ['copper'], color: '#b5652d' },
   { id: 'aluminium', name: 'Smart Aluminium · potline and anode current', role: 'Demo · Vindhya Aluminium, Bargarh', demos: ['aluminium'], color: '#6b7f99' },
   { id: 'refinery', name: 'Smart Refinery · crude to products', role: 'Demo · Sagartat Refining, Dahej', demos: ['refinery'], color: '#7a5c3e' },
+  { id: 'automobile', name: 'Smart Car Plant · press to end of line', role: 'Demo · Pratham Motors, Dholera', demos: ['automobile'], color: '#2f6f9f' },
 ];

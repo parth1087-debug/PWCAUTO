@@ -165,6 +165,14 @@ export const EXTRA = {
     B('d-units', 'Secondary units and emissions watch', [{ type: 'headline', ids: ['grm', 'sulphur', 'flaring', 'avail'] }, { type: 'tag_trend', asset: 'DHDT-01', tag: 's' }, { type: 'tag_trend', asset: 'FLR-01', tag: 'flow' },
       { type: 'tag_trend', asset: 'FCC-01', tag: 'conv' }, { type: 'tag_trend', asset: 'SRU-01', tag: 'so2' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
   ],
+  automobile: [
+    /* Assembly manager: cars per hour, stops and andon calls through the shift. */
+    B('d-line', 'Line shift board', [{ type: 'kpis', ids: ['jph', 'cars', 'ftt', 'avail'] }, { type: 'tag_trend', asset: 'ASM-FIN', tag: 'jph' }, { type: 'tag_trend', asset: 'ASM-FIN', tag: 'stops' },
+      { type: 'live', assets: ['ASM-TRIM', 'ASM-CHS', 'ASM-FIN', 'BUF-WBS', 'BUF-PBS', 'EOL-01'] }, { type: 'alerts' }]),
+    /* Quality head: weld, paint, torque and flush at a glance. */
+    B('d-quality', 'Quality watch · body, paint and torque', [{ type: 'headline', ids: ['ftt', 'dpu', 'warranty', 'kwh'] }, { type: 'tag_trend', asset: 'BW-R12', tag: 'expel' }, { type: 'tag_trend', asset: 'PT-INSP', tag: 'dirt' },
+      { type: 'tag_trend', asset: 'TQ-07', tag: 'nok' }, { type: 'tag_trend', asset: 'BW-GF', tag: 'flush' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
   cmms: [
     /* Maintenance head, morning meeting: what broke, what is predicted, what is planned today. */
     B('d-maint', 'Maintenance morning board', [{ type: 'kpis', ids: ['mtbf', 'mttr', 'pmc', 'udt', 'backlog', 'jh'] }, { type: 'asset_health' }, { type: 'alerts' },
