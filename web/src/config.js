@@ -32,5 +32,6 @@ export const DEFAULT_USERS = [
   { id: 'pulp-paper', name: 'Smart Pulp & Paper · integrated kraft mill and paper machine', role: 'Demo · Vanasree Paper & Board, Hosapete', demos: ['pulp-paper'], color: '#3f6f8a' },
   { id: 'pdm', name: 'Smart Reliability · predictive maintenance', role: 'Demo · Vindhya Process Industries, Bharuch', demos: ['pdm'], color: '#5b6f8a' },
   { id: 'chips', name: 'FMCG · Potato chips', role: 'Demo · Himgiri Snack Foods, Kapurthala', demos: ['chips'], color: '#d9a21b' },
+  { id: 'airport', name: 'Smart Airport · terminal O&M and control', role: 'Demo · Sahyadri Airports, Terminal 1', demos: ['airport'], color: '#2b7bb9' },
   { id: 'fertilizers', name: 'Smart Fertilizers · ammonia, urea, NPK and bagging', role: 'Demo · Dhanvarsha Fertilisers, Haldia', demos: ['fertilizers'], color: '#7a8f2e' },
 ];

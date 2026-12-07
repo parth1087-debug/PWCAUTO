@@ -146,6 +146,11 @@ export const EXTRA = {
     B('d-fryers', 'Fryers, NIR and packers', [{ type: 'kpis', ids: ['yield', 'oil_up', 'giveaway', 'acryl'] }, { type: 'tag_trend', asset: 'FR-2', tag: 'ffa' }, { type: 'tag_trend', asset: 'NIR-2', tag: 'acryl' },
       { type: 'tag_trend', asset: 'PK-22', tag: 'o2' }, { type: 'live', assets: ['FR-2', 'NIR-2', 'SL-1', 'PK-22', 'CW-2', 'SEA-1'] }, { type: 'asset_health' }, { type: 'alerts' }]),
   ],
+  airport: [
+    /* Terminal engineering head: the assets with open alerts across HVAC, power and movers. */
+    B('d-terminal', 'Terminal engineering watch', [{ type: 'kpis', ids: ['kwh_pax', 'plant_kwtr', 'vt_avail', 'mttr'] }, { type: 'tag_trend', asset: 'AHU-D2', tag: 'vel' }, { type: 'tag_trend', asset: 'BD-02', tag: 'ty' },
+      { type: 'tag_trend', asset: 'PAX-SEC', tag: 'queue' }, { type: 'live', assets: ['AHU-D2', 'CH-02', 'BD-02', 'UPS-03', 'LFT-04', 'FP-01'] }, { type: 'asset_health' }, { type: 'alerts' }]),
+  ],
   pdm: [
     /* Reliability engineer: the machines with open faults and their trends. */
     B('d-machines', 'Machines with open faults', [{ type: 'kpis', ids: ['availability', 'udt', 'caught', 'zone_ab'] }, { type: 'tag_trend', asset: 'ID-02', tag: 'vel' }, { type: 'tag_trend', asset: 'BC-02', tag: 'env' },
