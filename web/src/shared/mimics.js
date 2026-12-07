@@ -198,6 +198,16 @@ export const MIMICS = {
     { id: 'micro-stops', name: 'Minor stops and speed loss · the hidden losses', level: 'L2', board: true, desc: 'Filler minor stops each hour, minor stops by machine and hour, the V-curve of bottle line 1 and speed against ideal for each machine.' },
     { id: 'energy-per-unit', name: 'Energy per unit · kWh per 1,000 units and idle energy', level: 'L2', board: true, desc: 'kWh per 1,000 units for 30 days and by line, idle energy by machine and the energy split of the plant.' },
   ],
+  pdm: [
+    { id: 'fleet-health', name: 'Machine health · all 50 machines, fault found and solution', level: 'L1', desc: 'Every monitored machine by area with velocity, state and ISO zone, counts by risk, and the faults found with the recommended solution.' },
+    { id: 'analyser', name: 'Vibration analyser · FFT, envelope, waveform and trend', level: 'L3', desc: 'Pick a machine and an axis: the velocity spectrum with 1×, 2×, bearing and gear frequencies marked, the envelope spectrum, the acceleration waveform, the 30-day trend, the ISO zone and the diagnosis.' },
+    { id: 'machine-train', name: 'Machine train · CW pump 3 misalignment', level: 'L2', desc: 'Motor, coupling and pump with tri-axial readings at four bearings, ISO zones, phase across the coupling, the evidence for misalignment and the alignment job.' },
+    { id: 'fault-library', name: 'Fault signature library · ten faults and how they look', level: 'L2', desc: 'Unbalance, misalignment, looseness, bearing, gear, cavitation, soft foot, lubrication and electrical faults with their spectrum, how each is confirmed and how often it was found here.' },
+    { id: 'sensor-network', name: 'Sensor network and platform · sensors, routers and 4G', level: 'L2', desc: 'From machine to decision: sensors, Wi-Fi routers, 4G and the I/O Sense platform, router signal and data received, and sensor health.' },
+    { id: 'reliability-board', name: 'Reliability · faults found, bad actors and savings', level: 'L1', board: true, desc: 'Faults found early against breakdowns for 12 months, faults by type, bad actors and warning time before failure.' },
+    { id: 'iso-severity', name: 'ISO severity · machines by zone and rising machines', level: 'L2', board: true, desc: 'Machines in zones A to D, velocity of the machines with open faults for 14 days, zones by area, velocity by class and bearing envelope.' },
+    { id: 'pdm-actions', name: 'PdM actions · open jobs, verification and savings', level: 'L2', board: true, desc: 'Actions opened and closed by week, the open jobs, repairs verified by the spectra and savings by source.' },
+  ],
   copper: [
     { id: 'cellhouse-thermal', name: 'Cell house thermal map · shorts in all 240 cells', level: 'L1', desc: 'Contact temperature of every cell in the six sections from the crane-mounted thermal cameras, hot contacts above 75 °C marked as shorts, the hot contact list with cell, cathode and cause, and shorts, cell voltage and current efficiency of each section.' },
     { id: 'cell-thermal-detail', name: 'Cell C-27 · thermal top view and the short', level: 'L3', desc: 'Thermal top view of one cell with every anode and cathode, the contact temperature along the cell this pass and the pass before, the shorted cathode, cell voltage and what the agent sees.' },

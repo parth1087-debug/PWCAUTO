@@ -16,6 +16,7 @@ import { AUTOM_CQ, AUTOM_LOSS_META, AUTOM_ECON } from './automobile.js';
 import { PFIB_CQ, PFIB_LOSS_META, PFIB_ECON } from './pulp-fibre.js';
 import { PPAP_CQ, PPAP_LOSS_META, PPAP_ECON } from './pulp-paper.js';
 import { FERT_CQ, FERT_LOSS_META, FERT_ECON } from './fertilizers.js';
+import { PDM_CQ, PDM_LOSS_META, PDM_ECON } from './pdm.js';
 
 export const EXTRA = {
   logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
@@ -34,4 +35,5 @@ export const EXTRA = {
   'pulp-fibre': { cq: PFIB_CQ, loss: PFIB_LOSS_META, econ: PFIB_ECON },
   'pulp-paper': { cq: PPAP_CQ, loss: PPAP_LOSS_META, econ: PPAP_ECON },
   fertilizers: { cq: FERT_CQ, loss: FERT_LOSS_META, econ: FERT_ECON },
+  pdm: { cq: PDM_CQ, loss: PDM_LOSS_META, econ: PDM_ECON },
 };

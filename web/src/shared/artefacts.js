@@ -141,6 +141,11 @@ export const EXTRA = {
     B('d-lines', 'Bottle and packaging line watch', [{ type: 'headline', ids: ['oee', 'perf', 'minor', 'scrap'] }, { type: 'tag_trend', asset: 'FIL-01', tag: 'minor_stops' }, { type: 'tag_trend', asset: 'PK-01', tag: 'seal_temp' },
       { type: 'tag_trend', asset: 'IMM-02', tag: 'rejects' }, { type: 'tag_trend', asset: 'VIS-04', tag: 'reject_rate' }, { type: 'table', of: 'tags', tag: 'oee', span: 'half' }, { type: 'pareto', source: 'defects' }]),
   ],
+  pdm: [
+    /* Reliability engineer: the machines with open faults and their trends. */
+    B('d-machines', 'Machines with open faults', [{ type: 'kpis', ids: ['availability', 'udt', 'caught', 'zone_ab'] }, { type: 'tag_trend', asset: 'ID-02', tag: 'vel' }, { type: 'tag_trend', asset: 'BC-02', tag: 'env' },
+      { type: 'tag_trend', asset: 'CWP-03', tag: 'vel' }, { type: 'live', assets: ['ID-02', 'BC-02', 'CWP-03', 'BL-04', 'GB-EX1', 'BFP-02'] }, { type: 'asset_health' }, { type: 'alerts' }]),
+  ],
   copper: [
     /* Cell house manager: shorts and current efficiency by section, and what the cameras found. */
     B('d-cellhouse', 'Cell house shift board', [{ type: 'kpis', ids: ['shorts', 'ce', 'kwht', 'grade', 'cathode'] }, { type: 'tag_trend', asset: 'SEC-C', tag: 'shorts' }, { type: 'tag_trend', asset: 'THC-02', tag: 'max' },

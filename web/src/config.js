@@ -30,5 +30,6 @@ export const DEFAULT_USERS = [
   { id: 'automobile', name: 'Smart Car Plant · press to end of line', role: 'Demo · Pratham Motors, Dholera', demos: ['automobile'], color: '#2f6f9f' },
   { id: 'pulp-fibre', name: 'Smart Pulp & Fibre · dissolving pulp to viscose fibre', role: 'Demo · Tapti Cellulose, Ukai', demos: ['pulp-fibre'], color: '#5f7d4e' },
   { id: 'pulp-paper', name: 'Smart Pulp & Paper · integrated kraft mill and paper machine', role: 'Demo · Vanasree Paper & Board, Hosapete', demos: ['pulp-paper'], color: '#3f6f8a' },
+  { id: 'pdm', name: 'Smart Reliability · predictive maintenance', role: 'Demo · Vindhya Process Industries, Bharuch', demos: ['pdm'], color: '#5b6f8a' },
   { id: 'fertilizers', name: 'Smart Fertilizers · ammonia, urea, NPK and bagging', role: 'Demo · Dhanvarsha Fertilisers, Haldia', demos: ['fertilizers'], color: '#7a8f2e' },
 ];
