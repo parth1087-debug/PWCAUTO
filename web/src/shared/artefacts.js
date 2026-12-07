@@ -141,6 +141,11 @@ export const EXTRA = {
     B('d-lines', 'Bottle and packaging line watch', [{ type: 'headline', ids: ['oee', 'perf', 'minor', 'scrap'] }, { type: 'tag_trend', asset: 'FIL-01', tag: 'minor_stops' }, { type: 'tag_trend', asset: 'PK-01', tag: 'seal_temp' },
       { type: 'tag_trend', asset: 'IMM-02', tag: 'rejects' }, { type: 'tag_trend', asset: 'VIS-04', tag: 'reject_rate' }, { type: 'table', of: 'tags', tag: 'oee', span: 'half' }, { type: 'pareto', source: 'defects' }]),
   ],
+  chips: [
+    /* Production manager: fryers, NIR and packers with open alerts. */
+    B('d-fryers', 'Fryers, NIR and packers', [{ type: 'kpis', ids: ['yield', 'oil_up', 'giveaway', 'acryl'] }, { type: 'tag_trend', asset: 'FR-2', tag: 'ffa' }, { type: 'tag_trend', asset: 'NIR-2', tag: 'acryl' },
+      { type: 'tag_trend', asset: 'PK-22', tag: 'o2' }, { type: 'live', assets: ['FR-2', 'NIR-2', 'SL-1', 'PK-22', 'CW-2', 'SEA-1'] }, { type: 'asset_health' }, { type: 'alerts' }]),
+  ],
   pdm: [
     /* Reliability engineer: the machines with open faults and their trends. */
     B('d-machines', 'Machines with open faults', [{ type: 'kpis', ids: ['availability', 'udt', 'caught', 'zone_ab'] }, { type: 'tag_trend', asset: 'ID-02', tag: 'vel' }, { type: 'tag_trend', asset: 'BC-02', tag: 'env' },

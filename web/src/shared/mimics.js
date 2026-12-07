@@ -198,6 +198,17 @@ export const MIMICS = {
     { id: 'micro-stops', name: 'Minor stops and speed loss · the hidden losses', level: 'L2', board: true, desc: 'Filler minor stops each hour, minor stops by machine and hour, the V-curve of bottle line 1 and speed against ideal for each machine.' },
     { id: 'energy-per-unit', name: 'Energy per unit · kWh per 1,000 units and idle energy', level: 'L2', board: true, desc: 'kWh per 1,000 units for 30 days and by line, idle energy by machine and the energy split of the plant.' },
   ],
+  chips: [
+    { id: 'pc-line', name: 'Chips line 2 · potato store to sealed pack', level: 'L1', desc: 'Cold store, intake and sorter, peeler, slicer, fryer, NIR, colour camera, seasoner, three packers and the checkweigher with their live values and the open alert.' },
+    { id: 'fryer', name: 'Fryer 2 · oil temperature, oil quality and acrylamide', level: 'L2', desc: 'The fryer and its oil circuit with oil in and out, thermic fluid, fines filter and top-up; FFA and polar compounds for 72 h, oil turnover, NIR values and predicted acrylamide against frying temperature.' },
+    { id: 'chips-vision', name: 'Line cameras · potatoes, colour, seasoning, seal, code and hygiene', level: 'L1', desc: 'Potato sorter, chip colour, seasoning coverage, pack seal, date code and MRP, and hairnet and glove checks at the high-care entry.' },
+    { id: 'intake-camera', name: 'Potato intake camera · greening, bruises and rot', level: 'L2', desc: 'Every tuber graded on the roller table, defects by class, lot decision, solids and sugars, and the supplier claim.' },
+    { id: 'seasoning-camera', name: 'Seasoning coverage camera · line 1', level: 'L2', desc: 'Seasoned area of every chip, bare and clumped chips, dose, salt and the hopper problem behind uneven coverage.' },
+    { id: 'yield-oil', name: 'Yield and oil · chips per tonne of potato', level: 'L1', board: true, desc: 'Yield by line for 30 days, where a tonne of potato goes, oil content by week and slice thickness.' },
+    { id: 'acrylamide', name: 'Acrylamide · prediction, potato sugars and cold stores', level: 'L2', board: true, desc: 'Predicted acrylamide for 48 h, acrylamide against reducing sugars, store temperatures and the monthly mean.' },
+    { id: 'packing-board', name: 'Packing · OEE, residual oxygen and give-away', level: 'L2', board: true, desc: 'Residual O₂ by packer, OEE by packer, give-away by weigher bucket and OEE losses.' },
+    { id: 'utilities-board', name: 'Utilities · PNG, power and nitrogen per kg', level: 'L2', board: true, desc: 'PNG per tonne by line, heater combustion, power per kg by use, nitrogen by packer.' },
+  ],
   pdm: [
     { id: 'fleet-health', name: 'Machine health · all 50 machines, fault found and solution', level: 'L1', desc: 'Every monitored machine by area with velocity, state and ISO zone, counts by risk, and the faults found with the recommended solution.' },
     { id: 'analyser', name: 'Vibration analyser · FFT, envelope, waveform and trend', level: 'L3', desc: 'Pick a machine and an axis: the velocity spectrum with 1×, 2×, bearing and gear frequencies marked, the envelope spectrum, the acceleration waveform, the 30-day trend, the ISO zone and the diagnosis.' },
