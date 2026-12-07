@@ -144,7 +144,7 @@ The Copilot talks to real Bruce agents through Bruce's **agent API** (Integratio
 
 The app never holds a key. It calls `POST https://pwc-plantdb.us.iosense.io/api/chat`; the server (`mcp/bruce.mjs`) relays to `POST https://bruce.us.iosense.io/backend/api/agents/v1/agents/{id}/chat` with the agent's API key and streams the answer back (session, tool calls, text). Follow-up questions continue the same Bruce conversation. The app draws charts and tables from the real Plant Data tool results and offers actions (raise work order, open a dashboard).
 
-- Keys: `BRUCE_KEY_AUTO`, `BRUCE_KEY_CEMENT`, `BRUCE_KEY_STEEL` on the server (Forge secrets). `GET /api/status` lists the demos that are live.
+- Every demo has a Plant Copilot on Bruce (ids in `mcp/bruce.mjs`). A demo goes live when its agent API key is set on the server as `BRUCE_KEY_<DEMO>` (Forge secret; dashes become underscores, e.g. `BRUCE_KEY_PULP_PAPER`). `GET /api/status` lists the demos that are live.
 - Fallback runtime: with `ANTHROPIC_API_KEY` instead, `mcp/agent.mjs` runs the agents on Claude directly (`LLM_MODEL`, `LLM_EFFORT`).
 - Limits: `CHAT_LIMIT` requests per IP per 10 minutes (default 30); optional `DEMO_KEY` requires the header `X-Demo-Key`.
 - If live is off or unreachable, the Copilot falls back to the in-app engine. Settings › Agents › Live agents shows the status and turns it on or off.
