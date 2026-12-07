@@ -169,7 +169,7 @@ const PLANT = {
     ],
   },
   cement: {
-    wf: [['alert', 'c1', 'notify', 'production'], ['business', 'c4', 'setpoint', 'quality'], ['alert', 'c6', 'notify', 'safety'], ['alert', 'c5', 'wo', 'maintenance']],
+    wf: [['alert', 'c1', 'notify', 'production'], ['business', 'c4', 'setpoint', 'quality'], ['alert', 'c6', 'notify', 'safety'], ['alert', 'c5', 'wo', 'maintenance'], ['kpi', 'c8', 'setpoint', 'energy'], ['kpi', 'c9', 'wo', 'maintenance']],
     x: [
       W('business', 'Fuel goods receipt → fuel mix update', { rate: 6, src: 'erp', ag: 'Process Agent', flow: 'setpoint', dom: 'energy',
         p: 'A new petcoke or coal lot changes the fuel mix before it reaches the kiln, not after the heat goes up.', c: ['Goods receipt | material = | Petcoke or imported coal', 'Lab GCV and ash | posted in | QCX'], lg: 'AND',
@@ -186,7 +186,13 @@ const PLANT = {
       W('alert', 'Coal mill CO rising → empty the reject hopper, arm inerting', { src: 'dcs', ag: 'Process Agent', flow: 'notify', dom: 'safety', ev: 'c6',
         p: 'A smouldering coal mill is caught hours before a bag filter fire.', c: ['CO at the bag filter | > | 300 ppm', 'Mill outlet temperature | > | 80 °C'], lg: 'OR', dur: '15 min',
         do: 'Checks the reject hopper, hot gas damper and outlet temperature, and confirms the inerting system is armed.', act: 'Alarm to the CCR and the shift engineer with the steps.' }),
-      W('kpi', 'Specific heat drift → kiln heat balance', { ag: 'Energy Agent', flow: 'notify', dom: 'energy',
+      W('alert', 'Cyclone jam score above 60 → blasters, feed cut and poke-hole plan', { src: 'dcs', ag: 'Process Agent', flow: 'notify', dom: 'production', ev: 'c1',
+        p: 'A cyclone jam is caught 4–8 hours before it forms, while the CCR can still clear it without stopping the kiln.', c: ['Jam score of a stage | > | 60', 'Cone temperature | falls by more than | 25 °C'], lg: 'OR', dur: '20 min',
+        do: 'Scores every stage from cone temperature, stage ΔP, draft and meal flow, and matches the pattern with past jams.', act: 'Blaster sequence, feed cut and poke-hole permit to the CCR.' }),
+      W('kpi', 'Media wear model: filling below 28.25 % → media top-up order', { ag: 'Asset Health Agent', flow: 'wo', dom: 'maintenance', ev: 'c9',
+        p: 'Grinding media is topped up before mill power rises and Blaine falls.', c: ['Compartment filling | < | 28.25 %', 'Specific power | > | 33 kWh/t'], lg: 'OR', dur: '1 day',
+        do: 'Estimates media worn by grade from wear rate, mill power and mill ear, and works out the top-up by size.', act: 'Top-up job for the next stop and a media purchase request in SAP.' }),
+      W('kpi', 'Specific heat drift → kiln heat balance', { ag: 'Energy Agent', flow: 'setpoint', dom: 'energy', ev: 'c8',
         p: 'Explains a rise in kcal/kg clinker by its causes, with ₹ per day.', c: ['Specific heat consumption | > | 725 kcal/kg clk'], dur: '2 days',
         do: 'Runs the kiln heat balance and splits the excess into false air, cooler recuperation, shell loss and fuel moisture.', act: 'Loss brief to the process head with setpoint proposals.' }),
       W('external', 'Heavy rain forecast → wet fuel and limestone plan', { sys: IMD, ag: 'Process Agent', flow: 'plan', dom: 'production',

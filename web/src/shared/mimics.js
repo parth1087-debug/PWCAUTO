@@ -14,6 +14,9 @@ export const MIMICS = {
     { id: 'ht-line', name: 'Heat treatment line · process view', level: 'L2', desc: 'Mesh belt furnace, quench and induction hardening with zone temperatures.' },
   ],
   cement: [
+    { id: 'cyclone-jam', name: 'Cyclone jamming severity · jam score of each preheater stage', level: 'L1', desc: 'The five preheater stages with a jam score, draft and cone temperature each, what drives the C4 score, the CCR playbook and jams before and after the model went live.' },
+    { id: 'heat-balance', name: 'Pyro heat balance · where the fuel heat goes and the levers', level: 'L1', desc: 'Heat in and out of the kiln line in kcal/kg clinker against the best week, O₂ along the gas path for false air, and the levers ranked in kcal and rupees.' },
+    { id: 'ball-media', name: 'Ball mill media wear · filling, media by grade and top-up', level: 'L2', desc: 'Cement mill 1 charge filling from power, mill ear and tonnes ground, media worn by grade, filling and specific power since the last top-up, and the proposed top-up.' },
     { id: 'kiln-scanner', name: 'Kiln shell scanner · hot spot, coating and the flame', level: 'L1', desc: 'Shell temperature along the 64 m kiln now and 10 days ago, the hot spot at 38 m, coating by position, and the burning zone values the agent links to it.' },
     { id: 'plant-flow', name: 'Plant flow · limestone to bagged cement', level: 'L1', desc: 'Crusher, belt, raw mill, preheater, kiln, cooler, coal mill, WHR, cement mills and packers with key values.' },
     { id: 'coal-mill', name: 'Coal mill and firing · CO, temperatures and inerting', level: 'L2', desc: 'Coal mill, bag filter CO, alternative fuel feeding, the kiln burner and flame camera, ID fan and stack CEMS.' },
