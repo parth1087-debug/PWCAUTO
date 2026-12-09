@@ -16,6 +16,8 @@ import { createArtefact } from './store.mjs';
 import { ARTEFACT_HELP } from '../web/src/shared/artefacts.js';
 import { MIMICS } from '../web/src/shared/mimics.js';
 import { ONTOLOGY, relationsOf, trace } from '../web/src/shared/ontology/index.js';
+import { groupTools, findPlant } from '../web/src/shared/analytics/prince-tools.js';
+import { PLANTS } from '../web/src/shared/analytics/prince.js';
 
 const CREATE = /(build|create|make|new|add|generate|prepare|draft|design|set up|setup|give me)\b.*\b(dashboard|board|view|twin|monitor|html|web ?page|one.?pager|scada|mimic|sld|diagram|network|circuit|rca|form|checklist|log ?sheet|logbook|inspection|permit|sheet|workbook|excel|spreadsheet|deck|presentation|slides|ppt|document|doc|note|report|scorecard|setpoint|advisor)/i;
 
@@ -75,7 +77,7 @@ export const COPILOTS = Object.fromEntries(Object.entries(DEFAULTS).map(([demo, 
 export const bruceDemos = () => Object.keys(COPILOTS).filter(d => COPILOTS[d].key);
 
 /** "plant_data__get_kpis", "Plant Data.get_kpis", "mcp_plant-data_get_kpis" -> "get_kpis" when it is a known plantdb tool. */
-const PLANTDB = ['uns_browse', 'uns_search', 'get_tag_history', 'get_kpis', 'get_kpi_trend', 'get_asset_health', 'diagnose_asset', 'get_production', 'get_oee_losses', 'get_energy', 'get_quality', 'list_messages', 'search_docs', 'list_agents', 'get_policy', 'list_demos'];
+const PLANTDB = ['uns_browse', 'uns_search', 'get_tag_history', 'get_kpis', 'get_kpi_trend', 'get_asset_health', 'diagnose_asset', 'get_production', 'get_oee_losses', 'get_energy', 'get_quality', 'list_messages', 'search_docs', 'list_agents', 'get_policy', 'list_demos', 'get_group_overview', 'get_plant', 'list_machines', 'get_machine', 'get_group_alerts'];
 export function toolName(raw) {
   const s = String(raw || 'tool');
   return PLANTDB.find(t => s === t || s.endsWith(`__${t}`) || s.endsWith(`.${t}`) || s.endsWith(`_${t}`) || s.endsWith(`/${t}`)) || s;
@@ -110,6 +112,22 @@ export function ontologyFor(demoId, asset) {
   return { asset, direct: { upstream: r.up, downstream: r.down }, upstream_chain: trace(demoId, asset, 'up').map(x => `${x.asset} ${x.rel} ${x.via}`), downstream_chain: trace(demoId, asset, 'down').map(x => `${x.via} ${x.rel} ${x.asset}`),
     causes: (ONTOLOGY[demoId] || []).filter(x => x[1] === 'causes' && (x[0] === asset || x[2] === asset)).map(x => `${x[0]} affects ${x[2]}: ${x[3]}`) };
 }
+/** Prince Pipes group: which group tools answer the question (all eight plants, 844 machines). */
+function groupCalls(q) {
+  const s = q.toLowerCase(), calls = [];
+  const plants = PLANTS.filter(p => s.includes(p.name.toLowerCase()) || new RegExp(`\\b${p.id}\\b`).test(q)).slice(0, 3);
+  const ids = [...q.matchAll(/\b(EX|IMM|CPD|CH|CT|PU|AC|GR|PV|RT|CNC|VMC|LT|SK|PR)[- ]?(\d{1,3})\b/gi)].map(m => `${m[1].toUpperCase()}-${m[2]}`).slice(0, 2);
+  const wide = /\bplants\b|group|all (8|eight)|eight plants|which plant|compare|benchmark|best|worst|scorecard|across|company|enterprise|overall|844|every plant|each plant|conversion cost/.test(s);
+  const st = /breakdown|stopp|broken|\bdown\b/.test(s) ? 'stop' : /changeover|die change|mould change/.test(s) ? 'chg' : /\bidle\b/.test(s) ? 'idle' : /planned stop|\bpm\b/.test(s) ? 'pm' : /standby/.test(s) ? 'stby' : /running|\brun\b/.test(s) ? 'run' : null;
+  const ty = /extru|\blines?\b/.test(s) ? 'ext' : /\bimm\b|mould|inject/.test(s) ? 'imm' : /\bcpd\b|mixer|compound/.test(s) ? 'cpd' : /chiller|cooling tower|pump|chilled water/.test(s) ? 'water' : /compressor|compressed air/.test(s) ? 'air' : null;
+  if (plants.length && ids.length) plants.slice(0, 1).forEach(p => ids.forEach(id => calls.push({ name: 'get_machine', input: { plant: p.name, id } })));
+  if (wide || (!plants.length && /\bplant\b|machines?\b/.test(s))) calls.push({ name: 'get_group_overview', input: {} });
+  plants.slice(0, 2).forEach(p => calls.push({ name: 'get_plant', input: { plant: p.name } }));
+  if (st || (ty && (plants.length || /machine|which|list|show|how many|state|status/.test(s)))) calls.push({ name: 'list_machines', input: { ...(plants[0] ? { plant: plants[0].name } : {}), ...(ty ? { type: ty } : {}), ...(st ? { state: st } : {}) } });
+  if (/alert|attention|critical|today|right now|priorit|decision|what should/.test(s)) calls.push({ name: 'get_group_alerts', input: plants.length === 1 ? { plant: plants[0].name } : {} });
+  return calls.slice(0, 4).map(c => { const t0 = Date.now(); let result, ok = true; try { result = groupTools[c.name]({ ...c.input }); if (result?.error) ok = false; } catch (e) { result = { error: e.message }; ok = false; } return { ...c, ok, result, ms: Math.max(1, Date.now() - t0) }; });
+}
+
 export function prefetch(demoId, q, anchor) {
   const demo = DEMOS[demoId];
   const db = createDB(demo, { anchor: anchor || null });
@@ -130,7 +148,8 @@ export function prefetch(demoId, q, anchor) {
   if (!assets.length && /health|risk|alarm|attention|failure|maintenance|vibration|bearing|gearbox|asset/.test(s)) add('get_asset_health', {});
   if (/attention|approval|alert|pending|today|now|messages?|inbox/.test(s)) add('list_messages', {});
   if (/manual|sop|procedure|document|rca|torque|spec|control plan|how (do|to)/.test(s)) add('search_docs', { q: q.slice(0, 120) });
-  if (!calls.length) { add('get_kpis', { days: 30 }); add('get_asset_health', {}); }
+  const fallback = !calls.length;
+  if (fallback) { add('get_kpis', { days: 30 }); add('get_asset_health', {}); }
   const out = calls.slice(0, 4).map(c => {
     const t0 = Date.now();
     let result, ok = true;
@@ -139,6 +158,7 @@ export function prefetch(demoId, q, anchor) {
   });
   /* ontology: for each asset named, what it connects to (upstream sources, downstream consumers, causes) */
   if (ONTOLOGY[demoId]) assets.forEach(a => out.push({ name: 'get_ontology', input: { asset: a.id }, ok: true, ms: 1, result: ontologyFor(demoId, a.id) }));
+  if (demoId === 'pipes') { const g = groupCalls(q); if (g.length) return fallback ? g : [...g, ...out.slice(0, Math.max(1, 5 - g.length))]; }
   return out;
 }
 

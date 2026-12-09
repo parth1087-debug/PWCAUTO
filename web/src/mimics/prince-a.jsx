@@ -1,8 +1,10 @@
 /* Prince Pipes group boards, part A: Overview and Production.
    App boards (plant picker, stat tiles, charts, machine walls, one agent finding). Data: shared/analytics/prince.js. */
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { PLANTS, PLANT, GROUP, TYPES, STATES, ALERTS, VALUE, DOWNTIME, INVENTORY, FG, ERP, machines, allMachines, scope, ofType, stateCounts, trend, daily, hourly, valueByPlant, share, plan, rng } from '../shared/analytics/prince.js';
-import { Board, Card, Tag, Stats, Wall, Grid, Bar, Alerts, StateLeg, Leg, Finding, Chart, Rows, useTones, usePlant, nf } from './prince-ui.jsx';
+import { Seg } from '../components/ui.jsx';
+import { Scheduler, PlanActual } from './prince-c.jsx';
+import { Board, Card, Tag, Stats, Wall, Grid, Bar, Alerts, StateLeg, Leg, Finding, Chart, Rows, useTones, usePlant, nf, Chips, stateDot } from './prince-ui.jsx';
 
 const inr = v => '₹' + nf(v, 0);
 const tone = (v, good, warn, up = true) => ((up ? v >= good : v <= good) ? 'good' : (up ? v >= warn : v <= warn) ? 'warn' : 'bad');
@@ -59,22 +61,35 @@ function GroupCommand({ c }) {
 
 /* ============================ Overview 2 · plants and machines ============================ */
 function PlantsMachines() {
-  const [P, setP] = usePlant(); const list = scope(P?.id), cnt = stateCounts(list);
+  const [P, setP] = usePlant(); const all = scope(P?.id), cnt0 = stateCounts(all);
+  const [types, setTypes] = useState([]); const [states, setStates] = useState([]); const [q, setQ] = useState('');
+  const byType = types.length ? all.filter(m => types.includes(m.type)) : all;
+  const list = byType.filter(m => (!states.length || states.includes(m.state)) && (!q || `${m.id} ${m.name} ${m.sub} ${m.product || ''}`.toLowerCase().includes(q.toLowerCase())));
+  const cnt = stateCounts(byType), shown = stateCounts(list);
   const cell = (x, t) => { const l = machines(x.id).filter(m => m.type === t); return l.length ? <span>{l.filter(m => m.state === 'run').length}<span className="mut"> / {l.length}</span></span> : <span className="mut">—</span>; };
   const groups = P ? [...TYPES.filter(t => t.key !== 'water').map(t => ({ title: t.label, list: list.filter(m => m.type === t.key) })).slice(0, 4), ...['Chiller', 'Cooling tower', 'Pump'].map(s => ({ title: s + 's', list: ofType(list, 'water', s) })), { title: 'Compressors', list: ofType(list, 'air') }]
-    : PLANTS.map(x => ({ title: `${x.name} · ${x.place}`, list: machines(x.id) }));
+    : PLANTS.map(x => ({ title: `${x.name} · ${x.place}`, list: list.filter(m => m.plant === x.id) }));
+  const filtered = types.length || states.length || q;
   return <Board meta="Run state from machine relays · 1 s">
     <Stats items={[
-      { label: 'Machines connected', value: nf(list.length, 0), sub: P ? `${P.name}, ${P.place}` : '8 plants' }, { label: 'Running now', value: nf(cnt.run, 0), sub: `${nf(pct(cnt.run, cnt.total), 0)} % of all machines` },
-      { label: 'Breakdown', value: cnt.stop, sub: 'work order open for each' }, { label: 'Changeover', value: cnt.chg, sub: 'die or mould change' },
-      { label: 'Planned stop', value: cnt.pm, sub: 'PM or no plan' }, { label: 'Idle and standby', value: cnt.idle + cnt.stby, sub: 'utilities on standby rotation' }]} />
+      { label: 'Machines connected', value: nf(all.length, 0), sub: P ? `${P.name}, ${P.place}` : '8 plants' }, { label: 'Running now', value: nf(cnt0.run, 0), sub: `${nf(pct(cnt0.run, cnt0.total), 0)} % of all machines` },
+      { label: 'Breakdown', value: cnt0.stop, sub: 'work order open for each' }, { label: 'Changeover', value: cnt0.chg, sub: 'die or mould change' },
+      { label: 'Planned stop', value: cnt0.pm, sub: 'PM or no plan' }, { label: 'Idle and standby', value: cnt0.idle + cnt0.stby, sub: 'utilities on standby rotation' }]} />
     <Card title="Machines by plant and asset type" sub="running / installed · select a plant">
       <Grid rows={PLANTS} onPick={x => setP(P?.id === x.id ? null : x.id)} on={x => P?.id === x.id}
         cols={[{ label: 'Plant', f: x => <b style={{ fontWeight: 600 }}>{x.name}</b> }, { label: 'Location', k: 'place', cls: () => 'mut' }, ...TYPES.map(t => ({ label: t.label, n: 1, f: x => cell(x, t.key) })), { label: 'Total', n: 1, f: x => <b>{x.total}</b> }]}
         total={['Eight plants', '', GROUP.ext, GROUP.imm, GROUP.cpd, GROUP.other, GROUP.water, GROUP.air, GROUP.machines]} />
     </Card>
-    <Card title={P ? `${P.name} · every machine` : 'Every machine in the group'} sub="one tile for each machine · select a tile" actions={<StateLeg />}>
-      <Wall groups={groups} first />
+    <Card title={P ? `${P.name} · every machine` : 'Every machine in the group'} sub={`${nf(list.length, 0)} of ${nf(all.length, 0)} machines shown · ${shown.run} running · select a tile for the status start and the elapsed time`}
+      actions={filtered ? <button className="btn sm" onClick={() => { setTypes([]); setStates([]); setQ(''); }}>Clear filters</button> : null}>
+      <div className="ppx-filters" style={{ marginBottom: 14 }}>
+        <Chips label="Machine type" value={types} onChange={setTypes} items={TYPES.map(t => ({ k: t.key, label: t.label, n: all.filter(m => m.type === t.key).length })).filter(t => t.n)} />
+        <div className="ppx-chips" style={{ justifyContent: 'space-between' }}>
+          <Chips label="Status" value={states} onChange={setStates} items={['run', 'idle', 'stop', 'pm', 'chg', 'stby'].map(k => ({ k, label: STATES[k], n: cnt[k], dot: stateDot(k) })).filter(t => t.n)} />
+          <input className="ppx-find" placeholder="Find a machine or product" value={q} onChange={e => setQ(e.target.value)} aria-label="Find a machine" />
+        </div>
+      </div>
+      <Wall groups={groups} />
     </Card>
   </Board>;
 }
@@ -165,7 +180,7 @@ function ExtrusionLines() {
       { label: 'Lines running', value: cnt.run, unit: `of ${lines.length}`, sub: `${cnt.chg} in die change · ${cnt.stop} in breakdown` }, { label: 'Speed against golden run', value: nf(avg), unit: '%', sub: 'Average of running lines' },
       { label: 'Slow lines', value: slow.length, sub: 'below 92 % of golden run' }, { label: 'Output now', value: nf(rate / 1000), unit: 't/h', sub: 'Counted at the cutter' },
       { label: 'Die changes today', value: Math.round(lines.length * 0.14), sub: 'Average 96 min · best 74 min' }]} />
-    <Card title={`Extrusion lines · ${P ? P.name : '7 plants'}`} sub={`${lines.length} lines · select a tile`} actions={<StateLeg />}><Wall groups={groups} first /></Card>
+    <Card title={`Extrusion lines · ${P ? P.name : '7 plants'}`} sub={`${lines.length} lines · select a tile`} actions={<StateLeg />}><Wall groups={groups} /></Card>
     <div className="grid g21">
       <Card title="Slow lines · the shift can still recover" sub="running lines below 92 % of the golden-run speed">
         <Grid rows={slow} max={8} cols={[{ label: 'Plant', f: m => PLANT[m.plant].name }, { label: 'Line', k: 'id' }, { label: 'Product', k: 'product' },
@@ -197,7 +212,7 @@ function Moulding() {
       { label: 'Machines running', value: cnt.run, unit: `of ${list.length}`, sub: `${cnt.chg} in mould change · ${cnt.stop} in breakdown` }, { label: 'Cycle against golden shot', value: nf(avg), unit: '%', sub: 'Average of running machines' },
       { label: 'Machines with drift', value: drift.length, sub: 'cycle or cooling above golden' }, { label: 'Shots this shift', value: nf(run.length * 590 / 1000, 1), unit: 'thousand', sub: 'Counted at mould close' },
       { label: 'Moulds above 85 % life', value: list.filter(m => m.life > 85).length, sub: 'change by shot life' }]} />
-    <Card title={`Injection moulding · ${P ? P.name : '4 plants'}`} sub={`${list.length} machines · select a tile`} actions={<StateLeg />}><Wall groups={groups} first /></Card>
+    <Card title={`Injection moulding · ${P ? P.name : '4 plants'}`} sub={`${list.length} machines · select a tile`} actions={<StateLeg />}><Wall groups={groups} /></Card>
     <div className="grid g21">
       <Card title="Phase split of the shot" sub="seconds · Haridwar, 110 mm tee mould" actions={<Leg items={[['Nozzle approach', p.base], ['Injection', p.soft], ['Hold and cooling', p.main], ['Mould open', p.faint]]} />}>
         <Chart data={phase} dec={0} tipDec={1} unit="s" height={212} barSize={34} yWidth={30} series={[{ key: 'a', name: 'Nozzle approach', type: 'bar', stack: 's', color: p.base }, { key: 'b', name: 'Injection', type: 'bar', stack: 's', color: p.soft },
@@ -252,10 +267,15 @@ function CpdMixers() {
 }
 
 /* ============================ Production 5 · planning, inventory and ERP ============================ */
-function Planning() {
+const PLAN_TABS = [{ id: 'sched', label: 'Smart scheduler' }, { id: 'drift', label: 'Plan against actual' }, { id: 'stock', label: 'Inventory and ERP' }];
+function Planning({ c }) {
   const p = useTones(); const [P0] = usePlant(); const P = P0 && P0.ext ? P0 : PLANT.HRD; const rows = useMemo(() => plan(P.id), [P]);
-  const f = P0 ? P0.t / GROUP.t : 1;
-  return <Board only="ext" meta="Plan from Dynamics 365 · next 24 hours">
+  const f = P0 ? P0.t / GROUP.t : 1; const [tab, setTab] = useState('sched');
+  return <Board only="ext" meta="Orders and stock from Dynamics 365 · times from the lines">
+    <div className="ppx-bar"><Seg value={tab} options={PLAN_TABS} onChange={setTab} />{!(P0 && P0.ext) && <span className="ppx-note">Shown for {P.name}. Select a plant with extrusion lines to change it.</span>}</div>
+    {tab === 'sched' && <Scheduler c={c} P={P} />}
+    {tab === 'drift' && <PlanActual c={c} P={P} />}
+    {tab === 'stock' && <>
     <Stats items={[
       { label: 'Plan adherence', value: nf(pct(P.t, P.plan), 0), unit: '%', sub: `${P.name} · last 8 hours` }, { label: 'Die changes in 24 h', value: rows.length - 2, sub: `${rows.filter(x => x.die !== 'Ready').length} dies not ready` },
       { label: 'Changeover time planned', value: nf(rows.reduce((s, x) => s + x.chg, 0) / 60, 1), unit: 'h', sub: 'AI sequence saves 3.4 h' }, { label: 'Resin cover', value: nf(INVENTORY[0][3]), unit: 'days', sub: 'Minimum 7 days' },
@@ -292,6 +312,7 @@ function Planning() {
         <Grid rows={ERP} cols={[{ label: 'Entry', f: x => x[0] }, { label: 'Made', n: 1, f: x => Math.round(x[1] * f) }, { label: 'Posted', n: 1, f: x => Math.round(x[2] * f) }, { label: 'Waiting', n: 1, f: x => Math.round(x[1] * f) - Math.round(x[2] * f) || '—', cls: x => (x[1] - x[2] ? 'warn' : 'mut') }]} />
       </Card>
     </div>
+    </>}
   </Board>;
 }
 

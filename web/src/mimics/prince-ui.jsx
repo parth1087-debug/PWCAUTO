@@ -1,10 +1,11 @@
 /* Shared pieces of the Prince Pipes group boards: the plant picker, stat tiles with a change, the machine wall,
    the scorecard table with bars and the agent alert list. Charts come from the textiles board kit.
    Colour rule: brand blue for the main series, grey for the comparison, green / amber / red only for a status. */
-import React, { useState, useSyncExternalStore } from 'react';
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
+import { ArrowDown, ArrowUp, X } from 'lucide-react';
 import { Card, Tag } from '../components/ui.jsx';
-import { PLANTS, PLANT, GROUP, STATES, TYPES, stateCounts } from '../shared/analytics/prince.js';
+import { PLANTS, PLANT, GROUP, STATES, TYPES, stateCounts, sinceMin, stateStrip } from '../shared/analytics/prince.js';
 import { nf, Css as KitCss } from './textiles-agents-ui.jsx';
 
 export { Tiles, Leg, Finding, Chart, Rows, Table, useTones, nf, mix } from './textiles-agents-ui.jsx';
@@ -63,6 +64,41 @@ const CSS = `
 .ppx-gantt .tr { position: relative; height: 22px; border-radius: 4px; background: var(--bg-3); overflow: hidden; } .ppx-gantt .tr i { position: absolute; top: 0; bottom: 0; }
 .ppx-gantt .tr span { position: absolute; top: 3px; font-size: 10.5px; white-space: nowrap; padding: 0 6px; color: var(--text); } .ppx-gantt .ax { display: flex; justify-content: space-between; color: var(--muted); font-size: 10.5px; }
 .ppx-note { font-size: 11.5px; color: var(--muted); }
+.ppx-ov { position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, .38); display: grid; place-items: center; padding: 20px; }
+.ppx-pop { width: 560px; max-width: 100%; max-height: calc(100vh - 40px); overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-lg); padding: 18px 20px 16px; font-size: 12.5px; }
+.ppx-pop .h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; font-weight: 650; } .ppx-pop .h .x { margin-left: auto; }
+.ppx-pop .sub { color: var(--muted); margin-top: 1px; }
+.ppx-pop .since { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; margin: 14px 0 10px; padding: 10px 14px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--line); }
+.ppx-pop .since span { display: block; font-size: 11px; color: var(--muted); } .ppx-pop .since b { font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ppx-pop .strip { display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: var(--bg-3); } .ppx-pop .strip i { display: block; height: 100%; }
+.ppx-pop .ax { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin: 3px 0 4px; }
+.ppx-pop .note { margin: 10px 0 0; padding: 8px 10px; border-radius: 6px; background: var(--warn-soft); color: var(--text); line-height: 1.45; } .ppx-pop .note.bad { background: var(--bad-soft); }
+.ppx-pop .kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; margin-top: 12px; } .ppx-pop .kv span { display: block; font-size: 11px; color: var(--muted); } .ppx-pop .kv b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ppx-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .ppx-chips > span { font-size: 11.5px; color: var(--muted); font-weight: 600; min-width: 92px; }
+.ppx-chip { height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); font-size: 12px; color: var(--text-2); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; }
+.ppx-chip i { width: 7px; height: 7px; border-radius: 50%; } .ppx-chip small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ppx-chip.on { background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); color: var(--brand); font-weight: 600; } .ppx-chip.on small { color: inherit; opacity: .75; }
+.ppx-chip:hover { border-color: var(--line-2); }
+.ppx-filters { display: grid; gap: 10px; } .ppx-find { height: 28px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; font-size: 12px; background: var(--bg); color: var(--text); width: 170px; }
+.ppx-spec text { font-family: var(--font); } .ppx-list { max-height: 640px; overflow: auto; }
+.ppx-pts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .ppx-pt { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; cursor: pointer; background: var(--bg); text-align: left; }
+.ppx-pt.on { outline: 2px solid var(--brand); outline-offset: 1px; } .ppx-pt b { display: block; font-size: 12px; margin-bottom: 4px; } .ppx-pt div { display: flex; justify-content: space-between; gap: 6px; font-variant-numeric: tabular-nums; padding: 1px 0; }
+.ppx-pt em { font-style: normal; font-weight: 650; font-size: 10px; color: #fff; border-radius: 3px; padding: 0 5px; min-width: 16px; text-align: center; }
+.ppx-doc { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-md); max-width: 980px; margin: 0 auto; padding: 34px 44px 30px; font-size: 13px; line-height: 1.55; }
+.ppx-doc h1 { font-family: var(--display); font-size: 24px; letter-spacing: -.02em; margin: 6px 0 2px; } .ppx-doc h2 { font-size: 14px; margin: 24px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: baseline; }
+.ppx-doc h2 small { font-weight: 400; color: var(--muted); font-size: 11.5px; } .ppx-doc .meta { color: var(--muted); font-size: 12px; } .ppx-doc .eyebrow { font-size: 11px; font-weight: 650; letter-spacing: .08em; color: var(--brand); }
+.ppx-doc ul { margin: 6px 0 0; padding-left: 18px; } .ppx-doc li { margin: 3px 0; }
+.ppx-doc .kp { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 14px; } .ppx-doc .kp div { border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+.ppx-doc .kp span { display: block; font-size: 11px; color: var(--muted); } .ppx-doc .kp b { font-family: var(--display); font-size: 19px; font-variant-numeric: tabular-nums; } .ppx-doc .kp small { display: block; font-size: 11px; }
+.ppx-doc .dec { display: grid; gap: 8px; } .ppx-doc .dec > div { border: 1px solid var(--line); border-left: 3px solid var(--brand); border-radius: 6px; padding: 9px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; }
+.ppx-doc .dec p { margin: 0; color: var(--text-2); grid-column: 1; } .ppx-doc .dec .val { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-weight: 650; white-space: nowrap; }
+.ppx-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.ppx-g2 { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 3px 10px; font-size: 11.5px; align-items: center; } .ppx-g2 .tr { position: relative; height: 16px; border-radius: 3px; background: var(--bg-3); overflow: hidden; } .ppx-g2 .tr.thin { height: 9px; }
+.ppx-g2 .tr i { position: absolute; top: 0; bottom: 0; } .ppx-g2 .tr i.late { outline: 2px solid var(--bad); outline-offset: -2px; } .ppx-g2 .tr span { position: absolute; top: 1px; font-size: 10px; white-space: nowrap; padding: 0 5px; color: #fff; pointer-events: none; }
+.ppx-g2 .ax { display: flex; justify-content: space-between; color: var(--muted); font-size: 10.5px; } .ppx-g2 .gap { height: 5px; grid-column: 1 / -1; } .ppx-g2 .peak { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--warn) 16%, transparent); pointer-events: none; }
+.ppx-heat td.c { text-align: right; cursor: default; } .ppx-heat th.pick { cursor: pointer; } .ppx-heat th.sel { color: var(--brand); }
+@media print { .ppx-noprint, .side, .top, .art-head { display: none !important; } .ppx-doc { border: 0; box-shadow: none; } }
+@media (max-width: 900px) { .ppx-pts, .ppx-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ppx-doc { padding: 20px 18px; } .ppx-doc .kp { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1180px) { .ppx-stats, .ppx-stats.n5, .ppx-stats.n4 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ppx-val { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .ppx-stats, .ppx-stats.n5, .ppx-stats.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ppx-meta { margin-left: 0; } }
 `;
@@ -97,28 +133,73 @@ const FIELDS = {
   water: m => (m.sub === 'Chiller' ? [['Supply', `${nf(m.supply)} °C`], ['ΔT', `${nf(m.dt)} °C`], ['Power', `${m.kw} kW`], ['Specific power', `${nf(m.kwtr, 2)} kW/TR`]] : m.sub === 'Cooling tower' ? [['Approach', `${nf(m.approach)} °C`], ['Fan power', `${m.kw} kW`]] : [['Duty', m.duty], ['Power', `${m.kw} kW`]]),
   air: m => [['Rated', `${m.rated} kW`], ['Load factor', `${m.lf} %`], ['Power', `${m.kw} kW`], ['Header pressure', `${nf(m.bar)} bar`]],
 };
-/** Values of one machine under a wall or a table. */
-export function MachineDetail({ m }) {
-  if (!m) return null;
-  return <div className="ppx-det">
-    <div className="h">{PLANT[m.plant].name} · {m.id}<span className="muted" style={{ fontWeight: 400 }}>{m.name !== m.id ? m.name : m.sub}</span><Tag c={m.state === 'stop' ? 'bad' : m.state === 'run' ? 'good' : m.state === 'pm' ? 'warn' : 'line'}>{STATES[m.state]}</Tag></div>
-    {m.note && <div className="n">{m.note}</div>}
-    {FIELDS[m.type](m).map(([l, v]) => <div key={l} className="pkv"><span>{l}</span><b>{v}</b></div>)}
-  </div>;
+const STCOL = { run: 'var(--good)', idle: 'var(--line-2)', stby: 'var(--line-2)', chg: 'var(--info)', pm: 'var(--warn)', stop: 'var(--bad)' };
+const TZ = 'Asia/Kolkata';
+export const fmtDur = min => (min >= 2880 ? `${Math.floor(min / 1440)} d ${Math.round((min % 1440) / 60)} h` : min >= 60 ? `${Math.floor(min / 60)} h ${String(Math.round(min % 60)).padStart(2, '0')} min` : `${Math.round(min)} min`);
+export const fmtStamp = t => new Date(t).toLocaleString('en-GB', { timeZone: TZ, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }) + ' IST';
+
+/** A window above the page. Esc or a click outside closes it. */
+export function Pop({ onClose, children, wide }) {
+  useEffect(() => { const k = e => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [onClose]);
+  return createPortal(<div className="ppx-ov" onMouseDown={e => e.target === e.currentTarget && onClose()}><div className="ppx-pop" role="dialog" aria-modal="true" style={wide ? { width: 760 } : undefined}>{children}</div></div>, document.body);
 }
 
-/** Every machine as one tile, coloured by run state. groups: [{ title, list }] */
-export function Wall({ groups, first }) {
-  const all = groups.flatMap(g => g.list);
-  const [pick, setPick] = useState(null);
-  const cur = all.find(m => m.plant + m.id === pick) || (first && (all.find(m => m.sev === 'bad') || all.find(m => m.sev) || all.find(m => m.state === 'stop'))) || null;
+/** One machine in a window: the present state with its start time and elapsed time, the last 24 hours and the values. */
+export function MachinePop({ m, onClose, extra }) {
+  const min = sinceMin(m), strip = stateStrip(m), now = Date.now(), runMin = strip.filter(x => x.state === 'run').reduce((a, x) => a + x.min, 0);
+  return <Pop onClose={onClose}>
+    <div className="h">{PLANT[m.plant].name} · {m.id}<Tag c={m.state === 'stop' ? 'bad' : m.state === 'run' ? 'good' : m.state === 'pm' ? 'warn' : m.state === 'chg' ? 'info' : 'line'}>{STATES[m.state]}</Tag><button className="ibtn x" onClick={onClose} aria-label="Close"><X size={15} /></button></div>
+    <div className="sub">{m.name !== m.id ? m.name + ' · ' : ''}{m.sub} · {PLANT[m.plant].place}</div>
+    <div className="since">
+      <div><span>{STATES[m.state]} since</span><b>{fmtStamp(now - min * 60e3)}</b></div>
+      <div><span>Time elapsed</span><b style={{ color: m.state === 'stop' ? 'var(--bad)' : undefined }}>{fmtDur(min)}</b></div>
+      <div><span>Running in the last 24 h</span><b>{nf((runMin / 1440) * 100, 0)} %</b></div>
+    </div>
+    <div className="strip" title="States of the last 24 hours">{strip.map((x, i) => <i key={i} style={{ width: `${(x.min / 1440) * 100}%`, background: STCOL[x.state] }} title={`${STATES[x.state]} · ${fmtDur(x.min)}`} />)}</div>
+    <div className="ax"><span>24 h ago</span><span>18 h</span><span>12 h</span><span>6 h</span><span>Now</span></div>
+    <StateLeg keys={[...new Set(strip.map(x => x.state))]} />
+    {m.note && <div className={`note ${m.sev === 'bad' ? 'bad' : ''}`}>{m.note}</div>}
+    <div className="kv">{FIELDS[m.type](m).map(([l, v]) => <div key={l}><span>{l}</span><b>{v}</b></div>)}{extra}</div>
+  </Pop>;
+}
+
+/** Every machine as one tile, coloured by run state. A tile opens the machine in a window. groups: [{ title, list }] */
+export function Wall({ groups }) {
+  const [cur, setCur] = useState(null);
   return <div>
     {groups.filter(g => g.list.length).map(g => { const c = stateCounts(g.list); return <React.Fragment key={g.title}>
       {groups.length > 1 && <div className="ppx-wt"><b>{g.title}</b><span>{g.list.length} machines · {c.run} running{c.stop ? ` · ${c.stop} breakdown` : ''}</span></div>}
-      <div className="ppx-wall">{g.list.map(m => <button key={m.plant + m.id} className={`ppx-m ${m.state} ${m.sev === 'warn' ? 'flag' : ''} ${cur && cur.plant + cur.id === m.plant + m.id ? 'on' : ''}`} title={`${PLANT[m.plant].name} ${m.id} · ${m.sub} · ${STATES[m.state]}${m.note ? ' · ' + m.note : ''}`} onClick={() => setPick(m.plant + m.id)}><i />{m.id}</button>)}</div>
+      <div className="ppx-wall">{g.list.map(m => <button key={m.plant + m.id} className={`ppx-m ${m.state} ${m.sev === 'warn' ? 'flag' : ''}`} title={`${PLANT[m.plant].name} ${m.id} · ${m.sub} · ${STATES[m.state]} for ${fmtDur(sinceMin(m))}${m.note ? ' · ' + m.note : ''}`} onClick={() => setCur(m)}><i />{m.id}</button>)}</div>
     </React.Fragment>; })}
-    <MachineDetail m={cur} />
+    {!groups.some(g => g.list.length) && <div className="ppx-note" style={{ padding: '18px 0' }}>No machine matches the filters.</div>}
+    {cur && <MachinePop m={cur} onClose={() => setCur(null)} />}
   </div>;
+}
+
+/** Filter chips with more than one selection. items: [{ k, label, n, dot }]; value: array of keys, empty = all. */
+export function Chips({ label, items, value, onChange, single }) {
+  const tog = k => onChange(single ? [k] : value.includes(k) ? value.filter(x => x !== k) : [...value, k]);
+  return <div className="ppx-chips"><span>{label}</span>
+    {!single && <button className={`ppx-chip ${value.length ? '' : 'on'}`} onClick={() => onChange([])}>All</button>}
+    {items.map(t => <button key={t.k} className={`ppx-chip ${value.includes(t.k) ? 'on' : ''}`} aria-pressed={value.includes(t.k)} onClick={() => tog(t.k)}>{t.dot && <i style={{ background: t.dot }} />}{t.label}{t.n != null && <small>{t.n}</small>}</button>)}
+  </div>;
+}
+export const stateDot = k => STCOL[k];
+
+/** A spectrum or a waveform as an SVG line. pts: [{ x, y }]; peaks: [{ x, y, label }]; two-sided: the zero line is in the middle. */
+export function Spec({ pts, peaks = [], xmax, unit, xUnit = 'Hz', color = 'var(--brand)', h = 190, twoSided, marks = [], note }) {
+  const W = 640, L = 40, R = 8, T = 14, B = 22, ymax = Math.max(...pts.map(p => Math.abs(p.y)), 0.001) * 1.18;
+  const X = x => L + (x / xmax) * (W - L - R), Y = y => (twoSided ? T + (h - T - B) / 2 - (y / ymax) * ((h - T - B) / 2) : h - B - (y / ymax) * (h - T - B));
+  const d = 'M' + pts.map(p => `${X(p.x).toFixed(1)} ${Y(p.y).toFixed(1)}`).join(' L');
+  return <svg viewBox={`0 0 ${W} ${h}`} className="ppx-spec" style={{ width: '100%', display: 'block' }} role="img">
+    {[0, 0.5, 1].map(t => { const y = twoSided ? Y((t - 0.5) * 2 * ymax / 1.18) : Y(t * ymax / 1.18); return <g key={t}><line x1={L} x2={W - R} y1={y} y2={y} stroke="var(--line)" /><text x={L - 5} y={y + 3} textAnchor="end" fontSize="9.5" fill="var(--muted)">{nf(twoSided ? (t - 0.5) * 2 * ymax / 1.18 : t * ymax / 1.18, ymax < 3 ? 2 : 1)}</text></g>; })}
+    {[0, 0.25, 0.5, 0.75, 1].map(t => <text key={t} x={X(t * xmax)} y={h - 7} textAnchor={t === 1 ? 'end' : t === 0 ? 'start' : 'middle'} fontSize="9.5" fill="var(--muted)">{nf(t * xmax, 0)}{t === 1 ? ' ' + xUnit : ''}</text>)}
+    {marks.map((mk, i) => <line key={i} x1={X(mk.x)} x2={X(mk.x)} y1={T} y2={h - B} stroke={mk.color || 'var(--bad)'} strokeDasharray="3 3" opacity=".55" />)}
+    {!twoSided && <path d={`${d} L${X(xmax)} ${h - B} L${L} ${h - B} Z`} fill={color} opacity=".1" />}
+    <path d={d} fill="none" stroke={color} strokeWidth={twoSided ? 0.9 : 1.3} strokeLinejoin="round" />
+    {peaks.filter(p => p.label).map((p, i) => <text key={i} x={Math.min(W - R - 14, X(p.x))} y={Math.max(T - 3, Y(p.y) - 4)} textAnchor="middle" fontSize="9.5" fontWeight="650" fill="var(--text)">{p.label}</text>)}
+    <text x={L} y={10} fontSize="9.5" fill="var(--muted)">{unit}</text>{note && <text x={W - R} y={10} textAnchor="end" fontSize="9.5" fill="var(--muted)">{note}</text>}
+  </svg>;
 }
 
 /** Number with a small bar: the cell of a scorecard. */

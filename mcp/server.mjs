@@ -35,6 +35,7 @@ import { ONTOLOGY } from '../web/src/shared/ontology/index.js';
 import { ontologyFor } from './bruce.mjs';
 import { ARTEFACT_HELP } from '../web/src/shared/artefacts.js';
 import { assetSources, sourceSummary } from '../web/src/shared/sources.js';
+import { groupTools, GROUP_TOOL_SPECS } from '../web/src/shared/analytics/prince-tools.js';
 import { DEMOS, DEMO_LIST, createDB, createTools, TOOL_SPECS, POLICIES } from '../web/src/shared/index.js';
 
 /* ---------- the web app (built into web/dist), served at / ---------- */
@@ -64,6 +65,13 @@ function buildServer() {
     Object.entries(spec.props).forEach(([k, t]) => { shape[k] = (spec.required || []).includes(k) ? zType[t] : zType[t].optional(); });
     server.registerTool(spec.name, { title: spec.name.replace(/_/g, ' '), description: spec.description, inputSchema: shape },
       async ({ demo, ...args }) => json(dbFor(demo).tools[spec.name](args)));
+  }
+
+  /* ---------- Prince Pipes group model: eight plants, 844 machines (read only) ---------- */
+  if (allowed.includes('pipes')) for (const spec of GROUP_TOOL_SPECS) {
+    const shape = {};
+    Object.entries(spec.props).forEach(([k, t]) => { shape[k] = (spec.required || []).includes(k) ? zType[t] : zType[t].optional(); });
+    server.registerTool(spec.name, { title: spec.name.replace(/_/g, ' '), description: spec.description, inputSchema: shape }, async args => json(groupTools[spec.name](args || {})));
   }
 
   /* ---------- Artefactory (shared database) ---------- */

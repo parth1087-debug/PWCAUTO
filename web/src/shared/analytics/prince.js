@@ -56,9 +56,9 @@ const SCRIPT = {
   'HRD/IMM-037': { state: 'run', life: 92, note: 'Mould at 92 % of rated shots. Change slotted for Thursday.', sev: 'warn' },
   'HRD/IMM-014': { state: 'run', cyclePct: 109, coolPct: 118, note: 'Cooling time 18 % above the golden shot. Mould water is warm.', sev: 'warn' },
   'ATH/AC-02': { state: 'run', lf: 31, note: 'Loaded with production stopped. Leak load about 38 kW with AC-03.', sev: 'warn' },
-  'ATH/AC-03': { state: 'run', lf: 28, note: 'Loaded with production stopped. Leak load about 38 kW with AC-02.', sev: 'warn' },
+  'ATH/AC-03': { state: 'run', lf: 28, kw: 27, note: 'Loaded with production stopped. Leak load about 38 kW with AC-02.', sev: 'warn' },
   'ATH/IMM-021': { state: 'stop', note: 'Hydraulic oil leak at the clamp cylinder. Stopped 0.8 h.', sev: 'bad', oee: 44.0 },
-  'CHN/CH-02': { state: 'run', dt: 2.4, note: 'ΔT fell to 2.4 °C. Condenser approach is high: fouling.', sev: 'warn' },
+  'CHN/CH-02': { state: 'run', dt: 2.4, kw: 142, kwtr: 0.95, note: 'ΔT fell to 2.4 °C. Condenser approach is high: fouling.', sev: 'warn' },
   'KOL/EX-06': { state: 'chg', note: 'Die change 110 to 160 mm. 48 min of 95 min used.', sev: '' },
   'TEL/CPD-03': { state: 'run', batchPct: 112, note: 'Batch time 12 % above the golden batch: slow heating.', sev: 'warn' },
 };
@@ -198,3 +198,94 @@ export const ENERGY_SPLIT = [['Extrusion', 46], ['Injection moulding', 17], ['CP
 export function energyRows() { return PLANTS.map(P => { const r = rng('en-' + P.id); const idle = r1(4.5 + (P.udt - 5) * 1.1 + r() * 2); const md = Math.round(P.kva * (0.82 + r() * 0.14));
   return { id: P.id, name: P.name, kwh: P.kwh, best: Math.round(P.kwh * (0.9 + r() * 0.03)), idle, nonprod: r1(7 + r() * 5), md, kva: P.kva, mdPct: r1((md / P.kva) * 100), pf: r1(0.955 + r() * 0.04, 3), mwh: r1((P.t * 3 * P.kwh) / 1000),
     air: r1(0.158 + r() * 0.05, 3), leak: Math.round(P.id === 'ATH' ? 31 : 12 + r() * 14), kwtr: r1(0.72 + r() * 0.2, 2), chwBand: Math.round(P.id === 'CHN' ? 86 : 91 + r() * 8) }; }); }
+
+/* ---------- state timing: when the present state started ---------- */
+const SINCE = { 'BEG/EX-11': 126, 'ATH/IMM-021': 48, 'KOL/EX-06': 48, 'DAD/EX-04': 410, 'CHN/CH-02': 1310, 'ATH/AC-02': 2260, 'ATH/AC-03': 2260 };
+const SPAN = { run: [25, 2600], idle: [12, 300], chg: [8, 95], stop: [10, 230], pm: [30, 360], stby: [120, 4200] };
+/** Minutes that the machine has been in its present state. */
+export function sinceMin(m) { const k = `${m.plant}/${m.id}`; if (SINCE[k]) return SINCE[k]; const x = rng('since-' + k)(), [a, b] = SPAN[m.state]; return Math.round(a + x * x * (b - a)); }
+/** States of the last 24 hours, oldest first: [{ state, min }]. The last part is the present state. */
+export function stateStrip(m) {
+  const r = rng('strip-' + m.plant + m.id), out = [{ state: m.state, min: Math.min(1440, sinceMin(m)) }]; let left = 1440 - out[0].min, cur = m.state;
+  const util = m.type === 'water' || m.type === 'air';
+  while (left > 0) { const next = cur === 'run' ? (util ? 'stby' : ['idle', 'chg', 'idle', 'stop', 'pm'][Math.floor(r() * 5)]) : 'run'; const [a, b] = SPAN[next]; const min = Math.min(left, Math.round(a + r() * r() * (Math.min(b, 700) - a))); out.unshift({ state: next, min }); left -= min; cur = next; }
+  return out;
+}
+
+/* ---------- smart scheduler: orders, lines and a sequence by objective ---------- */
+const family = p => p.split(' ')[0];
+const sizeOf = p => +(p.match(/(\d+) mm/) || [0, 0])[1];
+const klass = p => { const s = sizeOf(p); return s <= 63 ? 'S' : s <= 110 ? 'M' : 'L'; };
+export const KLASS = { S: 'up to 110 mm', M: 'all sizes', L: '75 mm and above' };
+const CAN = { S: ['S', 'M'], M: ['S', 'M', 'L'], L: ['M', 'L'] };
+/** Changeover minutes from product a to product b: 0 for the same product, a die change in one family, die and material for a new family. */
+export const chgMin = (a, b) => (a === b ? 0 : family(a) === family(b) ? 55 + (hash(a + b) % 30) : 125 + (hash(a + b) % 45));
+export const TARIFF = h => (h >= 18 && h < 22 ? 9.2 : h >= 22 || h < 6 ? 6.3 : 7.4);
+export const OBJECTIVES = [
+  { k: 'bal', label: 'Balanced', w: { c: 1, d: 1, l: 2.4, e: 0.6 }, text: 'changeover time, due dates and power cost together' },
+  { k: 'chg', label: 'Least changeover', w: { c: 3, d: 0.25, l: 0.5, e: 0 }, text: 'the least die and material changes' },
+  { k: 'due', label: 'On-time delivery', w: { c: 0.35, d: 2, l: 4, e: 0 }, text: 'each order before its due time' },
+  { k: 'nrg', label: 'Lowest power cost', w: { c: 1, d: 0.6, l: 1.2, e: 4 }, text: 'changeovers in the peak tariff hours, load in the night hours' }];
+export function schedInput(pid) {
+  const r = rng('sch-' + pid), ext = ofType(machines(pid), 'ext').slice(0, 8);
+  const lines = ext.map(m => ({ id: m.id, product: m.product, cls: klass(m.product), can: CAN[klass(m.product)], free: r1(1 + r() * 8), kw: Math.round(70 + m.rate * 0.16), stopped: m.state === 'stop' }));
+  const have = [...new Set(lines.flatMap(l => l.can))], pool = EXT_PRODUCTS.filter(p => have.includes(klass(p[0])));
+  const cust = ['Dealer stock', 'Project order', 'Dealer stock', 'Export', 'Dealer stock', 'Government tender'];
+  const orders = Array.from({ length: 22 }, (_, i) => { const p = i % 3 === 0 ? EXT_PRODUCTS.find(x => x[0] === lines[(i * 5) % lines.length].product) : pool[Math.floor(r() * pool.length)];
+    const qty = r1(2.5 + r() * 6.5), dur = r1((qty * 1000) / p[3]); return { no: 'PO-' + (48210 + i), product: p[0], cls: klass(p[0]), qty, dur, rate: p[3], due: Math.round(Math.max(dur + 9, 18 + r() * 38)), cust: cust[Math.floor(r() * cust.length)], seq: i }; });
+  return { lines, orders };
+}
+/** One schedule for 48 hours. w: weights of the objective, or null for the ERP sequence (order number, first free line). down: ids of lines not available. h0: hour of the day now. */
+export function schedule({ lines, orders }, w, down = [], h0 = 12) {
+  const L = lines.filter(l => !down.includes(l.id)).map(l => ({ ...l, t: l.free, last: l.product })); const blocks = L.map(l => ({ line: l.id, k: 'cur', s: 0, e: l.free, product: l.product }));
+  const todo = [...orders], miss = [];
+  const peakH = (s, e) => { let n = 0; for (let t = Math.floor(s); t < e; t++) { const h = (h0 + t) % 24; if (h >= 18 && h < 22) n += Math.min(e, t + 1) - Math.max(s, t); } return n; };
+  const place = (o, l) => { const c = chgMin(l.last, o.product) / 60, s = l.t + c, e = s + o.dur; if (c) blocks.push({ line: l.id, k: 'chg', s: l.t, e: s, from: l.last, product: o.product });
+    blocks.push({ line: l.id, k: 'run', s, e, product: o.product, order: o, late: e > o.due }); l.t = e; l.last = o.product; };
+  while (todo.length) {
+    let best = null;
+    const cand = w ? todo : [todo[0]];
+    for (const o of cand) for (const l of L) { if (!l.can.includes(o.cls)) continue; const c = chgMin(l.last, o.product) / 60, s = l.t + c, e = s + o.dur;
+      const score = w ? w.c * c * 60 + w.d * o.due * 4 + w.l * Math.max(0, e - o.due) * 90 + w.e * (peakH(s, e) * l.kw * 0.05 - peakH(l.t, s) * 12) + l.t * 0.5 : l.t;
+      if (!best || score < best.score) best = { o, l, score }; }
+    if (!best) { miss.push(todo.shift()); continue; }
+    place(best.o, best.l); todo.splice(todo.indexOf(best.o), 1);
+  }
+  const run = blocks.filter(b => b.k === 'run'), chg = blocks.filter(b => b.k === 'chg');
+  let cost = 0; for (const b of blocks) if (b.k !== 'chg') { const kw = lines.find(l => l.id === b.line).kw; for (let t = Math.floor(b.s); t < Math.min(b.e, 48); t++) cost += (Math.min(b.e, t + 1) - Math.max(b.s, t)) * kw * TARIFF((h0 + t) % 24); }
+  return { blocks, miss, lines: L.map(l => l.id), chgH: r1(chg.reduce((s, b) => s + b.e - b.s, 0)), chgN: chg.length, late: run.filter(b => b.late).length, lateH: r1(run.reduce((s, b) => s + Math.max(0, b.e - b.order.due), 0)),
+    tonnes: r1(run.reduce((s, b) => s + (b.e <= 48 ? b.order.qty : b.s >= 48 ? 0 : (b.order.qty * (48 - b.s)) / (b.e - b.s)), 0)), cost: Math.round(cost), done: run.filter(b => b.e <= 48).length };
+}
+
+/* ---------- plan against actual: the last 24 hours of each line ---------- */
+export const DRIFT_CAUSES = { over: 'Changeover overrun', bd: 'Breakdown', slow: 'Slow line speed', wait: 'Waiting for compound', start: 'Start-up scrap' };
+export function planActual(pid) {
+  const all = ofType(machines(pid), 'ext'), story = all.filter(m => SCRIPT[`${pid}/${m.id}`] && m.state !== 'chg');
+  const ext = [...story, ...all.filter(m => !story.includes(m))].slice(0, 9).sort((x, y) => x.id.localeCompare(y.id));
+  const lines = ext.map((m, i) => { const r = rng('pva-' + pid + m.id), a = r1(5 + r() * 9), c = r1(0.9 + r() * 1.3), s = SCRIPT[`${pid}/${m.id}`];
+    const nextP = EXT_PRODUCTS[Math.floor(r() * EXT_PRODUCTS.length)][0];
+    const d = { slow: r() < 0.5 || s?.speedPct ? Math.round(12 + r() * 40) : 0, bd: s?.state === 'stop' ? 126 : r() < 0.18 ? Math.round(25 + r() * 80) : 0, over: r() < 0.6 ? Math.round(10 + r() * 62) : 0, wait: r() < 0.16 ? Math.round(15 + r() * 35) : 0, start: r() < 0.55 ? Math.round(8 + r() * 20) : 0 };
+    const plan = [{ k: 'run', s: 0, e: a, label: m.product }, { k: 'chg', s: a, e: a + c, label: 'Die change' }, { k: 'run', s: a + c, e: 24, label: nextP }];
+    const act = []; let t = 0; const push = (k, len, label) => { if (len > 0 && t < 24) { act.push({ k, s: t, e: Math.min(24, t + len), label }); t += len; } };
+    if (s?.state === 'stop') { push('run', 24 - d.bd / 60, m.product); push('bd', d.bd / 60, 'Breakdown'); d.over = 0; d.wait = 0; d.start = 0; }
+    else { const half = a * (0.35 + r() * 0.4); push('run', half, m.product); push('bd', d.bd / 60, 'Breakdown'); push('run', a - half, m.product); push('slow', d.slow / 60, 'Slow speed: the order ends late'); push('wait', d.wait / 60, 'Waiting for compound');
+      push('chg', c, 'Die change'); push('over', d.over / 60, 'Changeover overrun'); push('start', d.start / 60, 'Start-up scrap'); push('run', 24 - t, nextP); }
+    const drift = Object.values(d).reduce((x, y) => x + y, 0);
+    return { id: m.id, rate: m.rate, product: m.product, next: nextP, planChg: a, plan, act, d, drift, lost: r1((drift / 60) * m.rate / 1000, 1), top: Object.entries(d).sort((x, y) => y[1] - x[1])[0] }; });
+  const causes = Object.keys(DRIFT_CAUSES).map(k => ({ k, name: DRIFT_CAUSES[k], v: lines.reduce((s, l) => s + l.d[k], 0) })).sort((a, b) => b.v - a.v);
+  const ov = (list, ks, h) => list.filter(b => ks.includes(b.k)).reduce((s, b) => s + Math.max(0, Math.min(b.e, h + 1) - Math.max(b.s, h)), 0);
+  let cp = 0, ca = 0; const cum = Array.from({ length: 24 }, (_, h) => { for (const l of lines) { cp += ov(l.plan, ['run'], h) * l.rate / 1000; ca += (ov(l.act, ['run'], h) + ov(l.act, ['slow'], h) * 0.85 + ov(l.act, ['start'], h) * 0.4) * l.rate / 1000; } return { h: h + 1, plan: r1(cp), act: r1(ca) }; });
+  return { lines, causes, cum, drift: lines.reduce((s, l) => s + l.drift, 0), lost: r1(cp - ca), planT: r1(cp), actT: r1(ca) };
+}
+
+/* ---------- vibration diagnosis of one extruder drive ---------- */
+const DIAG = { 'Gearbox output bearing': { kind: 'bearing', rpm: 120, point: 'Gearbox output', axis: 'H', brg: '22320 E', bpfo: 7.2, shaftNote: 'output shaft' }, 'Motor DE bearing': { kind: 'lube', rpm: 1490, point: 'Motor DE', axis: 'H', brg: '6322 C3' },
+  Unbalance: { kind: 'unbalance', rpm: 1490, point: 'Motor NDE', axis: 'H', brg: '6319 C3' }, Misalignment: { kind: 'misalign', rpm: 1490, point: 'Motor DE', axis: 'A', brg: '6322 C3' },
+  'Structural looseness': { kind: 'loose', rpm: 1490, point: 'Motor DE', axis: 'V', brg: '6322 C3' }, 'Gear mesh wear': { kind: 'gear', rpm: 1476, point: 'Gearbox input', axis: 'H', brg: '32222', teeth: 23 } };
+export const POINTS = ['Motor NDE', 'Motor DE', 'Gearbox input', 'Gearbox output'];
+/** Signature of a drive for the spectrum functions: { kind, rpm, point, axis, brg, ... }. */
+export const driveDiag = d => DIAG[d.fault] || { kind: 'normal', rpm: 1490, point: 'Motor DE', axis: 'H', brg: '6322 C3' };
+/** Drives with fixed stories, so each fault class is present in the list. */
+const DRIVE_FIX = { 'JOB/DRV-04': ['Structural looseness', 52, 5.6, 16], 'DAD/DRV-10': ['Misalignment', 57, 5.1, 21], 'CHN/DRV-11': ['Gear mesh wear', 55, 4.8, 24], 'HRD/DRV-12': ['Unbalance', 56, 5.3, 19], 'BEG/DRV-07': ['Motor DE bearing', 50, 5.9, 12] };
+export function drivesX() { return drives().map(d => { const f = DRIVE_FIX[`${d.plant}/${d.id}`]; const x = f ? { ...d, fault: f[0], health: f[1], vel: f[2], rul: f[3] } : d.health === 22 ? { ...d, vel: 7.0 } : d;
+  const r = rng('dx-' + d.plant + d.id); return { ...x, temp: x.health > 78 ? x.temp : Math.round(66 + (78 - x.health) * 0.45), conf: x.fault ? Math.round(78 + r() * 18) : null, hours: Math.round(6000 + r() * 30000) }; }); }

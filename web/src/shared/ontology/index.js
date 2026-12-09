@@ -18,3 +18,4 @@ export function trace(demoId, assetId, dir = 'up', kinds = ['feeds', 'supplies',
     frontier = next; }
   return out;
 }
+export * as PIPES_GROUP from './pipes-group.js';

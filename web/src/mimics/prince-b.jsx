@@ -180,41 +180,6 @@ function Reliability({ c }) {
   </Board>;
 }
 
-/* ============================ Maintenance 2 · extruder drive health ============================ */
-function DriveHealth({ c }) {
-  const p = useTones(); const [P] = usePlant(); const all = useMemo(() => drives(), []); const list = all.filter(d => !P || d.plant === P.id);
-  const st = d => (d.health < 60 ? 'bad' : d.health < 78 ? 'warn' : 'good'); const n = k => list.filter(d => st(d) === k).length;
-  const flagged = list.filter(d => d.health < 78).sort((a, b) => a.health - b.health);
-  const vel = useMemo(() => { const v = trend('beg-vel', 2.4, 30, { vol: 0.03 }); return daily(c.db.now, 30, { v: v.map((x, i) => +(i < 18 ? x : x + ((i - 18) / 11) ** 1.6 * 4.6).toFixed(2)) }); }, [c.db.now]);
-  const groups = (P ? [P] : PLANTS.filter(x => x.drives)).map(x => ({ title: x.name, list: all.filter(d => d.plant === x.id) }));
-  return <Board only="drives" meta="4 vibration sensors on each drive · 384 sensors">
-    <Stats items={[
-      { label: 'Drives monitored', value: list.length, sub: `${list.length * 4} sensors: motor DE, NDE, gearbox in, out` }, { label: 'Healthy', value: n('good'), sub: 'No fault found' },
-      { label: 'Watch', value: n('warn'), sub: 'Drift: plan in the next PM' }, { label: 'Act now', value: n('bad'), sub: 'Fault with a reason' },
-      { label: 'Stops avoided', value: P ? 2 : 11, unit: 'this year', sub: P ? '14 h of downtime' : '86 h of downtime' }]} />
-    <div className="grid g21">
-      <Card title="Health of every extruder drive" sub="one tile for each drive · health index 0 to 100" actions={<Leg items={[['Healthy', p.good], ['Watch', p.warn], ['Act now', p.bad]]} />}>
-        {groups.map(g => <React.Fragment key={g.title}>{groups.length > 1 && <div className="ppx-wt"><b>{g.title}</b><span>{g.list.length} drives</span></div>}
-          <div className="ppx-wall" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(58px, 1fr))' }}>{g.list.map(d => <div key={d.plant + d.id} className={`ppx-m ${st(d) === 'bad' ? 'stop' : st(d) === 'warn' ? 'flag' : ''}`}
-            title={`${d.plantName} ${d.id} · line ${d.line} · health ${d.health} · ${nf(d.vel)} mm/s${d.fault ? ' · ' + d.fault : ''}`} style={{ cursor: 'default' }}><i style={{ background: `var(--${st(d)})` }} />{d.id.slice(4)} · {d.health}</div>)}</div></React.Fragment>)}
-      </Card>
-      <Finding agent="Asset health agent"
-        lines={['Begusarai DRV-06 (line EX-11): gearbox output bearing defect.', 'Velocity rose from 2.4 to 7.0 mm/s in 12 days with outer-race frequency peaks. The line is stopped for the repair.']}
-        facts={[['First warning', '9 days ago'], ['Fault frequency', 'BPFO 87 Hz and harmonics'], ['Next at risk', 'Haridwar DRV-02 · screen pack load']]}
-        actions={['Open the work order', 'Order a second bearing', 'Add to the weekly review']} />
-    </div>
-    <div className="grid g2">
-      <Card title="Gearbox output velocity · Begusarai DRV-06" sub="mm/s RMS · 30 days" actions={<Leg items={[['Velocity', p.main, 1]]} />}>
-        <Chart data={vel} x="t" time dec={1} unit="mm/s" height={224} yDomain={[0, 8]} ticks={[0, 2, 4, 6, 8]} yWidth={30} refs={[{ y: 4.5, label: 'Alert 4.5', color: p.warn }, { y: 7.1, label: 'Trip 7.1', color: p.bad, pos: 'insideTopLeft' }]} series={[{ key: 'v', name: 'Velocity' }]} />
-      </Card>
-      <Card title="Drives that need action" sub="fault reason and remaining life">
-        <Grid rows={flagged} max={7} cols={[{ label: 'Plant', k: 'plantName' }, { label: 'Drive', k: 'id' }, { label: 'Line', k: 'line' }, { label: 'Health', n: 1, f: d => <Bar v={d.health} max={100} color={`var(--${st(d)})`} /> },
-          { label: 'Velocity', n: 1, f: d => `${nf(d.vel)} mm/s` }, { label: 'Fault reason', k: 'fault', wrap: 1 }, { label: 'Life left', n: 1, f: d => (d.rul === 0 ? 'Stopped' : `${d.rul} d`), cls: d => (d.rul < 10 ? 'bad' : '') }]} />
-      </Card>
-    </div>
-  </Board>;
-}
-
 /* ============================ Maintenance 3 · PM and checklists ============================ */
 function PmChecklists() {
   const p = useTones(); const [P] = usePlant(); const S = P || GROUP; const due = useMemo(() => pmDue(P?.id), [P]); const f = P ? P.total / GROUP.machines : 1;
@@ -404,5 +369,5 @@ function DemandBenchmark({ c }) {
   </Board>;
 }
 
-export default { 'rejection-rework': Rejection, 'give-away': GiveAway, 'process-capability': Capability, 'material-reconciliation': Reconciliation, 'reliability': Reliability, 'drive-health': DriveHealth,
+export default { 'rejection-rework': Rejection, 'give-away': GiveAway, 'process-capability': Capability, 'material-reconciliation': Reconciliation, 'reliability': Reliability,
   'pm-checklists': PmChecklists, 'spares-tools': SparesTools, 'energy-intensity': Energy, 'chilled-water': ChilledWater, 'compressed-air': CompressedAir, 'demand-benchmark': DemandBenchmark };

@@ -47,7 +47,7 @@ export const DEPLOYED = {
     agents: {},
   },
   pipes: {
-    uns: { workspace: 'ws_HYMCw1nnKo', name: 'Faclon demo · Prince Pipes', nodes: 163, edges: 89 },
+    uns: { workspace: 'ws_HYMCw1nnKo', name: 'Faclon demo · Prince Pipes', nodes: 1240, edges: 160 },
     copilot: '6b0d73e8bee99942f628dfcc', // Plant Copilot on Bruce
     agents: {},
   },
