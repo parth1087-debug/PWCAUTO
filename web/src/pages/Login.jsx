@@ -6,7 +6,7 @@ export default function Login({ onLogin }) {
   const [show, setShow] = useState(false); const [busy, setBusy] = useState(false);
   const submit = e => {
     e.preventDefault(); setErr(''); setBusy(true);
-    setTimeout(() => { if (!onLogin(u.trim(), p)) { setErr('That username and password do not match. Check them and try again.'); setBusy(false); } }, 350);
+    Promise.resolve(onLogin(u.trim(), p)).then(msg => { if (msg) { setErr(msg); setBusy(false); } });
   };
   return (
     <div className="auth">
@@ -25,7 +25,7 @@ export default function Login({ onLogin }) {
       <section className="auth-r">
         <form onSubmit={submit} className="auth-card" noValidate>
           <h2>Sign in</h2>
-          <div className="muted" style={{ fontSize: 13.5 }}>One login for every demo. Switch users after you sign in.</div>
+          <div className="muted" style={{ fontSize: 13.5 }}>Use the id and the password that you received.</div>
           <label htmlFor="u">Username</label>
           <input id="u" className="inp" value={u} onChange={e => setU(e.target.value)} autoComplete="username" autoFocus required aria-invalid={!!err} />
           <label htmlFor="p">Password</label>

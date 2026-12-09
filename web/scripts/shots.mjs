@@ -54,6 +54,6 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: WORKERS }, worker));
 manifest.sort((a, b2) => a.id.localeCompare(b2.id));
-fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ generated: new Date().toISOString(), base: 'https://pwc-plantdb.us.iosense.io/', count: manifest.length, screens: manifest }));
+fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ generated: new Date().toISOString(), base: 'https://plant-copilot.us.iosense.io/', count: manifest.length, screens: manifest }));
 console.log('done', manifest.length, 'failed', failed, 'MB', (manifest.reduce((n, m) => n + m.bytes, 0) / 1e6).toFixed(1));
 await b.close();

@@ -46,13 +46,13 @@ cd web && npm run build:single
 
 `build` writes a static site to `web/dist/`. `build:single` writes one file, `web/dist-single/index.html`, that opens offline from disk or a phone.
 
-Sign in with **faclon** / **Demo@2026**. Change it in `web/src/config.js`. This login is a demo gate in the browser, not real security.
+Sign in with the master id (`ADMIN_USER`, default **faclon**; start password from `ADMIN_PASSWORD`). The server checks each sign-in. The master id is the admin: on the **Admin** page it makes ids for other people, gives each id its demos, switches an id off, deletes it, reads the access log and changes its own password. A demo id never gets the Master user or the Admin page. Ids, sessions and the log are kept in the app database on the data disk. The data APIs under `/api/` are not yet tied to the sign-in.
 
 ## Users and demos
 
 - **Master** sees every demo and switches the database from the top bar. Master can add sub users in Settings › Users.
 - **Sub users** (Auto components, Cement, Steel) each see only their own demo database.
-- Switch users from the user menu at the top of the sidebar. There is one login for all of them.
+- Switch users from the user menu at the top of the sidebar. A demo id sees only the users of its demos.
 - The **Artefactory** is common to all users. Each artefact is tied to the demo whose data it shows.
 
 To add an industry, copy a file in `web/src/shared/demos/`, change the plant, assets, tags, KPIs, events and agents, and list it in `web/src/shared/index.js`. It gets its own database, UNS, agents, dashboards and MCP access.
@@ -93,10 +93,10 @@ cd mcp && npm run start:http
 
 Tools: `list_demos`, `uns_browse`, `uns_search`, `get_tag_history`, `get_kpis`, `get_kpi_trend`, `get_asset_health`, `diagnose_asset`, `get_production`, `get_oee_losses`, `get_energy`, `get_quality`, `list_messages`, `search_docs`, `list_agents`, `get_policy`. Every data tool takes a `demo` argument.
 
-**The app is live at https://pwc-plantdb.us.iosense.io/** (served by the same service). **MCP:** `https://pwc-plantdb.us.iosense.io/mcp` (Streamable HTTP, stateless, no key; health at `/`). Hosted on Faclon Forge, project `pwc-plantdb-mcp`, deployment `dep-pwc-plantdb-mcp-adf6ef`, built from `main` with `mcp/Dockerfile`. After changing the server, redeploy with Forge `fg_deploy_revision` (deployment `dep-pwc-plantdb-mcp-adf6ef`). The live service sets `PLANTDB_DEMOS` to an explicit list: when you add a demo, add its id there too (Forge `fg_scale_deployment`, `env.PLANTDB_DEMOS`) or the server hides it. The contract is in `mcp/forge-contract.json`.
+**The app is live at https://plant-copilot.us.iosense.io/** (served by the same service). **MCP:** `https://plant-copilot.us.iosense.io/mcp` (Streamable HTTP, stateless, no key; health at `/`). Hosted on Faclon Forge, project `pwc-plantdb-mcp`, deployment `dep-pwc-plantdb-mcp-adf6ef`, built from `main` with `mcp/Dockerfile`. After changing the server, redeploy with Forge `fg_deploy_revision` (deployment `dep-pwc-plantdb-mcp-adf6ef`). The live service sets `PLANTDB_DEMOS` to an explicit list: when you add a demo, add its id there too (Forge `fg_scale_deployment`, `env.PLANTDB_DEMOS`) or the server hides it. The contract is in `mcp/forge-contract.json`.
 
 ```json
-{ "mcpServers": { "plantdb": { "type": "http", "url": "https://pwc-plantdb.us.iosense.io/mcp" } } }
+{ "mcpServers": { "plantdb": { "type": "http", "url": "https://plant-copilot.us.iosense.io/mcp" } } }
 ```
 
 Environment: `PLANTDB_DEMOS=auto,cement` limits which databases a connector can read. `PLANTDB_ANCHOR` fixes the demo clock. `PLANTDB_TOKEN` requires a bearer token in HTTP mode.
@@ -142,7 +142,7 @@ The script lists the gateway's tools and calls the one that creates agents. Set 
 
 The Copilot talks to real Bruce agents through Bruce's **agent API** (Integrations › REST API). Each demo has a **Plant Copilot** agent on Bruce: `Faclon Auto · Plant Copilot`, `Faclon Cement · Plant Copilot`, `Faclon Steel · Plant Copilot` (ids in `web/src/shared/deployed.js`). It has the plant knowledge skill and the Plant Data, UNS Graph and Bruce connectors, and can delegate to the six specialist agents when its Team is set in Bruce.
 
-The app never holds a key. It calls `POST https://pwc-plantdb.us.iosense.io/api/chat`; the server (`mcp/bruce.mjs`) relays to `POST https://bruce.us.iosense.io/backend/api/agents/v1/agents/{id}/chat` with the agent's API key and streams the answer back (session, tool calls, text). Follow-up questions continue the same Bruce conversation. The app draws charts and tables from the real Plant Data tool results and offers actions (raise work order, open a dashboard).
+The app never holds a key. It calls `POST https://plant-copilot.us.iosense.io/api/chat`; the server (`mcp/bruce.mjs`) relays to `POST https://bruce.us.iosense.io/backend/api/agents/v1/agents/{id}/chat` with the agent's API key and streams the answer back (session, tool calls, text). Follow-up questions continue the same Bruce conversation. The app draws charts and tables from the real Plant Data tool results and offers actions (raise work order, open a dashboard).
 
 - Every demo has a Plant Copilot on Bruce (ids in `mcp/bruce.mjs`). A demo goes live when its agent API key is set on the server as `BRUCE_KEY_<DEMO>` (Forge secret; dashes become underscores, e.g. `BRUCE_KEY_PULP_PAPER`). `GET /api/status` lists the demos that are live.
 - Fallback runtime: with `ANTHROPIC_API_KEY` instead, `mcp/agent.mjs` runs the agents on Claude directly (`LLM_MODEL`, `LLM_EFFORT`).

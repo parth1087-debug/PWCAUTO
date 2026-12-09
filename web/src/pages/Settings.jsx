@@ -28,7 +28,7 @@ function Users() {
   const [name, setName] = useState(''); const [demo, setDemo] = useState(DEMO_LIST[0].id);
   const add = () => { if (!name.trim()) return; const u = { id: 'u-' + uid(), name: name.trim(), role: `Demo · ${DEMO_LIST.find(d => d.id === demo).company}`, demos: [demo], color: ['#2f7d6d', '#7a3fa0', '#a83250', '#4f6b2a'][users.length % 4] }; setUsers([...users, u]); addLog('Access', 'user.create', u.name, `demo ${demo}`); toast(`${u.name} added`); setName(''); };
   return <div className="grid g32">
-    <Card title="Users" sub="One login. Switching users needs no password. Each sub user sees only its demo database." flush>
+    <Card title="Users" sub="The demo users of this sign-in. Each one sees only its demo database. The master id makes ids for other people on the Admin page." flush>
       <table className="t"><thead><tr><th>User</th><th>Access</th><th>Database</th><th /></tr></thead><tbody>{users.map(u => <tr key={u.id}>
         <td><div className="row"><Av u={u} /><div><div className="b">{u.name}</div><div className="muted" style={{ fontSize: 11.5 }}>{u.role}</div></div></div></td>
         <td>{u.master ? <Tag c="brand">All demos · admin</Tag> : <Tag>{DEMO_LIST.find(d => d.id === u.demos[0])?.name}</Tag>}</td>

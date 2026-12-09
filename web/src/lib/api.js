@@ -2,8 +2,11 @@
    When the server is not reachable (offline single-file build), callers fall back to local state. */
 import { LIVE_BASE } from './live.js';
 
+let token = null;
+/** The session token of the signed-in id. It goes with each request. */
+export const setToken = t => { token = t || null; };
 async function req(path, opts = {}) {
-  const r = await fetch(LIVE_BASE + path, { cache: 'no-store', ...opts, headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) } });
+  const r = await fetch(LIVE_BASE + path, { cache: 'no-store', ...opts, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) } });
   let body = null; try { body = await r.json(); } catch { /* empty */ }
   if (!r.ok) throw Object.assign(new Error(body?.error || `Server answered ${r.status}`), { status: r.status });
   return body;
@@ -19,4 +22,12 @@ export const api = {
   submissions: id => req(`/api/artefacts/${id}/submissions`),
   setpoints: demo => req(`/api/setpoints?demo=${encodeURIComponent(demo)}`),
   decide: v => post('/api/setpoints', v),
+  login: (username, password) => post('/api/login', { username, password }),
+  me: () => req('/api/me'),
+  logout: () => post('/api/logout', {}),
+  accounts: () => req('/api/admin/accounts'),
+  createAccount: v => post('/api/admin/accounts', v),
+  updateAccount: (id, v) => post(`/api/admin/accounts/${id}`, v),
+  setAdminPassword: (current, next) => post('/api/admin/password', { current, next }),
+  deleteAccount: id => post(`/api/admin/accounts/${id}/delete`, {}),
 };

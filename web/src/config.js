@@ -1,5 +1,4 @@
-/* App configuration. Change the login here. This is a demo gate only: it runs in the browser and is not real security. */
-export const LOGIN = { username: 'faclon', password: 'Demo@2026' };
+/* App configuration. The sign-in is checked on the server (mcp/store.mjs): one master id, and the demo ids it makes. */
 
 /** One master user with access to every demo. Each sub user sees one industry demo and its own database. */
 export const DEFAULT_USERS = [

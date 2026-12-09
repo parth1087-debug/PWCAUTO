@@ -2,7 +2,7 @@
 export const UNS_BASE = 'https://uns.us.iosense.io/uns/';
 
 /** The plantdb MCP server, hosted on Faclon Forge (project pwc-plantdb-mcp). Redeploy deployment dep-pwc-plantdb-mcp-adf6ef after server changes. */
-export const PLANTDB_URL = 'https://pwc-plantdb.us.iosense.io/mcp';
+export const PLANTDB_URL = 'https://plant-copilot.us.iosense.io/mcp';
 
 export const DEPLOYED = {
   auto: {

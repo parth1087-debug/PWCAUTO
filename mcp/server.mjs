@@ -42,7 +42,7 @@ import { DEMOS, DEMO_LIST, createDB, createTools, TOOL_SPECS, POLICIES } from '.
 const DIST = process.env.WEB_DIST || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../web/dist');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 const MCP_KEY = (process.env.PLANTDB_MCP_KEY || '').trim();
-const PUBLIC_URL = (process.env.PUBLIC_URL || 'https://pwc-plantdb.us.iosense.io').replace(/\/$/, '') + '/';
+const PUBLIC_URL = (process.env.PUBLIC_URL || 'https://plant-copilot.us.iosense.io').replace(/\/$/, '') + '/';
 let shotsCache = null;
 /** The screenshot manifest (web/dist/shots/index.json), or null when it was not built. */
 function shots() { if (shotsCache) return shotsCache; try { shotsCache = JSON.parse(fs.readFileSync(path.join(DIST, 'shots/index.json'), 'utf8')); } catch { return null; } return shotsCache; }
@@ -199,6 +199,30 @@ async function rest(req, res) {
   const send = (code, v) => res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify(v));
   const u = new URL(req.url, 'http://x'); const p = u.pathname.split('/').filter(Boolean); // ['api', ...]
   try {
+    /* ---------- sign-in and accounts ---------- */
+    const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    if (p[1] === 'login' && req.method === 'POST') {
+      if (limited('l:' + ip, 12)) return send(429, { error: 'Too many tries. Wait ten minutes.' });
+      const b = await readJson(req); const r = store.login({ username: b.username, password: b.password, ip, ua: String(req.headers['user-agent'] || '').slice(0, 160) });
+      return send(r.error ? 401 : 200, r);
+    }
+    if (p[1] === 'me') { const a = store.sessionOf(token); return a ? send(200, a) : send(401, { error: 'Sign in again.' }); }
+    if (p[1] === 'logout' && req.method === 'POST') return send(200, store.logout(token, ip));
+    if (p[1] === 'admin') {
+      const me = store.sessionOf(token); if (!me || me.role !== 'admin') return send(403, { error: 'Only the master id can do this.' });
+      try {
+        if (p[2] === 'accounts' && req.method === 'GET') return send(200, { accounts: store.listAccounts(), log: store.authLog(), admin: store.adminInfo() });
+        if (p[2] === 'password' && req.method === 'POST') return send(200, store.setAdminPassword(await readJson(req), token));
+        if (p[2] === 'accounts' && req.method === 'POST') {
+          const b = await readJson(req);
+          if (!p[3]) return send(201, store.createAccount(b, me.username));
+          if (p[4] === 'delete') return send(200, store.deleteAccount(p[3], me.username));
+          return send(200, store.updateAccount(p[3], b, me.username));
+        }
+      } catch (e) { return send(400, { error: e.message }); }
+      return send(404, { error: 'Not found' });
+    }
     if (p[1] === 'artefacts') {
       if (req.method === 'GET' && !p[2]) return send(200, store.listArtefacts({ demo: u.searchParams.get('demo') || undefined }));
       if (req.method === 'GET' && p[2] && !p[3]) { const a = store.getArtefact(p[2]); return a ? send(200, a) : send(404, { error: 'Not found' }); }

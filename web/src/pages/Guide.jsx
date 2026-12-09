@@ -127,7 +127,7 @@ export default function Guide() {
 
       <Sec id="nuances" icon={ShieldCheck} title="Things to know before you present">
         <ul>
-          <li><b>Sign-in:</b> faclon / Demo@2026. Stay on the <b>Master</b> user so you can change plant and see the Demo story tabs.</li>
+          <li><b>Sign-in:</b> use the master id. Stay on the <b>Master</b> user so you can change plant and see the Demo story tabs.</li>
           <li><b>Change plant:</b> the selector next to the search bar. Opening an artefact of another plant changes the plant for you.</li>
           <li><b>Sidebar:</b> the button at the top left shows it full, as icons, or hides it. Hide it when you present a process view.</li>
           <li><b>Period:</b> dashboards have a period selector (default 7 days). The 6-month view includes the months before go-live, so KPIs look closer to baseline there.</li>

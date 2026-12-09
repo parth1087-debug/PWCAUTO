@@ -1,11 +1,11 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { MessageSquare, Inbox, Folder, Zap, Layers, Settings as Cog, Plus, Search, Bell, Sparkles, Menu, Sun, Moon, LogOut, Check, ChevronDown, LayoutDashboard, Target, Wrench, IndianRupee, Eye, Gauge, Calendar, X, Database, Box, Activity, SlidersHorizontal, ClipboardList, FileSpreadsheet, Presentation, FileText, Palette as PaletteIc, Workflow, SearchCheck, Code2, PanelLeftClose, PanelLeft, PanelLeftOpen, Lightbulb, MonitorDot, BookOpen, Bot, Network, ExternalLink } from 'lucide-react';
-import { LOGIN, DEFAULT_USERS } from './config.js';
+import { MessageSquare, Inbox, Folder, Zap, Layers, Settings as Cog, Plus, Search, Bell, Sparkles, Menu, Sun, Moon, LogOut, ShieldCheck, Check, ChevronDown, LayoutDashboard, Target, Wrench, IndianRupee, Eye, Gauge, Calendar, X, Database, Box, Activity, SlidersHorizontal, ClipboardList, FileSpreadsheet, Presentation, FileText, Palette as PaletteIc, Workflow, SearchCheck, Code2, PanelLeftClose, PanelLeft, PanelLeftOpen, Lightbulb, MonitorDot, BookOpen, Bot, Network, ExternalLink } from 'lucide-react';
+import { DEFAULT_USERS } from './config.js';
 import { usePersist, uid as newId } from './lib/store.js';
 import { getDB, DEMO_LIST, RANGES, resolveRange, fmtTime, fmtDate } from './lib/data.js';
 import { seedAll } from './shared/artefacts.js';
 import { DEMOS } from './shared/index.js';
-import { api } from './lib/api.js';
+import { api, setToken } from './lib/api.js';
 import { THEMES } from './lib/themes.js';
 import { sectionOf, groupOf, SECTION_LABEL, sectionsFor } from './shared/sections.js';
 import { Av } from './components/ui.jsx';
@@ -19,6 +19,7 @@ import Context from './pages/Context.jsx';
 import SettingsPage from './pages/Settings.jsx';
 import Guide, { BRUCE_URL, unsUrl } from './pages/Guide.jsx';
 import Login from './pages/Login.jsx';
+import Admin from './pages/Admin.jsx';
 
 const AppCtx = createContext(null);
 export const useApp = () => useContext(AppCtx);
@@ -40,7 +41,29 @@ function useHash() {
 export default function App() {
   const [auth, setAuth] = usePersist('auth', null);
   const [storedUsers, setUsers] = usePersist('users', DEFAULT_USERS);
-  const users = useMemo(() => [...storedUsers, ...DEFAULT_USERS.filter(d => !storedUsers.find(u => u.id === d.id))], [storedUsers]); // new demo users appear for existing browsers
+  /* The signed-in id: the master id is the admin and sees all. A demo id sees only the demos given to it, and never the Master user. */
+  const account = auth?.account || null, isAdmin = account?.role === 'admin';
+  setToken(auth?.token);
+  const users = useMemo(() => {
+    const all = [...storedUsers, ...DEFAULT_USERS.filter(d => !storedUsers.find(u => u.id === d.id))]; // new demo users appear for existing browsers
+    if (isAdmin || !account) return all;
+    const ok = account.demos || []; const list = all.filter(u => !u.master && (ok.includes('*') || ok.includes(u.demos[0])));
+    return list.length ? list : all.filter(u => !u.master).slice(0, 1);
+  }, [storedUsers, isAdmin, account?.id, (account?.demos || []).join()]);
+  useEffect(() => {
+    if (!auth) return; if (!auth.token) { if (!auth.offline) setAuth(null); return; }
+    api.me().then(a => { if (JSON.stringify(a) !== JSON.stringify(auth.account)) setAuth({ ...auth, account: a }); }).catch(e => { if (e.status === 401) setAuth(null); });
+  }, [auth?.token]);
+  const signIn = async (u, p) => {
+    try { const r = await api.login(u, p); setAuth({ token: r.token, account: r.account, at: Date.now() }); return null; }
+    catch (e) {
+      if (e.status) return e.message;
+      /* no server (the offline single-file build): the master login still opens the app */
+      if (typeof location !== 'undefined' && location.protocol === 'file:') { setAuth({ offline: true, at: Date.now(), account: { id: 'master', username: u, name: 'Master', demos: ['*'], role: 'admin' } }); return null; }
+      return 'The server did not answer. Check the connection and try again.';
+    }
+  };
+  const signOut = () => { if (auth?.token) api.logout().catch(() => {}); setAuth(null); };
   const [userId, setUserId] = usePersist('user', 'master');
   const [demoPick, setDemoPick] = usePersist('demo', 'auto');
   const [anchor, setAnchor] = usePersist('anchor', null);
@@ -125,12 +148,12 @@ export default function App() {
   };
 
   const app = {
-    user, users, setUsers, setUserId, allowed, demoId, setDemo: setDemoPick, ctx, anchor, setAnchor, range, setRange, rng, theme, setTheme,
+    user, users, setUsers, setUserId, account, isAdmin, allowed, demoId, setDemo: setDemoPick, ctx, anchor, setAnchor, range, setRange, rng, theme, setTheme,
     pins, arts, setArts, tick, tickAt, dbState, refresh, sideMode, setSideMode, chats, setChats, messages, unread, extraLogs, addLog, prefs, setPrefs, route, nav, toast, actions,
     openPanel: c => setPanel(c), closePanel: () => setPanel(null), panel,
   };
 
-  if (!auth) return <AppCtx.Provider value={app}><Login onLogin={(u, p) => (u === LOGIN.username && p === LOGIN.password ? (setAuth({ at: Date.now() }), true) : false)} /></AppCtx.Provider>;
+  if (!auth) return <AppCtx.Provider value={app}><Login onLogin={signIn} /></AppCtx.Provider>;
 
   const [section, sub, sub2] = route.split('/');
   if (section === 'd') { /* old dashboard links → the artefact that holds that board */
@@ -151,12 +174,13 @@ export default function App() {
   else if (section === 'context') page = <Context tab={sub || 'connectors'} param={sub2} />;
   else if (section === 'settings') page = <SettingsPage tab={sub || 'users'} />;
   else if (section === 'guide' && user.master) page = <Guide />;
+  else if (section === 'admin' && isAdmin) page = <Admin />;
   else page = <CopilotPage id={sub} />;
 
   return (
     <AppCtx.Provider value={app}>
       <div className={`app side-${sideMode} ${navOpen ? 'nav-open' : ''}`}>
-        <Sidebar section={section} sub={sub} sub2={sub2} signOut={() => setAuth(null)} />
+        <Sidebar section={section} sub={sub} sub2={sub2} signOut={signOut} />
         <div className="main" onClick={() => navOpen && setNavOpen(false)}>
           <TopBar section={section} openNav={e => { e.stopPropagation(); setNavOpen(true); }} openPalette={() => setPalette(true)} />
           <main className="content">{page}</main>
@@ -178,7 +202,7 @@ export default function App() {
 const SEC_ICON = { decision: Lightbulb, monitoring: MonitorDot, overview: LayoutDashboard, production: Activity, quality: Target, maintenance: Wrench, utility: Zap };
 
 function Sidebar({ section, sub, sub2, signOut }) {
-  const { user, users, setUserId, unread, pins, arts, nav, actions, theme, setTheme, ctx, dbState } = useApp();
+  const { user, users, setUserId, isAdmin, account, unread, pins, arts, nav, actions, theme, setTheme, ctx, dbState } = useApp();
   const [menu, setMenu] = useState(false);
   const [pinMenu, setPinMenu] = useState(false);
   const [uq, setUq] = useState('');
@@ -214,6 +238,7 @@ function Sidebar({ section, sub, sub2, signOut }) {
           <div className="pal-g" style={{ padding: '4px 10px' }}>Theme</div>
           <div className="theme-row">{THEMES.map(t => <button key={t.id} className={`sw ${theme === t.id ? 'on' : ''}`} title={t.name} aria-label={`${t.name} theme`} onClick={() => setTheme(t.id)} style={{ background: `linear-gradient(135deg, ${t.bg} 50%, ${t.brand} 50%)` }} />)}</div>
           <div className="sep" />
+          {account && <div className="muted" style={{ padding: '2px 10px 6px', fontSize: 12 }}>Signed in as <b>{account.username}</b>{isAdmin ? ' · admin' : ''}</div>}
           <button className="mi" onClick={signOut}><LogOut size={15} />Sign out</button>
         </div>}
       </div>
@@ -237,7 +262,7 @@ function Sidebar({ section, sub, sub2, signOut }) {
         {item('settings/users', Cog, 'Settings', section === 'settings')}
         <a href={BRUCE_URL} target="_blank" rel="noreferrer" className="nav-i" title="Open Bruce in a new tab"><Bot /><span className="nl grow">Bruce</span><ExternalLink className="nl ext" /></a>
         <a href={unsUrl(demoId)} target="_blank" rel="noreferrer" className="nav-i" title="Open the UNS in a new tab"><Network /><span className="nl grow">UNS</span><ExternalLink className="nl ext" /></a>
-        {user.master && <><div className="nav-sep" />{item('guide', BookOpen, 'Presenter guide', section === 'guide')}</>}
+        {user.master && <><div className="nav-sep" />{isAdmin && item('admin', ShieldCheck, 'Admin · ids and access', section === 'admin')}{item('guide', BookOpen, 'Presenter guide', section === 'guide')}</>}
       </nav>
       <div className="side-foot"><div className="row"><span className="live" /> <span className="ellipsis"><b>{ctx.demo.company}</b></span></div><div className="row" style={{ marginTop: 2 }}><Database size={12} /> plantdb/{ctx.demo.id} · {dbState === 'server' ? 'database live' : 'offline copy'}</div></div>
     </aside>

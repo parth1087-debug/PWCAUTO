@@ -4,7 +4,7 @@ import { fmtNum } from './data.js';
 
 /* Server base; set localStorage "pwc-cpi.liveBase" to point at another server (for example http://localhost:8787) while developing. */
 const override = (() => { try { return localStorage.getItem('pwc-cpi.liveBase'); } catch { return null; } })();
-const sameOrigin = (() => { try { return /^https?:$/.test(location.protocol) && (location.hostname === new URL(PLANTDB_URL).hostname || (location.hostname === 'localhost' && location.port !== '5173')); } catch { return false; } })();
+const sameOrigin = (() => { try { return /^https?:$/.test(location.protocol) && (location.hostname === new URL(PLANTDB_URL).hostname || location.hostname.endsWith('.iosense.io') || (location.hostname === 'localhost' && location.port !== '5173')); } catch { return false; } })();
 export const LIVE_BASE = (override || (sameOrigin ? location.origin : PLANTDB_URL)).replace(/\/mcp$/, '').replace(/\/$/, '');
 
 let statusCache = null;
