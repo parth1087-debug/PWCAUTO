@@ -212,12 +212,11 @@ async function rest(req, res) {
     if (p[1] === 'admin') {
       const me = store.sessionOf(token); if (!me || me.role !== 'admin') return send(403, { error: 'Only the master id can do this.' });
       try {
-        if (p[2] === 'accounts' && req.method === 'GET') return send(200, { accounts: store.listAccounts(), log: store.authLog(), admin: store.adminInfo() });
-        if (p[2] === 'password' && req.method === 'POST') return send(200, store.setAdminPassword(await readJson(req), token));
+        if (p[2] === 'accounts' && req.method === 'GET') return send(200, { accounts: store.listAccounts(), log: store.authLog() });
         if (p[2] === 'accounts' && req.method === 'POST') {
           const b = await readJson(req);
           if (!p[3]) return send(201, store.createAccount(b, me.username));
-          if (p[4] === 'delete') return send(200, store.deleteAccount(p[3], me.username));
+          if (p[4]) return send(404, { error: 'Not found' }); // ids are not deleted from the app
           return send(200, store.updateAccount(p[3], b, me.username));
         }
       } catch (e) { return send(400, { error: e.message }); }

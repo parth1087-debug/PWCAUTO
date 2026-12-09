@@ -28,6 +28,4 @@ export const api = {
   accounts: () => req('/api/admin/accounts'),
   createAccount: v => post('/api/admin/accounts', v),
   updateAccount: (id, v) => post(`/api/admin/accounts/${id}`, v),
-  setAdminPassword: (current, next) => post('/api/admin/password', { current, next }),
-  deleteAccount: id => post(`/api/admin/accounts/${id}/delete`, {}),
 };

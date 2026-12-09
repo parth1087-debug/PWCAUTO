@@ -1,6 +1,6 @@
 /* Admin: the master id makes the ids that other people use, gives each id its demos, and reads the sign-in log. */
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
-import { Copy, Trash2, UserPlus, KeyRound, RefreshCw, Power, Check, Search } from 'lucide-react';
+import { Copy, UserPlus, KeyRound, RefreshCw, Power, Check, Search } from 'lucide-react';
 import { useApp } from '../App.jsx';
 import { PageHead, Tag, Card, Seg, Empty } from '../components/ui.jsx';
 import { api } from '../lib/api.js';
@@ -40,7 +40,7 @@ export default function Admin() {
 
   return (
     <div className="page">
-      <PageHead title="Admin · ids and access" sub={`You are the master id (${account?.username}). Make an id for each person, give it the demos they can open, and read who signed in. A demo id never sees this page or the Master user.`}>
+      <PageHead title="Admin · ids and access" sub={`You are the master id (${account?.username}). Make an id for each person, give it the demos they can open, and read who signed in. To stop an id, switch it off: the id and its log stay. A demo id never sees this page or the Master user.`}>
         <button className="btn" onClick={load}><RefreshCw />Refresh</button>
       </PageHead>
       {err && <div className="err" role="alert" style={{ marginBottom: 14 }}>{err}</div>}
@@ -60,12 +60,11 @@ export default function Admin() {
               <td><Tag c={a.demos.includes('*') ? 'brand' : ''}>{demoText(a)}</Tag></td>
               <td className="muted">{a.lastLogin ? fmtRel(a.lastLogin) : 'Never'}</td>
               <td style={{ textAlign: 'right' }} className="mono">{a.logins}</td>
-              <td>{a.disabled ? <Tag c="warn">Off</Tag> : a.expires && now > a.expires ? <Tag c="bad">Expired</Tag> : <Tag c="good">Active</Tag>}{a.expires && now <= a.expires && <div className="muted" style={{ fontSize: 11.5 }}>until {fmtDateTime(a.expires)}</div>}</td>
+              <td>{a.disabled ? <Tag c="warn">Switched off</Tag> : a.expires && now > a.expires ? <Tag c="bad">Expired</Tag> : <Tag c="good">Active</Tag>}{a.expires && now <= a.expires && <div className="muted" style={{ fontSize: 11.5 }}>until {fmtDateTime(a.expires)}</div>}</td>
               <td><div className="row" style={{ gap: 2, justifyContent: 'flex-end' }}>
                 <button className="ibtn" title="Demos and password" onClick={() => setEdit(edit?.id === a.id ? null : { id: a.id, password: '', all: a.demos.includes('*'), demos: a.demos.includes('*') ? [] : a.demos })}><KeyRound /></button>
                 <button className="ibtn" title={a.disabled ? 'Switch on' : 'Switch off'} onClick={() => act(api.updateAccount(a.id, { disabled: !a.disabled }), a.disabled ? `${a.username} is on again.` : `${a.username} is off. Its sessions are closed.`)}><Power /></button>
                 <button className="ibtn" title="See its log" onClick={() => { setWho(who === a.username ? '' : a.username); setLf('all'); }}><Search /></button>
-                <button className="ibtn" title="Delete" onClick={() => { if (window.confirm(`Delete the id ${a.username}? The person cannot sign in again.`)) act(api.deleteAccount(a.id), `${a.username} is deleted.`); }}><Trash2 /></button>
               </div></td></tr>
               {edit?.id === a.id && <tr><td colSpan={7} style={{ background: 'var(--bg-2)' }}>
                 <div className="row" style={{ gap: 10, flexWrap: 'wrap', alignItems: 'flex-end' }}>
@@ -100,7 +99,6 @@ export default function Admin() {
         </Card>
       </div>
 
-      <MasterPw info={data?.admin} onDone={load} />
       <Card title="Access log" sub={`${rows.length} entries${who ? ' · ' + who : ''} · sign-ins, failed tries and changes to ids · newest first`} flush style={{ marginTop: 16 }}
         actions={<div className="row" style={{ gap: 8 }}>{who && <button className="btn" onClick={() => setWho('')}>All ids</button>}<Seg value={lf} options={[{ id: 'all', label: 'All' }, { id: 'in', label: 'Sign-ins' }, { id: 'fail', label: 'Failed' }, { id: 'chg', label: 'Changes' }]} onChange={setLf} /></div>}>
         {!rows.length ? <Empty>No entry for this filter.</Empty> :
@@ -124,14 +122,3 @@ function DemoPick({ value, onChange, list }) {
   </div>;
 }
 
-function MasterPw({ info, onDone }) {
-  const { toast } = useApp(); const [cur, setCur] = useState(''); const [nx, setNx] = useState('');
-  const save = () => api.setAdminPassword(cur, nx).then(() => { toast('The master password is changed. Other master sessions are closed.'); setCur(''); setNx(''); onDone(); }).catch(e => toast(e.message));
-  return <Card title="Master password" sub={info?.ownPassword ? `You set your own password on ${fmtDateTime(info.changed)}.` : 'The master id still uses its start password. Set your own before you share ids.'} style={{ marginTop: 16 }}>
-    <div className="row" style={{ gap: 10, flexWrap: 'wrap', alignItems: 'flex-end' }}>
-      <div><label className="muted" style={{ fontSize: 12, display: 'block' }}>Current password</label><input className="inp" type="password" style={{ width: 220 }} value={cur} onChange={e => setCur(e.target.value)} autoComplete="current-password" /></div>
-      <div><label className="muted" style={{ fontSize: 12, display: 'block' }}>New password · 10 characters or more</label><input className="inp" type="password" style={{ width: 260 }} value={nx} onChange={e => setNx(e.target.value)} autoComplete="new-password" /></div>
-      <button className="btn pri" disabled={!cur || nx.length < 10} onClick={save}><KeyRound />Change the master password</button>
-    </div>
-  </Card>;
-}

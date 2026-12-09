@@ -20,6 +20,7 @@ import SettingsPage from './pages/Settings.jsx';
 import Guide, { BRUCE_URL, unsUrl } from './pages/Guide.jsx';
 import Login from './pages/Login.jsx';
 import Admin from './pages/Admin.jsx';
+import ClaudeMcp from './pages/ClaudeMcp.jsx';
 
 const AppCtx = createContext(null);
 export const useApp = () => useContext(AppCtx);
@@ -167,6 +168,9 @@ export default function App() {
       <div className="toasts">{toasts.map(t => <div key={t.id} className="toast">{t.text}</div>)}</div>
     </AppCtx.Provider>
   );
+  /* The Master user is the console of the master id: presenter guide, admin and Claude. The demos open from a demo user. */
+  const CONSOLE = ['guide', 'admin', 'claude'];
+  if (user.master && !CONSOLE.includes(section)) { setTimeout(() => location.replace('#/guide'), 0); return null; }
   let page;
   if (section === 'messages') page = <Messages id={sub} />;
   else if (section === 'artefactory') page = <Artefactory id={sub} sel={sub2} />;
@@ -175,6 +179,7 @@ export default function App() {
   else if (section === 'settings') page = <SettingsPage tab={sub || 'users'} />;
   else if (section === 'guide' && user.master) page = <Guide />;
   else if (section === 'admin' && isAdmin) page = <Admin />;
+  else if (section === 'claude' && user.master) page = <ClaudeMcp />;
   else page = <CopilotPage id={sub} />;
 
   return (
@@ -193,7 +198,7 @@ export default function App() {
           <div style={{ flex: 1, minHeight: 0 }}><Chat key={panel.title} context={panel} compact /></div>
         </aside>
       )}
-      {palette && <Palette close={() => setPalette(false)} />}
+      {palette && !user.master && <Palette close={() => setPalette(false)} />}
       <div className="toasts">{toasts.map(t => <div key={t.id} className="toast">{t.text}</div>)}</div>
     </AppCtx.Provider>
   );
@@ -229,10 +234,10 @@ function Sidebar({ section, sub, sub2, signOut }) {
         {menu && <div className="menu" style={{ left: 10, right: 10, top: 54 }} onMouseLeave={() => setMenu(false)}>
           <div className="pal-g" style={{ padding: '4px 10px' }}>Switch user</div>
           <label className="search u-search"><Search size={14} /><input autoFocus value={uq} onChange={e => setUq(e.target.value)} placeholder="Search user or plant" aria-label="Search user or plant"
-            onKeyDown={e => { if (e.key === 'Enter' && shown[0]) { setUserId(shown[0].id); setMenu(false); setUq(''); nav('copilot'); } }} /></label>
+            onKeyDown={e => { if (e.key === 'Enter' && shown[0]) { setUserId(shown[0].id); setMenu(false); setUq(''); nav(shown[0].master ? 'guide' : 'copilot'); } }} /></label>
           <div className="u-list">
           {!shown.length && <div className="muted" style={{ padding: '8px 10px', fontSize: 12.5 }}>No user matches.</div>}
-          {shown.map(u => <button key={u.id} className={`mi ${u.id === user.id ? 'on' : ''}`} onClick={() => { setUserId(u.id); setMenu(false); setUq(''); nav('copilot'); }}><Av u={u} s={22} /><span className="grow"><span className="ellipsis" style={{ display: 'block' }}>{u.name}</span><small className="muted">{u.master ? 'All demos' : DEMO_LIST.find(d => d.id === u.demos[0])?.company}</small></span>{u.id === user.id && <Check size={15} />}</button>)}
+          {shown.map(u => <button key={u.id} className={`mi ${u.id === user.id ? 'on' : ''}`} onClick={() => { setUserId(u.id); setMenu(false); setUq(''); nav(u.master ? 'guide' : 'copilot'); }}><Av u={u} s={22} /><span className="grow"><span className="ellipsis" style={{ display: 'block' }}>{u.name}</span><small className="muted">{u.master ? 'All demos' : DEMO_LIST.find(d => d.id === u.demos[0])?.company}</small></span>{u.id === user.id && <Check size={15} />}</button>)}
           </div>
           <div className="sep" />
           <div className="pal-g" style={{ padding: '4px 10px' }}>Theme</div>
@@ -242,7 +247,14 @@ function Sidebar({ section, sub, sub2, signOut }) {
           <button className="mi" onClick={signOut}><LogOut size={15} />Sign out</button>
         </div>}
       </div>
-      <nav className="nav">
+      {user.master ? <nav className="nav">
+        <div className="nav-g nl" style={{ paddingTop: 4 }}>Master console</div>
+        {item('guide', BookOpen, 'Presenter guide', section === 'guide')}
+        {isAdmin && item('admin', ShieldCheck, 'Admin · ids and access', section === 'admin')}
+        {item('claude', Bot, 'Connect with Claude · MCP', section === 'claude')}
+        <div className="nav-sep" />
+        <div className="muted nl" style={{ fontSize: 12, padding: '4px 12px', lineHeight: 1.45 }}>To give a demo, open the user menu above and select the demo user of the customer.</div>
+      </nav> : <nav className="nav">
         {item('copilot', MessageSquare, 'Copilot', section === 'copilot')}
         {item('messages', Inbox, 'Messages', section === 'messages', unread ? <span className="cnt">{unread}</span> : null)}
         <div className="nav-sep" />
@@ -262,9 +274,9 @@ function Sidebar({ section, sub, sub2, signOut }) {
         {item('settings/users', Cog, 'Settings', section === 'settings')}
         <a href={BRUCE_URL} target="_blank" rel="noreferrer" className="nav-i" title="Open Bruce in a new tab"><Bot /><span className="nl grow">Bruce</span><ExternalLink className="nl ext" /></a>
         <a href={unsUrl(demoId)} target="_blank" rel="noreferrer" className="nav-i" title="Open the UNS in a new tab"><Network /><span className="nl grow">UNS</span><ExternalLink className="nl ext" /></a>
-        {user.master && <><div className="nav-sep" />{isAdmin && item('admin', ShieldCheck, 'Admin · ids and access', section === 'admin')}{item('guide', BookOpen, 'Presenter guide', section === 'guide')}</>}
-      </nav>
-      <div className="side-foot"><div className="row"><span className="live" /> <span className="ellipsis"><b>{ctx.demo.company}</b></span></div><div className="row" style={{ marginTop: 2 }}><Database size={12} /> plantdb/{ctx.demo.id} · {dbState === 'server' ? 'database live' : 'offline copy'}</div></div>
+      </nav>}
+      {user.master ? <div className="side-foot"><div className="row"><span className="live" /> <span className="ellipsis"><b>Master console</b></span></div><div className="row" style={{ marginTop: 2 }}><Database size={12} /> {DEMO_LIST.length} demos · signed in as {account?.username || 'master'}</div></div>
+      : <><div className="side-foot"><div className="row"><span className="live" /> <span className="ellipsis"><b>{ctx.demo.company}</b></span></div><div className="row" style={{ marginTop: 2 }}><Database size={12} /> plantdb/{ctx.demo.id} · {dbState === 'server' ? 'database live' : 'offline copy'}</div></div></>}
     </aside>
   );
 }
@@ -276,6 +288,14 @@ function TopBar({ section, openNav, openPalette }) {
   const art = section === 'artefactory' && arts.find(a => a.id === artId);
   const SideIc = sideMode === 'full' ? PanelLeftClose : sideMode === 'icons' ? PanelLeft : PanelLeftOpen;
   const ask = () => openPanel(art ? { kind: 'artefact', title: art.name, versions: art.versions, summary: [`${art.name}, version ${art.versions[0].v}, ${ctx.demo.company}.`] } : { kind: 'page', title: pageTitle(route, ctx), summary: [] });
+  if (user.master) return (
+    <header className="top">
+      <button className="ibtn menu-btn" onClick={openNav} aria-label="Menu"><Menu /></button>
+      <b style={{ fontSize: 14 }}>Master console</b><span className="muted hide-sm" style={{ fontSize: 13 }}>· {section === 'admin' ? 'Admin · ids and access' : section === 'claude' ? 'Connect with Claude · MCP' : 'Presenter guide'}</span>
+      <div className="grow" />
+      <span className="muted hide-sm" style={{ fontSize: 12 }}>Customers never see this console</span>
+    </header>
+  );
   return (
     <header className="top">
       <button className="ibtn menu-btn" onClick={openNav} aria-label="Menu"><Menu /></button>

@@ -111,16 +111,8 @@ const hashPw = (pw, salt) => crypto.scryptSync(String(pw), salt, 32).toString('h
 const same = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 const pub = a => ({ id: a.id, username: a.username, name: a.name, company: a.company || '', demos: a.demos, disabled: !!a.disabled, created: a.created, by: a.by, expires: a.expires || null, lastLogin: a.lastLogin || null, logins: a.logins || 0, role: 'demo' });
 const adminPub = () => ({ id: 'master', username: ADMIN.username, name: 'Master', demos: ['*'], role: 'admin' });
-/* The master password: the one the master set on the Admin page (kept as a hash on disk), else the start value. */
-const adminOk = pw => (db.adminPw ? same(hashPw(pw, db.adminPw.salt), db.adminPw.hash) : same(hashPw(pw, 'm'), hashPw(ADMIN.password, 'm')));
-export const adminInfo = () => ({ ownPassword: !!db.adminPw, changed: db.adminPw?.at || null });
-export function setAdminPassword({ current, next }, keepToken) {
-  if (!adminOk(current)) throw new Error('The current password is not correct.');
-  if (String(next || '').length < 10) throw new Error('The new master password needs 10 characters or more.');
-  const salt = crypto.randomBytes(12).toString('hex'); db.adminPw = { salt, hash: hashPw(next, salt), at: Date.now() };
-  for (const [t, x] of Object.entries(db.sessions)) if (x.id === 'master' && t !== keepToken) delete db.sessions[t];
-  log({ ev: 'update', ok: true, username: ADMIN.username, target: ADMIN.username, why: 'master password changed' }); return { ok: true };
-}
+/* The master password comes from the environment (ADMIN_PASSWORD). It is not changed from the app. */
+const adminOk = pw => same(hashPw(pw, 'm'), hashPw(ADMIN.password, 'm'));
 function log(e) { db.authLog.unshift({ t: Date.now(), ...e }); if (db.authLog.length > 3000) db.authLog.length = 3000; save(); }
 
 export function login({ username, password, ip, ua }) {
@@ -169,9 +161,5 @@ export function updateAccount(aid, { password, demos, disabled, name, company, d
   if (name != null) a.name = String(name).slice(0, 80); if (company != null) a.company = String(company).slice(0, 80);
   if (days !== undefined) { a.expires = Number(days) > 0 ? Date.now() + Number(days) * 864e5 : null; what.push(a.expires ? `expires in ${days} days` : 'no expiry'); }
   log({ ev: 'update', ok: true, username: by, target: a.username, why: what.join(', ') }); return pub(a);
-}
-export function deleteAccount(aid, by) {
-  const i = db.accounts.findIndex(x => x.id === aid); if (i < 0) throw new Error('This id does not exist.');
-  const [a] = db.accounts.splice(i, 1); dropSessions(a.id); log({ ev: 'delete', ok: true, username: by, target: a.username }); return { ok: true };
 }
 export const authLog = (n = 500) => db.authLog.slice(0, n);

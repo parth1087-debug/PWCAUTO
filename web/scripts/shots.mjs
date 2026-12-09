@@ -17,6 +17,10 @@ const boot = await b.newPage(); await boot.goto(U);
 const arts = await boot.evaluate(u => fetch(u + 'api/artefacts').then(r => r.json()), U);
 const status = await boot.evaluate(u => fetch(u + 'api/status').then(r => r.json()), U);
 const demos = (ONLY || status.demos);
+/* sign in with the master id (ADMIN_USER / ADMIN_PASSWORD of the server) */
+const login = await boot.evaluate(([u, n, pw]) => fetch(u + 'api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: n, password: pw }) }).then(r => r.json()), [U, process.env.ADMIN_USER || 'faclon', process.env.ADMIN_PASSWORD || 'Demo@2026']);
+if (!login.token) throw new Error('Sign-in failed: ' + JSON.stringify(login));
+const AUTH = JSON.stringify({ token: login.token, account: login.account, at: Date.now() });
 await boot.close();
 
 const KIND = a => (a.type === 'dash' ? ({ mimic: 'process view', twin: 'asset twin', realtime: 'real-time monitor', setpoints: 'setpoint board', rca: 'RCA board' }[a.spec?.view] || 'dashboard') : { html: 'html report', form: 'form', xlsx: 'sheet', pptx: 'presentation', docx: 'document' }[a.type] || a.type);
@@ -36,13 +40,14 @@ const names = Object.fromEntries((status.demos || []).map(d => [d, d]));
 const manifest = []; let done = 0, failed = 0;
 async function worker() {
   const ctx = await b.newContext({ viewport: { width: W, height: H } }); const p = await ctx.newPage();
-  await p.goto(U); await p.evaluate(() => { localStorage.setItem('pwc-cpi.auth', '{"at":1}'); localStorage.setItem('pwc-cpi.user', '"master"'); localStorage.setItem('pwc-cpi.theme', '"light"'); localStorage.setItem('pwc-cpi.sidemode', '"full"'); });
+  await p.goto(U); await p.evaluate(a => { localStorage.setItem('pwc-cpi.auth', a); localStorage.setItem('pwc-cpi.user', '"master"'); localStorage.setItem('pwc-cpi.theme', '"light"'); localStorage.setItem('pwc-cpi.sidemode', '"full"'); }, AUTH);
   let cur = null;
   for (;;) { const j = jobs.shift(); if (!j) break;
     try {
       if (j.login) { await p.evaluate(() => localStorage.removeItem('pwc-cpi.auth')); await p.goto(U + '#/'); await p.reload(); }
-      else { if (j.demo !== 'app' && cur !== j.demo) { await p.evaluate(d => localStorage.setItem('pwc-cpi.demo', JSON.stringify(d)), j.demo); cur = j.demo; }
-        await p.evaluate(() => localStorage.setItem('pwc-cpi.auth', '{"at":1}')); await p.goto(U + '#/' + j.route); await p.reload(); }
+      else { if (j.demo !== 'app' && cur !== j.demo) { cur = j.demo; }
+        await p.evaluate(d => { localStorage.setItem('pwc-cpi.demo', JSON.stringify(d === 'app' ? 'auto' : d)); localStorage.setItem('pwc-cpi.user', JSON.stringify(d === 'app' ? 'master' : d)); }, j.demo);
+        await p.evaluate(a => localStorage.setItem('pwc-cpi.auth', a), AUTH); await p.goto(U + '#/' + j.route); await p.reload(); }
       await p.waitForTimeout(j.wait || 1300);
       const file = path.join(OUT, j.id + '.jpg'); fs.mkdirSync(path.dirname(file), { recursive: true });
       await p.screenshot({ path: file, type: 'jpeg', quality: 72 });
@@ -53,6 +58,8 @@ async function worker() {
   await ctx.close();
 }
 await Promise.all(Array.from({ length: WORKERS }, worker));
+/* with SHOTS_DEMOS, keep the screens of the other demos from the old manifest */
+if (ONLY) { try { const old = JSON.parse(fs.readFileSync(path.join(OUT, 'index.json'), 'utf8')).screens || []; const redone = new Set([...ONLY, 'app']); manifest.push(...old.filter(x => !redone.has(x.demo))); } catch { /* no old manifest */ } }
 manifest.sort((a, b2) => a.id.localeCompare(b2.id));
 fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ generated: new Date().toISOString(), base: 'https://plant-copilot.us.iosense.io/', count: manifest.length, screens: manifest }));
 console.log('done', manifest.length, 'failed', failed, 'MB', (manifest.reduce((n, m) => n + m.bytes, 0) / 1e6).toFixed(1));

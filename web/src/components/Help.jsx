@@ -7,7 +7,7 @@ import './help.css';
 
 const typing = el => el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable);
 
-/** Help button for one artefact. Opens a drawer with "For you" and, for the master user, "Demo story".
+/** Help button for one artefact. Opens a drawer with "For you" and, for the master id, "Demo story".
     Shortcut: ? (not while typing). */
 export function HelpButton({ a, c }) {
   const [open, setOpen] = useState(false);
@@ -28,7 +28,7 @@ function Sec({ icon: I, title, children }) {
 
 function HelpDrawer({ a, c, onClose }) {
   const app = useApp();
-  const master = !!app.user?.master;
+  const master = !!(app.isAdmin || app.user?.master); // the master id sees the talk track on every demo user
   const h = useMemo(() => helpFor(a, c.demo, c), [a, c]);
   const [tab, setTab] = useState('user');
   const [copied, setCopied] = useState(false);
@@ -95,7 +95,7 @@ function HelpDrawer({ a, c, onClose }) {
             <Sec icon={Wrench} title="How it is built"><dl className="help-built">{u.howBuilt.map(b => <div key={b.label}><dt>{b.label}</dt><dd>{b.text}</dd></div>)}</dl></Sec>
             <Sec icon={Lightbulb} title="Tips"><ul className="help-tips">{u.tips.map(t => <li key={t}>{t}</li>)}</ul></Sec>
           </> : <>
-            <p className="help-note"><Presentation size={14} aria-hidden="true" /><span>For the Faclon person who gives the demo. Only the master user sees this tab. The customer users do not.</span></p>
+            <p className="help-note"><Presentation size={14} aria-hidden="true" /><span>For the Faclon person who gives the demo. Only the master id sees this tab. The customer users do not.</span></p>
             <div className="help-meta">
               <div><span className="l"><Users size={13} aria-hidden="true" />Audience</span><span className="v">{p.audience}</span></div>
               <div><span className="l"><Clock size={13} aria-hidden="true" />Time</span><span className="v">{p.timeBox}</span></div>

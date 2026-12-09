@@ -46,7 +46,7 @@ cd web && npm run build:single
 
 `build` writes a static site to `web/dist/`. `build:single` writes one file, `web/dist-single/index.html`, that opens offline from disk or a phone.
 
-Sign in with the master id (`ADMIN_USER`, default **faclon**; start password from `ADMIN_PASSWORD`). The server checks each sign-in. The master id is the admin: on the **Admin** page it makes ids for other people, gives each id its demos, switches an id off, deletes it, reads the access log and changes its own password. A demo id never gets the Master user or the Admin page. Ids, sessions and the log are kept in the app database on the data disk. The data APIs under `/api/` are not yet tied to the sign-in.
+Sign in with the master id (`ADMIN_USER`, default **faclon**; start password from `ADMIN_PASSWORD`). The server checks each sign-in. The master id is the admin. Its Master user is a console with three pages: **Presenter guide** (opens first), **Admin** (make ids for other people, give each id its demos, set a new password, switch an id off or on, read the access log) and **Connect with Claude** (MCP steps and prompts). Ids are not deleted from the app, and the master password is set only in the environment. The demos open from the demo users. A demo id never gets the Master user or the Admin page. Ids, sessions and the log are kept in the app database on the data disk. The data APIs under `/api/` are not yet tied to the sign-in.
 
 ## Users and demos
 

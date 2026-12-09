@@ -30,7 +30,7 @@ export default function Guide() {
   const toc = [['what', 'What this is'], ['flow', 'A 15-minute demo flow'], ['copilot', 'Copilot'], ['boards', 'Decision boards and Monitoring'], ['artefactory', 'Artefactory'], ['autopilot', 'Autopilot'], ['context', 'Context'], ['mcp', 'Claude and MCP'], ['settings', 'Settings'], ['nuances', 'Things to know'], ['plants', 'The plants'], ['honest', 'What is real and what is demo']];
   return (
     <div className="page gd">
-      <PageHead title="Presenter guide" sub="The master read-me for the Faclon person who gives the demo. Only the Master user sees this page.">
+      <PageHead title="Presenter guide" sub="The master read-me for the Faclon person who gives the demo. Only the master id sees this page. To give a demo, open the user menu at the top of the sidebar and select the demo user of the customer.">
         <button className="btn" onClick={() => window.print()}><Printer />Print</button>
       </PageHead>
       <nav className="gd-toc card" aria-label="Contents">{toc.map(([id, t]) => <a key={id} href={`#/guide`} onClick={e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>{t}</a>)}</nav>
@@ -113,12 +113,13 @@ export default function Guide() {
           <li><b>Add it in Claude</b> as a custom connector, with no sign-in. Then ask, for example: “List the plants”, “Make a 6-slide deck on the cement plant with screenshots”, “Put the energy KPIs in an Excel sheet”.</li>
           <li><b>Screenshots:</b> every screen of every plant is available as an image (tools <span className="mono">list_screenshots</span> and <span className="mono">get_screenshot</span>). They are captured after each change of the app, so they can be a little behind the live app.</li>
           <li><b>Claude can also create artefacts</b> in the Artefactory through the MCP (dashboard, form, sheet, document, HTML page).</li>
+          <li><b>The full steps and ready prompts</b> (data analysis, deck, video, sheet, document) are on the <Go to="claude">Connect with Claude</Go> page.</li>
         </ul>
       </Sec>
 
       <Sec id="settings" icon={Cog} title="Settings" lead="Administration. Mostly for questions from IT.">
         <ul>
-          <li><b>Users:</b> one Master user sees every plant. Each plant also has its own user who sees only that plant. Switch user from the box at the top of the sidebar (it has a search).</li>
+          <li><b>Users:</b> the Master user is the console of the master id: this guide, Admin and Connect with Claude. Each plant has its own demo user who sees only that plant. Switch user from the box at the top of the sidebar (it has a search). People with an id from Admin see only the demo users of their demos.</li>
           <li><b>Agents:</b> the agents of this plant, their tools, policies and Bruce ids.</li>
           <li><b>Data:</b> the demo clock and the data model. <b>Usage</b>, <b>Notifications</b> and <b>Logs</b>: cost, alerts and the audit trail of every action.</li>
         </ul>
@@ -127,7 +128,7 @@ export default function Guide() {
 
       <Sec id="nuances" icon={ShieldCheck} title="Things to know before you present">
         <ul>
-          <li><b>Sign-in:</b> use the master id. Stay on the <b>Master</b> user so you can change plant and see the Demo story tabs.</li>
+          <li><b>Sign-in:</b> use the master id. It opens the Master console (this guide, Admin and Connect with Claude). Then select the demo user of the customer from the user menu. The Demo story tab in Help stays visible to you on every demo user.</li>
           <li><b>Change plant:</b> the selector next to the search bar. Opening an artefact of another plant changes the plant for you.</li>
           <li><b>Sidebar:</b> the button at the top left shows it full, as icons, or hides it. Hide it when you present a process view.</li>
           <li><b>Period:</b> dashboards have a period selector (default 7 days). The 6-month view includes the months before go-live, so KPIs look closer to baseline there.</li>
