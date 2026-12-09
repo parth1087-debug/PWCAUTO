@@ -21,12 +21,12 @@ function GroupCommand({ c }) {
   const byType = TYPES.map(t => { const l = list.filter(m => m.type === t.key), s = stateCounts(l); return { ...t, ...s }; }).filter(t => t.total);
   return <Board>
     <Stats items={[
-      { label: 'Conversion cost per tonne', value: inr(S.conv), ...(P ? { sub: `Group ${inr(GROUP.conv)}` } : { d: '₹180', sub: 'against last month', good: true }) },
+      { label: 'Conversion cost per tonne', value: inr(S.conv), ...(P ? { sub: `Group ${inr(GROUP.conv)}` } : { d: '₹180', sub: 'in a month', good: true }) },
       { label: P ? `${P.name} OEE` : 'Group OEE', value: nf(S.oee), unit: '%', ...(P ? { sub: `Group ${nf(GROUP.oee)} % · target ${GROUP.target} %` } : { d: '1.4 pts', up: true, good: true, sub: `target ${GROUP.target} %` }) },
       { label: 'Production, last 8 hours', value: nf(S.t, 0), unit: 't', sub: `${nf(pct(S.t, S.plan), 0)} % of plan`, good: pct(S.t, S.plan) >= 98 ? true : undefined },
-      { label: 'Energy per tonne', value: nf(S.kwh, 0), unit: 'kWh', ...(P ? { sub: `Group ${GROUP.kwh} kWh` } : { d: '2.1 %', good: true, sub: 'against last month' }) },
-      { label: 'Unplanned downtime', value: nf(S.udt), unit: '%', ...(P ? { sub: `Group ${nf(GROUP.udt)} %` } : { d: '0.4 pts', up: true, good: false, sub: 'against last month' }) },
-      { label: 'Give-away above spec', value: nf(S.give), unit: '%', ...(P ? { sub: `Group ${nf(GROUP.give)} %` } : { d: '0.3 pts', good: true, sub: 'against last month' }) }]} />
+      { label: 'Energy per tonne', value: nf(S.kwh, 0), unit: 'kWh', ...(P ? { sub: `Group ${GROUP.kwh} kWh` } : { d: '2.1 %', good: true, sub: 'in a month' }) },
+      { label: 'Unplanned downtime', value: nf(S.udt), unit: '%', ...(P ? { sub: `Group ${nf(GROUP.udt)} %` } : { d: '0.4 pts', up: true, good: false, sub: 'in a month' }) },
+      { label: 'Give-away above spec', value: nf(S.give), unit: '%', ...(P ? { sub: `Group ${nf(GROUP.give)} %` } : { d: '0.3 pts', good: true, sub: 'in a month' }) }]} />
     <div className="grid" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr)' }}>
       <Card title="OEE by plant" sub="% · last 8 hours" actions={<Leg items={[[`Target ${GROUP.target} %`, p.axis, 1]]} />}>
         <Chart data={PLANTS.map(x => ({ name: x.short, tip: x.name, v: x.oee, id: x.id }))} dec={0} tipDec={1} unit="%" height={262} yDomain={[50, 80]} ticks={[50, 60, 70, 80]} barSize={26} yWidth={34}
@@ -87,7 +87,7 @@ function CostOfOperations({ c }) {
   const months = useMemo(() => trend('conv' + (P?.id || ''), S.conv, 12, { drift: -540, vol: 0.006, dec: 0 }).map((v, i) => ({ name: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][i], v })), [P]);
   return <Board meta="Financial year to date">
     <Stats items={[
-      { label: 'Conversion cost per tonne', value: inr(S.conv), sub: P ? `Group ${inr(GROUP.conv)}` : 'against last month', ...(P ? {} : { d: '₹180', good: true }) },
+      { label: 'Conversion cost per tonne', value: inr(S.conv), sub: P ? `Group ${inr(GROUP.conv)}` : 'in a month', ...(P ? {} : { d: '₹180', good: true }) },
       { label: 'Saving identified', value: '₹' + nf(tot * f), unit: 'crore a year', sub: P ? P.name : '8 plants' },
       { label: 'Saving realised', value: '₹' + nf(done * f), unit: 'crore', sub: `${nf(pct(done, tot), 0)} % of identified` },
       { label: 'Actions open', value: Math.round(146 * f), sub: `${Math.round(38 * f)} wait for approval` },

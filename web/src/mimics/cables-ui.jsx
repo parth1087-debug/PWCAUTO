@@ -63,7 +63,7 @@ export function Tile({ x, y, w = 190, h = 62, label, value, unit, sub, st = 'goo
 /** Stat tile bound to a live tag. */
 export function LiveTile({ a, t, x, y, w = 190, h = 62, label, sub, dec }) {
   const m = useMimic(); const r = m.read(a, t);
-  return <g key={m.tick}><Tile x={x} y={y} w={w} h={h} label={label || r.def?.name} value={r.v == null ? '—' : dec != null ? r.v.toFixed(dec) : fmtNum(r.v)} unit={r.unit} sub={sub} st={r.st} onClick={() => m.select(a)} /></g>;
+  return <g key={m.tick}><Tile x={x} y={y} w={w} h={h} label={label || r.def?.name} value={r.v == null ? '—' : dec != null ? r.v.toFixed(dec) : r.unit === 'count' ? Math.round(r.v).toLocaleString('en-IN') : fmtNum(r.v)} unit={r.unit} sub={sub} st={r.st} onClick={() => m.select(a)} /></g>;
 }
 /** Compact live number, coloured by state, opens the asset. */
 export function TVal({ a, t, x, y, anchor = 'end', dec, size = 11.5, unit }) {
@@ -76,9 +76,9 @@ export function HBar({ x, y, w, h = 8, f, col = 'var(--m-edge)', track = true })
   return <g>{track && <rect x={x} y={y} width={w} height={h} rx={h / 2} style={{ fill: 'var(--m-eq-2)' }} />}<rect x={x} y={y} width={Math.max(0, w * clamp(f, 0, 1))} height={h} rx={h / 2} style={{ fill: col }} /></g>;
 }
 /** The open alert of an asset as a card: title, cause and action. */
-export function EventCard({ c, a, x, y, w, h, n = 62, onOpen }) {
+export function EventCard({ c, a, x, y, w, h, n = 62, onOpen, ev: evId }) {
   const m = useMimic();
-  const ev = (c.demo.events || []).find(e => e.asset === a && e.title);
+  const ev = (c.demo.events || []).find(e => (evId ? e.id === evId : e.asset === a) && e.title);
   const st = m.assetState(a);
   if (!ev || st === 'good') return <Panel x={x} y={y} w={w} h={h} title="Open alert"><text x={x + 12} y={y + 44} style={T(11.5, 400, MUT)}>No open alert on {a}. All values are inside their limits.</text></Panel>;
   const tl = wrap(ev.title, n), rl = wrap(ev.diagnosis.reco, n + 6);

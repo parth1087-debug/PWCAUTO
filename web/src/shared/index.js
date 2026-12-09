@@ -15,6 +15,19 @@ import chemicals from './demos/chemicals.js';
 import logbook from './demos/logbook.js';
 import textiles from './demos/textiles.js';
 import cables from './demos/cables.js';
+import biscuits from './demos/biscuits.js';
+import cmms from './demos/cmms.js';
+import oee from './demos/oee.js';
+import copper from './demos/copper.js';
+import pdm from './demos/pdm.js';
+import chips from './demos/chips.js';
+import airport from './demos/airport.js';
+import aluminium from './demos/aluminium.js';
+import refinery from './demos/refinery.js';
+import automobile from './demos/automobile.js';
+import pulpFibre from './demos/pulp-fibre.js';
+import pulpPaper from './demos/pulp-paper.js';
+import fertilizers from './demos/fertilizers.js';
 export { createDB, DAYS, HOURS, GO_LIVE_DAYS_AGO } from './engine.js';
 export { POLICIES, ENTERPRISE_CONNECTORS } from './common.js';
 export { createTools, TOOL_SPECS } from './tools.js';
@@ -24,5 +37,5 @@ export { ONTOLOGY, REL_LABEL, relationsOf, trace } from './ontology/index.js';
 export { plantBrief, plantDocs, policiesText, skillSteps } from './knowledge.js';
 
 /** Add a new industry demo by creating shared/demos/<id>.js and listing it here. */
-export const DEMOS = { auto, cement, steel, 'pharma-api': pharmaApi, 'pharma-formulation': pharmaFormulation, solar, wind, pipes, ems, power, chemicals,safety,'sheet-vision': sheetVision,conveyor, logbook, textiles, cables };
+export const DEMOS = { auto, cement, steel, 'pharma-api': pharmaApi, 'pharma-formulation': pharmaFormulation, solar, wind, pipes, ems, power, chemicals,safety,'sheet-vision': sheetVision,conveyor, logbook, textiles, cables, biscuits, cmms, oee, copper, aluminium, refinery, automobile, 'pulp-fibre': pulpFibre, 'pulp-paper': pulpPaper, fertilizers, pdm, chips, airport };
 export const DEMO_LIST = Object.values(DEMOS).map(d => ({ id: d.id, name: d.name, industry: d.industry, company: d.company, site: d.site }));

@@ -53,7 +53,7 @@ function GiveAway({ c }) {
   const tr = useMemo(() => daily(now, 30, { v: trend('give' + (P?.id || ''), S.give, 30, { drift: -0.3, vol: 0.015, dec: 2 }) }), [now, P]);
   return <Board only="ext" meta="Pipes cut × nominal kg per metre against resin fed · every shift">
     <Stats items={[
-      { label: 'Give-away above spec', value: nf(S.give), unit: '%', ...(P ? { sub: `Group ${nf(GROUP.give)} %` } : { d: '0.3 pts', good: true, sub: 'against last month' }) },
+      { label: 'Give-away above spec', value: nf(S.give), unit: '%', ...(P ? { sub: `Group ${nf(GROUP.give)} %` } : { d: '0.3 pts', good: true, sub: 'in a month' }) },
       { label: 'Resin given away', value: nf(kgShift / 1000), unit: 't this shift', sub: 'Weight above nominal' }, { label: 'Value', value: '₹' + nf(kgShift * 3 * RESIN / 1e5), unit: 'lakh a day', sub: `At ₹${RESIN} per kg of compound` },
       { label: 'Lines above 2 %', value: lines.filter(m => m.give > 2).length, unit: `of ${lines.length}`, sub: 'Running lines' }, { label: 'Target', value: '1.2', unit: '%', sub: 'Best plant: Haridwar 1.5 %' }]} />
     <div className="grid g21">
@@ -155,7 +155,7 @@ function Reliability({ c }) {
   const rep = [['Heater band · barrel', 14], ['Haul-off belt slip', 11], ['Vacuum pump trip', 9], ['Cutter blade', 8], ['Hydraulic leak · IMM', 7], ['Ejector limit switch', 6], ['Gearbox bearing', 3]].map(([name, v]) => ({ name, v }));
   return <Board>
     <Stats items={[
-      { label: 'Unplanned downtime', value: nf(S.udt), unit: '%', ...(P ? { sub: `Group ${nf(GROUP.udt)} %` } : { d: '0.4 pts', up: true, good: false, sub: 'against last month' }) },
+      { label: 'Unplanned downtime', value: nf(S.udt), unit: '%', ...(P ? { sub: `Group ${nf(GROUP.udt)} %` } : { d: '0.4 pts', up: true, good: false, sub: 'in a month' }) },
       { label: 'MTBF', value: nf(S.mtbf, 0), unit: 'h', sub: 'Production machines' }, { label: 'MTTR', value: nf(S.mttr), unit: 'h', sub: 'Stop to restart' },
       { label: 'PM adherence', value: nf(S.pm, 0), unit: '%', sub: 'Target 95 %' }, { label: 'Open breakdowns', value: stateCounts(scope(P?.id).filter(m => m.type !== 'water' && m.type !== 'air')).stop, sub: 'Work order open for each' },
       { label: 'Repeat failures', value: P ? 4 : 23, sub: 'Same fault inside 30 days' }]} />
@@ -279,7 +279,7 @@ function Energy({ c }) {
   const mwh = R ? R.mwh : rows.reduce((s, x) => s + x.mwh, 0), idle = R ? R.idle : avg(rows, x => x.idle);
   return <Board meta="Energy meter on every feeder · 1 min">
     <Stats items={[
-      { label: 'Energy per tonne', value: nf(S.kwh, 0), unit: 'kWh', ...(P ? { sub: `Group ${GROUP.kwh} kWh` } : { d: '2.1 %', good: true, sub: 'against last month' }) },
+      { label: 'Energy per tonne', value: nf(S.kwh, 0), unit: 'kWh', ...(P ? { sub: `Group ${GROUP.kwh} kWh` } : { d: '2.1 %', good: true, sub: 'in a month' }) },
       { label: 'Energy used', value: nf(mwh, 0), unit: 'MWh a day', sub: `₹${nf(mwh * 7.4 / 100, 1)} lakh a day` }, { label: 'Idle-time energy', value: nf(idle), unit: '%', sub: 'Machine on, no output' },
       { label: 'Non-production draw', value: nf(R ? R.nonprod : 9.1), unit: '%', sub: 'Lights, air and water at stop' }, { label: 'Energy cost per tonne', value: '₹' + nf(S.kwh * 7.4, 0), sub: 'At ₹7.40 per kWh' }]} />
     <div className="grid g21">

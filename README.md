@@ -93,7 +93,7 @@ cd mcp && npm run start:http
 
 Tools: `list_demos`, `uns_browse`, `uns_search`, `get_tag_history`, `get_kpis`, `get_kpi_trend`, `get_asset_health`, `diagnose_asset`, `get_production`, `get_oee_losses`, `get_energy`, `get_quality`, `list_messages`, `search_docs`, `list_agents`, `get_policy`. Every data tool takes a `demo` argument.
 
-**The app is live at https://pwc-plantdb.us.iosense.io/** (served by the same service). **MCP:** `https://pwc-plantdb.us.iosense.io/mcp` (Streamable HTTP, stateless, no key; health at `/`). Hosted on Faclon Forge, project `pwc-plantdb-mcp`, deployment `dep-pwc-plantdb-mcp-adf6ef`, built from `main` with `mcp/Dockerfile`. After changing the server, redeploy with Forge `fg_deploy_revision` (deployment `dep-pwc-plantdb-mcp-adf6ef`). The contract is in `mcp/forge-contract.json`.
+**The app is live at https://pwc-plantdb.us.iosense.io/** (served by the same service). **MCP:** `https://pwc-plantdb.us.iosense.io/mcp` (Streamable HTTP, stateless, no key; health at `/`). Hosted on Faclon Forge, project `pwc-plantdb-mcp`, deployment `dep-pwc-plantdb-mcp-adf6ef`, built from `main` with `mcp/Dockerfile`. After changing the server, redeploy with Forge `fg_deploy_revision` (deployment `dep-pwc-plantdb-mcp-adf6ef`). The live service sets `PLANTDB_DEMOS` to an explicit list: when you add a demo, add its id there too (Forge `fg_scale_deployment`, `env.PLANTDB_DEMOS`) or the server hides it. The contract is in `mcp/forge-contract.json`.
 
 ```json
 { "mcpServers": { "plantdb": { "type": "http", "url": "https://pwc-plantdb.us.iosense.io/mcp" } } }
@@ -144,7 +144,7 @@ The Copilot talks to real Bruce agents through Bruce's **agent API** (Integratio
 
 The app never holds a key. It calls `POST https://pwc-plantdb.us.iosense.io/api/chat`; the server (`mcp/bruce.mjs`) relays to `POST https://bruce.us.iosense.io/backend/api/agents/v1/agents/{id}/chat` with the agent's API key and streams the answer back (session, tool calls, text). Follow-up questions continue the same Bruce conversation. The app draws charts and tables from the real Plant Data tool results and offers actions (raise work order, open a dashboard).
 
-- Keys: `BRUCE_KEY_AUTO`, `BRUCE_KEY_CEMENT`, `BRUCE_KEY_STEEL` on the server (Forge secrets). `GET /api/status` lists the demos that are live.
+- Every demo has a Plant Copilot on Bruce (ids in `mcp/bruce.mjs`). A demo goes live when its agent API key is set on the server as `BRUCE_KEY_<DEMO>` (Forge secret; dashes become underscores, e.g. `BRUCE_KEY_PULP_PAPER`). `GET /api/status` lists the demos that are live.
 - Fallback runtime: with `ANTHROPIC_API_KEY` instead, `mcp/agent.mjs` runs the agents on Claude directly (`LLM_MODEL`, `LLM_EFFORT`).
 - Limits: `CHAT_LIMIT` requests per IP per 10 minutes (default 30); optional `DEMO_KEY` requires the header `X-Demo-Key`.
 - If live is off or unreachable, the Copilot falls back to the in-app engine. Settings › Agents › Live agents shows the status and turns it on or off.

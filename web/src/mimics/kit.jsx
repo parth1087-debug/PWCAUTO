@@ -133,7 +133,7 @@ export function Equip({ a, x, y, w, h, label, sub, children, labelPos = 'below',
       {(st === 'bad' || st === 'warn' || on) && <rect x={x - 6} y={y - 6} width={w + 12} height={h + 12} rx="6" className={`m-ring ${on ? 'sel' : st}`} />}
       {label && <text x={x + w / 2} y={ly} className="m-label" textAnchor="middle">{label}</text>}
       {sub && <text x={x + w / 2} y={ly + 13} className="m-sub" textAnchor="middle">{sub}</text>}
-      {a && !noId && <text x={x + w / 2} y={labelPos === 'above' ? y + h + 13 : y - 6} className="m-id" textAnchor="middle">{a}</text>}
+      {a && !noId && <text x={x + w / 2} y={labelPos === 'above' ? y + h + 13 : y - ((st === 'bad' || st === 'warn' || on) ? 10 : 6)} className="m-id" textAnchor="middle">{a}</text>}
     </g>
   );
 }
@@ -143,7 +143,7 @@ export function Val({ a, t, x, y, label, w = 104, anchor = 'start', big, dec }) 
   const m = useMimic(); const r = m.read(a, t);
   const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
   const hgt = big ? 46 : 36;
-  const v = r.v == null ? '—' : dec != null ? r.v.toFixed(dec) : fmtNum(r.v);
+  const v = r.v == null ? '—' : dec != null ? r.v.toFixed(dec) : r.unit === 'count' ? Math.round(r.v).toLocaleString('en-IN') : fmtNum(r.v);
   return (
     <g className={`m-val ${r.st}`} onClick={e => { e.stopPropagation(); m.select(a); }} role="button">
       <rect x={x0} y={y} width={w} height={hgt} rx="4" />

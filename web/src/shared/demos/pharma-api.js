@@ -40,23 +40,29 @@ export default {
       ['purity', 'Nitrogen purity', '%', 99.95, 0.01, 0, 99.9, 100], ['o2', 'Residual oxygen', 'ppm', 280, 25, 30, 0, 500], ['flow', 'Nitrogen flow', 'Nm³/h', 165, 6, 18]] },
     ctower: { label: 'Cooling tower', src: 'dcs', tags: [
       ['return_temp', 'Cooling water return temperature', '°C', 36.5, 0.4, 1.2, 0, 40], ['approach', 'Approach', '°C', 4.1, 0.2, 0.5], ['fan_power', 'Fan power', 'kW', 30, 1.5, 3, null, null, 'ems']] },
+    pat: { label: 'Inline PAT probe (Raman)', src: 'pat', tags: [['conversion', 'Reaction conversion', '%', 92, 0.6, 0, 0, 100], ['impurity', 'Des-ethyl impurity', '%', 0.06, 0.005, 0, 0, 0.15], ['endpoint_h', 'Predicted time to end point', 'h', 1.4, 0.1, 0]] },
+    gasdet: { label: 'Solvent vapour detectors', src: 'dcs', tags: [['lel', 'Highest LEL reading', '%LEL', 4, 0.6, 0, 0, 25], ['voc', 'VOC at the tank farm fence', 'ppm', 12, 1.5, 0, 0, 50]] },
+    scrubber: { label: 'Vent scrubber', src: 'dcs', tags: [['ph', 'Scrubber liquor pH', 'pH', 9.4, 0.1, 0, 8.5, null], ['vent_hcl', 'HCl at the vent', 'mg/Nm³', 2.1, 0.3, 0, 0, 20]] },
+    drumcam: { label: 'Drum filling and label camera', src: 'vision', tags: [['label_ok', 'Labels verified', '%', 99.9, 0.03, 0, 99.5, null], ['fill_dev', 'Net weight deviation', 'g', 12, 3, 0, 0, 50], ['seal_ok', 'Tamper seals present', '%', 100, 0, 0, 99.5, null]] },
+    gowncam: { label: 'Gowning and PPE camera', src: 'vision', tags: [['ppe_viol', 'Gowning and PPE misses', 'per shift', 0.6, 0.3, 0, 0, 4], ['door_open', 'Airlock doors open together', 'per shift', 0.4, 0.2, 0, 0, 3]] },
+    etp: { label: 'Effluent treatment and MEE', src: 'dcs', tags: [['cod_in', 'COD to the MEE', 'mg/L', 18500, 400, 0, 0, 30000], ['mee_steam', 'MEE steam economy', 'kg water/kg steam', 3.6, 0.06, 0, 3, null], ['zld_recovery', 'Water recovered (ZLD)', '%', 91, 0.6, 0, 85, null]] },
     incomer: { label: 'Main incomer', src: 'ems', tags: [
       ['load', 'Load', 'kVA', 2350, 60, 280], ['energy', 'Energy', 'kWh', 1980, 55, 240], ['pf', 'Power factor', 'PF', 0.97, 0.005, 0, 0.92, 1]] },
   },
   areas: [
     { id: 'reaction', name: 'Reaction', lines: [{ id: 'reactor-bay', name: 'Reactor bay (Block B)', assets: [
-      ['R-101', 'Glass-lined reactor 6 KL', 'reactor', 'A'], ['R-102', 'Glass-lined reactor 4 KL', 'reactor', 'A'], ['R-103', 'SS 316 reactor 6 KL', 'reactor', 'A'], ['R-104', 'SS 316 reactor 3 KL', 'reactor', 'B']] }] },
+      ['R-101', 'Glass-lined reactor 6 KL', 'reactor', 'A'], ['R-102', 'Glass-lined reactor 4 KL', 'reactor', 'A'], ['R-103', 'SS 316 reactor 6 KL', 'reactor', 'A'], ['R-104', 'SS 316 reactor 3 KL', 'reactor', 'B'], ['PAT-101', 'Raman probe on R-101', 'pat', 'A']] }] },
     { id: 'isolation', name: 'Isolation', lines: [{ id: 'isolation-suite', name: 'Isolation suite', assets: [
       ['CF-201', 'Top-discharge centrifuge 48"', 'centrifuge', 'A'], ['CF-202', 'Top-discharge centrifuge 48"', 'centrifuge', 'A'], ['ANFD-201', 'ANFD 2.5 m²', 'anfd', 'A']] }] },
     { id: 'drying', name: 'Drying & milling', lines: [{ id: 'drying-suite', name: 'Drying suite', assets: [
       ['VTD-301', 'Vacuum tray dryer 48 trays', 'vtd', 'B'], ['RCVD-301', 'Rotary cone vacuum dryer 3 KL', 'rcvd', 'A'], ['MM-301', 'Multi-mill', 'mill', 'B']] }] },
     { id: 'solvent-recovery', name: 'Solvent recovery', lines: [{ id: 'srp', name: 'Solvent recovery plant', assets: [
-      ['DC-401', 'Packed distillation column (methanol)', 'column', 'A'], ['CN-401', 'Primary condenser 40 m²', 'condenser', 'B']] }] },
+      ['DC-401', 'Packed distillation column (methanol)', 'column', 'A'], ['CN-401', 'Primary condenser 40 m²', 'condenser', 'B'], ['GD-401', 'Solvent vapour detectors · SRP and tank farm', 'gasdet', 'A'], ['SCR-401', 'Vent scrubber (HCl)', 'scrubber', 'B']] }] },
     { id: 'clean-room', name: 'Clean room & packing', lines: [{ id: 'grade-d', name: 'Grade D powder processing', assets: [
-      ['AHU-501', 'AHU · milling & sifting room', 'ahu', 'A'], ['AHU-502', 'AHU · packing room', 'ahu', 'B']] }] },
+      ['AHU-501', 'AHU · milling & sifting room', 'ahu', 'A'], ['AHU-502', 'AHU · packing room', 'ahu', 'B'], ['DRM-501', 'Drum filling and label camera', 'drumcam', 'B'], ['GWN-501', 'Gowning and PPE camera', 'gowncam', 'B']] }] },
     { id: 'utilities', name: 'Utilities', lines: [{ id: 'utility-block', name: 'Utility block', assets: [
       ['CH-601', 'Screw chiller 300 TR', 'chiller', 'A'], ['BR-601', 'Brine plant −20 °C, 120 TR', 'brine', 'A'], ['BL-601', 'Coal-fired boiler 6 TPH', 'boiler', 'A'],
-      ['NG-601', 'PSA nitrogen generator 200 Nm³/h', 'n2gen', 'B'], ['CT-601', 'Cooling tower 800 m³/h', 'ctower', 'C'], ['TR-601', 'Main incomer 33 kV / 3 MVA', 'incomer', 'B']] }] },
+      ['NG-601', 'PSA nitrogen generator 200 Nm³/h', 'n2gen', 'B'], ['CT-601', 'Cooling tower 800 m³/h', 'ctower', 'C'], ['TR-601', 'Main incomer 33 kV / 3 MVA', 'incomer', 'B'], ['ETP-701', 'ETP, stripper and MEE (ZLD)', 'etp', 'B']] }] },
   ],
   kpis: [
     { id: 'yield', name: 'Batch yield (stage 5)', unit: '%', group: 'cost', base: 81.2, cur: 84.6, target: 86.5, better: 'up', dec: 1, lakh: 310, owner: 'Production head' },
@@ -110,6 +116,17 @@ export default {
         'Condenser approach is 4.6 °C against 1.5 °C design.',
         'Cooling tower TDS was 2,400 ppm last week; blowdown valve was found closed.'],
         reco: 'Restore cooling tower blowdown and schedule condenser tube cleaning (about ₹38,000). Expected saving ₹1.9 L per month.' } },
+    { id: 'p6', asset: 'PAT-101', tag: 'impurity', kind: 'ramp', startHoursAgo: 4, to: 0.157, curve: 1.3, severity: 'warn', minutesAgo: 14, health: 78, rulDays: 30,
+      title: 'Des-ethyl impurity 0.13 % in R-101, close to the 0.15 % limit', agent: 'Process Agent', finding: 'Impurity rising during the hold',
+      diagnosis: { title: 'The hold at 45 °C after dosing is running long: the impurity grows while conversion has stopped', confidence: 0.8,
+        points: ['The Raman probe shows conversion flat at 98 % for the last 70 minutes, while the des-ethyl impurity rose from 0.06 to 0.13 %.', 'The golden batches quench within 30 minutes of reaching 98 %; this batch is waiting for the IPC sample result from QC.', 'Every 30 minutes of extra hold adds about 0.02 % impurity, so the limit would be reached in about 75 minutes.', 'A batch above 0.15 % needs a rework crystallisation: 18 hours and about 6 % yield.'],
+        reco: 'Release the quench on the PAT end point: the agent has the comparability data for QA to approve. Cool R-101 to 20 °C and start the quench now; send the IPC sample for the record.' } },
+    { id: 'p6b', asset: 'PAT-101', tag: 'conversion', kind: 'ramp', startHoursAgo: 4, to: 100 },
+    { id: 'p7', asset: 'GD-401', tag: 'lel', kind: 'ramp', startHoursAgo: 6, to: 25.3, curve: 1.4, severity: 'warn', minutesAgo: 26, health: 70, rulDays: 5,
+      title: 'Methanol vapour 20 % LEL at the SRP transfer pumps', agent: 'Asset Health Agent', finding: 'Pump seal leak',
+      diagnosis: { title: 'The mechanical seal of methanol transfer pump P-405 is leaking', confidence: 0.83,
+        points: ['Detector GD-401/3 beside P-405 rose from 4 to 20 % LEL in 6 hours; the detectors 6 m away read under 5 %.', 'P-405 seal pot level is falling 4 mm an hour and the pump runs 3 °C hotter at the seal.', 'The gas camera round at 10:40 IST showed a vapour plume at the P-405 seal flange.', 'Alarm is at 20 % LEL and the area trips at 40 %; the standby pump P-406 is available.'],
+        reco: 'Change over to P-406 now and isolate P-405 for a seal change under permit. Keep the area ventilation on high until GD-401/3 reads below 5 % LEL.' } },
   ],
   cost: { unitLabel: '₹/kg', budget: 4150,
     elements: [['Solvents (net of recovery)', 1380], ['Utilities (steam, power, brine)', 960], ['Labour', 720], ['Maintenance', 410], ['QC testing', 380], ['Effluent & overheads', 570]],
@@ -180,6 +197,8 @@ export default {
     erp: { name: 'SAP S/4HANA', kind: 'IT · ERP', via: 'OData', detail: 'Process orders, material consumption, batch status and costing' },
     cmms: { name: 'SAP PM', kind: 'IT · CMMS', via: 'OData', detail: 'Notifications, work orders, calibration and spares' },
     ems: { name: 'Energy meters', kind: 'OT · EMS', via: 'I/O Connect · Modbus TCP', detail: '64 meters, steam and chilled-water flow' },
+    pat: { name: 'PAT data manager', kind: 'OT · PAT', via: 'OPC UA', detail: 'Inline Raman on R-101 with the chemometric models for conversion and impurity' },
+    vision: { name: 'Plant cameras and vision server', kind: 'OT · Vision', via: 'I/O Connect · RTSP and MQTT', detail: 'Drum filling and label, gowning and PPE, reactor sight-glass and gas camera rounds' },
     bms: { name: 'Cleanroom BMS', kind: 'OT · BMS', via: 'I/O Connect · BACnet/IP', detail: 'AHU, room ΔP, RH and temperature (21 CFR Part 11 audit trail)' },
   },
   setpoints: [

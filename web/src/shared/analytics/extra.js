@@ -6,6 +6,19 @@ import { CHEM_CQ, CHEM_LOSS_META, CHEM_ECON } from './chemicals.js';
 import { LOGBOOK_CQ, LOGBOOK_LOSS_META, LOGBOOK_ECON } from './logbook.js';
 import { TEXTILES_CQ, TEXTILES_LOSS_META, TEXTILES_ECON } from './textiles.js';
 import { CABLES_CQ, CABLES_LOSS_META, CABLES_ECON } from './cables.js';
+import { BISCUITS_CQ, BISCUITS_LOSS_META, BISCUITS_ECON } from './biscuits.js';
+import { CMMS_CQ, CMMS_LOSS_META, CMMS_ECON } from './cmms.js';
+import { OEE_CQ, OEE_LOSS_META, OEE_ECON } from './oee.js';
+import { COPPER_CQ, COPPER_LOSS_META, COPPER_ECON } from './copper.js';
+import { ALU_CQ, ALU_LOSS_META, ALU_ECON } from './aluminium.js';
+import { REF_CQ, REF_LOSS_META, REF_ECON } from './refinery.js';
+import { AUTOM_CQ, AUTOM_LOSS_META, AUTOM_ECON } from './automobile.js';
+import { PFIB_CQ, PFIB_LOSS_META, PFIB_ECON } from './pulp-fibre.js';
+import { PPAP_CQ, PPAP_LOSS_META, PPAP_ECON } from './pulp-paper.js';
+import { FERT_CQ, FERT_LOSS_META, FERT_ECON } from './fertilizers.js';
+import { PDM_CQ, PDM_LOSS_META, PDM_ECON } from './pdm.js';
+import { CHIPS_CQ, CHIPS_LOSS_META, CHIPS_ECON } from './chips.js';
+import { AIRPORT_CQ, AIRPORT_LOSS_META, AIRPORT_ECON } from './airport.js';
 
 export const EXTRA = {
   logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
@@ -14,4 +27,17 @@ export const EXTRA = {
   conveyor: { cq: CONVEYOR_CQ, loss: CONVEYOR_LOSS_META, econ: CONVEYOR_ECON },
   textiles: { cq: TEXTILES_CQ, loss: TEXTILES_LOSS_META, econ: TEXTILES_ECON },
   cables: { cq: CABLES_CQ, loss: CABLES_LOSS_META, econ: CABLES_ECON },
+  biscuits: { cq: BISCUITS_CQ, loss: BISCUITS_LOSS_META, econ: BISCUITS_ECON },
+  cmms: { cq: CMMS_CQ, loss: CMMS_LOSS_META, econ: CMMS_ECON },
+  oee: { cq: OEE_CQ, loss: OEE_LOSS_META, econ: OEE_ECON },
+  copper: { cq: COPPER_CQ, loss: COPPER_LOSS_META, econ: COPPER_ECON },
+  aluminium: { cq: ALU_CQ, loss: ALU_LOSS_META, econ: ALU_ECON },
+  refinery: { cq: REF_CQ, loss: REF_LOSS_META, econ: REF_ECON },
+  automobile: { cq: AUTOM_CQ, loss: AUTOM_LOSS_META, econ: AUTOM_ECON },
+  'pulp-fibre': { cq: PFIB_CQ, loss: PFIB_LOSS_META, econ: PFIB_ECON },
+  'pulp-paper': { cq: PPAP_CQ, loss: PPAP_LOSS_META, econ: PPAP_ECON },
+  fertilizers: { cq: FERT_CQ, loss: FERT_LOSS_META, econ: FERT_ECON },
+  pdm: { cq: PDM_CQ, loss: PDM_LOSS_META, econ: PDM_ECON },
+  chips: { cq: CHIPS_CQ, loss: CHIPS_LOSS_META, econ: CHIPS_ECON },
+  airport: { cq: AIRPORT_CQ, loss: AIRPORT_LOSS_META, econ: AIRPORT_ECON },
 };

@@ -8,7 +8,7 @@
  *
  * Env:
  *   BRUCE_API             default https://bruce.us.iosense.io/backend/api
- *   BRUCE_KEY_AUTO / BRUCE_KEY_CEMENT / BRUCE_KEY_STEEL   agent API keys (Forge secrets)
+ *   BRUCE_KEY_<DEMO>      agent API key per demo (Forge secrets), e.g. BRUCE_KEY_AUTO, BRUCE_KEY_PULP_PAPER
  *   BRUCE_AGENT_AUTO / ... override the agent id per demo
  */
 import { DEMOS, createDB, createTools } from '../web/src/shared/index.js';
@@ -51,9 +51,23 @@ const DEFAULTS = {
   'pharma-formulation': { id: '6b0d796abee99942f628dfec', name: 'Faclon Pharma Formulation · Plant Copilot' },
   textiles: { id: '6b10ffdfbd3cbb3e0c8f98fa', name: 'Faclon Textiles · Plant Copilot' },
   cables: { id: '6b110d96bd3cbb3e0c8f9902', name: 'Faclon Cables · Plant Copilot' },
+  airport: { id: '6b16bb5988c0b2586e3815f7', name: 'Faclon Airport · Plant Copilot' },
+  aluminium: { id: '6b16bba588c0b2586e3815fb', name: 'Faclon Aluminium · Plant Copilot' },
+  automobile: { id: '6b16bba588c0b2586e3815ff', name: 'Faclon Automobile · Plant Copilot' },
+  biscuits: { id: '6b16bba688c0b2586e381603', name: 'Faclon Biscuits · Plant Copilot' },
+  chips: { id: '6b16bba688c0b2586e381607', name: 'Faclon Chips · Plant Copilot' },
+  cmms: { id: '6b16bba688c0b2586e38160b', name: 'Faclon CMMS · Plant Copilot' },
+  copper: { id: '6b16bba788c0b2586e38160f', name: 'Faclon Copper · Plant Copilot' },
+  fertilizers: { id: '6b16bba788c0b2586e381613', name: 'Faclon Fertilizers · Plant Copilot' },
+  logbook: { id: '6b16bbd788c0b2586e381617', name: 'Faclon Logbook · Plant Copilot' },
+  oee: { id: '6b16bbd888c0b2586e38161b', name: 'Faclon OEE · Plant Copilot' },
+  pdm: { id: '6b16bbd888c0b2586e38161f', name: 'Faclon Predictive Maintenance · Plant Copilot' },
+  'pulp-fibre': { id: '6b16bbd988c0b2586e381623', name: 'Faclon Pulp & Fibre · Plant Copilot' },
+  'pulp-paper': { id: '6b16bbd988c0b2586e381627', name: 'Faclon Pulp & Paper · Plant Copilot' },
+  refinery: { id: '6b16bbd988c0b2586e38162b', name: 'Faclon Refinery · Plant Copilot' },
 };
 export const COPILOTS = Object.fromEntries(Object.entries(DEFAULTS).map(([demo, a]) => [demo, {
-  id: process.env[`BRUCE_AGENT_${demo.toUpperCase()}`] || a.id,
+  id: process.env[`BRUCE_AGENT_${demo.toUpperCase().replace(/-/g, '_')}`] || a.id,
   name: a.name,
   key: process.env[`BRUCE_KEY_${demo.toUpperCase().replace(/-/g, "_")}`] || '',
 }]));

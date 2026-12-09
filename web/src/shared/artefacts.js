@@ -125,6 +125,101 @@ export const EXTRA = {
     B('d-giveaway', 'Material give-away war room', [{ type: 'headline', ids: ['giveaway', 'rej', 'oee', 'sec'] }, { type: 'kpis', ids: ['giveaway', 'rej', 'util', 'mcpt'] },
       { type: 'tag_trend', asset: 'UTG-L05', tag: 'weight_m' }, { type: 'table', of: 'tags', tag: 'weight_m', span: 'half' }, { type: 'pareto', source: 'defects' }, { type: 'setpoints' }]),
   ],
+  biscuits: [
+    /* Shift in-charge: output on plan, which oven or packer is drifting, what to act on this shift. */
+    B('d-shift', 'Bakery shift board', [{ type: 'kpis', ids: ['oee', 'giveaway', 'waste', 'ftr', 'udt', 'chg'] }, { type: 'production' }, { type: 'table', of: 'lines' },
+      { type: 'tag_trend', asset: 'OVN-L2', tag: 'z2_temp' }, { type: 'live', assets: ['OVN-L1', 'OVN-L2', 'VIS-L2', 'MLD-L1', 'CW-L1', 'PK-L2'] }, { type: 'alerts' }]),
+    /* Plant head: pack weight give-away and waste are the biggest money leak; how big and which line. */
+    B('d-giveaway', 'Give-away and waste war room', [{ type: 'headline', ids: ['giveaway', 'waste', 'oee', 'gas'] }, { type: 'kpis', ids: ['giveaway', 'waste', 'ftr', 'cpt'] },
+      { type: 'tag_trend', asset: 'CW-L1', tag: 'pack_wt' }, { type: 'table', of: 'tags', tag: 'pack_wt', span: 'half' }, { type: 'pareto', source: 'defects' }, { type: 'setpoints' }]),
+  ],
+  oee: [
+    /* Plant head, morning meeting: OEE of every line, the top losses and what is being done. */
+    B('d-oee', 'OEE morning board', [{ type: 'kpis', ids: ['oee', 'avail', 'perf', 'qual', 'chg', 'minor'] }, { type: 'losses' }, { type: 'alerts' },
+      { type: 'live', assets: ['CNC-03', 'IMM-02', 'EXL-01', 'FIL-01', 'PK-01', 'CPK-01'] }, { type: 'tag_trend', asset: 'CNC-03', tag: 'cycle' }, { type: 'asset_health' }]),
+    /* Line managers: speed, stops and rejects of the bottle and packaging lines. */
+    B('d-lines', 'Bottle and packaging line watch', [{ type: 'headline', ids: ['oee', 'perf', 'minor', 'scrap'] }, { type: 'tag_trend', asset: 'FIL-01', tag: 'minor_stops' }, { type: 'tag_trend', asset: 'PK-01', tag: 'seal_temp' },
+      { type: 'tag_trend', asset: 'IMM-02', tag: 'rejects' }, { type: 'tag_trend', asset: 'VIS-04', tag: 'reject_rate' }, { type: 'table', of: 'tags', tag: 'oee', span: 'half' }, { type: 'pareto', source: 'defects' }]),
+  ],
+  chips: [
+    /* Production manager: fryers, NIR and packers with open alerts. */
+    B('d-fryers', 'Fryers, NIR and packers', [{ type: 'kpis', ids: ['yield', 'oil_up', 'giveaway', 'acryl'] }, { type: 'tag_trend', asset: 'FR-2', tag: 'ffa' }, { type: 'tag_trend', asset: 'NIR-2', tag: 'acryl' },
+      { type: 'tag_trend', asset: 'PK-22', tag: 'o2' }, { type: 'live', assets: ['FR-2', 'NIR-2', 'SL-1', 'PK-22', 'CW-2', 'SEA-1'] }, { type: 'asset_health' }, { type: 'alerts' }]),
+  ],
+  airport: [
+    /* Terminal engineering head: the assets with open alerts across HVAC, power and movers. */
+    B('d-terminal', 'Terminal engineering watch', [{ type: 'kpis', ids: ['kwh_pax', 'plant_kwtr', 'vt_avail', 'mttr'] }, { type: 'tag_trend', asset: 'AHU-D2', tag: 'vel' }, { type: 'tag_trend', asset: 'BD-02', tag: 'ty' },
+      { type: 'tag_trend', asset: 'PAX-SEC', tag: 'queue' }, { type: 'live', assets: ['AHU-D2', 'CH-02', 'BD-02', 'UPS-03', 'LFT-04', 'FP-01'] }, { type: 'asset_health' }, { type: 'alerts' }]),
+  ],
+  pdm: [
+    /* Reliability engineer: the machines with open faults and their trends. */
+    B('d-machines', 'Machines with open faults', [{ type: 'kpis', ids: ['availability', 'udt', 'caught', 'zone_ab'] }, { type: 'tag_trend', asset: 'ID-02', tag: 'vel' }, { type: 'tag_trend', asset: 'BC-02', tag: 'env' },
+      { type: 'tag_trend', asset: 'CWP-03', tag: 'vel' }, { type: 'live', assets: ['ID-02', 'BC-02', 'CWP-03', 'BL-04', 'GB-EX1', 'BFP-02'] }, { type: 'asset_health' }, { type: 'alerts' }]),
+  ],
+  copper: [
+    /* Cell house manager: shorts and current efficiency by section, and what the cameras found. */
+    B('d-cellhouse', 'Cell house shift board', [{ type: 'kpis', ids: ['shorts', 'ce', 'kwht', 'grade', 'cathode'] }, { type: 'tag_trend', asset: 'SEC-C', tag: 'shorts' }, { type: 'tag_trend', asset: 'THC-02', tag: 'max' },
+      { type: 'live', assets: ['SEC-A', 'SEC-B', 'SEC-C', 'SEC-D', 'SEC-E', 'SEC-F'] }, { type: 'table', of: 'tags', tag: 'shorts', span: 'half' }, { type: 'alerts' }]),
+    /* Smelter head: furnace, converters, acid plant and anode quality. */
+    B('d-smelter', 'Smelter watch', [{ type: 'headline', ids: ['recovery', 'so2fix', 'anode_ok', 'oee'] }, { type: 'tag_trend', asset: 'PSC-02', tag: 'shell' }, { type: 'tag_trend', asset: 'ACP-01', tag: 'stack' },
+      { type: 'tag_trend', asset: 'CW-01', tag: 'wt_dev' }, { type: 'tag_trend', asset: 'FSF-01', tag: 'matte_grade' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
+  aluminium: [
+    /* Potroom manager: anode current imbalance and localised anode effects, shift by shift. */
+    B('d-acd', 'Anode current shift board', [{ type: 'kpis', ids: ['imb', 'aef', 'ce', 'kwh', 'metal'] }, { type: 'tag_trend', asset: 'POT-134', tag: 'imb' }, { type: 'tag_trend', asset: 'POT-279', tag: 'lae' },
+      { type: 'live', assets: ['POT-112', 'POT-127', 'POT-134', 'POT-148', 'POT-263', 'POT-279'] }, { type: 'table', of: 'tags', tag: 'imb', span: 'half' }, { type: 'alerts' }]),
+    /* Carbon plant head: rodding and anode quality that decides the anode current in the pots. */
+    B('d-carbon', 'Carbon and rodding watch', [{ type: 'headline', ids: ['netcarbon', 'imb', 'kwh', 'hf'] }, { type: 'tag_trend', asset: 'RSH-01', tag: 'vdrop' }, { type: 'tag_trend', asset: 'RSH-01', tag: 'iron' },
+      { type: 'tag_trend', asset: 'ABF-01', tag: 'fire' }, { type: 'tag_trend', asset: 'FTP-01', tag: 'dp' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
+  refinery: [
+    /* Crude unit manager: preheat fouling, heater skin and overhead corrosion, every shift. */
+    B('d-crude', 'Crude unit shift board', [{ type: 'kpis', ids: ['feed', 'eii', 'fl', 'dist'] }, { type: 'tag_trend', asset: 'E-107', tag: 'ua' }, { type: 'tag_trend', asset: 'HTR-01', tag: 'skin' },
+      { type: 'tag_trend', asset: 'COR-01', tag: 'rate' }, { type: 'live', assets: ['DES-01', 'E-101', 'E-104', 'E-107', 'E-110', 'HTR-01'] }, { type: 'alerts' }]),
+    /* Technical services: secondary units, sulphur and flaring. */
+    B('d-units', 'Secondary units and emissions watch', [{ type: 'headline', ids: ['grm', 'sulphur', 'flaring', 'avail'] }, { type: 'tag_trend', asset: 'DHDT-01', tag: 's' }, { type: 'tag_trend', asset: 'FLR-01', tag: 'flow' },
+      { type: 'tag_trend', asset: 'FCC-01', tag: 'conv' }, { type: 'tag_trend', asset: 'SRU-01', tag: 'so2' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
+  automobile: [
+    /* Assembly manager: cars per hour, stops and andon calls through the shift. */
+    B('d-line', 'Line shift board', [{ type: 'kpis', ids: ['jph', 'cars', 'ftt', 'avail'] }, { type: 'tag_trend', asset: 'ASM-FIN', tag: 'jph' }, { type: 'tag_trend', asset: 'ASM-FIN', tag: 'stops' },
+      { type: 'live', assets: ['ASM-TRIM', 'ASM-CHS', 'ASM-FIN', 'BUF-WBS', 'BUF-PBS', 'EOL-01'] }, { type: 'alerts' }]),
+    /* Quality head: weld, paint, torque and flush at a glance. */
+    B('d-quality', 'Quality watch · body, paint and torque', [{ type: 'headline', ids: ['ftt', 'dpu', 'warranty', 'kwh'] }, { type: 'tag_trend', asset: 'BW-R12', tag: 'expel' }, { type: 'tag_trend', asset: 'PT-INSP', tag: 'dirt' },
+      { type: 'tag_trend', asset: 'TQ-07', tag: 'nok' }, { type: 'tag_trend', asset: 'BW-GF', tag: 'flush' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
+  'pulp-fibre': [
+    /* Spinning manager: breaks, bath and viscose each shift. */
+    B('d-spin', 'Spinning shift board', [{ type: 'kpis', ids: ['fibre', 'agrade', 'breaks', 'cs2'] }, { type: 'tag_trend', asset: 'SP-02', tag: 'breaks' }, { type: 'tag_trend', asset: 'VP-01', tag: 'kw' },
+      { type: 'tag_trend', asset: 'SP-01', tag: 'acid' }, { type: 'live', assets: ['SP-01', 'SP-02', 'VP-01', 'AT-01'] }, { type: 'alerts' }]),
+    /* Environment head: CS₂ recovery, stack and water. */
+    B('d-recovery', 'Recovery and emissions watch', [{ type: 'headline', ids: ['emission', 'cs2', 'water', 'steam'] }, { type: 'tag_trend', asset: 'CS2-01', tag: 'stack' }, { type: 'tag_trend', asset: 'CS2-01', tag: 'rec' },
+      { type: 'tag_trend', asset: 'ACID-01', tag: 'dt' }, { type: 'tag_trend', asset: 'DRY-01', tag: 'moist' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
+  'pulp-paper': [
+    /* PM-3 manager: breaks, profile and reels each shift. */
+    B('d-pm3', 'PM-3 shift board', [{ type: 'kpis', ids: ['paper', 'eff', 'breaks', 'prime'] }, { type: 'tag_trend', asset: 'PM-3', tag: 'breaks' }, { type: 'tag_trend', asset: 'PM-3', tag: 'cd2s' },
+      { type: 'tag_trend', asset: 'WND-01', tag: 'waste' }, { type: 'live', assets: ['PM-3', 'PM3-DRY', 'SP-01', 'WND-01'] }, { type: 'alerts' }]),
+    /* Recovery head: boiler, kiln and effluent. */
+    B('d-recovery', 'Recovery and environment watch', [{ type: 'headline', ids: ['kiln', 'steam', 'water', 'clo2'] }, { type: 'tag_trend', asset: 'RB-01', tag: 'dp' }, { type: 'tag_trend', asset: 'LK-01', tag: 'resid' },
+      { type: 'tag_trend', asset: 'LK-01', tag: 'shell' }, { type: 'tag_trend', asset: 'ETP-01', tag: 'cod' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
+  fertilizers: [
+    /* NPK and dispatch manager: granules and bagging each shift. */
+    B('d-npk', 'NPK and bagging shift board', [{ type: 'kpis', ids: ['npk', 'onspec', 'bagoee', 'urea'] }, { type: 'tag_trend', asset: 'GRN-01', tag: 'onspec' }, { type: 'tag_trend', asset: 'GRN-01', tag: 'recycle' },
+      { type: 'tag_trend', asset: 'BAG-02', tag: 'rej' }, { type: 'live', assets: ['GRN-01', 'DRY-01', 'BAG-01', 'BAG-02'] }, { type: 'alerts' }]),
+    /* Ammonia plant head: compressor, reformer and energy. */
+    B('d-ammonia', 'Ammonia plant watch', [{ type: 'headline', ids: ['energy', 'onstream', 'gas', 'dust'] }, { type: 'tag_trend', asset: 'SGC-01', tag: 'vib' }, { type: 'tag_trend', asset: 'REF-01', tag: 'skin' },
+      { type: 'tag_trend', asset: 'NH3-01', tag: 'conv' }, { type: 'tag_trend', asset: 'PRL-01', tag: 'dust' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
+  cmms: [
+    /* Maintenance head, morning meeting: what broke, what is predicted, what is planned today. */
+    B('d-maint', 'Maintenance morning board', [{ type: 'kpis', ids: ['mtbf', 'mttr', 'pmc', 'udt', 'backlog', 'jh'] }, { type: 'asset_health' }, { type: 'alerts' },
+      { type: 'live', assets: ['IDF-01', 'PCC-01', 'AC-02', 'EXT-01', 'HT-01', 'CNV-01'] }, { type: 'tag_trend', asset: 'IDF-01', tag: 'vib' }, { type: 'losses' }]),
+    /* Reliability engineer: condition monitoring of the critical rotating and electrical assets. */
+    B('d-cbm', 'Condition monitoring watch', [{ type: 'headline', ids: ['mtbf', 'udt', 'oee', 'mcost'] }, { type: 'tag_trend', asset: 'IDF-01', tag: 'vib' }, { type: 'tag_trend', asset: 'PCC-01', tag: 'bb_y' },
+      { type: 'tag_trend', asset: 'EXT-01', tag: 'oil_moist' }, { type: 'tag_trend', asset: 'HT-01', tag: 'pd' }, { type: 'table', of: 'tags', tag: 'vib', span: 'half' }, { type: 'pareto', source: 'defects' }]),
+  ],
   ems: [
     /* Utility manager: specific power of air, chillers, boilers and DG vs target, and the setpoint to fix each. */
     B('d-spec', 'Specific power and efficiency', [{ type: 'kpis', ids: ['sec', 'air', 'kwtr', 'blreff', 'dgsfc', 'cond'] }, { type: 'kpi_compare', ids: ['sec', 'air', 'kwtr', 'blreff', 'dgsfc', 'cond', 're', 'pf'] },

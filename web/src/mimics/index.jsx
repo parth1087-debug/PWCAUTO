@@ -23,10 +23,32 @@ import cables from './cables.jsx';
 import textilesAgents from './textiles-agents.jsx';
 import princeA from './prince-a.jsx';
 import princeB from './prince-b.jsx';
+import biscuitsBase from './biscuits.jsx';
+import biscuitsPack from './biscuits-pack.jsx';
+const biscuits = { ...biscuitsBase, ...biscuitsPack };
+import cmms from './cmms.jsx';
+import oee from './oee.jsx';
+import copperM from './copper.jsx';
+import aluminiumM from './aluminium.jsx';
+import refineryM from './refinery.jsx';
+import automobileM from './automobile.jsx';
+import pulpFibreM from './pulp-fibre.jsx';
+import pulpPaperM from './pulp-paper.jsx';
+import fertilizersM from './fertilizers.jsx';
+import pharmaFormM from './pharma-formulation.jsx';
+import pdmM from './pdm.jsx';
+import chipsM from './chips.jsx';
+import airportM from './airport.jsx';
+import cementPlus from './cement-plus.jsx';
+import cementPyro from './cement-pyro.jsx';
+const cementM = { ...cementPlus, ...cementPyro };
+import steelM from './steel-plus.jsx';
+import autoM from './auto-plus.jsx';
+import pharmaApiM from './pharma-api-plus.jsx';
 
-export const DRAWINGS = { ...auto, ...cement, ...steel, ...pharma, ...solar, ...wind, ...ems, ...emsUtil, ...pipes, ...powerUnit, ...powerOps, ...conveyor, ...sheetVision, ...safety, ...chemicals, ...logbook, ...textiles, ...textilesAgents, ...princeA, ...princeB };
+export const DRAWINGS = { ...auto, ...cement, ...steel, ...pharma, ...solar, ...wind, ...ems, ...emsUtil, ...pipes, ...powerUnit, ...powerOps, ...conveyor, ...sheetVision, ...safety, ...chemicals, ...logbook, ...textiles, ...textilesAgents };
 /* Drawings of a demo that reuses a mimic id of another demo (cables has its own 'vision-wall'). Looked up first for that demo. */
-const BY_DEMO = { cables };
+const BY_DEMO = { pipes: { ...princeA, ...princeB }, pdm: pdmM, chips: chipsM, airport: airportM, cables, biscuits, cmms, oee, copper: copperM, aluminium: aluminiumM, refinery: refineryM, automobile: automobileM, 'pulp-fibre': pulpFibreM, 'pulp-paper': pulpPaperM, fertilizers: fertilizersM, 'pharma-formulation': pharmaFormM, cement: cementM, steel: steelM, auto: autoM, 'pharma-api': pharmaApiM };
 
 /** Body of a mimic artefact: spec { view: 'mimic', mimic: '<id>' }. */
 export function MimicView({ c, id }) {
