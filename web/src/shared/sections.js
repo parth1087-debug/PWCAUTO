@@ -1,7 +1,11 @@
 /* Sidebar sections. Decision boards tell a story and prompt a decision (briefings, RCA, recommendations, plans, capex).
    Monitoring is for watching the plant live (live KPI boards, SCADA-like views, networks, trends).
    A curated catalogue per plant sets { section, group, order } on seeded artefacts; other artefacts are classified by type. */
-export const SECTION_LABEL = { decision: 'Decision boards', monitoring: 'Monitoring' };
+export const SECTION_LABEL = { decision: 'Decision boards', monitoring: 'Monitoring', overview: 'Overview', production: 'Production', quality: 'Quality', maintenance: 'Maintenance', utility: 'Utility and energy' };
+/* A plant can have its own sidebar sections (Prince Pipes: the five heads of the management review). The others use the two default sections. */
+const DEFAULT_SECTIONS = ['decision', 'monitoring'];
+export const DEMO_SECTIONS = { pipes: ['overview', 'production', 'quality', 'maintenance', 'utility'] };
+export const sectionsFor = demoId => DEMO_SECTIONS[demoId] || DEFAULT_SECTIONS;
 
 /* artefact key (without the '<demo>-' prefix) → [section, group, order, name?] */
 export const CATALOGUE = {
@@ -102,6 +106,33 @@ export const CATALOGUE = {
     'cost': ['decision', 'Analyse', 6],
     'mimic-paper-vs-digital': ['decision', 'Briefings and reports', 7],
     'page': ['decision', 'Briefings and reports', 8],
+  },
+  pipes: {
+    'mimic-group-command': ['overview', 'All plants', 1],
+    'mimic-plants-machines': ['overview', 'All plants', 2],
+    'mimic-cost-of-operations': ['overview', 'All plants', 3],
+    'mimic-prod-oee': ['production', 'All plants', 1],
+    'mimic-extrusion-lines': ['production', 'All plants', 2],
+    'mimic-moulding-machines': ['production', 'All plants', 3],
+    'mimic-cpd-mixers': ['production', 'All plants', 4],
+    'mimic-production-planning': ['production', 'All plants', 5],
+    'mimic-extrusion-line': ['production', 'Haridwar · line views', 6, 'Extrusion line · live process view'],
+    'mimic-imm-cell': ['production', 'Haridwar · line views', 7, 'Injection moulding cell · live view'],
+    'mimic-rejection-rework': ['quality', 'All plants', 1],
+    'mimic-give-away': ['quality', 'All plants', 2],
+    'mimic-process-capability': ['quality', 'All plants', 3],
+    'mimic-material-reconciliation': ['quality', 'All plants', 4],
+    'setpoints': ['quality', 'Haridwar · line views', 5, 'Setpoint advisor · give-away and speed'],
+    'mimic-reliability': ['maintenance', 'All plants', 1],
+    'mimic-drive-health': ['maintenance', 'All plants', 2],
+    'mimic-pm-checklists': ['maintenance', 'All plants', 3],
+    'mimic-spares-tools': ['maintenance', 'All plants', 4],
+    'rca': ['maintenance', 'Haridwar · line views', 5, 'Alerts · root cause and recommendation'],
+    'twin': ['maintenance', 'Haridwar · line views', 6],
+    'mimic-energy-intensity': ['utility', 'All plants', 1],
+    'mimic-chilled-water': ['utility', 'All plants', 2],
+    'mimic-compressed-air': ['utility', 'All plants', 3],
+    'mimic-demand-benchmark': ['utility', 'All plants', 4],
   },
   textiles: {
     'page': ['decision', 'Briefing for promoters', 1, 'Promoter briefing · the complex on one page'],

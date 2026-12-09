@@ -7,7 +7,7 @@ import { seedAll } from './shared/artefacts.js';
 import { DEMOS } from './shared/index.js';
 import { api } from './lib/api.js';
 import { THEMES } from './lib/themes.js';
-import { sectionOf, groupOf, SECTION_LABEL } from './shared/sections.js';
+import { sectionOf, groupOf, SECTION_LABEL, sectionsFor } from './shared/sections.js';
 import { Av } from './components/ui.jsx';
 import Chat from './components/Chat.jsx';
 import Palette from './components/Palette.jsx';
@@ -175,6 +175,8 @@ export default function App() {
   );
 }
 
+const SEC_ICON = { decision: Lightbulb, monitoring: MonitorDot, overview: LayoutDashboard, production: Activity, quality: Target, maintenance: Wrench, utility: Zap };
+
 function Sidebar({ section, sub, sub2, signOut }) {
   const { user, users, setUserId, unread, pins, arts, nav, actions, theme, setTheme, ctx, dbState } = useApp();
   const [menu, setMenu] = useState(false);
@@ -185,7 +187,8 @@ function Sidebar({ section, sub, sub2, signOut }) {
   const { demoId } = ctx.demo ? { demoId: ctx.demo.id } : {};
   const mine = arts.filter(a => a.demo === demoId);
   const [fold, setFold] = usePersist('navfold', {});
-  const sections = { decision: [], monitoring: [] };
+  const secKeys = sectionsFor(demoId);
+  const sections = Object.fromEntries(secKeys.map(k => [k, []]));
   mine.forEach(a => { const sc = sectionOf(a); if (sc && sections[sc]) sections[sc].push(a); });
   const ord = a => (a.spec?.order ?? 50);
   Object.values(sections).forEach(l => {
@@ -218,10 +221,10 @@ function Sidebar({ section, sub, sub2, signOut }) {
         {item('copilot', MessageSquare, 'Copilot', section === 'copilot')}
         {item('messages', Inbox, 'Messages', section === 'messages', unread ? <span className="cnt">{unread}</span> : null)}
         <div className="nav-sep" />
-        {['decision', 'monitoring'].map(sec => { const list = sections[sec]; if (!list.length) return null; const closed = fold[sec];
+        {secKeys.map(sec => { const list = sections[sec]; if (!list.length) return null; const closed = fold[sec];
           return <React.Fragment key={sec}>
             <button className="nav-l nav-sec" onClick={() => setFold(f => ({ ...f, [sec]: !f[sec] }))} aria-expanded={!closed} title={SECTION_LABEL[sec]}>
-              {sec === 'decision' ? <Lightbulb size={13} /> : <MonitorDot size={13} />}<span className="nl grow">{SECTION_LABEL[sec]}</span><span className="nl cnt-s">{list.length}</span><ChevronDown size={13} className="nl" style={{ transform: closed ? 'rotate(-90deg)' : undefined, transition: 'transform .15s' }} /></button>
+              {(() => { const I = SEC_ICON[sec] || MonitorDot; return <I size={13} />; })()}<span className="nl grow">{SECTION_LABEL[sec]}</span><span className="nl cnt-s">{list.length}</span><ChevronDown size={13} className="nl" style={{ transform: closed ? 'rotate(-90deg)' : undefined, transition: 'transform .15s' }} /></button>
             {!closed && list.map((a, k) => { const I = artIcon(a); const g = groupOf(a); const head = k === 0 || groupOf(list[k - 1]) !== g;
               return <React.Fragment key={a.id}>{head && <div className="nav-g nl">{g}</div>}
                 <a href={'#/artefactory/' + a.id} className={`nav-i ${section === 'artefactory' && sub === a.id ? 'on' : ''}`} title={a.name}><I /><span className="ellipsis nl">{a.name}</span></a></React.Fragment>; })}

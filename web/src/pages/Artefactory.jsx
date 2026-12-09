@@ -15,7 +15,7 @@ import SupplyPlan from '../components/boards/ems/supply.jsx';
 import TariffAdvisory from '../components/boards/ems/tariff.jsx';
 import CapexBoard from '../components/boards/ems/capex.jsx';
 import TrendExplorer from '../components/boards/ems/trends.jsx';
-import { sectionOf, SECTION_LABEL } from '../shared/sections.js';
+import { sectionOf, SECTION_LABEL, sectionsFor } from '../shared/sections.js';
 import { HelpButton } from '../components/Help.jsx';
 
 /** HTML artefact generators by spec.kind. */
@@ -135,7 +135,7 @@ function ArtefactView({ a, sel }) {
         <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
           <div className="seg"><button className={tab === 'preview' ? 'on' : ''} onClick={() => setTab('preview')}>Preview</button><button className={tab === 'versions' ? 'on' : ''} onClick={() => setTab('versions')}>Versions · {a.versions.length}</button></div>
           <label className="sel-in" title="Where this artefact appears in the sidebar"><span className="muted">Show in</span><select className="inp" value={sectionOf(a) || 'none'} onChange={e => { app.actions.addVersion(a, { note: `Moved to ${e.target.value === 'none' ? 'Artefactory only' : SECTION_LABEL[e.target.value]}`, spec: { ...a.spec, section: e.target.value, group: e.target.value === sectionOf(a) ? a.spec.group : undefined } }); app.toast(e.target.value === 'none' ? 'Removed from the sidebar' : `Shown in ${SECTION_LABEL[e.target.value]}`); }}>
-            <option value="decision">Decision boards</option><option value="monitoring">Monitoring</option><option value="none">Artefactory only</option></select></label>
+            {sectionsFor(a.demo).map(k => <option key={k} value={k}>{SECTION_LABEL[k]}</option>)}<option value="none">Artefactory only</option></select></label>
           <button className="btn sm" onClick={() => openInNewTab(a.id)}><ExternalLink />Open in new tab</button>
           <button className="btn sm" onClick={() => { navigator.clipboard?.writeText(`${location.origin}${location.pathname}#/view/${a.id}`); app.toast('Link copied'); }}><Share2 />Share</button>
           {!['dash', 'form'].includes(a.type) && <button className="btn sm" onClick={() => download(app, a, c, ref)}><Download />Download</button>}

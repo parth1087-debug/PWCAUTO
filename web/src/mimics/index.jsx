@@ -21,8 +21,10 @@ import logbook from './logbook.jsx';
 import textiles from './textiles.jsx';
 import cables from './cables.jsx';
 import textilesAgents from './textiles-agents.jsx';
+import princeA from './prince-a.jsx';
+import princeB from './prince-b.jsx';
 
-export const DRAWINGS = { ...auto, ...cement, ...steel, ...pharma, ...solar, ...wind, ...ems, ...emsUtil, ...pipes, ...powerUnit, ...powerOps, ...conveyor, ...sheetVision, ...safety, ...chemicals, ...logbook, ...textiles, ...textilesAgents };
+export const DRAWINGS = { ...auto, ...cement, ...steel, ...pharma, ...solar, ...wind, ...ems, ...emsUtil, ...pipes, ...powerUnit, ...powerOps, ...conveyor, ...sheetVision, ...safety, ...chemicals, ...logbook, ...textiles, ...textilesAgents, ...princeA, ...princeB };
 /* Drawings of a demo that reuses a mimic id of another demo (cables has its own 'vision-wall'). Looked up first for that demo. */
 const BY_DEMO = { cables };
 
