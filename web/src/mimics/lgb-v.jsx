@@ -344,7 +344,7 @@ function UseCase({ k }) {
   const ppm = ppmOf(list);
   return <Board only={p => V.plants.includes(p.id)} meta="Live · vision stations · demo data">
     {tabs}
-    <Stats items={[{ label: 'Stations', value: list.length, sub: pid ? PLANT[pid].name : `${V.plants.length} plants` }, { label: `${V.unit[0].toUpperCase() + V.unit.slice(1)} checked today`, value: nf(sum(list, 'parts'), 0), sub: '100 % checked' },
+    <Stats items={[{ label: 'Stations', value: list.length, sub: pid ? PLANT[pid].name : V.plants.length > 1 ? `${V.plants.length} plants` : PLANT[V.plants[0]].name }, { label: `${V.unit[0].toUpperCase() + V.unit.slice(1)} checked today`, value: nf(sum(list, 'parts'), 0), sub: '100 % checked' },
       { label: 'Rejects', value: nf(ppm, 0), unit: 'ppm', sub: `${nf(sum(list, 'rej'), 0)} rejected`, good: ppm >= 380 ? false : null, d: ppm >= 380 ? 'Over 380' : null, up: true },
       { label: 'False rejects', value: nf(avg(list, 'falseRej'), 2), unit: '%', sub: 'Of the parts checked' }, { label: 'Escapes this month', value: sum(list, 'escapes'), sub: 'Found after the station' },
       { label: 'Model confidence', value: nf(avg(list, 'conf'), 1), unit: '%', sub: `Uptime ${nf(avg(list, 'up'), 1)} %` }]} />
