@@ -67,6 +67,8 @@ const DEFAULTS = {
   'pulp-fibre': { id: '6b16bbd988c0b2586e381623', name: 'Faclon Pulp & Fibre · Plant Copilot' },
   'pulp-paper': { id: '6b16bbd988c0b2586e381627', name: 'Faclon Pulp & Paper · Plant Copilot' },
   refinery: { id: '6b16bbd988c0b2586e38162b', name: 'Faclon Refinery · Plant Copilot' },
+  lgb: { id: '6b1a9b3824238907674115a4', name: 'Faclon LGB · Plant Copilot' },
+  tyre: { id: '6b1a9b3924238907674115a8', name: 'Faclon Tyres · Plant Copilot' },
 };
 export const COPILOTS = Object.fromEntries(Object.entries(DEFAULTS).map(([demo, a]) => [demo, {
   id: process.env[`BRUCE_AGENT_${demo.toUpperCase().replace(/-/g, '_')}`] || a.id,
