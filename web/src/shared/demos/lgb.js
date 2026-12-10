@@ -125,7 +125,7 @@ export default {
     ['Demand forecast and load plan', 'Report', 'Energy Agent', 'Daily · 06:00', 'Electrical in-charges (13)'],
     ['Weekly utilities review', 'Excel', 'Utilities Agent', 'Weekly · Mon 09:00', 'Utility heads (13)'],
     ['Monthly BRSR energy data', 'Excel', 'ESG Agent', 'Monthly · 3rd 10:00', 'CFO, ESG lead (4)'],
-    ['Vision quality summary', 'Report', 'Vision Quality Agent', 'Every shift end', 'Quality heads (13)'],
+    ['Vision quality summary', 'Report', 'Vision Quality Agent', 'Every shift end · 06:05, 14:05, 22:05', 'Quality heads (13)'],
   ],
   workflows: [
     ['Peak demand guard', [['Trigger', 'Forecast over 95 % of contract in the next 2 h'], ['Agent', 'Energy · rank loads to shift'], ['Approval', 'Electrical in-charge'], ['Action', 'Teams · shift in-charge']]],

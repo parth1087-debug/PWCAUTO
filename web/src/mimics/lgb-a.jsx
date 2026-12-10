@@ -116,7 +116,7 @@ function AssetStatus() {
   return <Board meta="State from each PLC, starter and meter · updated each minute"><style>{ACSS}</style>
     <Stats items={[{ label: 'Assets', value: nf(c.total, 0), sub: P ? P.name : '13 plants' }, { label: 'Running', value: nf(c.run, 0), sub: pct((c.run / c.total) * 100), good: true, d: null },
       { label: 'Idle with power on', value: nf(c.idle, 0), sub: 'no output', good: c.idle ? false : null, d: c.idle ? `${nf(idleKw, 0)} kW` : null, up: true },
-      { label: 'Stopped', value: nf(c.stop, 0), sub: 'No load · power off' }, { label: 'Planned stop and standby', value: nf(c.pm + c.stby, 0), sub: `${c.pm} PM · ${c.stby} standby` }, { label: 'Tripped', value: nf(c.trip, 0), sub: c.trip ? 'red tiles' : 'None', good: c.trip ? false : null, d: c.trip ? 'Act now' : null, up: true }]} />
+      { label: 'Stopped', value: nf(c.stop, 0), sub: 'No load · power off' }, { label: 'Planned stop and standby', value: nf(c.pm + c.stby, 0), sub: `${c.pm} planned · ${c.stby} standby` }, { label: 'Tripped', value: nf(c.trip, 0), sub: c.trip ? 'red tiles' : 'None', good: c.trip ? false : null, d: c.trip ? 'Act now' : null, up: true }]} />
     <Card>
       <div className="ppx-filters">
         <Chips label="Asset type" items={ATYPES.map(t => ({ k: t[0], label: t[1], n: all.filter(m => m.type === t[0]).length })).filter(t => t.n)} value={types} onChange={setTypes} />

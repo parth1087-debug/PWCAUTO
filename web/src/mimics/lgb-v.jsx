@@ -8,7 +8,7 @@ import { PLANT, VISION, VISION_BY, stations as stations0, classSplit, rejHours, 
 
 const W = 720, H = 380;
 /* Station ids as the plant model names them (VIS-ASM-01 for chain assembly). */
-const stations = k => stations0(k).map(s => ({ ...s, id: s.id.replace('VIS-ASS', 'VIS-ASM'), ppm: s.parts ? (s.rej / s.parts) * 1e6 : s.ppm }));
+const stations = k => stations0(k).map(s => ({ ...s, ppm: s.parts ? (s.rej / s.parts) * 1e6 : s.ppm }));
 const TZ = 'Asia/Kolkata';
 const clock = t => new Date(t).toLocaleTimeString('en-GB', { timeZone: TZ, hour12: false });
 const hhmm = t => new Date(t).toLocaleTimeString('en-GB', { timeZone: TZ, hour12: false, hour: '2-digit', minute: '2-digit' });
@@ -230,7 +230,7 @@ function Frame({ V, f, st, small }) {
     {s.box && <DetBox x={s.box[0]} y={s.box[1]} w={s.box[2]} h={s.box[3]} label={`${f.label} ${f.conf}`} col={CAM.bad} />}
     {!small && s.ok.map(([x, y, w, h, l], i) => <DetBox key={i} x={x} y={y} w={w} h={h} label={l} col={CAM.ok} />)}
     <rect width={W} height={H} fill="url(#lgbv-vign)" pointerEvents="none" />
-    {!small && <CamHud w={W} h={H} station={`${st.id} · ${st.pname} · ${STATION_TEXT[V.key]}`} verdict={ok ? `PASS · ${V.unit === 'links' ? 'link' : V.unit.replace(/s$/, '')} ${f.n + 1024}` : `REJECT · ${f.label} · to the reject gate`} ok={ok} fps={V.rate > 100 ? '    120' : '    30'} conf={f.conf} />}
+    {!small && <CamHud w={W} h={H} station={`${st.id} · ${st.pname} · ${STATION_TEXT[V.key]}`} verdict={ok ? `PASS · ${V.unit === 'links' ? 'link' : V.unit.replace(/s$/, '')} ${f.n + 1024}` : `REJECT · ${f.label} · to the reject gate`} ok={ok} fps={V.rate > 100 ? 120 : 30} conf={f.conf} />}
   </svg>;
 }
 /** Close crop of a reject for the gallery. */

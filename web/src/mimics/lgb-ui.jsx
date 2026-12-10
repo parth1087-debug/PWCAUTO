@@ -46,8 +46,8 @@ export function PlantBar({ only, count, meta, all = true }) {
   const cur = P && list.some(p => p.id === P.id) ? P : null;
   return <div className="lgb-bar">
     <div className="lgb-plants" role="tablist" aria-label="Plant">
-      {all && <button className={!cur ? 'on' : ''} onClick={() => set(null)}>All {list.length} plants</button>}
-      {list.map(p => <button key={p.id} className={cur?.id === p.id ? 'on' : ''} onClick={() => set(p.id)}>{p.name}{count && <small>{count(p)}</small>}</button>)}
+      {all && list.length > 1 && <button className={!cur ? 'on' : ''} onClick={() => set(null)}>All {list.length} plants</button>}
+      {list.map(p => <button key={p.id} className={cur?.id === p.id || list.length === 1 ? 'on' : ''} onClick={() => set(p.id)}>{p.name}{count && <small>{count(p)}</small>}</button>)}
     </div>
     <div className="lgb-meta"><span className="live" />{meta || 'Live · demo data'}</div>
   </div>;
@@ -103,6 +103,6 @@ export const DetBox = ({ x, y, w, h, label, col = CAM.bad }) => <g><rect x={x} y
 /** Text overlay of a camera: station, time and verdict. */
 export const CamHud = ({ w, h, station, verdict, ok, fps, conf }) => <g fontFamily="var(--mono, monospace)">
   <rect x="0" y="0" width={w} height="22" fill="rgba(0,0,0,.55)" /><text x="8" y="15" fontSize="10.5" fill={CAM.txt}>{station}</text>
-  <text x={w - 8} y="15" textAnchor="end" fontSize="10.5" fill={CAM.dim}>{fps} fps · REC</text><circle cx={w - 70 - String(fps).length * 6} cy="11" r="3.5" fill={CAM.bad} />
+  <text x={w - 8} y="15" textAnchor="end" fontSize="10.5" fill={CAM.dim}>{fps} fps · REC</text><circle cx={w - 18 - (String(fps).length + 10) * 6.3} cy="11" r="3.5" fill={CAM.bad} />
   <rect x="0" y={h - 24} width={w} height="24" fill="rgba(0,0,0,.55)" /><text x="8" y={h - 8} fontSize="11" fontWeight="700" fill={ok ? CAM.ok : CAM.bad}>{verdict}</text>
   {conf != null && <text x={w - 8} y={h - 8} textAnchor="end" fontSize="10.5" fill={CAM.dim}>confidence {conf} %</text>}</g>;

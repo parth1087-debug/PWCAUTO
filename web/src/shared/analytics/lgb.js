@@ -213,11 +213,12 @@ export const VISION = [
   { key: 'forging', name: 'Forging surface and dimension check', plants: ['FRG'], unit: 'forgings', rate: 9, classes: [['lap', 'Lap or fold', 29], ['crack', 'Crack', 14], ['under', 'Underfill', 24], ['scale', 'Scale pits', 19], ['dim', 'Dimension over limit', 14]], replaces: 'A final inspection after shot blasting, one shift later, when the die has made 800 more.' },
 ];
 export const VISION_BY = Object.fromEntries(VISION.map(v => [v.key, v]));
+const PRE = { assembly: 'ASM', seal: 'SEA', sprocket: 'SPR', blanking: 'BLA', kit: 'KIT', forging: 'FOR' };
 /** One vision station for each use case at each plant: parts inspected today, rejects, false rejects and escapes. */
 export function stations(key) { const list = key ? [VISION_BY[key]] : VISION; return list.flatMap(V => V.plants.map((pid, i) => { const r = rng('vs-' + V.key + pid), P = PLANT[pid];
   const parts = Math.round(V.rate * 60 * (14 + r() * 5) * (V.unit === 'links' ? 1 : 1)), ppm = Math.round((V.key === 'seal' ? 420 : V.key === 'assembly' ? 260 : 380) * (0.6 + r() * 0.9));
   const rej = Math.round((parts * ppm) / 1e6), fr = r1(0.08 + r() * 0.25, 2);
-  return { id: `VIS-${V.key.slice(0, 3).toUpperCase()}-${pad(i + 1)}`, key: V.key, use: V.name, plant: pid, pname: P.name, parts, ppm, rej, falseRej: fr, conf: r1(97.2 + r() * 2.3, 1), escapes: Math.round(r() * 1.4), up: r1(98.6 + r() * 1.3, 1),
+  return { id: V.key === 'pitch' ? `PG-${pad(i + 1)}` : `VIS-${PRE[V.key]}-${pad(i + 1)}`, key: V.key, use: V.name, plant: pid, pname: P.name, parts, ppm, rej, falseRej: fr, conf: r1(97.2 + r() * 2.3, 1), escapes: Math.round(r() * 1.4), up: r1(98.6 + r() * 1.3, 1),
     state: pid === 'MYS' && V.key === 'seal' ? 'warn' : 'run', lastMin: Math.round(1 + r() * 9) }; })); }
 /** Rejects of one use case by class, for a plant or all. */
 export const classSplit = (key, pid) => { const V = VISION_BY[key], st = stations(key).filter(s => !pid || s.plant === pid), tot = st.reduce((s, x) => s + x.rej, 0), r = rng('cs-' + key + (pid || ''));
