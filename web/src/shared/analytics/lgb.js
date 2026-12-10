@@ -127,7 +127,7 @@ export function loadShape(pid, seed = 'd') {
 export function forecast(pid, nowH = 14.5) {
   const P = pid ? PLANT[pid] : null, kva = P ? P.kva : GROUP.kva, shape = loadShape(pid), r = rng('fc-' + (pid || 'all'));
   return Array.from({ length: 96 }, (_, i) => { const h = i / 4, a = shape[Math.floor(h)], b = shape[Math.min(23, Math.floor(h) + 1)], v = a + (b - a) * (h % 1), f = Math.round(v * (0.985 + r() * 0.03));
-    const spike = P && P.id === 'BWL' && h >= 18.75 && h < 19.5 ? 0.17 : 0;   // the forecast peak in Bawal at 18:45
+    const spike = P && P.id === 'BWL' && h >= 18.75 && h < 19.5 ? 0.17 : 0;   // the forecast peak in Bawal at 19:15
     const fc = Math.round(f * (1 + spike)), past = h <= nowH;
     return { h, name: `${pad(Math.floor(h))}:${pad((i % 4) * 15)}`, act: past ? Math.round(v * (0.97 + r() * 0.06) * (1 + spike * 0.2)) : null, fc: past ? null : fc, band: past ? null : [Math.round(fc * 0.95), Math.round(fc * 1.05)], cd: kva }; });
 }
@@ -189,7 +189,7 @@ export function powerQuality(pid) { const P = pid ? PLANT[pid] : null, k = P || 
 
 /* ------------------------------------------------------------------ alerts ------------------------------------------------------------------ */
 export const E_ALERTS = [
-  { plant: 'BWL', m: 'Incomer', c: 'bad', tag: 'Demand', age: '6 min ago', text: 'Forecast 2,810 kVA at 18:45 against 2,900 kVA contract. Shift TMP-02 tempering start to 19:30 and hold IH-03 for 20 min to stay 8 % below.' },
+  { plant: 'BWL', m: 'Incomer', c: 'bad', tag: 'Demand', age: '6 min ago', text: 'Forecast 2,810 kVA at 19:15 against 2,900 kVA contract. Shift TMP-02 tempering start to 20:00 and hold IH-03 for 20 min to stay 8 % below.' },
   { plant: 'VVG', m: 'IH-04', c: 'bad', tag: 'Trip', age: '14 min ago', text: 'Induction heater tripped on low quench water flow. Coil cooling pump P-2 stopped. Parts of the last 6 minutes go on hold.' },
   { plant: 'ANR', m: 'HTF-01', c: 'warn', tag: 'Idle burn', age: '22 min ago', text: 'Sealed quench furnace door open 11 min with burners on high fire and no tray. About 38 kWh each hour wasted. Close the door, set low fire.' },
   { plant: 'ANR', m: 'AC-02', c: 'warn', tag: 'Leak', age: '41 min ago', text: 'Compressor loaded 78 % with assembly lines 3 and 4 stopped. Leak load of the network 78 kW, 24 % of air power, ₹44.5 lakh a year. Leak survey planned on Sunday.' },
