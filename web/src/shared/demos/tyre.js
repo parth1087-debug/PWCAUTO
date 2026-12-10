@@ -40,9 +40,9 @@ export default {
     { id: 'chn-util', name: 'Oragadam · utilities and power', site: S.CHN, lines: [
       { id: 'chn-steam', name: 'Steam and nitrogen', assets: [['BLR-01', 'Boiler 1 · 16 t/h', 'boiler', 'A'], ['N2-02', 'Nitrogen generator 2 · PSA', 'n2', 'A']] },
       { id: 'chn-air-cool', name: 'Air and cooling', assets: [['AC-01', 'Screw compressor 250 kW · VSD', 'compressor', 'A'], ['CH-01', 'Chiller 400 TR', 'chiller', 'B'], ['CT-01', 'Cooling tower 1', 'tower', 'B']] },
-      { id: 'chn-power', name: 'Power', assets: [['INC-01', '110 kV grid incomer', 'incomer', 'A'], ['TR-01', 'Transformer 5 MVA', 'transformer', 'A'], ['DG-01', 'DG set 2,000 kVA', 'dg', 'B'], ['PV-01', 'Rooftop solar 4 MWp', 'solar', 'B']] }] },
+      { id: 'chn-power', name: 'Power', assets: [['INC-01', '110 kV grid incomer', 'incomer', 'A'], ['TR-01', 'Transformer 3.15 MVA', 'transformer', 'A'], ['DG-01', 'DG set 2,000 kVA', 'dg', 'B'], ['PV-01', 'Rooftop solar 4 MWp', 'solar', 'B']] }] },
     { id: 'snd-tbr', name: 'Sanand · truck and bus radial', site: S.SND, lines: [{ id: 'snd-line-1', name: 'Mixing, calender and X-ray', assets: [['MX-03', 'Banbury mixer 3 · TBR final batch', 'mixer', 'A'], ['CAL-02', 'Steel cord calender 2', 'calender', 'A'], ['XR-02', 'X-ray inspection 2', 'xray', 'A'], ['TR-03', 'Transformer 3 · 5 MVA', 'transformer', 'A']] }] },
-    { id: 'pne-2w', name: 'Chakan · two-wheeler', site: S.PNE, lines: [{ id: 'pne-line-1', name: 'Building and utilities', assets: [['TBM-17', 'Building machine 17', 'builder', 'B'], ['AC-02', 'Screw compressor 160 kW', 'compressor', 'A'], ['BLR-02', 'Boiler 2 · 10 t/h', 'boiler', 'A']] }] },
+    { id: 'pne-2w', name: 'Chakan · two-wheeler', site: S.PNE, lines: [{ id: 'pne-line-1', name: 'Building and utilities', assets: [['TBM-17', 'Building machine 17', 'builder', 'B'], ['AC-02', 'Screw compressor 200 kW', 'compressor', 'A'], ['BLR-02', 'Boiler 2 · 10 t/h', 'boiler', 'A']] }] },
   ],
   kpis: [
     { id: 'oee', name: 'OEE, curing', unit: '%', group: 'production', base: 74.2, cur: 80.7, target: 85, better: 'up', dec: 1, lakh: 620, owner: 'COO' },

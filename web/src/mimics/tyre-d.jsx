@@ -347,7 +347,7 @@ function DemandForecast() {
   return <Board meta="Forecast model: 28 days of 15-min load, the mixing plan and the weather · PF from the incomer analyser">
     <Stats items={[{ label: 'Demand now', value: nf(now, 0), unit: 'kVA', sub: `${P ? P.name : 'Group'} · ${hm(NOW_H)} IST` },
       { label: 'Forecast peak today', value: nf(fcFor, 0), unit: 'kVA', sub: `at ${plan ? pa.name : pk.name}${plan ? ' · staggered' : ''}`, good: !plan && risk && P ? false : null, d: !plan && risk && P ? 'New max demand' : null, up: true },
-      { label: 'Contract demand', value: nf(K.kva, 0), unit: 'kVA', sub: `Headroom ${nf(K.kva - fcFor, 0)} kVA at the peak` },
+      { label: 'Contract demand', value: nf(K.kva, 0), unit: 'kVA', sub: `Headroom ${nf(K.kva - fcFor, 0)} kVA` },
       { label: 'Max demand this month', value: nf(md, 0), unit: 'kVA', sub: P ? 'Highest 15-min block' : 'Sum of the plants' },
       { label: 'Power factor', value: nf(K.pf, 3), sub: `Incentive band ${PF_BAND} and above`, good: K.pf < PF_BAND ? false : null, d: K.pf < PF_BAND ? 'Below band' : null },
       { label: 'PF clause this month', value: `${pfm >= 0 ? '+' : '−'}${lakh(Math.abs(pfm))}`, sub: P ? (pfm >= 0 ? 'Incentive earned' : 'Incentive lost') : `Net of ${PLANTS.length} plants`, good: pfm < 0 ? false : null }]} />
@@ -451,7 +451,7 @@ function Co2Tab() {
       </Card>
       <Card title="How the carbon is counted" sub="factors and the Scope 1 and 2 split · today">
         <Grid rows={[['Scope 2 · grid power', `${GRID_CO2} kg CO₂e/kWh`, 'CEA', s2], ['Scope 1 · steam', `${STEAM_CO2} kg CO₂e/kg steam`, 'Gas boilers', sum(list, c => c.steam)], ['Scope 1 · DG diesel', `${DIESEL_CO2} kg CO₂/L`, 'IPCC', sum(list, c => c.dg)],
-          ['Solar and RE PPA', '0 kg/kWh', 'Green PPA', 0]]} cols={[{ label: 'Source', f: r => <b style={{ fontWeight: 600 }}>{r[0]}</b> }, { label: 'Factor', f: r => <>{r[1]}{r[2] ? <span className="mut"> · {r[2]}</span> : null}</> }, { label: 't CO₂e', n: 1, f: r => nf(r[3], 1) }]}
+          ['Solar and RE PPA', '0 kg/kWh', 'Green PPA', 0]]} cols={[{ label: 'Source', f: r => <b style={{ fontWeight: 600 }}>{r[0]}</b> }, { label: 'Factor', f: r => <>{r[1]}{r[2] ? <span className="mut"> · {r[2]}</span> : null}</> }, { label: 't', n: 1, f: r => nf(r[3], 1) }]}
           total={['Scope 1 and 2', '', nf(all, 1)]} />
       </Card>
     </div>

@@ -110,6 +110,8 @@ export const NOTES = {
   'PNE/TBM-17': ['idle', 'warn', 'Waiting for beads: bead line BD-02 stopped 38 min.', 38],
   'PNE/BLR-02': ['run', 'warn', '14 steam traps failed open on the press header: about 0.4 t/h of live steam lost.'],
 };
+/* Standard sizes: transformers in kVA, compressors in kW. */
+const STD = { tr: [2500, 3150, 4000, 5000], ac: [110, 132, 160, 200, 250, 315] };
 const SPAN = { run: [20, 900], idle: [8, 95], stop: [30, 2400], stby: [60, 2880], pm: [40, 300], trip: [6, 70], chg: [15, 90] };
 /** Every machine of one plant with a state, the minutes in that state, the load and the power now. */
 export function assets(pid) {
@@ -125,7 +127,7 @@ export function assets(pid) {
       else state = x < 0.74 ? 'run' : x < 0.84 ? 'idle' : x < 0.9 ? 'chg' : x < 0.95 ? 'stop' : 'pm';
       if (['ac', 'ch', 'boiler', 'n2'].includes(T.key) && i === n - 1 && n > 1) state = 'stby';
       const fix = NOTES[k]; if (fix) state = fix[0];
-      const rated = Math.round(T.kw[0] + r() * (T.kw[1] - T.kw[0]));
+      const raw = Math.round(T.kw[0] + r() * (T.kw[1] - T.kw[0])), rated = STD[T.key] ? STD[T.key].reduce((x, y) => (Math.abs(y - raw) < Math.abs(x - raw) ? y : x)) : raw;
       const load = state === 'run' ? Math.round(55 + r() * 40) : state === 'idle' ? Math.round(14 + r() * 20) : state === 'chg' ? Math.round(r() * 10) : 0;
       const kw = T.key === 'tr' ? Math.round(rated * (0.48 + r() * 0.4)) : Math.round((rated * load) / 100);
       const span = Math.round(SPAN[state][0] + r() * r() * (SPAN[state][1] - SPAN[state][0])), since = fix?.[3] ?? span;
