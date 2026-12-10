@@ -29,6 +29,11 @@ import lgbA from './lgb-a.jsx';
 import lgbB from './lgb-b.jsx';
 import lgbC from './lgb-c.jsx';
 import lgbV from './lgb-v.jsx';
+import tyreA from './tyre-a.jsx';
+import tyreB from './tyre-b.jsx';
+import tyreC from './tyre-c.jsx';
+import tyreD from './tyre-d.jsx';
+import tyreV from './tyre-v.jsx';
 import biscuitsBase from './biscuits.jsx';
 import biscuitsPack from './biscuits-pack.jsx';
 const biscuits = { ...biscuitsBase, ...biscuitsPack };
@@ -54,7 +59,7 @@ import pharmaApiM from './pharma-api-plus.jsx';
 
 export const DRAWINGS = { ...auto, ...cement, ...steel, ...pharma, ...solar, ...wind, ...ems, ...emsUtil, ...pipes, ...powerUnit, ...powerOps, ...conveyor, ...sheetVision, ...safety, ...chemicals, ...logbook, ...textiles, ...textilesAgents };
 /* Drawings of a demo that reuses a mimic id of another demo (cables has its own 'vision-wall'). Looked up first for that demo. */
-const BY_DEMO = { lgb: { ...lgbA, ...lgbB, ...lgbC, ...lgbV }, pipes: { ...princeA, ...princeB, ...princeC, ...princeD }, pdm: pdmM, chips: chipsM, airport: airportM, cables, biscuits, cmms, oee, copper: copperM, aluminium: aluminiumM, refinery: refineryM, automobile: automobileM, 'pulp-fibre': pulpFibreM, 'pulp-paper': pulpPaperM, fertilizers: fertilizersM, 'pharma-formulation': pharmaFormM, cement: cementM, steel: steelM, auto: autoM, 'pharma-api': pharmaApiM };
+const BY_DEMO = { lgb: { ...lgbA, ...lgbB, ...lgbC, ...lgbV }, tyre: { ...tyreA, ...tyreB, ...tyreC, ...tyreD, ...tyreV }, pipes: { ...princeA, ...princeB, ...princeC, ...princeD }, pdm: pdmM, chips: chipsM, airport: airportM, cables, biscuits, cmms, oee, copper: copperM, aluminium: aluminiumM, refinery: refineryM, automobile: automobileM, 'pulp-fibre': pulpFibreM, 'pulp-paper': pulpPaperM, fertilizers: fertilizersM, 'pharma-formulation': pharmaFormM, cement: cementM, steel: steelM, auto: autoM, 'pharma-api': pharmaApiM };
 
 /** Body of a mimic artefact: spec { view: 'mimic', mimic: '<id>' }. */
 export function MimicView({ c, id }) {

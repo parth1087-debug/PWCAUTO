@@ -12,6 +12,7 @@ export const DEFAULT_USERS = [
   { id: 'wind', name: 'Wind', role: 'Demo · Pavan Wind Energy', demos: ['wind'], color: '#2f7fb8' },
   { id: 'pipes', name: 'Pipes', role: 'Demo · Prince Pipes and Fittings', demos: ['pipes'], color: '#1f8a5b' },
   { id: 'lgb', name: 'Chains and sprockets · LGB', role: 'Demo · L.G. Balakrishnan & Bros', demos: ['lgb'], color: '#1d4f91' },
+  { id: 'tyre', name: 'Tyres · Navya Tyres', role: 'Demo · tyre maker (fictional)', demos: ['tyre'], color: '#3b4a5e' },
   { id: 'ems', name: 'Energy & utilities', role: 'Demo · Meridian Industrial Park', demos: ['ems'], color: '#6b4fd8' },
   { id: 'power', name: 'Power plant', role: 'Demo · Vindhya Power & Metals', demos: ['power'], color: '#b4541f' },
   { id: 'chemicals', name: 'Specialty chemicals', role: 'Demo · Tapti Crop Chemicals', demos: ['chemicals'], color: '#5f7a1c' },

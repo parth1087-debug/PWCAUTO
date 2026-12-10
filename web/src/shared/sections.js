@@ -1,10 +1,10 @@
 /* Sidebar sections. Decision boards tell a story and prompt a decision (briefings, RCA, recommendations, plans, capex).
    Monitoring is for watching the plant live (live KPI boards, SCADA-like views, networks, trends).
    A curated catalogue per plant sets { section, group, order } on seeded artefacts; other artefacts are classified by type. */
-export const SECTION_LABEL = { decision: 'Decision boards', monitoring: 'Monitoring', overview: 'Overview', production: 'Production', quality: 'Quality', maintenance: 'Maintenance', utility: 'Utility and energy', power: 'Power and utilities', vision: 'Vision quality' };
+export const SECTION_LABEL = { decision: 'Decision boards', monitoring: 'Monitoring', overview: 'Overview', production: 'Production', quality: 'Quality', maintenance: 'Maintenance', utility: 'Utility and energy', power: 'Power and utilities', vision: 'Vision quality', process: 'Production and process', energy: 'Energy and utilities', qv: 'Quality and vision' };
 /* A plant can have its own sidebar sections (Prince Pipes: the five heads of the management review). The others use the two default sections. */
 const DEFAULT_SECTIONS = ['decision', 'monitoring'];
-export const DEMO_SECTIONS = { pipes: ['overview', 'production', 'quality', 'maintenance', 'utility'], lgb: ['power', 'vision'] };
+export const DEMO_SECTIONS = { pipes: ['overview', 'production', 'quality', 'maintenance', 'utility'], lgb: ['power', 'vision'], tyre: ['process', 'energy', 'qv'] };
 export const sectionsFor = demoId => DEMO_SECTIONS[demoId] || DEFAULT_SECTIONS;
 
 /* artefact key (without the '<demo>-' prefix) → [section, group, order, name?] */
@@ -106,6 +106,32 @@ export const CATALOGUE = {
     'cost': ['decision', 'Analyse', 6],
     'mimic-paper-vs-digital': ['decision', 'Briefings and reports', 7],
     'page': ['decision', 'Briefings and reports', 8],
+  },
+  tyre: {
+    'mimic-plant-overview': ['process', 'Overview', 1],
+    'mimic-process-flow': ['process', 'Overview', 2],
+    'mimic-machine-status': ['process', 'Overview', 3],
+    'mimic-process-alerts': ['process', 'Overview', 4],
+    'mimic-mixing': ['process', 'Process', 5],
+    'mimic-components': ['process', 'Process', 6],
+    'mimic-building': ['process', 'Process', 7],
+    'mimic-curing': ['process', 'Process', 8],
+    'mimic-energy-overview': ['energy', 'Overview', 1],
+    'mimic-steam-boilers': ['energy', 'Utilities', 2],
+    'mimic-nitrogen': ['energy', 'Utilities', 3],
+    'mimic-compressed-air': ['energy', 'Utilities', 4],
+    'mimic-cooling': ['energy', 'Utilities', 5],
+    'mimic-power-sld': ['energy', 'Power', 6],
+    'mimic-power-quality': ['energy', 'Power', 7],
+    'mimic-demand-forecast': ['energy', 'Power', 8],
+    'mimic-renewables-esg': ['energy', 'Power', 9],
+    'mimic-quality-overview': ['qv', 'Overview', 1],
+    'mimic-compound-quality': ['qv', 'Process quality', 2],
+    'mimic-uniformity': ['qv', 'Process quality', 3],
+    'mimic-traceability': ['qv', 'Process quality', 4],
+    'mimic-xray': ['qv', 'Vision and X-ray', 5],
+    'mimic-vision-green': ['qv', 'Vision and X-ray', 6],
+    'mimic-vision-sidewall': ['qv', 'Vision and X-ray', 7],
   },
   lgb: {
     'mimic-energy-overview': ['power', 'Overview', 1],

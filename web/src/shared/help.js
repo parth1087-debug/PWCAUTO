@@ -4,6 +4,7 @@
    Text is built from the plant's own configuration (KPIs, events, setpoints, sources, agents),
    so every plant gets its own numbers. Style: short sentences, active voice, one idea per sentence. */
 import LGB_HELP from './help-lgb.js';
+import TYRE_HELP from './help-tyre.js';
 import { MIMICS } from './mimics.js';
 import { CATALOGUE } from './sections.js';
 import { dashName } from './artefacts.js';
@@ -1345,6 +1346,10 @@ const MIMIC = {
 const LG = o => AB({ audience: o.audience || 'The managing director, the group energy head, the quality head and the plant heads.',
   measured: o.measured || 'Energy values come from the meters and controllers of each plant, states from the PLCs and verdicts from the vision stations. The cause and the value in rupees are findings of the agent. All values on this board are demo values.', ...o });
 for (const [k, o] of Object.entries(LGB_HELP)) MIMIC['lgb/' + k] = LG(o);
+/* Navya Tyres boards (process, energy and quality). Entries are in help-tyre-*.js. */
+const TY = o => AB({ audience: o.audience || 'The COO, the plant heads, the energy head and the quality head.',
+  measured: o.measured || 'Process values come from the PLCs of the mixers, extruders, calenders, building machines and presses, energy from the meters and utility controllers, and verdicts from the test, X-ray and camera stations. The cause and the value in rupees are findings of the agent. All values on this board are demo values.', ...o });
+for (const [k, o] of Object.entries(TYRE_HELP)) MIMIC['tyre/' + k] = TY(o);
 
 /* Which assets are on the other drawings (area overviews show the full plant, so they have no list). */
 const ON = {
