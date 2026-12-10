@@ -18,6 +18,8 @@ COPY web/src/shared ./web/src/shared
 COPY --from=web /src/web/dist ./web/dist
 COPY mcp/server.mjs mcp/agent.mjs mcp/bruce.mjs mcp/store.mjs ./mcp/
 RUN mkdir -p /data && chown node:node /data
+# keep accounts and saved artefacts when the container is rebuilt (Compose carries this volume over)
+VOLUME /data
 ENV DATA_DIR=/data
 ENV NODE_ENV=production
 EXPOSE 8787
