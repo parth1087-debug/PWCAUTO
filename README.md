@@ -21,7 +21,7 @@ Timestamps are anchored to "now", so the newest point is always the current hour
 
 - **7 solutions**: auto components, cement, steel, pharma API, pharma formulation, solar (3 plants) and wind (3 farms). Each has its own user and plant database. Add one with `web/src/shared/demos/<id>.js`, register it in `web/src/shared/index.js`, and check it with `node web/src/shared/validate.mjs <id>`.
 - **Artefactory is the source of shortcuts.** Each plant has 16–18 artefacts: 9 shortcut dashboards (KPIs, overview, maintenance, cost, quality, energy, asset twin, real-time monitor, setpoint advisor), custom boards, a sheet, a presentation, 2 documents and 3 forms. Reports are documents, not a separate type.
-- **Database**: the server keeps artefacts, versions, form submissions and setpoint decisions in `DATA_DIR/plant-app.json` (`/data` in Docker). REST: `/api/artefacts`, `/api/artefacts/<id>/versions|submissions|archive`, `/api/setpoints`, `/api/sources`.
+- **Database**: the server keeps artefacts, versions, form submissions and setpoint decisions in `DATA_DIR/plant-app.json` (`/data` in Docker, a volume, so accounts and edits stay when the container is rebuilt). REST: `/api/artefacts`, `/api/artefacts/<id>/versions|submissions|archive`, `/api/setpoints`, `/api/sources`.
 - **MCP tools** for agents: `list_artefacts`, `get_artefact`, `create_artefact`, `update_artefact`, `submit_form`, `list_form_submissions`, `get_setpoints`, `get_data_sources`.
 - **Copilot creates artefacts**: the in-app engine and the Bruce Plant Copilots (they emit an `artefact` JSON block the server saves).
 - **Live values**: the UI draws new live values and reloads the database every 10 seconds.
