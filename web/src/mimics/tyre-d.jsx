@@ -56,8 +56,8 @@ function PowerSld({ c }) {
     <Scope P={P} fallback={fb} />
     <Stats items={[{ label: `Grid incomer · ${S.kv} kV`, value: nf(N.kva, 0), unit: 'kVA', sub: `${nf((N.kva / P.kva) * 100, 0)} % of ${nf(P.kva, 0)} kVA contract` },
       { label: 'Power factor', value: nf(P.pf, 3), sub: P.pf >= PF_BAND ? 'In the incentive band' : `Below the ${PF_BAND} band`, good: P.pf >= PF_BAND ? null : false, d: P.pf < PF_BAND ? 'Low' : null },
-      { label: 'Grid power', value: nf(N.grid, 0), unit: 'kW', sub: `kVA × PF · RE PPA ${nf(N.ppa, 0)} kW of it` }, { label: 'Rooftop solar now', value: nf(N.solar, 0), unit: 'kW', sub: `${nf((N.solar / N.load) * 100, 0)} % of the load` },
-      { label: 'Plant load', value: nf(N.load, 0), unit: 'kW', sub: 'Grid power + solar' }, { label: 'DG sets', value: 'Standby', sub: `${N.dg.length} sets · AMF ready · breaker open` }]} />
+      { label: 'Grid power', value: nf(N.grid, 0), unit: 'kW', sub: `RE PPA ${nf(N.ppa, 0)} kW of it` }, { label: 'Rooftop solar now', value: nf(N.solar, 0), unit: 'kW', sub: `${nf((N.solar / N.load) * 100, 0)} % of the load` },
+      { label: 'Plant load', value: nf(N.load, 0), unit: 'kW', sub: 'Grid power + solar' }, { label: 'DG sets', value: 'Standby', sub: `${N.dg.length} sets · AMF ready` }]} />
     <Card title={`Single line diagram · ${P.name}`} sub={`${S.kv} kV incomer${ptr ? ` · ${S.kv}/${S.ht} kV main transformer` : ''} · ${S.ht} kV HT bus · ${N.trs.length} transformers to 415 V · solar and DG on the HT bus · select any part for details`}>
       <Mimic c={c} w={1280} h={612} legend={false}>
         {/* grid incomer */}
@@ -98,7 +98,7 @@ function PowerSld({ c }) {
             <text x={x + 18} y={262} style={T(9.5, 400, t.oil > 75 ? 'var(--warn)' : MUT)}>oil {t.oil} °C</text>
             <text x={x + 18} y={275} style={T(9.5, 400, t.thd > 7.5 ? 'var(--warn)' : MUT)}>THD {nf(t.thd, 1)} %</text></g>
           <Bus x1={a} x2={b} y={318} />
-          <text x={a + 2} y={311} style={T(8.5, 700, MUT)}>{s.boxes.length > 1 ? `PCC ${i + 1} · 415 V` : '415 V'}</text>
+          <text x={x + 6} y={311} style={T(8.5, 700, MUT)}>{s.boxes.length > 1 ? `PCC ${i + 1} · 415 V` : '415 V'}</text>
           {i < secs.length - 1 && <Breaker x={s.x1} y={318} s={12} closed={false} />}
           {s.boxes.map((bx, j) => { const cx = bx.x + bx.bw / 2, L = bx.x + 4, bw = bx.bw - 8;
             if (bx.kind === 'mix') { const sev = bx.list.some(f => f.sev === 'bad') ? 'bad' : bx.list.some(f => f.sev) ? 'warn' : null;

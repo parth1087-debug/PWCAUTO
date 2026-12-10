@@ -63,8 +63,8 @@ export const fcPeak = (data, key = 'fc') => data.filter(d => d[key] != null).red
 
 /* ---------------- the network: feeders and transformers ---------------- */
 const PF = { mix: 0.95, ext: 0.93, cal: 0.92, build: 0.88, cure: 0.84, boil: 0.86, n2: 0.87, ac: 0.89, cool: 0.9, ch: 0.9, ct: 0.85, light: 0.93 };
-export const FEED = { ext: ['Extruders', ['extruder']], cal: ['Calenders and bead lines', ['calender', 'bead']], build: ['Building machines', ['builder']], cure: ['Curing press hydraulics', ['press']],
-  boil: ['Boilers and feed pumps', ['boiler']], n2: ['Nitrogen generators', ['n2']], ac: ['Air compressors', ['ac']], cool: ['Chillers and cooling towers', ['ch', 'ct']], ch: ['Chillers', ['ch']], ct: ['Cooling towers and pumps', ['ct']], light: ['Lighting, HVAC and offices', []] };
+export const FEED = { ext: ['Extruders', ['extruder']], cal: ['Calenders and bead', ['calender', 'bead']], build: ['Building machines', ['builder']], cure: ['Curing press hydraulics', ['press']],
+  boil: ['Boilers and feed pumps', ['boiler']], n2: ['Nitrogen generators', ['n2']], ac: ['Air compressors', ['ac']], cool: ['Chillers and towers', ['ch', 'ct']], ch: ['Chillers', ['ch']], ct: ['Cooling towers', ['ct']], light: ['Lighting and HVAC', []] };
 /* Which transformer feeds which load. A mixer id is a mixer drive (415 V VFD); a key is an LT feeder (415 V). All transformers are 11/0.433 kV (22/0.433 kV at Chakan). */
 const MAP = {
   CHN: [['TR-01', ['MX-01', 'MX-02']], ['TR-02', ['MX-03', 'MX-04']], ['TR-03', ['build', 'cure', 'boil', 'light']], ['TR-04', ['ext', 'cal', 'n2']], ['TR-05', ['ac', 'cool']], ['TR-06', ['MX-05', 'MX-06']]],
@@ -93,10 +93,10 @@ export function network(pid) {
     feeds = items.map(({ tr, k }) => {
       if (k.startsWith('MX-')) { const m = by(k), kw = Math.round(Math.min(m.rated * 0.95, m.kw * kMix));
         return { k, id: k, tr, name: `${k} · ${m.label}`, short: k, mixer: true, m, kw, pf: PF.mix, v: 415, rated: m.rated, n: 1, run: ['run', 'idle'].includes(m.state) ? 1 : 0, state: m.state,
-          sev: m.state === 'trip' ? 'bad' : m.sev || null, note: m.state === 'trip' ? 'Tripped · low rotor seal oil pressure' : m.state === 'pm' ? 'Planned stop · isolated' : m.state === 'idle' ? 'Idle · power on' : m.note || null, open: ['trip', 'pm', 'stop'].includes(m.state) }; }
+          sev: m.state === 'trip' ? 'bad' : null, note: m.state === 'trip' ? 'Tripped on low rotor seal oil pressure' : m.state === 'pm' ? 'Planned stop · isolated' : m.state === 'idle' ? 'Idle · power on' : null, open: ['trip', 'pm', 'stop'].includes(m.state) }; }
       const [name, types] = FEED[k], a = list.filter(m => types.includes(m.type)), kw = Math.round((rest * share[k]) / shareSum), fn = FEED_NOTE[`${pid}/${k}`];
       return { k, id: k, tr, name, short: name, kw, pf: PF[k], v: 415, rated: Math.round(Math.max(sumBy(a, m => m.rated), kw * 1.3) * (k === 'light' ? 1 : 1.1)), machines: a,
-        n: a.length, run: a.filter(m => ['run', 'idle'].includes(m.state)).length, sev: fn ? fn[0] : a.some(m => m.sev === 'bad') ? 'bad' : a.some(m => m.sev === 'warn') ? 'warn' : null, note: fn ? fn[1] : (a.find(m => m.sev) || {}).note || null };
+        n: a.length, run: a.filter(m => ['run', 'idle'].includes(m.state)).length, sev: fn ? fn[0] : a.some(m => m.state === 'trip') ? 'bad' : null, note: fn ? fn[1] : a.some(m => m.state === 'trip') ? `${a.find(m => m.state === 'trip').id} tripped` : null };
     });
     /* the fixed transformer load of the alert: scale its feeders to it, and the other feeders so that the plant load stays the same */
     const fx = FIX[`${pid}/${MAP[pid].find(([t]) => FIX[`${pid}/${t}`])?.[0]}`], fxTr = fx && MAP[pid].find(([t]) => FIX[`${pid}/${t}`])[0];
