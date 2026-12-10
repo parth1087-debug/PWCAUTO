@@ -116,7 +116,7 @@ function PowerSld({ c }) {
               <text x={L + 7} y={374} style={T(9, 650)}>APFC panels</text><Capacitor x={L + 19} y={384} />
               <text x={L + 7} y={414} style={T(13, 700, apFail ? 'var(--warn)' : 'var(--m-text)')}>{nf(apOn, 0)}<tspan style={T(9, 400, MUT)}> kVAr</tspan></text>
               <text x={L + 7} y={428} style={T(9, 400, MUT)}>of {nf(apAll, 0)} kVAr</text>
-              <text x={L + 7} y={442} style={T(9, 400, MUT)}>{ap.length} panels · 8 steps</text>
+              <text x={L + 7} y={442} style={T(9, 400, MUT)}>{ap.length} × 8 steps</text>
               <text x={L + 7} y={456} style={T(9, 600, apFail ? 'var(--warn)' : MUT)}>{apFail ? 'Step 5 failed' : 'In service'}</text></g>;
             const f = bx.f, tn = f.sev;
             return <g key={j} {...click({ k: 'feed', f })}><W x1={cx} y1={318} x2={cx} y2={332} /><Breaker x={cx} y={339} s={12} closed /><W x1={cx} y1={345} x2={cx} y2={360} />
@@ -185,9 +185,9 @@ function TrTab() {
   const byPlant = scope(P).map(x => ({ name: x.name, v: r1(sum(network(x.id).trs, t => trLakh(t)), 1) })).sort((a, b) => b.v - a.v);
   return <>
     <Stats items={[{ label: 'Transformers', value: all.length, sub: `${nf(sum(all, t => t.rated) / 1000, 1)} MVA installed` }, { label: 'Average load', value: nf(sum(all, t => t.load) / all.length, 0), unit: '%', sub: 'Best band 40 to 75 %' },
-      { label: 'Hottest oil', value: worst.oil, unit: '°C', sub: `${PLANT[worst.plant].name} ${worst.id} · alarm 85 °C`, good: worst.oil > 75 ? false : null, d: worst.oil > 75 ? 'Near alarm' : null, up: true },
+      { label: 'Hottest oil', value: worst.oil, unit: '°C', sub: `${PLANT[worst.plant].name} ${worst.id}`, good: worst.oil > 75 ? false : null, d: worst.oil > 75 ? 'Near alarm' : null, up: true },
       { label: 'Near a limit', value: hot.length, sub: 'Load over 85 % or oil over 75 °C', good: hot.length ? false : null }, { label: 'Losses now', value: nf(loss, 0), unit: 'kW', sub: 'No-load and copper losses' },
-      { label: 'Cost of losses', value: lakh(lossL), sub: `For each year at this load · ${nf(HOURS_Y, 0)} h` }]} />
+      { label: 'Cost of losses', value: lakh(lossL), sub: 'A year at this load' }]} />
     <div className="grid g2">
       <Card title="Load against oil temperature" sub="one dot for each transformer · amber: near a limit" actions={<Leg items={[['Normal', p.main], ['Near a limit', 'var(--warn)']]} />}>
         <Dots x="load" y="oil" xName="Load" yName="Oil" xUnit="%" yUnit="°C" xDomain={[0, 100]} xTicks={[0, 25, 50, 75, 100]} refs={[{ x: 85, label: '85 % load' }]}
@@ -206,7 +206,7 @@ function TrTab() {
       </Card>
       <div style={{ display: 'grid', gap: 16, alignContent: 'start' }}>
         <Card title="Cost of losses by plant" sub="₹ lakh a year at the present load">
-          <Rows data={byPlant} series={[{ key: 'v', name: 'Losses' }]} unit="₹ lakh" dec={1} height={byPlant.length * 30 + 30} yWidth={90} />
+          <Rows data={byPlant} series={[{ key: 'v', name: 'Losses' }]} unit="₹ lakh" dec={0} height={byPlant.length * 30 + 30} yWidth={90} />
         </Card>
         <Finding agent="Energy Agent" lines={[`Sanand TR-03 runs at ${t3.load} % load with oil at ${t3.oil} °C. Current THD ${nf(t3.thd, 1)} % from the mixer drives.`, `Move the cooling tower feeder (${nf(ct.kw, 0)} kW) to TR-02. TR-03 goes to ${new3} %, TR-02 to ${new2} %.`]}
           facts={[['Load', `${t3.load} %`, 'warn'], ['Oil', `${t3.oil} °C`, 'warn'], ['THD', `${nf(t3.thd, 1)} %`, 'warn'], ['Oil test', t3.dga]]} actions={['Move the cooling tower feeder to TR-02', 'Oil test in the next PM']} />
@@ -225,9 +225,9 @@ function PqTab() {
   const nom = SUPPLY[P.id].ht;
   return <>
     <Scope P={P} fallback={fb} />
-    <Stats items={[{ label: 'Voltage R · Y · B', value: q.v.map(v => nf(v, 2)).join(' · '), unit: 'kV', sub: `${nom} kV HT bus · line to line` }, { label: 'Voltage unbalance', value: nf(q.unbal, 1), unit: '%', sub: 'Limit 2 %', good: q.unbal > 2 ? false : null },
+    <Stats items={[{ label: 'Voltage · HT bus', value: nf(sum(q.v, v => v) / 3, 2), unit: 'kV', sub: `R ${nf(q.v[0], 2)} · Y ${nf(q.v[1], 2)} · B ${nf(q.v[2], 2)}` }, { label: 'Voltage unbalance', value: nf(q.unbal, 1), unit: '%', sub: 'Limit 2 %', good: q.unbal > 2 ? false : null },
       { label: 'Frequency', value: nf(q.freq, 2), unit: 'Hz', sub: 'Band 49.90 to 50.05 Hz' }, { label: 'Current THD', value: nf(q.thdI, 1), unit: '%', sub: `TDD ${nf(q.tdd, 1)} % · IEEE 519 limit ${IEEE.tdd} %`, good: q.tdd > IEEE.tdd ? false : null },
-      { label: 'Voltage THD', value: nf(q.thdV, 1), unit: '%', sub: `IEEE 519 limit ${IEEE.thdV} %` }, { label: 'Dips at mixer starts', value: mix7.length, sub: `Last 7 days · ${two.filter(e => e.d < 7).length} with two starts together`, good: two.some(e => e.d < 7) ? false : null }]} />
+      { label: 'Voltage THD', value: nf(q.thdV, 1), unit: '%', sub: `IEEE 519 limit ${IEEE.thdV} %` }, { label: 'Dips at mixer starts', value: mix7.length, sub: `7 days · ${two.filter(e => e.d < 7).length} with two starts`, good: two.some(e => e.d < 7) ? false : null }]} />
     <div className="grid g2">
       <Card title="Current harmonics against IEEE 519" sub={`% of the full load current · HT bus and the ${q.hot.id} bus · dot: the limit of each order (bus up to 69 kV, Isc/IL 20 to 50)`} actions={<Leg items={[['HT bus', p.main], [`${q.hot.id} bus`, p.base], ['Limit', 'var(--text-2)']]} />}>
         <Chart data={q.harm.map((h, i) => ({ ...h, tr: q.harmTr[i].v }))} series={[{ key: 'v', name: 'HT bus', type: 'bar' }, { key: 'tr', name: `${q.hot.id} bus`, type: 'bar', color: p.base }, { key: 'lim', name: 'IEEE 519 limit', type: 'dots', color: 'var(--text-2)' }]} unit="%" dec={1} colorFn={(d, s) => (s.key === 'v' && d.v > d.lim ? 'var(--bad)' : null)} barSize={16} />
@@ -297,12 +297,12 @@ function FcChart({ data, kva, md, st, plan }) {
     {ticks.map((v, i) => <g key={i}><line x1={L} x2={W2 - R} y1={Y(v)} y2={Y(v)} stroke="var(--line)" /><text x={L - 6} y={Y(v) + 3} textAnchor="end" fontSize="10" fill="var(--muted)">{nf(v, 0)}</text></g>)}
     {[0, 3, 6, 9, 12, 15, 18, 21, 24].map(h => <text key={h} x={X(h)} y={H - 8} textAnchor={h === 24 ? 'end' : h === 0 ? 'start' : 'middle'} fontSize="10" fill="var(--muted)">{pad(h % 24)}:00</text>)}
     <line x1={L} x2={W2 - R} y1={Y(kva)} y2={Y(kva)} stroke="var(--bad)" strokeDasharray="5 4" /><text x={L + 6} y={Y(kva) - 5} fontSize="10.5" fill="var(--bad)" fontWeight="600">Contract demand {nf(kva, 0)} kVA</text>
-    <line x1={L} x2={W2 - R} y1={Y(md)} y2={Y(md)} stroke="var(--text-2)" strokeDasharray="2 4" /><text x={W2 - R - 4} y={Y(md) - 5} textAnchor="end" fontSize="10" fill="var(--text-2)">Max demand this month {nf(md, 0)} kVA</text>
+    <line x1={L} x2={W2 - R} y1={Y(md)} y2={Y(md)} stroke="var(--text-2)" strokeDasharray="2 4" /><text x={L + 6} y={Y(md) + 13} fontSize="10" fill="var(--text-2)">Max demand this month {nf(md, 0)} kVA</text>
     {!plan && <path d={band} fill="var(--brand)" opacity=".12" />}
     {plan && <path d={line('fc')} fill="none" stroke="var(--text-2)" strokeWidth="1.4" strokeDasharray="3 3" opacity=".7" />}
     <path d={line('act')} fill="none" stroke="var(--brand)" strokeWidth="2" />
     <path d={line(key)} fill="none" stroke="var(--brand)" strokeWidth="2" strokeDasharray="5 4" />
-    <line x1={X(NOW_H)} x2={X(NOW_H)} y1={Tp} y2={H - B} stroke="var(--text-2)" strokeDasharray="2 3" /><text x={X(NOW_H) - 4} y={Tp + 10} textAnchor="end" fontSize="10" fill="var(--text-2)">Now {hm(NOW_H)}</text>
+    <line x1={X(NOW_H)} x2={X(NOW_H)} y1={Tp} y2={H - B} stroke="var(--text-2)" strokeDasharray="2 3" /><text x={X(NOW_H) - 4} y={H - B - 6} textAnchor="end" fontSize="10" fill="var(--text-2)">Now {hm(NOW_H)}</text>
     {pk.name && <g><circle cx={X(pk.h)} cy={Y(pk[key])} r="4.5" fill="var(--bg)" stroke={over ? 'var(--bad)' : 'var(--brand)'} strokeWidth="2" />
       <text x={X(pk.h) - 10} y={Y(pk[key]) - 9} textAnchor="end" fontSize="11" fontWeight="650" fill={over ? 'var(--bad)' : 'var(--text)'}>Peak {nf(pk[key], 0)} kVA · {pk.name}</text></g>}
   </svg>;
@@ -321,7 +321,7 @@ function StartPlan() {
   const H0 = 18.5, H1 = 20, Wd = 560, L = 118, R = 10, X = h => L + ((h - H0) / (H1 - H0)) * (Wd - L - R);
   const rows = [['As planned', [['MX-02', 19], ['MX-04', 19]]], ['Staggered', [['MX-02', 19], ['MX-04', 19 + 10 / 60]]]];
   return <svg viewBox={`0 0 ${Wd} 150`} style={{ width: '100%', display: 'block' }} role="img" aria-label="Mixer start plan">
-    {[18.5, 18.75, 19, 19.25, 19.5, 19.75, 20].map(h => <g key={h}><line x1={X(h)} x2={X(h)} y1={8} y2={128} stroke="var(--line)" /><text x={X(h)} y={142} textAnchor="middle" fontSize="10" fill="var(--muted)">{hm(h)}</text></g>)}
+    {[18.5, 18.75, 19, 19.25, 19.5, 19.75, 20].map(h => <g key={h}><line x1={X(h)} x2={X(h)} y1={8} y2={128} stroke="var(--line)" /><text x={X(h)} y={142} textAnchor={h === 20 ? 'end' : 'middle'} fontSize="10" fill="var(--muted)">{hm(h)}</text></g>)}
     <rect x={X(19)} y={8} width={X(19.25) - X(19)} height={120} fill="var(--warn)" opacity=".08" />
     {rows.map(([lab, l], i) => <g key={lab}><text x={4} y={22 + i * 62} fontSize="11" fontWeight="650" fill="var(--text)">{lab}</text>
       {l.map(([m, h], j) => { const y = 30 + i * 62 + j * 18; return <g key={m}><text x={4} y={y + 10} fontSize="10.5" fill="var(--text-2)">{m}</text>
@@ -347,8 +347,8 @@ function DemandForecast() {
   return <Board meta="Forecast model: 28 days of 15-min load, the mixing plan and the weather · PF from the incomer analyser">
     <Stats items={[{ label: 'Demand now', value: nf(now, 0), unit: 'kVA', sub: `${P ? P.name : 'Group'} · ${hm(NOW_H)} IST` },
       { label: 'Forecast peak today', value: nf(fcFor, 0), unit: 'kVA', sub: `at ${plan ? pa.name : pk.name}${plan ? ' · staggered' : ''}`, good: !plan && risk && P ? false : null, d: !plan && risk && P ? 'New max demand' : null, up: true },
-      { label: 'Contract demand', value: nf(K.kva, 0), unit: 'kVA', sub: `Peak at ${nf((fcFor / K.kva) * 100, 0)} % · headroom ${nf(K.kva - fcFor, 0)} kVA` },
-      { label: 'Max demand this month', value: nf(md, 0), unit: 'kVA', sub: P ? 'Billed on the highest 15-min block' : 'Sum of the plant max demands' },
+      { label: 'Contract demand', value: nf(K.kva, 0), unit: 'kVA', sub: `Headroom ${nf(K.kva - fcFor, 0)} kVA at the peak` },
+      { label: 'Max demand this month', value: nf(md, 0), unit: 'kVA', sub: P ? 'Highest 15-min block' : 'Sum of the plants' },
       { label: 'Power factor', value: nf(K.pf, 3), sub: `Incentive band ${PF_BAND} and above`, good: K.pf < PF_BAND ? false : null, d: K.pf < PF_BAND ? 'Below band' : null },
       { label: 'PF clause this month', value: `${pfm >= 0 ? '+' : '−'}${lakh(Math.abs(pfm))}`, sub: P ? (pfm >= 0 ? 'Incentive earned' : 'Incentive lost') : `Net of ${PLANTS.length} plants`, good: pfm < 0 ? false : null }]} />
     <Card title={`Demand of today in 15-min blocks · ${P ? P.name : `all ${PLANTS.length} plants`}`} sub={`Solid: measured · dashed: forecast${plan ? ' with MX-04 staggered by 10 min · grey: as planned' : ' with its band'}${P ? ' · amber hours: peak tariff · grey hours: off-peak' : ''}`}
@@ -401,8 +401,8 @@ function ReTab() {
   const band = l => (l.length ? [{ x1: l[0].name, x2: l[Math.min(3, l.length - 1)].name }, ...(l.length > 4 ? [{ x1: l[4].name, x2: l[l.length - 1].name }] : [])] : []);
   return <>
     <Stats items={[{ label: 'Rooftop solar', value: nf(K.solar / 1000, 1), unit: 'MWp', sub: P ? 'PV-01 on the curing and warehouse roofs' : 'On the roofs of 3 plants' }, { label: 'RE PPA', value: nf(K.ppa, 0), unit: 'MW', sub: P ? PPA_KIND[P.id] : 'Wind and hybrid · TN and GJ' },
-      { label: 'Renewable energy today', value: nf(reDay / 1000, 1), unit: 'MWh', sub: `Solar ${nf(K.solarDay / 1000, 1)} · PPA ${nf(K.ppaDay / 1000, 1)}` }, { label: 'Renewable share', value: nf(K.rePct, 1), unit: '%', sub: 'Of plant energy today · target 30 %', good: K.rePct < 30 ? null : true },
-      { label: 'Renewable energy · 30 days', value: nf(m30 / 1e5, 1), unit: 'lakh kWh', sub: `₹${nf((m30 * (P ? P.rate : 7.9)) / 1e5, 0)} lakh of grid power at the grid rate` }, { label: 'CO₂ avoided · 30 days', value: nf((m30 * GRID_CO2) / 1000, 0), unit: 't', sub: `Grid factor ${GRID_CO2} kg/kWh` }]} />
+      { label: 'Renewable energy today', value: nf(reDay / 1000, 1), unit: 'MWh', sub: `Solar ${nf(K.solarDay / 1000, 1)} · PPA ${nf(K.ppaDay / 1000, 1)}` }, { label: 'Renewable share', value: nf(K.rePct, 1), unit: '%', sub: 'Today · target 30 %', good: K.rePct < 30 ? null : true },
+      { label: 'Renewable energy · 30 days', value: nf(m30 / 1e5, 1), unit: 'lakh kWh', sub: `Worth ₹${nf((m30 * (P ? P.rate : 7.9)) / 1e5, 0)} lakh of grid power` }, { label: 'CO₂ avoided · 30 days', value: nf((m30 * GRID_CO2) / 1000, 0), unit: 't', sub: `Grid factor ${GRID_CO2} kg/kWh` }]} />
     <div className="grid g2">
       <Card title="Solar, PPA and grid by plant · today" sub="MWh · the share of each source in the energy of the plant" actions={<Leg items={[['Solar', p.main], ['RE PPA', p.soft], ['Grid', p.base]]} />}>
         <Chart data={plants} series={[{ key: 's', name: 'Solar', type: 'bar', stack: 'e' }, { key: 'w', name: 'RE PPA', type: 'bar', stack: 'e', color: p.soft }, { key: 'g', name: 'Grid', type: 'bar', stack: 'e', color: p.base }]} unit="MWh" dec={0} barSize={46} height={240} />
@@ -431,15 +431,15 @@ function ReTab() {
 function Co2Tab() {
   const p = useTones(); const [P] = usePlant(); const days = useMemo(() => reDays(P?.id), [P]);
   const C = PLANTS.map(carbon), list = P ? C.filter(c => c.id === P.id) : C, s1 = sum(list, c => c.s1), s2 = sum(list, c => c.s2), all = s1 + s2, tyres = sum(scope(P), x => x.tyres), kg = sum(scope(P), x => x.tyres * x.kg);
-  const rows = C.map(c => ({ name: c.name, id: c.id, pw: r1(c.tPower, 2), st: r1(c.tSteam, 2), dg: r1(c.tDg, 3), no: r1(c.perTyreNoRe, 2), per: r1(c.perTyre, 2), perKg: r1(c.perKg, 3), noKg: r1((c.perTyreNoRe / PLANT[c.id].kg), 3) }));
+  const rows = C.map(c => ({ name: c.name, id: c.id, pw: r1(c.tPower, 2), s1: r1(c.tSteam + c.tDg, 2), no: r1(c.perTyreNoRe, 2), per: r1(c.perTyre, 2), perKg: r1(c.perKg, 3), noKg: r1((c.perTyreNoRe / PLANT[c.id].kg), 3) }));
   const pne = PLANT.PNE, add = 4 * 1000 * 24 * 0.32, pneNew = (carbon(pne).all - (add * GRID_CO2) / 1000) * 1000 / pne.tyres;
   return <>
     <Stats items={[{ label: 'CO₂e for each tyre', value: nf((all * 1000) / tyres, 2), unit: 'kg', sub: P ? `${P.name} · ${P.makes.split(',')[0].toLowerCase()}` : 'Group · all sizes together' }, { label: 'CO₂e for each kg of tyre', value: nf((all * 1000) / kg, 2), unit: 'kg', sub: 'Compare plants on this value' },
       { label: 'Scope 1 · today', value: nf(s1, 0), unit: 't CO₂e', sub: 'Steam fuel and DG diesel' }, { label: 'Scope 2 · today', value: nf(s2, 0), unit: 't CO₂e', sub: 'Grid power after solar and PPA' },
       { label: 'Scope 2 share', value: nf((s2 / all) * 100, 0), unit: '%', sub: 'Of Scope 1 and 2' }, { label: 'CO₂e avoided · today', value: nf(sum(list, c => c.avoided), 0), unit: 't', sub: 'By solar and the RE PPA' }]} />
     <div className="grid g2">
-      <Card title="kg CO₂e for each tyre by plant" sub="today · Scope 2 from power, Scope 1 from steam and DG · dot: with no renewables" actions={<Leg items={[['Power · Scope 2', p.main], ['Steam · Scope 1', p.soft], ['DG · Scope 1', 'var(--text-2)'], ['No renewables', p.base]]} />}>
-        <Chart data={rows} series={[{ key: 'pw', name: 'Power · Scope 2', type: 'bar', stack: 'c' }, { key: 'st', name: 'Steam · Scope 1', type: 'bar', stack: 'c', color: p.soft }, { key: 'dg', name: 'DG · Scope 1', type: 'bar', stack: 'c', color: 'var(--text-2)' }, { key: 'no', name: 'With no renewables', type: 'dots', color: p.base }]} unit="kg" dec={0} tipDec={2} barSize={46} height={240} />
+      <Card title="kg CO₂e for each tyre by plant" sub="today · dot: with no renewables" actions={<Leg items={[['Scope 2 · power', p.main], ['Scope 1 · steam and DG', p.soft], ['No renewables', p.base]]} />}>
+        <Chart data={rows} series={[{ key: 'pw', name: 'Scope 2 · power', type: 'bar', stack: 'c' }, { key: 's1', name: 'Scope 1 · steam and DG', type: 'bar', stack: 'c', color: p.soft }, { key: 'no', name: 'With no renewables', type: 'dots', color: p.base }]} unit="kg" dec={0} tipDec={2} barSize={46} height={240} />
       </Card>
       <Card title="kg CO₂e for each kg of tyre by plant" sub="today · a truck tyre weighs 56 kg, a car tyre 9.4 kg, a two-wheeler tyre 3.2 kg · dot: with no renewables" actions={<Leg items={[['Now', p.main], ['No renewables', p.base]]} />}>
         <Chart data={rows} series={[{ key: 'perKg', name: 'Now', type: 'bar' }, { key: 'noKg', name: 'With no renewables', type: 'dots', color: p.base }]} unit="kg/kg" dec={1} tipDec={3} barSize={46} height={240} colorFn={d => (d.perKg > 1 ? 'var(--warn)' : null)} />
@@ -450,9 +450,9 @@ function Co2Tab() {
         <Chart data={days} x="t" time series={[{ key: 'perTyre', name: 'kg CO₂e for each tyre' }]} unit="kg" dec={1} tipDec={2} height={240} />
       </Card>
       <Card title="How the carbon is counted" sub="factors and the Scope 1 and 2 split · today">
-        <Grid rows={[['Scope 2 · grid power', `${GRID_CO2} kg CO₂e/kWh`, 'CEA, India grid', s2], ['Scope 1 · steam', `${STEAM_CO2} kg CO₂e/kg steam`, 'Gas boilers · 3.35 MJ/kg', sum(list, c => c.steam)], ['Scope 1 · DG diesel', `${DIESEL_CO2} kg CO₂/L`, 'IPCC default', sum(list, c => c.dg)],
-          ['Solar and RE PPA', '0 kg/kWh', 'PPA with green attributes', 0]]} cols={[{ label: 'Source', f: r => <b style={{ fontWeight: 600 }}>{r[0]}</b> }, { label: 'Factor', f: r => r[1] }, { label: 'Basis', f: r => r[2], cls: () => 'mut' }, { label: 't CO₂e', n: 1, f: r => nf(r[3], 1) }]}
-          total={['Scope 1 and 2', '', '', nf(all, 1)]} />
+        <Grid rows={[['Scope 2 · grid power', `${GRID_CO2} kg CO₂e/kWh`, 'CEA', s2], ['Scope 1 · steam', `${STEAM_CO2} kg CO₂e/kg steam`, 'Gas boilers', sum(list, c => c.steam)], ['Scope 1 · DG diesel', `${DIESEL_CO2} kg CO₂/L`, 'IPCC', sum(list, c => c.dg)],
+          ['Solar and RE PPA', '0 kg/kWh', 'Green PPA', 0]]} cols={[{ label: 'Source', f: r => <b style={{ fontWeight: 600 }}>{r[0]}</b> }, { label: 'Factor', f: r => <>{r[1]}{r[2] ? <span className="mut"> · {r[2]}</span> : null}</> }, { label: 't CO₂e', n: 1, f: r => nf(r[3], 1) }]}
+          total={['Scope 1 and 2', '', nf(all, 1)]} />
       </Card>
     </div>
     <Finding agent="Energy Agent" lines={[`Chakan has the highest carbon for each kg of tyre, ${nf(carbon(pne).perKg, 2)} kg: only ${nf(pne.rePct, 1)} % of its power is renewable.`, `A 4 MW wind PPA in Maharashtra gives about ${nf(add / 1000, 1)} MWh a day. Carbon for each tyre at Chakan goes from ${nf(carbon(pne).perTyre, 2)} to ${nf(pneNew, 2)} kg.`]}

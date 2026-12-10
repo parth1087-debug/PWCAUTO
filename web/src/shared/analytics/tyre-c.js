@@ -7,8 +7,8 @@ export const DAYS_Y = 330;     // working days in a year (tyre plants run 24 × 
 export const PPA_RS = 4.2;     // ₹ for each kWh of the wind and solar PPA
 export const NOW_H = 14;       // the hour the boards show as "now" (IST), as in tyre.js
 /* Failed-open trap loss in ₹ lakh a year for each t/h of steam lost: the fuel cost of the steam, as in the trap survey of Chakan
-   (14 traps, 0.4 t/h, ₹28 lakh a year). Used for every plant so the numbers agree. */
-export const TRAP_LAKH_TPH = 70;
+   (14 traps, 0.4 t/h, ₹87 lakh a year). Used for every plant so the numbers agree. */
+export const TRAP_LAKH_TPH = 218;
 export const lakhOf = rs => rs / 1e5;
 
 /* States of the story that tyre.js leaves to chance: at Chakan AC-03 carries the air after the AC-02 trip with AC-01, and chiller CH-01 runs. */
@@ -134,7 +134,7 @@ export function n2BySize(pid) {
   const S = {
     CHN: [['13 inch', 3.2], ['14 inch', 3.7], ['15 inch', 4.2], ['16 inch', 4.7], ['17 inch', 5.3], ['18 inch', 5.9], ['20 inch', 6.9]],
     SND: [['17.5 inch', 9.8], ['19.5 inch', 12.4], ['20 inch', 14.6], ['22.5 inch', 15.8]],
-    PNE: [['10 inch scooter · steam only', 0], ['12 inch three-wheeler', 0.9], ['17 inch bias · steam only', 0], ['17 inch radial', 1.6]],
+    PNE: [['10 in scooter', 0], ['12 in 3W', 0.9], ['17 in bias', 0], ['17 in radial', 1.6]],
   }[pid];
   const up = pid === 'CHN' ? 1.07 : 1;
   return S.map(([name, v]) => ({ name, now: r1(v * up, 2), base: v }));

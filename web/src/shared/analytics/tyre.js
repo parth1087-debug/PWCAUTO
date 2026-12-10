@@ -89,22 +89,25 @@ export const ATYPES = [
 ];
 export const ATYPE = Object.fromEntries(ATYPES.map(t => [t[0], { key: t[0], label: t[1], pre: t[2], w: t[3], kw: t[4], fam: t[5] }]));
 export const FAMILY = { process: 'Process machines', finish: 'Final finish and test', utility: 'Utilities', power: 'Power' };
-/* Machines with a fixed state and a note: the same story as the alerts, the Copilot and the help text. */
+/* Machines with a fixed state and a note: the same story as the alerts, the Copilot and the help text. [state, severity, note, minutes in the state] */
 export const NOTES = {
   'CHN/CP-114': ['run', 'warn', 'Steam for each cure 18 % over the press average. Bladder pressure falls 0.6 bar in the cure: bladder leak.'],
   'CHN/MX-01': ['run', 'warn', 'Final batch dump temperature 124 °C against 118 °C limit. Scorch risk: Mooney of the last 9 batches is rising.'],
   'CHN/BLR-01': ['run', 'warn', 'Efficiency 78.4 % against 84 %. Condensate return 52 %, flue O₂ 6.8 %.'],
   'CHN/UF-03': ['run', 'warn', 'Radial force rejects 3.1 % against 1.2 %. Heavy tread splice from extruder EX-01.'],
-  'CHN/CH-02': ['stop', 'warn', 'Stopped at 11:20 on low refrigerant pressure. Batch-off and mixer jacket water 4 °C warm.'],
+  'CHN/CH-02': ['stop', 'warn', 'Stopped at 11:20 on low refrigerant pressure. Batch-off and mixer jacket water 4 °C warm.', 160],
   'CHN/EX-01': ['run', 'warn', 'Tread splice 9 mm against 4 mm since the cutter blade change at 09:10.'],
-  'PNE/BD-02': ['stop', 'warn', 'Stopped on a bead wire break 38 min ago. TBM-17 waits for beads.'],
+  'PNE/BD-02': ['stop', 'warn', 'Stopped on a bead wire break 38 min ago. TBM-17 waits for beads.', 38],
   'CHN/N2-02':['run', 'warn', 'Purity 99.2 % against 99.5 %. Carbon molecular sieve beds are old: more nitrogen for each cure.'],
   'SND/XR-02': ['run', 'bad', 'Belt cord spacing rejects 4.2 % against 0.8 %. Cord tension on calender CAL-02 is uneven.'],
   'SND/CAL-02': ['run', 'warn', 'Cord tension spread 14 % across the width against 6 %. Let-off brake 3 to check.'],
-  'SND/MX-03': ['trip', 'bad', 'Tripped on low rotor seal oil pressure. Final batch for the TBR tread is short in 3 hours.'],
+  'SND/MX-03': ['trip', 'bad', 'Tripped on low rotor seal oil pressure. Final batch for the TBR tread is short in 3 hours.', 12],
   'SND/TR-03': ['run', 'warn', 'Oil 79 °C at 88 % load. Current THD 7.6 % from the mixer drives.'],
-  'PNE/AC-02': ['trip', 'bad', 'Tripped on high discharge temperature 109 °C. AC-03 carries the load.'],
-  'PNE/TBM-17': ['idle', 'warn', 'Waiting for beads: bead line BD-02 stopped 38 min.'],
+  'PNE/AC-02': ['trip', 'bad', 'Tripped on high discharge temperature 109 °C. AC-03 carries the load.', 60],
+  'PNE/AC-03': ['run', 'warn', 'Carries the load of AC-02 at 96 %. No reserve compressor is free.'],
+  'PNE/AC-01': ['run'],
+  'PNE/CH-01': ['run'],
+  'PNE/TBM-17': ['idle', 'warn', 'Waiting for beads: bead line BD-02 stopped 38 min.', 38],
   'PNE/BLR-02': ['run', 'warn', '14 steam traps failed open on the press header: about 0.4 t/h of live steam lost.'],
 };
 const SPAN = { run: [20, 900], idle: [8, 95], stop: [30, 2400], stby: [60, 2880], pm: [40, 300], trip: [6, 70], chg: [15, 90] };
@@ -125,7 +128,7 @@ export function assets(pid) {
       const rated = Math.round(T.kw[0] + r() * (T.kw[1] - T.kw[0]));
       const load = state === 'run' ? Math.round(55 + r() * 40) : state === 'idle' ? Math.round(14 + r() * 20) : state === 'chg' ? Math.round(r() * 10) : 0;
       const kw = T.key === 'tr' ? Math.round(rated * (0.48 + r() * 0.4)) : Math.round((rated * load) / 100);
-      const since = Math.round(SPAN[state][0] + r() * r() * (SPAN[state][1] - SPAN[state][0]));
+      const span = Math.round(SPAN[state][0] + r() * r() * (SPAN[state][1] - SPAN[state][0])), since = fix?.[3] ?? span;
       out.push({ plant: pid, id, type: T.key, label: T.label, fam: T.fam, state, rated, load, kw, since, kwhDay: Math.round(kw * (14 + r() * 8)), note: fix?.[2], sev: fix?.[1] });
     }
   }
@@ -170,9 +173,9 @@ export const T_ALERTS = [
   { plant: 'CHN', m: 'MX-01', area: 'quality', c: 'warn', tag: 'Compound', age: '18 min ago', text: 'Final batch dump temperature 124 °C against 118 °C. Mooney of the last 9 batches rose from 58 to 63 MU. Batch-off water 4 °C warm: chiller CH-02 is off.' },
   { plant: 'CHN', m: 'CP-114', area: 'energy', c: 'warn', tag: 'Bladder', age: '26 min ago', text: 'Steam for each cure 18 % over the press average. Bladder pressure falls 0.6 bar in the cure: bladder leak, under-cure risk. Change the bladder at the next mould change.' },
   { plant: 'CHN', m: 'UF-03', area: 'quality', c: 'warn', tag: 'Uniformity', age: '34 min ago', text: 'Radial force rejects 3.1 % against 1.2 %. The 1st harmonic peak lines up with the tread splice. Tread splice from EX-01 is 9 mm long.' },
-  { plant: 'CHN', m: 'BLR-01', area: 'energy', c: 'warn', tag: 'Boiler', age: '48 min ago', text: 'Boiler efficiency 78.4 % against 84 %. Condensate return 52 % and flue O₂ 6.8 %. Value ₹62 lakh a year.' },
+  { plant: 'CHN', m: 'BLR-01', area: 'energy', c: 'warn', tag: 'Boiler', age: '48 min ago', text: 'Boiler efficiency 78.4 % against 84 %. Condensate return 52 % and flue O₂ 6.8 %. Value ₹145 lakh a year.' },
   { plant: 'PNE', m: 'AC-02', area: 'energy', c: 'bad', tag: 'Trip', age: '1 h ago', text: 'Compressor tripped on discharge temperature 109 °C. AC-03 carries the load at 96 %. Oil cooler to clean.' },
-  { plant: 'PNE', m: 'BLR-02', area: 'energy', c: 'warn', tag: 'Traps', age: '1 h ago', text: '14 steam traps failed open on the press header. About 0.4 t/h of live steam lost, ₹28 lakh a year.' },
+  { plant: 'PNE', m: 'BLR-02', area: 'energy', c: 'warn', tag: 'Traps', age: '1 h ago', text: '14 steam traps failed open on the press header. About 0.4 t/h of live steam lost, ₹87 lakh a year.' },
   { plant: 'SND', m: 'TR-03', area: 'energy', c: 'warn', tag: 'Thermal', age: '2 h ago', text: 'Transformer oil 79 °C at 88 % load. THD 7.6 % from the mixer drives. Move the cooling tower feeder to TR-02.' },
   { plant: 'CHN', m: 'N2-02', area: 'energy', c: 'warn', tag: 'Nitrogen', age: '2 h ago', text: 'Nitrogen purity 99.2 % against 99.5 %. Molecular sieve beds are 6 years old. Nitrogen for each cure up 7 %.' },
   { plant: 'PNE', m: 'TBM-17', area: 'process', c: 'warn', tag: 'Waiting', age: '3 h ago', text: 'Building machine waiting for beads 38 min. Bead line BD-02 stopped on a wire break.' },

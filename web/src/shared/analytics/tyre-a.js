@@ -1,6 +1,7 @@
 /* Navya Tyres boards, part A (plant overview, process flow, machine status, alerts and downtime, tyre building).
    Extra data of these boards. Plant values, machines and states come from tyre.js, so the numbers agree. Every number is a demo value. */
 import { PLANTS, PLANT, GROUP, assets, hourlyOutput, DOWNTIME, rng, r1 } from './tyre.js';
+import { energy } from './tyre-c.js';
 
 export const NOW_H = 14;                       // the boards show the day up to 14:00 (as hourlyOutput)
 export const TARGET = { oee: 85, scrap: 1.2, fpy: 97.5, gradeA: 95 };   // group targets (KPIs of the demo)
@@ -36,12 +37,10 @@ export const SHIFT_LOSS = {
 };
 
 /* ---------------------------------------------------------------- energy cost for each tyre ---------------------------------------------------------------- */
-/* The energy cost of a car radial tyre at Oragadam is ₹183 against a budget of ₹186 (the cost elements of the demo).
-   The other plants use the same split, scaled by their electric kWh and steam for each tyre. */
-const rawCost = P => P.kwhTyre * P.rate + (P.steamTyre * P.steamRate) / 1000;
-const K = 183 / rawCost(PLANT.CHN);
-const BUDGET = { CHN: 186 / 183, SND: 0.985, PNE: 1.03 };
-export const costTyre = P => Math.round(rawCost(P) * K);
+/* The energy cost of each tyre comes from the energy model of the energy boards (analytics/tyre-c.js): grid, PPA and steam fuel.
+   Car radial at Oragadam: ₹98.5 against a budget of ₹101 (the cost elements of the demo). */
+const BUDGET = { CHN: 101 / 98.5, SND: 0.985, PNE: 1.03 };
+export const costTyre = P => r1(energy(P).costTyre, 1);
 export const budgetTyre = P => Math.round(costTyre(P) * BUDGET[P.id]);
 /** The numbers of the tiles for a plant or the group. */
 export function figures(P) {

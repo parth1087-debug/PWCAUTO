@@ -43,7 +43,7 @@ export function forecast(pid) {
   if (!pid) {
     const all = PLANTS.map(p => forecast(p.id));
     return all[0].map((d, i) => { const s = k => all.reduce((t, f) => t + (f[i][k] ?? 0), 0);
-      return { ...d, act: d.act == null ? null : s('act'), fc: d.fc == null ? null : s('fc'), after: d.after == null ? null : s('after'), band: d.band ? [s('lo'), s('hi')] : null, lo: s('lo'), hi: s('hi'), solar: s('solar'), cd: GROUP.kva }; });
+      return { ...d, act: d.act == null ? null : s('act'), fc: d.fc == null ? null : s('fc'), after: d.after == null ? null : s('after'), band: d.band ? [s('lo'), s('hi')] : null, lo: d.lo == null ? null : s('lo'), hi: d.hi == null ? null : s('hi'), solar: s('solar'), cd: GROUP.kva }; });
   }
   const P = PLANT[pid], r = rng('tyd-fc-' + pid);
   return Array.from({ length: 96 }, (_, i) => {

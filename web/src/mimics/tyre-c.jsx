@@ -79,7 +79,7 @@ function EnergyOverview() {
         </Card>
         <Finding agent="Energy Agent" lines={[`The group uses ${nf(((GROUP.sec - GROUP.best) / GROUP.best) * 100, 1)} % more power and ${nf(((GROUP.steam - GROUP.steamBest) / GROUP.steamBest) * 100, 1)} % more steam for each kg than in its best week.`,
           'Steam gives the fastest return: BLR-01 at Oragadam loses condensate and runs with too much air, and 14 traps at Chakan blow live steam.']}
-          facts={[['Value of the gap', `${crore(gapAll)} a year`, 'warn'], ['BLR-01 · condensate and O₂', '₹62 lakh a year'], ['Chakan press header traps', '₹28 lakh a year']]}
+          facts={[['Value of the gap', `${crore(gapAll)} a year`, 'warn'], ['BLR-01 · condensate and O₂', '₹145 lakh a year'], ['Chakan press header traps', '₹87 lakh a year']]}
           actions={['Open the steam board', 'Send to the plant heads']} />
       </div>
     </>}
@@ -183,8 +183,8 @@ function SteamView({ c, P, B, rows, S, pick }) {
     <VB x={684} y={414} w={118} label="STEAM PER KG" value={nf(P.steam, 2)} unit="kg/kg" />
     <User x={960} y={366} w={304} h={156} title="Steam now" sub={`${P.name} · ${B.filter(b => b.state === 'run').length} of ${B.length} boilers`} rows={[['Steam made', `${nf(tph, 1)} t/h`], ['To the curing presses', `${nf(rows.reduce((s, r) => s + r.steam, 0), 1)} t/h`],
       ['Press header traps', header.open ? `${header.open} failed open` : 'all OK', header.open > 10 ? 'bad' : header.open ? 'warn' : ''], ['Condensate back to the boilers', `${cond} %`, cond < 65 ? 'warn' : ''], ['Steam cost today', lakh((P.steamTpd * P.steamRate) / 1e5)]]} />
-    {P.id === 'CHN' && <Note x={420} y={480} n={80} text="BLR-01: efficiency 78.4 % against 84 %. Condensate of rows 5 and 6 goes to drain (stuck float switch) and the O₂ trim is in manual at 6.8 %. Value ₹62 lakh a year." />}
-    {P.id === 'PNE' && <Note x={420} y={480} n={80} tone="bad" text="14 steam traps failed open on the press header: about 0.4 t/h of live steam lost, ₹28 lakh a year." />}
+    {P.id === 'CHN' && <Note x={420} y={480} n={80} text="BLR-01: efficiency 78.4 % against 84 %. Condensate of rows 5 and 6 goes to drain (stuck float switch) and the O₂ trim is in manual at 6.8 %. Value ₹145 lakh a year." />}
+    {P.id === 'PNE' && <Note x={420} y={480} n={80} tone="bad" text="14 steam traps failed open on the press header: about 0.4 t/h of live steam lost, ₹87 lakh a year." />}
   </Mimic>;
 }
 function SteamBoilers({ c }) {
@@ -224,7 +224,7 @@ function BoilerTab({ P, B, pick }) {
         <Rows data={loss.map(([name, v]) => ({ name, v }))} unit="%" dec={1} height={230} yWidth={240} colorFn={d => (/excess|not returned/.test(d.name) && d.v > 0.5 ? 'var(--warn)' : undefined)} /></Card>
       {P.id === 'CHN' ? <Finding agent="Steam and Utilities Agent" lines={['BLR-01 efficiency fell from 84 % to 78.4 % in 10 days. Condensate of press rows 5 and 6 goes to drain, so the feed water is 28 °C colder.',
         'The condensate pump of rows 5 and 6 runs dry: its float switch is stuck. The O₂ trim is in manual since the burner service.']}
-        facts={[['Condensate return', '74 % → 52 %', 'warn'], ['Flue O₂', '6.8 % against 3.5 %', 'warn'], ['Value', '₹62 lakh a year in fuel'], ['O₂ set 6.8 → 3.5 %', '₹21 lakh a year']]}
+        facts={[['Condensate return', '74 % → 52 %', 'warn'], ['Flue O₂', '6.8 % against 3.5 %', 'warn'], ['Value', '₹145 lakh a year in fuel'], ['O₂ set 6.8 → 3.5 %', '₹38 lakh a year']]}
         actions={['Raise work order for the float switch', 'Put the O₂ trim in auto', 'Send to the utility head']} />
         : <Finding agent="Steam and Utilities Agent" lines={[`${P.name} boilers run near design: ${nf(worst.eff, 1)} % on ${worst.id} with O₂ at ${nf(worst.o2, 1)} %.`, `Condensate return is ${COND[P.id]} %. Each 10 % more return saves about 1.6 % fuel.`]}
           facts={[['Lowest efficiency', `${worst.id} · ${nf(worst.eff, 1)} %`], ['Condensate return', `${COND[P.id]} %`], ['Feed water', `${worst.fw} °C`]]} actions={['Send to the utility head']} />}
@@ -255,7 +255,7 @@ function TrapTab({ P, S }) {
           { label: 'Failed closed', n: 1, f: x => x.s.closed }, { label: 'Steam lost', n: 1, f: x => `${nf(x.s.lossT, 2)} t/h` }, { label: 'A year', n: 1, f: x => <Bar v={x.s.lakh} max={Math.max(...all.map(y => y.s.lakh))} text={lakh(x.s.lakh)} color={x.s.lakh > 20 ? 'var(--bad)' : 'var(--brand)'} /> }]}
           total={['Group', all.reduce((s, x) => s + x.s.traps, 0), all.reduce((s, x) => s + x.s.open, 0), all.reduce((s, x) => s + x.s.closed, 0), `${nf(all.reduce((s, x) => s + x.s.lossT, 0), 2)} t/h`, lakh(all.reduce((s, x) => s + x.s.lakh, 0))]} /></Card>
       <Finding agent="Steam and Utilities Agent" lines={[`Chakan: ${head.open} steam traps failed open on the press header. About 0.4 t/h of live steam goes to the condensate line.`, 'The traps on the header are the old thermodynamic type. Change them to float traps with a monitor.']}
-        facts={[['Traps failed open', `${head.open} of ${head.traps} on the header`, 'bad'], ['Steam lost', '0.4 t/h'], ['Value', '₹28 lakh a year'], ['Payback', '3 months']]}
+        facts={[['Traps failed open', `${head.open} of ${head.traps} on the header`, 'bad'], ['Steam lost', '0.4 t/h'], ['Value', '₹87 lakh a year'], ['Payback', '3 months']]}
         actions={['Raise work order for 14 traps', 'Send to the Chakan utility head']} />
     </div>
   </>;
@@ -350,8 +350,8 @@ function Nitrogen({ c }) {
     <div style={g2}>
       <Card title="Purity · 7 days" sub={`% nitrogen at each generator outlet · limit ${N2_PURITY} %`} actions={<Leg items={run.map((g, i) => [g.id, lineCols[i] || p.base, 1])} />}>
         <Chart data={pd} x="t" time series={run.map((g, i) => ({ key: g.id, name: g.id, color: lineCols[i] || p.base }))} unit="%" dec={1} tipDec={2} refs={[{ y: N2_PURITY, label: `Limit ${N2_PURITY} %`, color: 'var(--warn)' }]} yDomain={[99, 100]} height={250} /></Card>
-      <Card title="Nitrogen for each cure by size" sub={P.id === 'CHN' ? 'Nm³ for each cure · now and at 99.5 % purity' : 'Nm³ for each cure'} actions={P.id === 'CHN' ? <Leg items={[['Now', p.main], ['At 99.5 %', p.base]]} /> : null}>
-        <Chart data={size} series={P.id === 'CHN' ? [{ key: 'now', name: 'Now', type: 'bar' }, { key: 'base', name: 'At 99.5 %', type: 'bar', color: p.base }] : [{ key: 'now', name: 'Nitrogen', type: 'bar' }]} unit="Nm³" dec={1} tipDec={2} height={250} barSize={26} angle={P.id === 'PNE' ? -12 : undefined} /></Card>
+      <Card title="Nitrogen for each cure by size" sub={P.id === 'CHN' ? 'Nm³ for each cure · now and at 99.5 % purity' : (P.id === 'PNE' ? 'Nm³ for each cure · the 10 inch and 17 inch bias sizes cure with steam only' : 'Nm³ for each cure')} actions={P.id === 'CHN' ? <Leg items={[['Now', p.main], ['At 99.5 %', p.base]]} /> : null}>
+        <Chart data={size} series={P.id === 'CHN' ? [{ key: 'now', name: 'Now', type: 'bar' }, { key: 'base', name: 'At 99.5 %', type: 'bar', color: p.base }] : [{ key: 'now', name: 'Nitrogen', type: 'bar' }]} unit="Nm³" dec={1} tipDec={2} height={250} barSize={26} /></Card>
     </div>
     <div className="grid g21">
       <Card title="Nitrogen by plant" sub="now · Chakan cures most sizes with steam only">
@@ -422,7 +422,7 @@ function CompressedAir({ c }) {
           <Grid rows={A.list.map(m => ({ ...m, role: m.state === 'trip' ? 'Out · clean the oil cooler, then reset' : m.vsd ? 'Trim · VSD follows the demand' : m.state === 'run' ? 'Base load · 100 % loaded' : P.id === 'PNE' ? 'Start now · AC-03 has no reserve' : 'Standby · starts at 6.4 bar' }))}
             cols={[{ label: 'Compressor', f: m => <b style={{ fontWeight: 600 }}>{m.id}</b> }, { label: 'Now', f: stTag }, { label: 'Proposed role', f: m => m.role, wrap: 1, cls: m => (m.state === 'trip' || (P.id === 'PNE' && m.state === 'stby') ? 'warn' : '') }, { label: 'Unload now', n: 1, f: m => (m.unload ? `${m.unload} %` : '—'), cls: m => (m.unload > 18 ? 'warn' : '') }]} /></Card>
         {P.id === 'CHN' ? <Finding agent="Steam and Utilities Agent" lines={['Lower the Oragadam air header from 7.2 to 6.7 bar. The highest user is the building machine drum at 6.0 bar.', 'The worst drop from the header to a drum is 0.5 bar, so the drums keep 6.2 bar.']}
-          facts={[['Header set', '7.2 → 6.7 bar'], ['Air power', '−3.5 %'], ['Value', '₹9.6 lakh a year'], ['Confidence', '78 %']]} actions={['Send the set point for approval', 'Set the master controller']} />
+          facts={[['Header set', '7.2 → 6.7 bar'], ['Air power', '−3.5 %'], ['Value', '₹30 lakh a year'], ['Confidence', '78 %']]} actions={['Send the set point for approval', 'Set the master controller']} />
           : P.id === 'PNE' ? <Finding agent="Steam and Utilities Agent" lines={['AC-02 tripped on discharge temperature 109 °C. AC-03 carries the load at 96 % with no reserve.', 'The header fell to 6.4 bar. The building machine drums get 5.9 bar against 6.0 bar.']}
             facts={[['Header', '6.4 bar against 7.0', 'bad'], ['AC-03 load', '96 %', 'warn'], ['Cause', 'Oil cooler fouled']]} actions={['Start AC-04 now', 'Raise work order to clean the AC-02 oil cooler']} />
             : <Finding agent="Steam and Utilities Agent" lines={[`Two fixed-speed compressors unload together for ${nf(run.filter(m => !m.vsd).reduce((s, m) => s + m.unload, 0) / Math.max(run.filter(m => !m.vsd).length, 1), 0)} % of the time.`, 'One base load and the VSD as trim makes the same air with less power.']}
