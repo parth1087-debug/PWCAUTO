@@ -44,7 +44,7 @@ export default function Guide() {
         <Say>Your data is in many systems. We put it in one model of the plant. Then agents answer questions, find root causes and prepare actions. Your people approve.</Say>
       </Sec>
 
-      <Sec id="flow" icon={Play} title="A 15-minute demo flow" lead="Pick the plant nearest to the customer's industry from the selector at the top. Then follow these steps.">
+      <Sec id="flow" icon={Play} title="A 15-minute demo flow" lead="Open the user menu at the top right and switch to the demo user nearest to the customer's industry. Then follow these steps.">
         <ol className="gd-steps">
           <li><b>Copilot (2 min).</b> Open <Go to="copilot">Copilot</Go>. Click the first suggestion, “What needs my attention…”. Show the tool calls, the evidence and the “Next action”.</li>
           <li><b>One alert to root cause (3 min).</b> Open the RCA board under Decision boards. Select the top anomaly. Show the trend, the cause, the evidence and the recommendation. Click “Raise work order”, then show it waiting in <Go to="messages">Messages</Go>.</li>

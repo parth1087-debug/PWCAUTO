@@ -1,10 +1,10 @@
 /* Sidebar sections. Decision boards tell a story and prompt a decision (briefings, RCA, recommendations, plans, capex).
    Monitoring is for watching the plant live (live KPI boards, SCADA-like views, networks, trends).
    A curated catalogue per plant sets { section, group, order } on seeded artefacts; other artefacts are classified by type. */
-export const SECTION_LABEL = { decision: 'Decision boards', monitoring: 'Monitoring', overview: 'Overview', production: 'Production', quality: 'Quality', maintenance: 'Maintenance', utility: 'Utility and energy' };
+export const SECTION_LABEL = { decision: 'Decision boards', monitoring: 'Monitoring', overview: 'Overview', production: 'Production', quality: 'Quality', maintenance: 'Maintenance', utility: 'Utility and energy', power: 'Power and utilities', vision: 'Vision quality' };
 /* A plant can have its own sidebar sections (Prince Pipes: the five heads of the management review). The others use the two default sections. */
 const DEFAULT_SECTIONS = ['decision', 'monitoring'];
-export const DEMO_SECTIONS = { pipes: ['overview', 'production', 'quality', 'maintenance', 'utility'] };
+export const DEMO_SECTIONS = { pipes: ['overview', 'production', 'quality', 'maintenance', 'utility'], lgb: ['power', 'vision'] };
 export const sectionsFor = demoId => DEMO_SECTIONS[demoId] || DEFAULT_SECTIONS;
 
 /* artefact key (without the '<demo>-' prefix) → [section, group, order, name?] */
@@ -106,6 +106,34 @@ export const CATALOGUE = {
     'cost': ['decision', 'Analyse', 6],
     'mimic-paper-vs-digital': ['decision', 'Briefings and reports', 7],
     'page': ['decision', 'Briefings and reports', 8],
+  },
+  lgb: {
+    'mimic-energy-overview': ['power', 'Overview', 1],
+    'mimic-asset-status': ['power', 'Overview', 2],
+    'mimic-energy-alerts': ['power', 'Overview', 3],
+    'mimic-demand-forecast': ['power', 'Analytics', 4],
+    'mimic-sec-analytics': ['power', 'Analytics', 5],
+    'mimic-energy-balance': ['power', 'Analytics', 6],
+    'mimic-idle-time': ['power', 'Analytics', 7],
+    'mimic-ht-furnace': ['power', 'Process energy', 8],
+    'mimic-process-energy': ['power', 'Process energy', 9],
+    'mimic-motor-spindle': ['power', 'Process energy', 10],
+    'mimic-compressors': ['power', 'Utilities', 11],
+    'mimic-chiller-ct': ['power', 'Utilities', 12],
+    'mimic-dg-sets': ['power', 'Utilities', 13],
+    'mimic-renewables': ['power', 'Utilities', 14],
+    'mimic-live-sld': ['power', 'Power network', 15],
+    'mimic-transformers': ['power', 'Power network', 16],
+    'mimic-power-quality': ['power', 'Power network', 17],
+    'mimic-demand-pf': ['power', 'Power network', 18],
+    'mimic-vision-overview': ['vision', 'All stations', 1],
+    'mimic-vision-assembly': ['vision', 'Chains', 2],
+    'mimic-vision-seal': ['vision', 'Chains', 3],
+    'mimic-vision-pitch': ['vision', 'Chains', 4],
+    'mimic-vision-sprocket': ['vision', 'Sprockets and parts', 5],
+    'mimic-vision-blanking': ['vision', 'Sprockets and parts', 6],
+    'mimic-vision-forging': ['vision', 'Sprockets and parts', 7],
+    'mimic-vision-kit': ['vision', 'Packing', 8],
   },
   pipes: {
     'mimic-group-command': ['overview', 'All plants', 1],

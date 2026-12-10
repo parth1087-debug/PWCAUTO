@@ -3,6 +3,7 @@
    helpFor(artefact, demo, db?) → { title, kind, user: {...}, presenter: {...} }.
    Text is built from the plant's own configuration (KPIs, events, setpoints, sources, agents),
    so every plant gets its own numbers. Style: short sentences, active voice, one idea per sentence. */
+import LGB_HELP from './help-lgb.js';
 import { MIMICS } from './mimics.js';
 import { CATALOGUE } from './sections.js';
 import { dashName } from './artefacts.js';
@@ -1339,6 +1340,11 @@ const MIMIC = {
     beats: ({ F }) => [`Open ${F.me}. Say: the recent batches of ${F.co}, ranked and compared phase by phase.`, 'Point to the phase with the largest gap to golden.', 'Read the yield drivers. Then read the recommended recipe change.'],
     measured: 'Phase times and yields are measured. The yield drivers and the recommended recipe changes are model findings.' },
 };
+
+/* LGB group boards (power, utilities and vision): the same audience and source of data for each. Entries are in help-lgb-*.js. */
+const LG = o => AB({ audience: o.audience || 'The managing director, the group energy head, the quality head and the plant heads.',
+  measured: o.measured || 'Energy values come from the meters and controllers of each plant, states from the PLCs and verdicts from the vision stations. The cause and the value in rupees are findings of the agent. All values on this board are demo values.', ...o });
+for (const [k, o] of Object.entries(LGB_HELP)) MIMIC['lgb/' + k] = LG(o);
 
 /* Which assets are on the other drawings (area overviews show the full plant, so they have no list). */
 const ON = {
