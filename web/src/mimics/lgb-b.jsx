@@ -128,7 +128,7 @@ function HtFurnace({ c }) {
         <Card title="Surface hardness by batch" sub="HRC of the last batches · band 55 to 62 HRC">
           <Chart data={hrc} series={[{ key: 'v', name: 'HRC' }]} refs={[{ y: 55, label: '55 HRC', color: 'var(--bad)' }, { y: 62, label: '62 HRC', color: 'var(--bad)' }]} yDomain={[50, 65]} height={260} /></Card>
       </div>
-      <Finding agent="Furnace Energy Agent" lines={['Batches with carbon potential under 0.78 %C gave case depth under 0.50 mm. Six of them were run again: 9 % more energy for the same parts.', 'Carbon potential drops at the start of the C shift, when the endo gas flow is cut with the furnace door open.']}
+      <Finding agent="Furnace Energy Agent" lines={['Batches with carbon potential under 0.78 %C gave case depth under 0.50 mm. Half of them were run again: 9 % more energy for the same parts.', 'Carbon potential drops at the start of the C shift, when the endo gas flow is cut with the furnace door open.']}
         facts={[['Batches under spec', `${cpRun.filter(b => b.cd < 0.5).length} of ${cpRun.length}`, 'warn'], ['Energy to run again', '₹6.8 lakh a year'], ['Link', 'r = 0.86 · carbon potential to case depth']]}
         actions={['Hold endo gas flow when the door opens', 'Calibrate the oxygen probe', 'Send to quality head']} /></>}
     {tab === 'loss' && <>

@@ -214,12 +214,12 @@ function DemandPf() {
         <Chart data={rows} series={[{ key: 'md', name: 'Maximum demand', type: 'bar' }, { key: 'kva', name: 'Contract demand', type: 'dots', color: p.base }]} unit="kVA" dec={0} angle={-35} colorFn={d => (d.pct > 92 ? 'var(--bad)' : d.pct > 90 ? 'var(--warn)' : null)} barSize={22} />
       </Card>
       <Card title={`Daily maximum demand · ${P ? P.name : 'group'}`} sub="last 30 days · the line is the contract demand">
-        <Chart data={days} x="t" time series={[{ key: 'md', name: 'Maximum demand', type: 'bar' }]} refs={[{ y: K.kva, label: 'Contract', color: 'var(--bad)' }, { y: Math.round(K.kva * 0.9), label: '90 %', color: 'var(--warn)' }]} unit="kVA" dec={0} barSize={12} yDomain={[0, Math.round(K.kva * 1.08)]} />
+        <Chart data={days} x="t" time series={[{ key: 'md', name: 'Maximum demand', type: 'bar' }]} refs={[{ y: K.kva, label: 'Contract', color: 'var(--bad)' }, { y: Math.round(K.kva * 0.9), label: '90 %', color: 'var(--warn)' }]} unit="kVA" dec={0} barSize={12} />
       </Card>
     </div>
     <div className="grid g2">
       <Card title="Power factor by plant" sub="this month · axis starts at 0.94">
-        <Chart data={[...rows].sort((a, b) => a.pf - b.pf)} series={[{ key: 'pf', name: 'PF', type: 'bar' }]} dec={2} tipDec={3} angle={-35} barSize={22} yDomain={[0.94, 1]} ticks={[0.94, 0.95, 0.96, 0.97, 0.98, 0.99, 1]} refs={[{ y: 0.98, label: 'Incentive 0.98', color: 'var(--good)' }]} colorFn={d => (d.pf < 0.97 ? 'var(--bad)' : d.pf < 0.98 ? 'var(--warn)' : null)} />
+        <Chart data={[...rows].sort((a, b) => a.pf - b.pf)} series={[{ key: 'pf', name: 'PF', type: 'bar' }]} dec={2} tipDec={3} angle={-35} barSize={22} yDomain={[0.94, 1]} ticks={[0.94, 0.95, 0.96, 0.97, 0.98, 0.99, 1]} refs={[{ y: 0.98, label: 'Incentive 0.98', color: 'var(--good)', pos: 'insideTopLeft' }]} colorFn={d => (d.pf < 0.97 ? 'var(--bad)' : d.pf < 0.98 ? 'var(--warn)' : null)} />
       </Card>
       <Card title={`Power factor by day · ${P ? P.name : 'group'}`} sub="last 30 days · the band is the incentive range">
         <Chart data={days} x="t" time series={[{ key: 'pf', name: 'PF' }]} bands={[{ y1: 0.98, y2: 1, color: 'var(--good)', opacity: 0.08 }]} dec={3} yDomain={[0.95, 1]} ticks={[0.95, 0.96, 0.97, 0.98, 0.99, 1]} />
