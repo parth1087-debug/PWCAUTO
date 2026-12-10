@@ -8,7 +8,7 @@ import { PLANT, VISION, VISION_BY, stations as stations0, classSplit, rejHours, 
 
 const W = 720, H = 380;
 /* Station ids as the plant model names them (VIS-ASM-01 for chain assembly). */
-const stations = k => stations0(k).map(s => ({ ...s, id: s.id.replace('VIS-ASS', 'VIS-ASM') }));
+const stations = k => stations0(k).map(s => ({ ...s, id: s.id.replace('VIS-ASS', 'VIS-ASM'), ppm: s.parts ? (s.rej / s.parts) * 1e6 : s.ppm }));
 const TZ = 'Asia/Kolkata';
 const clock = t => new Date(t).toLocaleTimeString('en-GB', { timeZone: TZ, hour12: false });
 const hhmm = t => new Date(t).toLocaleTimeString('en-GB', { timeZone: TZ, hour12: false, hour: '2-digit', minute: '2-digit' });
@@ -217,7 +217,7 @@ const SCENES = {
       <Txt x={482} y={262} fill={k === 'dim' ? CAM.bad : CAM.txt}>Ø {k === 'dim' ? '241.8' : nf(240.1 + f.b * 0.4, 1)} · spec 240 ±1.0</Txt>
       <Txt x={482} y={280} fill={CAM.txt}>height {nf(36.2 + f.a * 0.3, 1)} · spec 36.5 ±0.6</Txt>
       <Txt x={482} y={298} fill={k === 'under' ? CAM.bad : CAM.txt}>fill {k === 'under' ? '96.1' : '100'} %</Txt>
-      <Txt x={14} y={30}>FORGING CELL 3 · after trimming · 9 parts/min</Txt></g>, box, ok: k ? [] : [[cx - 140, cy - 140, 280, 280, 'forging OK']] };
+      <Txt x={14} y={42}>FORGING CELL 3 · after trimming · 9 parts/min</Txt></g>, box, ok: k ? [] : [[cx - 140, cy - 140, 280, 280, 'forging OK']] };
   },
 };
 const STATION_TEXT = { assembly: 'assembly line 3', seal: 'assembly line 3 · seals', pitch: 'pre-load and gauge', sprocket: 'sprocket line 1', blanking: 'press FB-07', kit: 'kit packing', forging: 'forging cell 3' };
@@ -345,7 +345,7 @@ function UseCase({ k }) {
   return <Board only={p => V.plants.includes(p.id)} meta="Live · vision stations · demo data">
     {tabs}
     <Stats items={[{ label: 'Stations', value: list.length, sub: pid ? PLANT[pid].name : `${V.plants.length} plants` }, { label: `${V.unit[0].toUpperCase() + V.unit.slice(1)} checked today`, value: nf(sum(list, 'parts'), 0), sub: '100 % checked' },
-      { label: 'Rejects', value: nf(ppm, 0), unit: 'ppm', sub: `${nf(sum(list, 'rej'), 0)} ${V.unit} today`, good: ppm >= 380 ? false : null, d: ppm >= 380 ? 'Above 380 ppm' : null, up: true },
+      { label: 'Rejects', value: nf(ppm, 0), unit: 'ppm', sub: `${nf(sum(list, 'rej'), 0)} rejected`, good: ppm >= 380 ? false : null, d: ppm >= 380 ? 'Over 380' : null, up: true },
       { label: 'False rejects', value: nf(avg(list, 'falseRej'), 2), unit: '%', sub: 'Of the parts checked' }, { label: 'Escapes this month', value: sum(list, 'escapes'), sub: 'Found after the station' },
       { label: 'Model confidence', value: nf(avg(list, 'conf'), 1), unit: '%', sub: `Uptime ${nf(avg(list, 'up'), 1)} %` }]} />
     {tab === 'live' && <LiveTab V={V} st={st} list={list} now={now} />}

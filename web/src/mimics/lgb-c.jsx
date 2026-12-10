@@ -10,7 +10,7 @@ const T = (size, weight = 400, fill = 'var(--m-text)') => ({ fontSize: size, fon
 const MUT = 'var(--m-muted)';
 const TONE = { bad: 'var(--bad)', warn: 'var(--warn)' };
 const lakh = v => `₹${nf(v, v >= 100 ? 0 : 1)} lakh`;
-const sn = n => (n.length > 9 ? n.slice(0, 7) + '.' : n);   // short plant name for an x axis
+const sn = n => (n.length > 9 ? n.slice(0, 7).trim() + '.' : n);   // short plant name for an x axis
 const HOURS = 7200;                         // working hours of a year
 const CEA = 0.716;                          // t CO₂ for each MWh of grid power (CEA baseline)
 const NOW_H = 14;                           // the hour the boards show as "now" (IST)
