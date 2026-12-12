@@ -61,6 +61,7 @@ export const MIMICS = {
     { id: 'solvent-recovery', name: 'Solvent recovery · column, losses and vapour', level: 'L2', board: true, desc: 'Methanol column ΔP and purity for 48 hours, recovery by solvent, where solvent is lost and vapour at the SRP.' },
     { id: 'api-utilities', name: 'Utilities · chiller, steam and MEE', level: 'L2', board: true, desc: 'Chiller COP for 10 days, energy by area, steam use and MEE steam economy.' },
     { id: 'reactor-train', name: 'API block · reactor train SCADA', level: 'L2', desc: 'Glass-lined reactors with jackets, condenser, receivers, centrifuge and ANFD.' },
+    { id: 'twin-api', name: 'API plant · whole process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Reactor bay, isolation, drying, Grade D room, solvent recovery, utilities and ZLD effluent plant in one 3D twin' },
   ],
   'pharma-formulation': [
     { id: 'pack-oee', name: 'Packaging line OEE · both blister lines, machine by machine', level: 'L1', desc: 'Pack lines 1 and 2 from blister machine to case packer with each machine state, line OEE split into availability, speed and quality, where line 1 lost its shift, line 2 micro-stops by reason and OEE by hour.' },
@@ -72,6 +73,7 @@ export const MIMICS = {
     { id: 'pack-oee-board', name: 'Packaging OEE · losses, changeovers and formats', level: 'L1', board: true, desc: 'OEE of both lines for 14 days, losses by category today, changeover times and OEE by pack format.' },
     { id: 'tablet-quality', name: 'Tablet quality · weight, force and dissolution', level: 'L2', board: true, desc: 'Weight RSD of TP-02 against TP-01 for 48 hours, force spread by station, tablet defects and dissolution by batch.' },
     { id: 'cleanroom-hvac', name: 'Cleanrooms · DP, filters and HVAC power', level: 'L2', board: true, desc: 'Compression suite DP and AHU-03 filter for 4 days, room DP by suite, HVAC power by AHU and room RH.' },
+    { id: 'twin-osd', name: 'OSD block · granulation to case', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Granulation, blending, compression, coating and both blister pack lines with the AHUs and utilities in one 3D twin' },
   ],
   solar: [
     { id: 'solar-portfolio', name: 'Solar portfolio · three plants', level: 'L1', desc: 'Map of the plants with export, PR and irradiance.' },
