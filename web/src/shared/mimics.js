@@ -307,6 +307,8 @@ export const MIMICS = {
     { id: 'changeover-allergen', name: 'Allergen changeover · time, steps and swabs', level: 'L2', board: true, desc: 'Changeover time of the last twelve changes on line 2, allergen against other changes, the steps against the best run, swab results and the changeover matrix.' },
     { id: 'waste-rework', name: 'Waste and rework · by stage and source', level: 'L2', board: true, desc: 'Waste by stage for 14 days against the target, waste by source with where it goes, and the share of rework in the dough against its limit.' },
     { id: 'sku-margin', name: 'SKU margin · contribution at today’s flour and palm oil prices', level: 'L1', board: true, desc: 'Price split of each SKU into raw material and packing, conversion and contribution, the contribution bridge, flour and sugar prices and the orders below average.' },
+    { id: 'twin-bake-plant', name: '3D twin · biscuit plant', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Flour silos to case on all three lines: mixers, moulder and sheeters, tunnel ovens by zone, oven-exit cameras, coolers, sandwicher and the packing islands.' },
+    { id: 'twin-bake-util', name: '3D twin · utilities', level: 'L1', section: 'twins', group: '3D twins', order: 2, desc: 'Chiller for dough and cream room, two compressors and the 22 kV incomer.' },
   ],
   cmms: [
     { id: 'asset-map', name: 'Plant asset map · condition, health and open work of every asset', level: 'L1', desc: 'Every mechanical, utility, electrical and vision asset by area, with its state, its worst live value and its health score, the open alerts, the work queue and the sensors on the CMMS.' },
