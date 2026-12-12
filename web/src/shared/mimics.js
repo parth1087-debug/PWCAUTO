@@ -74,10 +74,16 @@ export const MIMICS = {
   solar: [
     { id: 'solar-portfolio', name: 'Solar portfolio · three plants', level: 'L1', desc: 'Map of the plants with export, PR and irradiance.' },
     { id: 'solar-sld', name: 'Bhadla plant · single-line diagram', level: 'L2', desc: 'Strings and inverters to inverter-duty transformers, pooling substation and grid.' },
+    { id: 'twin-bhadla', name: 'Bhadla plant', level: 'L1', section: 'twins', group: 'Plants', order: 1, desc: 'Whole Bhadla plant in 3D: tracker blocks, inverter stations, weather station and pooling substation' },
+    { id: 'twin-pavagada', name: 'Pavagada plant', level: 'L1', section: 'twins', group: 'Plants', order: 2, desc: 'Whole Pavagada plant in 3D: fixed-tilt blocks, string inverters, soiling station and substation' },
+    { id: 'twin-kurnool', name: 'Kurnool plant', level: 'L1', section: 'twins', group: 'Plants', order: 3, desc: 'Whole Kurnool plant in 3D: tracker blocks, inverters, reference cell and substation' },
   ],
   wind: [
     { id: 'wind-farm', name: 'Wind farms · turbine layout', level: 'L1', desc: 'Turbines on feeders with power, wind and state.' },
     { id: 'nacelle', name: 'MP-WTG-07 · nacelle twin', level: 'L3', desc: 'Rotor, main bearing, gearbox, generator, converter and yaw with live values.' },
+    { id: 'twin-muppandal', name: 'Muppandal wind farm', level: 'L1', section: 'twins', group: 'Farms', order: 1, desc: 'Five turbines, met mast and pooling substation in 3D with live rotor speed and yaw' },
+    { id: 'twin-jaisalmer', name: 'Jaisalmer wind farm', level: 'L1', section: 'twins', group: 'Farms', order: 2, desc: 'Five turbines, met mast and pooling substation in 3D with live rotor speed and yaw' },
+    { id: 'twin-kutch', name: 'Kutch wind farm', level: 'L1', section: 'twins', group: 'Farms', order: 3, desc: 'Five turbines, met mast and pooling substation in 3D with live rotor speed and yaw' },
   ],
   ems: [
     { id: 'energy-flow', name: 'Energy flow · campus overview', level: 'L1', desc: 'Grid, solar and DG to utilities and loads.' },
@@ -89,6 +95,10 @@ export const MIMICS = {
     { id: 'gas-network', name: 'Gas network', level: 'L2', desc: 'PNG metering skid, pressure regulation and consumers.' },
     { id: 'dg-vfd', name: 'DG sets and VFDs', level: 'L3', desc: 'Diesel generators and variable-speed drives with load and efficiency.' },
     { id: 'power-quality', name: 'Power quality', level: 'L3', desc: 'Voltage, PF, harmonics, unbalance and frequency at the incomer and busbars.' },
+    { id: 'twin-chillers', name: 'Chiller circuit', level: 'L1', section: 'twins', group: 'Utilities', order: 1, desc: 'Chillers, primary and secondary pumps, AHUs and cooling towers in 3D' },
+    { id: 'twin-compressors', name: 'Compressor circuit', level: 'L1', section: 'twins', group: 'Utilities', order: 2, desc: 'Compressors, dryer, receiver and plant header in 3D with live leak load' },
+    { id: 'twin-substation', name: 'HT substation and PCC', level: 'L1', section: 'twins', group: 'Electrical', order: 3, desc: '33 kV incomer, transformers, PCC busbars, MCCs and DG sets in 3D' },
+    { id: 'twin-transformers', name: 'Power transformers', level: 'L1', section: 'twins', group: 'Electrical', order: 4, desc: 'TR-01 and TR-02 in detail with cutaway core and windings coloured by temperature' },
   ],
   tyre: [
     /* Navya Tyres boards: production and process (8), energy and utilities (9) and quality and vision (7). board: true hides the drawing header. */

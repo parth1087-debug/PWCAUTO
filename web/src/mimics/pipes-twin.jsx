@@ -91,7 +91,7 @@ const watchLine = n => V => { const i = LN(n); return `Melt pressure ${Math.roun
 
 const extrusion = {
   title: '3D twin · extrusion hall · lines L03, L05, L07 · live', note: '3D model from the hall layout; values from the line PLCs, wall gauges and EMS',
-  build: sceneExtrusion, dyn: dynExtrusion, yaw: -0.55, pitch: 0.5,
+  build: sceneExtrusion, dyn: dynExtrusion, yaw: -0.55, pitch: 0.5, tmax: 260,
   views: { all: { label: 'Overview' }, l03: lineView(3), l05: lineView(5), l07: lineView(7) },
   tags: { l03: 'L03 · PVC-U 90–160 mm', l05: 'L05 · PVC-U 110 mm', l07: 'L07 · CPVC twin strand' },
   calls: { all: [['EXT-L03', 'melt_pressure', 'L03 melt pressure'], ['UTG-L05', 'weight_m', 'L05 weight per metre'], ['VAC-L05', 'vacuum', 'L05 calibrator vacuum'], ['EXT-L07', 'barrel_z4', 'L07 barrel zone 4'], ['HO-L03', 'line_speed', 'L03 line speed'], ['EXT-L05', 'throughput', 'L05 throughput']],
@@ -109,7 +109,7 @@ const immInfo = (a, txt) => [txt, 'The injection unit melts the compound and fil
 const immCalls = a => [[a, 'cycle_time', 'Cycle time'], [a, 'cool_time', 'Cooling time'], [a, 'inj_time', 'Injection time'], [a, 'kwh_shot', 'Energy per shot'], [a, 'shots_h', 'Shots per hour']];
 const immCell = {
   title: '3D twin · IMM cell B · PVC and CPVC fittings · live', note: '3D model from the cell layout; values from the machine controllers and EMS',
-  build: sceneIMM, dyn: dynIMM, marks: marksIMM, yaw: -0.5, pitch: 0.5,
+  build: sceneIMM, dyn: dynIMM, marks: marksIMM, yaw: -0.5, pitch: 0.5, tmax: 260,
   views: { all: { label: 'Overview' }, 'imm-14': immView('IMM-14'), 'imm-22': immView('IMM-22'), 'imm-31': immView('IMM-31') },
   tags: { 'imm-14': 'IMM 14 · 250 T', 'imm-22': 'IMM 22 · 180 T', 'imm-31': 'IMM 31 · 350 T' },
   calls: { all: [['IMM-14', 'cycle_time', 'IMM 14 cycle'], ['IMM-22', 'cycle_time', 'IMM 22 cycle'], ['IMM-31', 'cycle_time', 'IMM 31 cycle'], ['IMM-14', 'cool_time', 'IMM 14 cooling time']],
@@ -125,7 +125,7 @@ const cpdInfo = (a, n) => [`CPD set ${n} · hot mixer 500 L and cooler 1,500 L`,
   [[a, 'hot_temp', 'Hot mixer drop temp'], [a, 'cool_temp', 'Cooler discharge'], [a, 'batch_cycle', 'Batch cycle'], [a, 'heat_duty', 'Heat duty'], [a, 'power', 'Power']]];
 const cpd = {
   title: '3D twin · CPD bay · PVC compounding · live', note: '3D model from the bay layout; values from the mixer PLCs and EMS',
-  build: sceneCPD, yaw: -0.75, pitch: 0.45,
+  build: sceneCPD, yaw: -0.75, pitch: 0.45, tmax: 260,
   views: { all: { label: 'Overview' }, 'cpd-03': { label: 'CPD set 3', assets: ['CPD-03'] }, 'cpd-04': { label: 'CPD set 4', assets: ['CPD-04'] } },
   tags: { 'cpd-03': 'CPD set 3', 'cpd-04': 'CPD set 4' },
   calls: { all: [['CPD-03', 'hot_temp', 'Set 3 hot mixer'], ['CPD-03', 'batch_cycle', 'Set 3 batch cycle'], ['CPD-04', 'hot_temp', 'Set 4 hot mixer'], ['CPD-04', 'cool_temp', 'Set 4 cooler']],
@@ -139,7 +139,7 @@ const cpd = {
 
 const util = {
   title: '3D twin · utilities · chillers, compressors and the main incomer · live', note: '3D model from the utility layout; values from the EMS and the chiller and compressor controllers',
-  build: (F, L) => sceneUtil(F, L, false), dyn: dynUtil, yaw: -0.7, pitch: 0.5,
+  build: (F, L) => sceneUtil(F, L, false), dyn: dynUtil, yaw: -0.7, pitch: 0.5, tmax: 150,
   views: { all: { label: 'Overview' }, chillers: { label: 'Chillers', assets: ['CH-02', 'CH-05'] }, air: { label: 'Compressed air', assets: ['AC-01', 'AC-02'] }, power: { label: 'Main incomer', assets: ['MDB-01'] } },
   tags: { chillers: 'Chiller house', air: 'Compressor room', power: '33 kV incomer' },
   calls: { all: [['CH-02', 'supply_temp', 'CH-02 supply'], ['CH-05', 'supply_temp', 'CH-05 supply'], ['AC-01', 'load_factor', 'AC-01 load'], ['AC-02', 'starts_h', 'AC-02 starts'], ['MDB-01', 'load', 'Plant load'], ['MDB-01', 'pf', 'Power factor']],
@@ -157,7 +157,7 @@ const util = {
 function scenePlant(F, L) { sceneCPD(F, L); sceneExtrusion(F, L); sceneIMM(F, L); sceneUtil(F, L, true); }
 const plant = {
   title: '3D twin · Prince Pipes plant · compounding to finished pipe and fittings · live', note: '3D model from the plant layout; values from PLCs, gauges and EMS',
-  build: scenePlant, dyn: (F, L, t, V, mo) => { dynExtrusion(F, L, t, V, mo); dynIMM(F, L, t, V, mo); dynUtil(F, L, t); }, marks: marksIMM, yaw: -0.6, pitch: 0.62, spin: true,
+  build: scenePlant, dyn: (F, L, t, V, mo) => { dynExtrusion(F, L, t, V, mo); dynIMM(F, L, t, V, mo); dynUtil(F, L, t); }, marks: marksIMM, tmax: 260, yaw: -0.6, pitch: 0.62, spin: true,
   views: { all: { label: 'Overview' }, cpd: { label: 'CPD bay', assets: ['CPD-03', 'CPD-04'] }, hall: { label: 'Extrusion', assets: [...lineIds(3), ...lineIds(5), ...lineIds(7)] }, imm: { label: 'IMM cell', assets: IMMS.map(x => x[0]) }, util: { label: 'Utilities', assets: ['CH-02', 'CH-05', 'AC-01', 'AC-02', 'MDB-01'] } },
   tags: { cpd: 'CPD bay', hall: 'Extrusion hall', imm: 'IMM cell B', util: 'Utilities' },
   calls: { all: [['EXT-L03', 'melt_pressure', 'L03 melt pressure'], ['UTG-L05', 'weight_m', 'L05 weight per metre'], ['IMM-14', 'cycle_time', 'IMM 14 cycle'], ['CPD-03', 'hot_temp', 'CPD 3 hot mixer'], ['CH-02', 'supply_temp', 'Chiller 2 supply'], ['MDB-01', 'load', 'Plant load']],

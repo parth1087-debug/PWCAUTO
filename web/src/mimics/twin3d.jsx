@@ -48,7 +48,7 @@ function TwinView({ c, B }) {
     }
     const g = bnd.all; const gm = B.groundPad ?? 8;
     const ground = B.ground || [Math.floor((g[0][0] - gm) / 5) * 5, Math.floor((g[0][1] - gm) / 5) * 5, Math.ceil((g[1][0] + gm) / 5) * 5, Math.ceil((g[1][1] + gm) / 5) * 5];
-    const shadows = B.shadows || bnd.order.map(a => bnd.bb[a]).filter(b => b[0][2] < 1.5 && b[1][2] - b[0][2] > 1.2).map(b => [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2, Math.min(30, (b[1][0] - b[0][0]) / 2 + 0.4), Math.min(30, (b[1][1] - b[0][1]) / 2 + 0.4)]);
+    const shadows = B.shadows === false ? [] : B.shadows || bnd.order.map(a => bnd.bb[a]).filter(b => b[0][2] < 1.5 && b[1][2] - b[0][2] > 1.2).map(b => [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2, Math.min(30, (b[1][0] - b[0][0]) / 2 + 0.4), Math.min(30, (b[1][1] - b[0][1]) / 2 + 0.4)]);
     return { F, L, bb: bnd.bb, order: bnd.order, views, units, ground, shadows };
   }, [B]);
   const VIEWS = S.views;
@@ -117,9 +117,9 @@ function TwinView({ c, B }) {
     if (cut && f.cut) { if (facing) continue; inner = true; } else if (!facing && !f.two) continue;
     const pts = f.p.map(P); if (pts.some(q => q[2] < near)) continue;
     const nn = inner || !facing ? mul(f.n, -1) : f.n; const lam = 0.7 * Math.max(0, dot(nn, LIGHT)) + 0.35 * Math.abs(dot(nn, norm(sub(eye, f.c)))); let col;
-    if (f.glow) col = rgb(f.heat && (thermal || cut) ? iron(f.heat(V) / TMAX) : f.col, 0.9 + 0.12 * Math.sin(t * 7 + f.c[0]));
-    else if (inner) col = rgb(iron((f.heat ? f.heat(V) : 120) / TMAX), 0.55 + 0.5 * lam);
-    else if (thermal && f.heat) col = rgb(iron(f.heat(V) / TMAX), 0.62 + 0.45 * lam);
+    if (f.glow) col = rgb(f.heat && (thermal || cut) ? iron(f.heat(V) / (B.tmax || TMAX)) : f.col, 0.9 + 0.12 * Math.sin(t * 7 + f.c[0]));
+    else if (inner) col = rgb(iron((f.heat ? f.heat(V) : 120) / (B.tmax || TMAX)), 0.55 + 0.5 * lam);
+    else if (thermal && f.heat) col = rgb(iron(f.heat(V) / (B.tmax || TMAX)), 0.62 + 0.45 * lam);
     else {
       let base = thermal ? mixc(f.col, [196, 200, 206], 0.6) : f.col; const st = f.a ? stOf(f.a) : 'good';
       if (!thermal && (st === 'warn' || (st === 'bad' && blink))) base = mixc(base, TINT[st], st === 'bad' ? 0.55 : 0.45);
@@ -250,7 +250,7 @@ function TwinView({ c, B }) {
       <rect x={VX + 12} y={VY + VH - 52} width={250} height={40} rx="6" style={{ fill: 'var(--bg)', stroke: LINE, opacity: 0.94 }} />
       <text x={VX + 22} y={VY + VH - 37} style={T(9.5, 600, MUT)}>Process temperature{cut ? ' · inside in cutaway' : ''}</text>
       <rect x={VX + 22} y={VY + VH - 31} width={170} height={8} rx="2" style={{ fill: 'url(#tw-iron)' }} />
-      <text x={VX + 198} y={VY + VH - 24} style={{ ...T(9, 400, MUT), ...NUM }}>0–{TMAX.toLocaleString('en-IN')} °C</text>
+      <text x={VX + 198} y={VY + VH - 24} style={{ ...T(9, 400, MUT), ...NUM }}>0–{(B.tmax || TMAX).toLocaleString('en-IN')} °C</text>
     </g> : flows.length > 0 && <g>
       <rect x={VX + 12} y={VY + VH - 42} width={legendFits ? legendW : noteX - VX - 12} height={28} rx="6" style={{ fill: 'var(--bg)', stroke: LINE, opacity: 0.94 }} />
       {legendItems.map(({ l, kk, x }) => <g key={l}><line x1={x} y1={VY + VH - 27} x2={x + 20} y2={VY + VH - 27} style={{ stroke: fcol(kk), strokeWidth: 4, strokeLinecap: 'round' }} /><text x={x + 26} y={VY + VH - 23} style={T(9.5, 400, MUT)}>{l}</text></g>)}

@@ -177,7 +177,7 @@ function sceneUtil(F, L) {
 const dynUtil = (F, L, t) => coolingTowerDyn(F, L, t, { at: [11, 6, 0], cells: 2, a: 'CT-01', u: 'cooling' });
 const util = {
   title: '3D twin · utilities · air, cooling, power and rooftop solar · live', note: '3D model from the utility layout; values from the EMS and the utility controllers',
-  build: sceneUtil, dyn: dynUtil, yaw: -0.35, pitch: 0.55,
+  build: sceneUtil, dyn: dynUtil, yaw: -0.35, pitch: 0.55, tmax: 150,
   views: { all: { label: 'Overview' }, air: { label: 'Compressed air', assets: ['AC-01', 'AC-02'] }, cooling: { label: 'Cooling', assets: ['CH-01', 'CT-01'] }, power: { label: 'Power', assets: ['INC-01', 'TR-01', 'DG-01'] }, solar: { label: 'Rooftop solar', assets: ['PV-01'] } },
   tags: { air: 'Compressor room', cooling: 'Chiller and tower', power: 'Substation and DG', solar: 'Rooftop solar 1.4 MWp' },
   calls: { all: [['AC-02', 'kw_cfm', 'AC-02 kW/cfm'], ['AC-01', 'pressure', 'Header pressure'], ['CH-01', 'cop', 'Chiller COP'], ['TR-01', 'load', 'Transformer load'], ['PV-01', 'power', 'Solar power'], ['INC-01', 'pf', 'Power factor']],
@@ -206,7 +206,7 @@ function sceneBwl(F, L) {
 const dynBwl = (F, L, t, V, motion) => { for (let k = 0; k < 6; k++) { const x = -1.5 + frac(k / 6 + (motion ? t * 0.04 : 0)) * 17; box(F, { c: [x, 0, 0.92], s: [0.8, 0.6, 0.35], col: C.tan, a: x > 10.4 && x < 11.6 ? 'VIS-KIT-01' : undefined, u: 'kits' }); } };
 const bwl = {
   title: '3D twin · Bawal · kit packing line and substation · live', note: '3D model from the plant layout; values from the EMS and the kit camera',
-  build: sceneBwl, dyn: dynBwl, yaw: -0.55, pitch: 0.48,
+  build: sceneBwl, dyn: dynBwl, yaw: -0.55, pitch: 0.48, tmax: 150,
   views: { all: { label: 'Overview' }, kits: { label: 'Kit packing', assets: ['VIS-KIT-01'], distK: 2.2 }, power: { label: 'Substation', assets: ['INC-B1', 'TR-B2'] } },
   tags: { kits: 'Kit packing line', power: '11 kV substation' },
   calls: { all: [['TR-B2', 'oil_temp', 'Transformer oil'], ['TR-B2', 'load', 'Transformer load'], ['INC-B1', 'pf', 'Power factor'], ['VIS-KIT-01', 'reject_ppm', 'Kit rejects']],
