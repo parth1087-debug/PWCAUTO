@@ -45,6 +45,10 @@ export const MIMICS = {
     { id: 'induction-furnace', name: 'Induction furnace · melt shop', level: 'L3', desc: 'Crucible, power supply, cooling water and melt temperature.' },
     { id: 'rolling-mill', name: 'Bar mill · reheating to cooling bed', level: 'L2', desc: 'Reheating furnace, roughing, intermediate and finishing stands with loads.' },
     { id: 'iron-twin-3d', name: '3D digital twin · DRI kiln, blast furnace and EAF', level: 'L1', desc: 'A 3D model of the ironmaking route and the melt shop with live values: orbit and zoom, fly to a unit, thermal and cutaway views of the kiln, BF, stoves and EAF.' },
+    { id: 'twin-pellet-dri', name: 'Pellet and DRI', level: 'L1', section: 'twins', group: 'Ironmaking', order: 1, desc: '3D twin of the pellet plant and the DRI kiln: balling disc, travelling grate with its hoods and fans, the rotary kiln, cooler and waste heat boiler, with live values, thermal and cutaway views.' },
+    { id: 'twin-coke-oven', name: 'Coke oven', level: 'L1', section: 'twins', group: 'Ironmaking', order: 2, desc: '3D twin of the 48-oven coke battery: pusher machine, quench car and tower, collecting main and by-product plant, with the coking progress of every oven.' },
+    { id: 'twin-blast-furnace', name: 'Blast furnace', level: 'L1', section: 'twins', group: 'Ironmaking', order: 3, desc: '3D twin of the mini blast furnace: stoves, hot blast main and bustle pipe, tuyeres, top and gas cleaning, cast house and the hot metal car, with thermal and cutaway views.' },
+    { id: 'twin-eaf', name: 'EAF', level: 'L1', section: 'twins', group: 'Steelmaking', order: 4, desc: '3D twin of the EAF melt shop: furnace, electrodes and transformer, DRI bunker, ladle furnace, ladles, scrap bucket and fume extraction, with thermal and cutaway views.' },
   ],
   'pharma-api': [
     { id: 'golden-batch', name: 'Golden batch · R-101 against the best batches, with the Raman probe', level: 'L1', desc: 'Batch phases, mass temperature, conversion and impurity of the running batch against the golden band, the critical process parameters, and the batches of this campaign.' },

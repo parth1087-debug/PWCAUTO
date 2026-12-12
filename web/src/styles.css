@@ -583,6 +583,9 @@ table.t { font-size: 13px; }
   --m-water: #4f7ea3; --m-chw: #4c93b2; --m-steam: #7d848e; --m-air: #6b8299; --m-gas: #9a8650; --m-mat: #7d6a50; --m-flue: #6f665f; --m-power: #b8c2ce; --m-hot: #c07a3e; --m-oil: #7d6a45; --m-cond: #5f8c84; }
 .mimic { position: relative; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--m-bg); }
 .mimic-stage { width: 100%; overflow: auto; }
+.mimic:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; }
+.mimic:fullscreen .mimic-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.mimic:fullscreen .mimic-stage svg { width: auto; height: 100%; max-width: 100%; min-width: 0; }
 .mimic-stage svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font); }
 .m-bg { fill: url(#m-grid); } .m-gridline { stroke: var(--m-grid); stroke-width: 1; }
 .mimic-stage svg { background: var(--m-bg); }
