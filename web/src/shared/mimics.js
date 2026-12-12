@@ -391,6 +391,7 @@ export const MIMICS = {
     { id: 'carbon-quality', name: 'Carbon quality · stub drop, anode faults and net carbon', level: 'L2', board: true, desc: 'Stub drop and cast iron temperature, anode faults by class, baking fire by section and net carbon by month.' },
     { id: 'casthouse-quality', name: 'Cast house · metal purity, billets and dross', level: 'L2', board: true, desc: 'Iron and silicon in tapped metal, billet rejects by cause, the metal grade split and dross by month.' },
     { id: 'potline-energy', name: 'Potline energy · kWh per tonne and where it is lost', level: 'L2', board: true, desc: 'DC energy per tonne for 30 days, the plant energy split, cell voltage by pot and kWh per tonne by month.' },
+    { id: 'twin-smelter', name: 'Aluminium smelter · whole site', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Switchyard, rectifiers, both potrooms with the watched pots and tending machines, fume treatment, carbon plant, baking furnace, rodding shop and cast house in one 3D twin' },
   ],
   refinery: [
     { id: 'heater-tubes', name: 'Crude heater tube skin · IR map of all 160 radiant tubes', level: 'L1', desc: 'Skin temperature of every radiant tube of the crude heater in its four passes from the IR cameras on the peep rows, hot tubes against the 625 °C limit, pass flows and outlets, the hottest tubes with their cause and the open alert.' },
