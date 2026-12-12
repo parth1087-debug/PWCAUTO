@@ -212,6 +212,7 @@ export const MIMICS = {
     { id: 'belt-health', name: 'Belt conveyor · vision health view', level: 'L2', desc: 'Camera views of the belt with detected tears, edge damage, mistracking and spillage, plus idler and pulley condition.' },
     { id: 'tray-health', name: 'Tray conveyor · vision health view', level: 'L2', desc: 'Tray line with detected bent, cracked or missing trays, chain and drive condition.' },
     { id: 'conveyor-network', name: 'Conveyor network · live map', level: 'L1', desc: 'All conveyors with running state, load, belt health and open defects.' },
+    { id: 'twin-rmhs', name: 'Raw material handling system', level: 'L1', section: 'twins', group: 'Plant', order: 1, desc: 'Tippler, belts, stockyard, trunk incline, shuttle, tray conveyors and BF belt in one 3D twin with every vision station' },
   ],
   'sheet-vision': [
     { id: 'inspection-live', name: 'Surface inspection · live strip view', level: 'L2', desc: 'Moving strip with detected defects by class and position, per line: aluminium, cold rolled steel and colour coated.' },
@@ -222,6 +223,7 @@ export const MIMICS = {
     { id: 'camera-wall', name: 'Safety camera wall · live detections', level: 'L2', desc: 'Camera tiles with live detections: helmet, PPE, walkway, intrusion, overcrowding, boundary, phone use.' },
     { id: 'site-map', name: 'Site safety map · zones and cameras', level: 'L1', desc: 'Plant layout with zones, cameras, live violations and heat of repeat locations.' },
     { id: 'incident-review', name: 'Violation review · evidence and action', level: 'L3', desc: 'One violation with the snapshot, rule, person or contractor group, history and the action taken.' },
+    { id: 'twin-plant', name: 'Whole plant and cameras', level: 'L1', section: 'twins', group: 'Plant', order: 1, desc: 'Whole plant in 3D with every camera field of view, zones tinted by state and live people counts' },
   ],
   chemicals: [
     { id: 'golden-batch', name: 'Golden batch · live batch vs golden profile', level: 'L2', desc: 'The running batch against the golden envelope by phase, with deviations, predicted yield and cycle time.' },
