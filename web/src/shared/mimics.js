@@ -473,5 +473,6 @@ export const MIMICS = {
     { id: 'ammonia-energy', name: 'Ammonia energy · GJ per tonne, reformer and gas', level: 'L2', board: true, desc: 'Energy per tonne of ammonia for 30 days, where the gas goes, reformer tube skins by row and energy by month.' },
     { id: 'urea-prilling', name: 'Urea · synthesis, prill quality and tower dust', level: 'L2', board: true, desc: 'Tower dust for 24 hours, prill size, biuret and moisture, synthesis ratio and conversion.' },
     { id: 'emissions-safety', name: 'Emissions and ammonia safety', level: 'L2', board: true, desc: 'Ammonia detectors by area, leak rounds, stack values against the consent and safety events by month.' },
+    { id: 'twin-complex', name: 'Fertiliser complex · whole process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Reformers, CO2 removal, syngas compressor, ammonia converter and tank, urea HP loop, prilling tower, NPK granulation train and four bagging lines in one 3D twin' },
   ],
 };
