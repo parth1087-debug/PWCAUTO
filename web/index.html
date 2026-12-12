@@ -10,7 +10,14 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 </head>
 <body>
-  <div id="root"></div>
+  <style>
+    #boot0{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:#fff;color:#192839;font-family:Outfit,system-ui,sans-serif}
+    #boot0 b{font-weight:800}#boot0 span{font-weight:300;color:#2f55d4}
+    #boot0 .m{font-size:22px;letter-spacing:.02em}#boot0 .t{font:13px system-ui,sans-serif;opacity:.7}
+    @media (prefers-color-scheme:dark){#boot0{background:#0f1722;color:#e8eef6}}
+  </style>
+  <!-- painted at once, before any script; React replaces it -->
+  <div id="root"><div id="boot0"><div class="m"><b>FACLON</b> <span>LABS</span></div><div class="t">Connected Plant</div></div></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState, useCallback, lazy, Suspense } from 'react';
 import { MessageSquare, Inbox, Folder, Zap, Layers, Settings as Cog, Plus, Search, Bell, Sparkles, Menu, Sun, Moon, LogOut, ShieldCheck, Check, ChevronDown, LayoutDashboard, Target, Wrench, IndianRupee, Eye, Gauge, Calendar, X, Database, Box, Activity, SlidersHorizontal, ClipboardList, FileSpreadsheet, Presentation, FileText, Palette as PaletteIc, Workflow, SearchCheck, Code2, PanelLeftClose, PanelLeft, PanelLeftOpen, Lightbulb, MonitorDot, BookOpen, Bot, Network, ExternalLink } from 'lucide-react';
 import { DEFAULT_USERS } from './config.js';
 import { usePersist, uid as newId } from './lib/store.js';
@@ -12,15 +12,28 @@ import { Av } from './components/ui.jsx';
 import Chat from './components/Chat.jsx';
 import Palette from './components/Palette.jsx';
 import CopilotPage from './pages/CopilotPage.jsx';
-import Messages from './pages/Messages.jsx';
 import Artefactory, { StandaloneView } from './pages/Artefactory.jsx';
-import Autopilot from './pages/Autopilot.jsx';
-import Context from './pages/Context.jsx';
-import SettingsPage from './pages/Settings.jsx';
 import Guide, { BRUCE_URL, unsUrl } from './pages/Guide.jsx';
 import Login from './pages/Login.jsx';
-import Admin from './pages/Admin.jsx';
-import ClaudeMcp from './pages/ClaudeMcp.jsx';
+/* Pages that are not on the first screen load on demand, and are fetched early by the warm-up below. */
+const PAGES = {
+  messages: () => import('./pages/Messages.jsx'), autopilot: () => import('./pages/Autopilot.jsx'), context: () => import('./pages/Context.jsx'),
+  settings: () => import('./pages/Settings.jsx'), admin: () => import('./pages/Admin.jsx'), claude: () => import('./pages/ClaudeMcp.jsx'),
+};
+const Messages = lazy(PAGES.messages), Autopilot = lazy(PAGES.autopilot), Context = lazy(PAGES.context);
+const SettingsPage = lazy(PAGES.settings), Admin = lazy(PAGES.admin), ClaudeMcp = lazy(PAGES.claude);
+import { prefetchDemo, prefetchAll } from './mimics/index.jsx';
+import { loadHelp } from './components/HelpButton.jsx';
+const idle = () => new Promise(r => (window.requestIdleCallback ? window.requestIdleCallback(r, { timeout: 2000 }) : setTimeout(r, 300)));
+let warmed = false;
+/** After the first screen is up: this demo's boards, then the other pages and help, then all other boards in small batches. */
+async function warmUp(demoId, demos) {
+  await prefetchDemo(demoId);
+  if (warmed) return; warmed = true;
+  for (const load of [PAGES.messages, loadHelp, PAGES.autopilot, PAGES.context, PAGES.settings]) { await load().catch(() => null); await idle(); }
+  await prefetchAll({ batch: 3, first: demos });
+}
+const PageLoading = () => <div className="page-loading" aria-busy="true"><div className="sk" style={{ height: 34, width: '40%' }} /><div className="sk" style={{ height: 120 }} /><div className="sk" style={{ height: 260 }} /></div>;
 
 const AppCtx = createContext(null);
 export const useApp = () => useContext(AppCtx);
@@ -108,6 +121,12 @@ export default function App() {
   const allowed = user.demos.includes('*') ? DEMO_LIST.map(d => d.id) : user.demos;
   const demoId = allowed.includes(demoPick) ? demoPick : allowed[0];
   const ctx = getDB(demoId, anchor);
+  /* Warm-up: start 1.5 s after sign-in, so the first screen gets the network first; skipped on data-saver connections. */
+  useEffect(() => {
+    if (!auth || navigator.connection?.saveData) return;
+    const t = setTimeout(() => { warmUp(demoId, allowed).catch(() => null); }, 1500);
+    return () => clearTimeout(t);
+  }, [!!auth, demoId]);
   const pinKey = `${user.id}:${demoId}`;
   const defaultPins = arts.filter(a => a.demo === demoId && a.spec?.shortcut).sort((a, b) => a.spec.shortcut - b.spec.shortcut).map(a => a.id);
   const pins = (pinsByUser[pinKey] || defaultPins).filter(id => arts.find(a => a.id === id));
@@ -188,7 +207,7 @@ export default function App() {
         <Sidebar section={section} sub={sub} sub2={sub2} signOut={signOut} />
         <div className="main" onClick={() => navOpen && setNavOpen(false)}>
           <TopBar section={section} openNav={e => { e.stopPropagation(); setNavOpen(true); }} openPalette={() => setPalette(true)} />
-          <main className="content">{page}</main>
+          <main className="content"><Suspense fallback={<PageLoading />}>{page}</Suspense></main>
         </div>
       </div>
       {panel && (

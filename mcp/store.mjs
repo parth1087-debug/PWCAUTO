@@ -163,3 +163,13 @@ export function updateAccount(aid, { password, demos, disabled, name, company, d
   log({ ev: 'update', ok: true, username: by, target: a.username, why: what.join(', ') }); return pub(a);
 }
 export const authLog = (n = 500) => db.authLog.slice(0, n);
+
+/* ---------- Backup and restore (master id only, see server.mjs /api/admin/export and /import) ---------- */
+export const exportAll = () => ({ ...JSON.parse(JSON.stringify(db)), sessions: {}, exportedAt: new Date().toISOString() });
+export function importAll(v) {
+  if (!v || typeof v !== 'object' || !Array.isArray(v.artefacts) || !Array.isArray(v.accounts)) throw new Error('This is not a plant app backup.');
+  const { exportedAt, sessions, ...rest } = v;
+  db = { ...db, ...rest, submissions: v.submissions || [], decisions: v.decisions || [], authLog: v.authLog || [], sessions: db.sessions };
+  save();
+  return { ...storeInfo(), accounts: db.accounts.length, restoredFrom: exportedAt || null };
+}

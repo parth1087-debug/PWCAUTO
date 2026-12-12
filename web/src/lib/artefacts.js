@@ -1,4 +1,3 @@
-import * as XLSX from 'xlsx';
 import { downloadBlob, fmtDate } from './data.js';
 
 const M = 60e3;
@@ -50,7 +49,9 @@ export function workbookSheets(ctx, kind) {
   }
   return sheets;
 }
-export function downloadWorkbook(name, sheets) {
+/** Build and download an .xlsx file. The Excel library (about 400 KB) loads only here, on the first download. */
+export async function downloadWorkbook(name, sheets) {
+  const XLSX = await import('xlsx');
   const wb = XLSX.utils.book_new();
   sheets.forEach(s => {
     const aoa = [s.cols, ...s.rows.map(r => r.map(c => (c && typeof c === 'object' ? c.v : c)))];

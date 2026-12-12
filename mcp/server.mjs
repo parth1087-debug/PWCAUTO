@@ -23,7 +23,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { z } from 'zod';
 import http from 'node:http';
-import { timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual, createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -212,6 +212,9 @@ async function rest(req, res) {
     if (p[1] === 'admin') {
       const me = store.sessionOf(token); if (!me || me.role !== 'admin') return send(403, { error: 'Only the master id can do this.' });
       try {
+        /* Backup: the whole app database as one JSON file, and a restore from it (sessions are kept as they are). */
+        if (p[2] === 'export' && req.method === 'GET') return res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Content-Disposition': `attachment; filename="plant-app-backup-${new Date().toISOString().slice(0, 10)}.json"` }).end(JSON.stringify(store.exportAll()));
+        if (p[2] === 'import' && req.method === 'POST') return send(200, store.importAll(await readJson(req, 60e6)));
         if (p[2] === 'accounts' && req.method === 'GET') return send(200, { accounts: store.listAccounts(), log: store.authLog() });
         if (p[2] === 'accounts' && req.method === 'POST') {
           const b = await readJson(req);
@@ -223,7 +226,13 @@ async function rest(req, res) {
       return send(404, { error: 'Not found' });
     }
     if (p[1] === 'artefacts') {
-      if (req.method === 'GET' && !p[2]) return send(200, store.listArtefacts({ demo: u.searchParams.get('demo') || undefined }));
+      if (req.method === 'GET' && !p[2]) {
+        /* The app reloads this list every 10 s: answer 304 when it has not changed, so the 390 KB list is sent only after a change. */
+        const body = JSON.stringify(store.listArtefacts({ demo: u.searchParams.get('demo') || undefined }));
+        const tag = '"' + createHash('sha1').update(body).digest('base64url').slice(0, 22) + '"';
+        if (req.headers['if-none-match'] === tag) return res.writeHead(304, { ETag: tag, 'Cache-Control': 'no-cache' }).end();
+        return res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache', ETag: tag }).end(body);
+      }
       if (req.method === 'GET' && p[2] && !p[3]) { const a = store.getArtefact(p[2]); return a ? send(200, a) : send(404, { error: 'Not found' }); }
       if (req.method === 'GET' && p[3] === 'submissions') return send(200, store.listSubmissions(p[2]));
       if (req.method !== 'POST') return send(405, { error: 'Method not allowed' });

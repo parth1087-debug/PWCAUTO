@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { CircleHelp, X, Sparkles, Copy, Check, Target, ListChecks, Scale, Wrench, Lightbulb, MessageCircleQuestion, Users, Clock, Quote, Award, ArrowRight, Presentation } from 'lucide-react';
 import { useApp } from '../App.jsx';
 import { helpFor, talkTrack } from '../shared/help.js';
-import './help.css';
 
 const typing = el => el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable);
 
@@ -26,7 +25,7 @@ function Sec({ icon: I, title, children }) {
   return <section className="help-sec"><h3><I size={14} aria-hidden="true" />{title}</h3>{children}</section>;
 }
 
-function HelpDrawer({ a, c, onClose }) {
+export function HelpDrawer({ a, c, onClose }) {
   const app = useApp();
   const master = !!(app.isAdmin || app.user?.master); // the master id sees the talk track on every demo user
   const h = useMemo(() => helpFor(a, c.demo, c), [a, c]);

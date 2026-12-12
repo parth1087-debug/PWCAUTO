@@ -16,7 +16,7 @@ import TariffAdvisory from '../components/boards/ems/tariff.jsx';
 import CapexBoard from '../components/boards/ems/capex.jsx';
 import TrendExplorer from '../components/boards/ems/trends.jsx';
 import { sectionOf, SECTION_LABEL, sectionsFor } from '../shared/sections.js';
-import { HelpButton } from '../components/Help.jsx';
+import { HelpButton } from '../components/HelpButton.jsx';
 
 /** HTML artefact generators by spec.kind. */
 const HTML_KINDS = { onepager: onePager, 'ems-brief': emsBrief, 'ems-review': emsReview };

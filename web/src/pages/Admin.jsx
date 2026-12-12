@@ -1,6 +1,6 @@
 /* Admin: the master id makes the ids that other people use, gives each id its demos, and reads the sign-in log. */
-import React, { useEffect, useMemo, useState, useCallback } from 'react';
-import { Copy, UserPlus, KeyRound, RefreshCw, Power, Check, Search } from 'lucide-react';
+import React, { useEffect, useMemo, useState, useCallback, useRef } from 'react';
+import { Copy, UserPlus, KeyRound, RefreshCw, Power, Check, Search, Download, Upload } from 'lucide-react';
 import { useApp } from '../App.jsx';
 import { PageHead, Tag, Card, Seg, Empty } from '../components/ui.jsx';
 import { api } from '../lib/api.js';
@@ -30,6 +30,21 @@ export default function Admin() {
       .then(a => { setMade({ ...a, password: f.password }); setF({ name: '', company: '', username: '', password: newPw(), all: true, demos: [], days: 0 }); load(); })
       .catch(e => toast(e.message)).finally(() => setBusy(false));
   };
+  /* Backup and restore of the whole app database (ids, artefacts with versions, form entries, decisions). */
+  const fileRef = useRef(null);
+  const backup = () => api.exportStore().then(v => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(v)], { type: 'application/json' }));
+    const el = Object.assign(document.createElement('a'), { href: url, download: `plant-app-backup-${new Date().toISOString().slice(0, 10)}.json` });
+    document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast(`Backup saved: ${v.accounts?.length || 0} ids, ${v.artefacts?.length || 0} artefacts.`);
+  }).catch(e => toast(e.message));
+  const restore = e => {
+    const file = e.target.files?.[0]; e.target.value = ''; if (!file) return;
+    file.text().then(t => JSON.parse(t)).then(v => {
+      if (!window.confirm(`Replace the app database with this backup (${v.accounts?.length ?? '?'} ids, ${v.artefacts?.length ?? '?'} artefacts)? Changes made since the backup are lost.`)) return;
+      return api.importStore(v).then(r => { toast(`Restored: ${r.accounts} ids, ${r.artefacts} artefacts.`); load(); });
+    }).catch(err => toast(err.message || 'This file is not a backup.'));
+  };
   const accs = data?.accounts || [], log = data?.log || [];
   const now = Date.now(), wk = log.filter(l => now - l.t < 7 * DAY);
   const shared = useMemo(() => (accs.some(a => a.demos.includes('*')) ? DEMO_LIST.length : new Set(accs.flatMap(a => a.demos)).size), [accs]);
@@ -41,6 +56,9 @@ export default function Admin() {
   return (
     <div className="page">
       <PageHead title="Admin · ids and access" sub={`You are the master id (${account?.username}). Make an id for each person, give it the demos they can open, and read who signed in. To stop an id, switch it off: the id and its log stay. A demo id never sees this page or the Master user.`}>
+        <button className="btn" onClick={backup} title="Download all ids, artefacts and entries as one file"><Download />Backup</button>
+        <button className="btn" onClick={() => fileRef.current?.click()} title="Replace the app database with a backup file"><Upload />Restore</button>
+        <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={restore} />
         <button className="btn" onClick={load}><RefreshCw />Refresh</button>
       </PageHead>
       {err && <div className="err" role="alert" style={{ marginBottom: 14 }}>{err}</div>}
