@@ -393,6 +393,9 @@ export const MIMICS = {
     { id: 'reliability-board', name: 'Reliability · faults found, bad actors and savings', level: 'L1', board: true, desc: 'Faults found early against breakdowns for 12 months, faults by type, bad actors and warning time before failure.' },
     { id: 'iso-severity', name: 'ISO severity · machines by zone and rising machines', level: 'L2', board: true, desc: 'Machines in zones A to D, velocity of the machines with open faults for 14 days, zones by area, velocity by class and bearing envelope.' },
     { id: 'pdm-actions', name: 'PdM actions · open jobs, verification and savings', level: 'L2', board: true, desc: 'Actions opened and closed by week, the open jobs, repairs verified by the spectra and savings by source.' },
+    { id: 'twin-pdm-boiler', name: '3D twin: boiler house and coal', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Coal yard, crusher house, five belts to the bunkers, limestone elevator, boiler with FD, PA and ID fans, ESP, stack and feed pumps' },
+    { id: 'twin-pdm-util', name: '3D twin: utilities', level: 'L1', section: 'twins', group: '3D twins', order: 2, desc: 'Cooling tower cells and CW pumps, compressors, chillers and CHW pumps, raw water and fire pumps' },
+    { id: 'twin-pdm-proc', name: '3D twin: process area', level: 'L1', section: 'twins', group: '3D twins', order: 3, desc: 'Process air blowers, reactors with agitators and vacuum pumps, slurry mixer, extruders with gearboxes and the ETP' },
   ],
   copper: [
     { id: 'cellhouse-thermal', name: 'Cell house thermal map · shorts in all 240 cells', level: 'L1', desc: 'Contact temperature of every cell in the six sections from the crane-mounted thermal cameras, hot contacts above 75 °C marked as shorts, the hot contact list with cell, cathode and cause, and shorts, cell voltage and current efficiency of each section.' },
