@@ -439,6 +439,7 @@ export const MIMICS = {
     { id: 'cs2-emissions', name: 'CS₂ and H₂S · recovery, stack and consumption', level: 'L2', board: true, desc: 'Stack CS₂ and recovery for 24 hours, CS₂ by bed, consumption per tonne by month and H₂S in the work area.' },
     { id: 'steam-water', name: 'Steam, power and water per tonne', level: 'L2', board: true, desc: 'Steam per tonne for 30 days, steam by plant, water per tonne by month and where steam is lost.' },
     { id: 'pulp-quality', name: 'Pulp quality · kappa, R18 and viscosity', level: 'L2', board: true, desc: 'R18 and viscosity by cook, H-factor against R18, brightness and ClO₂ by month.' },
+    { id: 'twin-complex', name: 'Pulp and fibre complex · whole process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Digester, bleach plant, pulp machine, viscose, spinning, after-treatment, CS2 recovery and acid station in one 3D twin' },
   ],
   'pulp-paper': [
     { id: 'cd-profile', name: 'PM-3 cross-direction profile · scanner map and actuators', level: 'L1', desc: 'Moisture across the sheet for the last 24 scans from the QCS scanner as a map, the current moisture and basis weight profiles, the 60 headbox dilution actuators with the stuck one, the reel grades and the open alert.' },
@@ -455,6 +456,7 @@ export const MIMICS = {
     { id: 'lime-kiln', name: 'Lime kiln · residual carbonate, shell scanner and fuel', level: 'L2', board: true, desc: 'Residual CaCO₃ and fuel for 7 days, the shell scanner by length and day, mud sodium and causticising efficiency.' },
     { id: 'energy-water', name: 'Steam, power and water per tonne paper', level: 'L2', board: true, desc: 'Steam per tonne for 30 days, steam by area, power generated and imported, and water per tonne by month.' },
     { id: 'fibre-quality', name: 'Fibre line · kappa, brightness and bleach chemicals', level: 'L2', board: true, desc: 'Kappa and brightness by hour, ClO₂ per tonne by month, chip quality and AOX against the consent.' },
+    { id: 'twin-mill', name: 'Pulp and paper mill · whole process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Woodyard, digester, bleach plant, PM-3, recovery island, lime kiln, turbine and ETP in one 3D twin' },
   ],
   fertilizers: [
     { id: 'granule-vision', name: 'NPK granule size · belt camera granulometry', level: 'L1', desc: 'Granule size measured by the camera on the product belt every 10 s: the size distribution now against normal, on-size and oversize for 24 hours, the crusher, screens and recycle loop with gap and mole ratio, and the open alert.' },
