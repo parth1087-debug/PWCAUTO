@@ -130,6 +130,11 @@ export const MIMICS = {
     { id: 'vision-green', name: 'Green tyre camera inspection', level: 'L2', board: true, desc: 'Each green tyre checked by camera before curing for open splices, trapped air, bead and turn-up faults.' },
     { id: 'vision-sidewall', name: 'Sidewall and DOT code inspection', level: 'L2', board: true, desc: 'Each cured tyre checked by camera for sidewall blemish, flow cracks and bulges, and the DOT code and serial read and checked.' },
     { id: 'traceability', name: 'Tyre traceability · from compound to warehouse', level: 'L2', board: true, desc: 'One tyre traced by its barcode to the compound batches, the components, the building machine, the curing press and each test.' },
+    { id: 'twin-cure', name: 'Press row 6 · five curing presses', level: 'L1', section: 'twins', group: 'Machines', order: 1, desc: 'Five dual-cavity curing presses opening, loading and closing on the cure cycle, with the green tyre and cured tyre belts' },
+    { id: 'twin-mix', name: 'Mixing hall · Banbury mixers', level: 'L1', section: 'twins', group: 'Machines', order: 2, desc: 'MX-01 and MX-02 on their structure with ram, chamber, sheeter and batch-off cooler' },
+    { id: 'twin-build', name: 'Components and building', level: 'L1', section: 'twins', group: 'Machines', order: 3, desc: 'Triplex extruder tread line, steel cord calender, building machine 7 and the green tyre camera' },
+    { id: 'twin-finish', name: 'Final finish line 1', level: 'L1', section: 'twins', group: 'Machines', order: 4, desc: 'Uniformity and balance machine and the sidewall and DOT code camera' },
+    { id: 'twin-tyre-util', name: 'Utilities · steam, nitrogen, air, power', level: 'L1', section: 'twins', group: 'Utilities', order: 5, desc: 'Boiler, PSA nitrogen, compressor, chiller and tower, incomer, transformer, DG and rooftop solar' },
   ],
   lgb: [
     /* LGB group boards: power and utilities (18) and vision-based quality (8). board: true hides the drawing header. */
