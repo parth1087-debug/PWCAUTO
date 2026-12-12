@@ -29,6 +29,8 @@ export const MIMICS = {
     { id: 'emissions-env', name: 'Emissions · stack, coal mill CO and alternative fuels', level: 'L2', board: true, desc: 'Stack NOx and dust for 48 hours, coal mill CO, dust by stack and alternative fuel use.' },
     { id: 'kiln-line', name: 'Pyro line · preheater, kiln and cooler', level: 'L2', desc: 'Cyclone tower, calciner, rotary kiln, grate cooler and ID fan with draft, temperatures and gas analysis.' },
     { id: 'mill-circuit', name: 'Mill circuits · raw and cement mill', level: 'L2', desc: 'Vertical roller mill and ball mill circuits with separator, bag house and fans.' },
+    { id: 'twin-kiln', name: 'Kiln and preheater', level: 'L1', section: 'twins', group: 'Pyro', order: 1, desc: 'Raw mill, preheater, rotary kiln, cooler, coal mill and stack in 3D with the shell scan and flame cameras' },
+    { id: 'twin-grinding', name: 'Grinding unit', level: 'L1', section: 'twins', group: 'Grinding', order: 2, desc: 'Cement mills with media charge, separators, silos, packers and truck loading in 3D' },
   ],
   steel: [
     { id: 'ladle-fleet', name: 'Ladle fleet · shell IR, lining heats and where each ladle is', level: 'L1', desc: 'All 12 ladles with their place in the melt shop, IR shell temperature and heats on the lining, ladle L-07 heat by heat, and lining life by campaign.' },
