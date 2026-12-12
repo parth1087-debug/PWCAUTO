@@ -326,6 +326,9 @@ export const MIMICS = {
     { id: 'tpm-losses', name: 'TPM · OEE and the 16 major losses', level: 'L1', board: true, desc: 'OEE with availability, performance and quality rates, the 16 major losses, OEE by machine and the why-why of the top chronic loss for Kobetsu Kaizen.' },
     { id: 'shift-logbook', name: 'Shift logbook and handover · maintenance', level: 'L2', board: true, desc: 'The digital shift log by discipline, jobs handed over, permits and LOTO, the log sheet readings done and the handover drafted by the agent.' },
     { id: 'skills-tools', name: 'Skill matrix and tool management', level: 'L2', board: true, desc: 'Skill levels of each technician against the maintenance skills, single-expert gaps, and the tool crib with life used and calibration due.' },
+    { id: 'twin-cmms-plant', name: '3D twin: compounding and moulding', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Both twin-screw compounding lines, granule belt and silos, auto-lube, two injection moulders under the crane and the tool room VMC' },
+    { id: 'twin-cmms-util', name: '3D twin: utilities', level: 'L1', section: 'twins', group: '3D twins', order: 2, desc: 'Compressors, cooling tower and pumps, process chiller and the thermic heater with its FD and ID fans' },
+    { id: 'twin-cmms-elec', name: '3D twin: electrical', level: 'L1', section: 'twins', group: '3D twins', order: 3, desc: '11 kV HT board, transformers, LT PCC with MCCs and APFC, DG set and UPS' },
   ],
   oee: [
     { id: 'oee-floor', name: 'Factory floor · OEE of every machine, live', level: 'L1', desc: 'Every CNC, injection moulding machine, extruder, filler and packaging machine with OEE, availability, performance and quality, its state and the reason for any loss, the line OEE at the bottleneck, the six big losses and the open losses with a cause.' },
