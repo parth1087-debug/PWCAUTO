@@ -376,6 +376,10 @@ export const MIMICS = {
     { id: 'om-sla', name: 'O&M and SLA · work orders, MTTR and PPM', level: 'L1', board: true, desc: 'Work orders opened and closed, open jobs by system, MTTR by system and PPM done on time.' },
     { id: 'comfort-iaq', name: 'Comfort and air quality · temperature, CO₂ and humidity', level: 'L2', board: true, desc: 'CO₂ by zone for 24 h, temperature by zone and hour, comfort complaints and humidity by zone.' },
     { id: 'electrical-readiness', name: 'Electrical readiness · bus ducts, UPS and DG sets', level: 'L2', board: true, desc: 'Bus duct joint temperature by phase, UPS backup time, hottest joint by duct and DG readiness.' },
+    { id: 'twin-air-terminal', name: '3D twin: terminal building', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Whole terminal cut open: check-in and baggage hall, security queue, lounge, gates pier with aircraft, reclaim carousels, lifts, escalators and roof AHUs' },
+    { id: 'twin-air-chw', name: '3D twin: chiller plant', level: 'L1', section: 'twins', group: '3D twins', order: 2, desc: 'Four chillers, secondary pumps and four cooling tower cells feeding the terminal AHUs' },
+    { id: 'twin-air-power', name: '3D twin: power', level: 'L1', section: 'twins', group: '3D twins', order: 3, desc: '33 kV incomer, transformers, LT PCC, bus ducts to their loads, DG house and UPS rooms' },
+    { id: 'twin-air-water', name: '3D twin: water and fire', level: 'L1', section: 'twins', group: '3D twins', order: 4, desc: 'Raw water tank, RO plant, overhead tank, fire pump house and hydrant ring main' },
   ],
   pdm: [
     { id: 'fleet-health', name: 'Machine health · all 50 machines, fault found and solution', level: 'L1', desc: 'Every monitored machine by area with velocity, state and ISO zone, counts by risk, and the faults found with the recommended solution.' },
