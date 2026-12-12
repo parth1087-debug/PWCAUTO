@@ -133,7 +133,8 @@ export function gallery(F, L, { from, to, w = 2.2, a, u, flow = 'coal' }) {
 /** Steam turbine-generator on its pedestal: HP, IP, LP casings and generator along +x. */
 export function turbineGen(F, L, { at, tg, gen, u, z = 6 }) {
   const [x, y] = at; const ax = [1, 0, 0];
-  box(F, { c: [x + 10, y, 0], s: [26, 7, z], col: C.concrete, u });
+  box(F, { c: [x + 10, y, z - 0.8], s: [26, 7, 0.8], col: C.concrete, u });
+  [-2, 5, 10, 17, 22].forEach(cx => [-3, 3].forEach(cy => box(F, { c: [x + cx, y + cy, 0], s: [0.9, 0.9, z - 0.8], col: C.concrete, u })));
   lathe(F, { o: [x - 1, y, z + 1.6], ax, prof: [[1.0, 0], [1.6, 1], [1.8, 4], [1.2, 5]], seg: 16, cap0: true, cap1: true, col: [200, 140, 70], a: tg, u, heat: () => 520, cut: true });
   lathe(F, { o: [x + 4.5, y, z + 1.6], ax, prof: [[1.2, 0], [2.0, 1], [2.2, 4.4], [1.4, 5.4]], seg: 16, cap0: true, cap1: true, col: [200, 140, 70], a: tg, u, heat: () => 450, cut: true });
   box(F, { c: [x + 13.5, y, z], s: [7, 6, 4.4], col: [80, 120, 150], a: tg, u, heat: () => 60, cut: true });

@@ -204,6 +204,7 @@ export const MIMICS = {
     { id: 'aux-scheduler', name: 'Auxiliary scheduler · fans, pumps, mills', level: 'L2', desc: 'Recommended run and standby of ID, FD, PA fans, BFPs, mills, CEPs, CW pumps and cooling tower fans for the load forecast.' },
     { id: 'soot-blowing', name: 'Soot blower automation · recommendation', level: 'L2', desc: 'Boiler sections with cleanliness factor, heat absorption and the recommended blower sequence.' },
     { id: 'setpoint-screen', name: 'Combustion and cycle setpoints · recommendation', level: 'L2', desc: 'Current and recommended setpoints on the boiler and turbine with expected heat-rate gain.' },
+    { id: 'twin-unit', name: '100 MW unit · whole plant', level: 'L1', section: 'twins', group: 'Plant', order: 1, desc: 'Boiler, turbine, condenser, deaerator, heaters, BFP, CEP, cooling tower, coal and ash handling, ESP and stack in one 3D twin' },
   ],
   conveyor: [
     { id: 'belt-health', name: 'Belt conveyor · vision health view', level: 'L2', desc: 'Camera views of the belt with detected tears, edge damage, mistracking and spillage, plus idler and pulley condition.' },
