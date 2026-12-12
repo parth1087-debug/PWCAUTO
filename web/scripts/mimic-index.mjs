@@ -16,7 +16,7 @@ const DEMO = {
   lgb: ['lgb-a', 'lgb-b', 'lgb-c', 'lgb-v', 'lgb-twin'], tyre: ['tyre-a', 'tyre-b', 'tyre-c', 'tyre-d', 'tyre-v'], pipes: ['prince-a', 'prince-b', 'prince-c', 'prince-d', 'pipes-twin'],
   pdm: ['pdm'], chips: ['chips'], airport: ['airport'], cables: ['cables'], biscuits: ['biscuits', 'biscuits-pack'], cmms: ['cmms'], oee: ['oee'],
   copper: ['copper'], aluminium: ['aluminium'], refinery: ['refinery'], automobile: ['automobile'], 'pulp-fibre': ['pulp-fibre'], 'pulp-paper': ['pulp-paper'],
-  fertilizers: ['fertilizers'], solar: ['solar-twin'], wind: ['wind-twin'], ems: ['ems-twin'], power: ['power-twin'], safety: ['safety-twin'], conveyor: ['conveyor-twin'], 'pharma-formulation': ['pharma-formulation'], cement: ['cement-plus', 'cement-pyro', 'cement-twin'], steel: ['steel-plus', 'steel-twin'], auto: ['auto-plus'], 'pharma-api': ['pharma-api-plus'],
+  fertilizers: ['fertilizers'], solar: ['solar-twin'], wind: ['wind-twin'], ems: ['ems-twin'], power: ['power-twin'], safety: ['safety-twin'], conveyor: ['conveyor-twin'], 'sheet-vision': ['sheet-vision-twin'], 'pharma-formulation': ['pharma-formulation'], cement: ['cement-plus', 'cement-pyro', 'cement-twin'], steel: ['steel-plus', 'steel-twin'], auto: ['auto-plus'], 'pharma-api': ['pharma-api-plus'],
 };
 const files = [...new Set([...SHARED, ...Object.values(DEMO).flat()])];
 const v = f => 'm_' + f.replace(/-/g, '_');

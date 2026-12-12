@@ -218,6 +218,9 @@ export const MIMICS = {
     { id: 'inspection-live', name: 'Surface inspection · live strip view', level: 'L2', desc: 'Moving strip with detected defects by class and position, per line: aluminium, cold rolled steel and colour coated.' },
     { id: 'coil-map', name: 'Coil defect map and grading', level: 'L3', desc: 'Defect map along the coil length and width with class, severity, grade decision and images.' },
     { id: 'line-overview', name: 'Lines overview · inspection stations', level: 'L1', desc: 'The three lines with cameras, speed, defect rate and coils on hold.' },
+    { id: 'twin-al', name: 'Aluminium mill and levelling line', level: 'L1', section: 'twins', group: 'Lines', order: 1, desc: 'Bharuch cold mill 1 and tension levelling line 1 with the inspection station and cameras' },
+    { id: 'twin-crm', name: 'Tandem cold mill', level: 'L1', section: 'twins', group: 'Lines', order: 2, desc: 'Khopoli pickling line, five stands, emulsion, inspection station and cameras' },
+    { id: 'twin-ccl', name: 'Colour coating line', level: 'L1', section: 'twins', group: 'Lines', order: 3, desc: 'Ranjangaon 2-coat 2-bake line from cleaning to recoiler with the inspection station and cameras' },
   ],
   safety: [
     { id: 'camera-wall', name: 'Safety camera wall · live detections', level: 'L2', desc: 'Camera tiles with live detections: helmet, PPE, walkway, intrusion, overcrowding, boundary, phone use.' },
