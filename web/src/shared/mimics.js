@@ -12,6 +12,11 @@ export const MIMICS = {
     { id: 'quality-ppm', name: 'Quality · customer PPM, rejects and complaints', level: 'L2', board: true, desc: 'Customer PPM for 12 months, internal rejects by defect, rejects by line and complaints by customer.' },
     { id: 'cnc-twin', name: 'CNC hobber HB-04 · machine twin', level: 'L3', desc: 'Spindle, axes, coolant and tool with live loads and the bearing alarm.' },
     { id: 'ht-line', name: 'Heat treatment line · process view', level: 'L2', desc: 'Mesh belt furnace, quench and induction hardening with zone temperatures.' },
+    { id: 'twin-auto-press', name: 'Press shop · two presses', level: 'L1', section: 'twins', group: 'Machines', order: 1, desc: 'Fine-blanking press, power press and the press shop safety camera with its keep-out zone' },
+    { id: 'twin-auto-sprocket', name: 'Sprocket lines · four CNC hobbers', level: 'L1', section: 'twins', group: 'Machines', order: 2, desc: 'HB-01 to HB-04 with stack lights and the sprocket vision station' },
+    { id: 'twin-auto-ht', name: 'Heat treatment', level: 'L1', section: 'twins', group: 'Machines', order: 3, desc: 'Two induction cells, sealed quench and mesh belt furnaces and the hardness lab' },
+    { id: 'twin-auto-asm', name: 'Chain assembly A', level: 'L1', section: 'twins', group: 'Lines', order: 4, desc: 'Two chain assembly lines, chain vision, wear and pitch gauge and kit camera' },
+    { id: 'twin-auto-util', name: 'Compressor room and power', level: 'L1', section: 'twins', group: 'Utilities', order: 5, desc: 'Two screw compressors, receiver, header and the plant transformer' },
   ],
   cement: [
     { id: 'cyclone-jam', name: 'Cyclone jamming severity · jam score of each preheater stage', level: 'L1', desc: 'The five preheater stages with a jam score, draft and cone temperature each, what drives the C4 score, the CCR playbook and jams before and after the model went live.' },
