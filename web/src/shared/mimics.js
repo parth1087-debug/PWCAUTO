@@ -44,6 +44,7 @@ export const MIMICS = {
     { id: 'pellet-plant', name: 'Pellet plant · induration machine', level: 'L2', desc: 'Balling discs, travelling grate zones, process fans and wind-box pressures.' },
     { id: 'induction-furnace', name: 'Induction furnace · melt shop', level: 'L3', desc: 'Crucible, power supply, cooling water and melt temperature.' },
     { id: 'rolling-mill', name: 'Bar mill · reheating to cooling bed', level: 'L2', desc: 'Reheating furnace, roughing, intermediate and finishing stands with loads.' },
+    { id: 'iron-twin-3d', name: '3D digital twin · DRI kiln, blast furnace and EAF', level: 'L1', desc: 'A 3D model of the ironmaking route and the melt shop with live values: orbit and zoom, fly to a unit, thermal and cutaway views of the kiln, BF, stoves and EAF.' },
   ],
   'pharma-api': [
     { id: 'golden-batch', name: 'Golden batch · R-101 against the best batches, with the Raman probe', level: 'L1', desc: 'Batch phases, mass temperature, conversion and impurity of the running batch against the golden band, the critical process parameters, and the batches of this campaign.' },
