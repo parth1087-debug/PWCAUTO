@@ -14,7 +14,7 @@ const SHARED = ['auto', 'cement', 'steel', 'pharma', 'solar', 'wind', 'ems', 'em
 /* A demo's own boards, looked up first for that demo; a later file wins on a repeated id. */
 const DEMO = {
   lgb: ['lgb-a', 'lgb-b', 'lgb-c', 'lgb-v', 'lgb-twin'], tyre: ['tyre-a', 'tyre-b', 'tyre-c', 'tyre-d', 'tyre-v', 'tyre-twin'], pipes: ['prince-a', 'prince-b', 'prince-c', 'prince-d', 'pipes-twin'],
-  pdm: ['pdm'], chips: ['chips'], airport: ['airport'], cables: ['cables', 'cables-twin'], biscuits: ['biscuits', 'biscuits-pack'], cmms: ['cmms'], oee: ['oee', 'oee-twin'],
+  textiles: ['textiles-twin'], pdm: ['pdm'], chips: ['chips'], airport: ['airport'], cables: ['cables', 'cables-twin'], biscuits: ['biscuits', 'biscuits-pack'], cmms: ['cmms'], oee: ['oee', 'oee-twin'],
   copper: ['copper', 'copper-twin'], aluminium: ['aluminium', 'aluminium-twin'], refinery: ['refinery', 'refinery-twin'], automobile: ['automobile', 'automobile-twin'], 'pulp-fibre': ['pulp-fibre', 'pulp-fibre-twin'], 'pulp-paper': ['pulp-paper', 'pulp-paper-twin'],
   fertilizers: ['fertilizers', 'fertilizers-twin'], solar: ['solar-twin'], wind: ['wind-twin'], ems: ['ems-twin'], power: ['power-twin'], safety: ['safety-twin'], conveyor: ['conveyor-twin'], chemicals: ['chemicals-twin'], 'sheet-vision': ['sheet-vision-twin'], 'pharma-formulation': ['pharma-formulation', 'pharma-formulation-twin'], cement: ['cement-plus', 'cement-pyro', 'cement-twin'], steel: ['steel-plus', 'steel-twin'], auto: ['auto-plus', 'auto-twin'], 'pharma-api': ['pharma-api-plus', 'pharma-api-twin'],
 };
