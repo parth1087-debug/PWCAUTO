@@ -1,13 +1,13 @@
 /* Detail drawer: a row's details slide in from the right, over the page.
-   Used by list → detail boards (setpoint advisor, anomalies, failure forecast) so a click
+   Used by list → detail boards (setpoint advisor, anomalies, failure forecast, KPI scorecards, EMS capex) so a click
    never reshuffles cards elsewhere on the page and never scrolls it.
    Esc closes · ↑ / ↓ (or k / j) step through the list · click outside closes. */
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronUp, ChevronDown, X } from 'lucide-react';
 
-/* Rolled out demo by demo. */
-export const useDrawer = demo => demo?.id === 'steel';
+/* On for every demo. Return false here to go back to the old in-page detail cards. */
+export const useDrawer = () => true;
 
 export function DetailDrawer({ open, title, sub, badge, index, count, onPrev, onNext, onClose, children, wide }) {
   const body = useRef(null);
@@ -72,6 +72,7 @@ export const DrawerStyle = () => <style>{`
 .dd-b .sp2 { grid-template-columns: 1fr; }
 .dd-b .g2, .dd-b .g21 { grid-template-columns: 1fr; }
 .dd-b .rca-act > :first-child { order: 2; }
+.dd-b .inv-detail { grid-template-columns: 1fr; border-top: 0; padding: 0; }
 .dd-f { font-size: 11px; padding: 8px 20px; border-top: 1px solid var(--line); }
 .dd-sec { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
 .t.dd-rows tr.click td:last-child { position: relative; }

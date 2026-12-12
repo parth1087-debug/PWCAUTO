@@ -9,6 +9,7 @@
    Baselines are measured from the plant tags over the selected period (the period selector sets the audit baseline). */
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../../../App.jsx';
+import { DetailDrawer, DrawerStyle, useDrawer, stepper } from '../../DetailDrawer.jsx';
 import { Card, Tag, Empty } from '../../ui.jsx';
 import { fmtNum } from '../../../lib/data.js';
 import { EnStyle, Headline, Tile, inr } from '../../../pages/dash/dash-en-ui.jsx';
@@ -24,17 +25,41 @@ export default function CapexBoard({ c }) {
   const R = app.rng;
   const m = useMemo(() => capexModel(c.db, c.demo, R), [c.db, c.demo, R.from, R.to]);
   const [sel, setSel] = useState(null);
+  const dr = useDrawer(c.demo);
   if (!m) return <Card><Empty>The energy audit needs the utility meters of an EMS site (compressed air, chillers, boilers, transformers). This plant has no such model.</Empty></Card>;
 
   const t = m.total, now = m.byDecision.now, pilot = m.byDecision.pilot, later = m.byDecision.later;
   const cur = m.rows.find(r => r.id === sel) || m.rows[0];
+  const on = id => (dr ? id === sel : id === cur.id);
+  const detail = (
+        <div className="inv-detail">
+          <div>
+            <h5>{dr ? 'Saving' : `Selected · ${cur.name}`}</h5>
+            <div className="inv-ev" style={{ marginBottom: 10 }}>
+              <span className="muted">Electricity</span><span className="num">{cur.kwh ? `${gwh(cur.kwh)} × ₹${fmtNum(cur.value, 2)} = ${inr(cur.elecL)}` : '—'}</span>
+              {cur.sm3 ? <><span className="muted">Gas</span><span className="num">{fmtNum(cur.sm3, 0)} Sm³ × ₹{NOTES.gasPrice} = {inr(cur.fuelL)}</span></> : null}
+              {cur.water ? <><span className="muted">Water and treatment</span><span className="num">{fmtNum(cur.water, 0)} m³ × ₹{NOTES.waterCost} = {inr(cur.waterL)}</span></> : null}
+              {cur.extraL ? <><span className="muted">PF slab protected</span><span className="num">{inr(cur.extraL)}</span></> : null}
+              {cur.opex ? <><span className="muted">Running cost</span><span className="num">− {inr(cur.opex)}</span></> : null}
+              <span className="muted">Net saving · capex · payback</span><span className="num"><b>{inr(cur.saveL)}/yr</b> · {inr(cur.capex)} · {yrs(cur.pay)}</span>
+            </div>
+            <h5>Risk</h5><div style={{ marginBottom: 10 }}>{cur.risk}</div>
+            <h5>Measurement and verification</h5><div>{cur.mv}</div>
+            <div className="muted" style={{ marginTop: 8 }}>Owner: {cur.owner} · Timing: {cur.when}</div>
+          </div>
+          <div>
+            <h5>Evidence · average over {R.label}</h5>
+            <div className="inv-ev">{cur.evidence.map(e => <React.Fragment key={e.asset + e.tag}><span><span className="mono">{e.asset}</span> · {e.name}</span><span className="num"><b>{fmtNum(e.v, e.d)}</b> {e.unit}</span></React.Fragment>)}</div>
+          </div>
+        </div>
+  );
   const pctGrid = (t.kwh / m.annualKwh) * 100;
   const gasRows = m.rows.filter(r => r.sm3);
   const csv = () => m.rows.map((r, i) => ({ rank: i + 1, ecm: r.name, area: r.area, asset: r.asset, baseline: r.base, proposed: r.prop, kwh_yr: Math.round(r.kwh), gas_sm3_yr: Math.round(r.sm3 || 0), saving_inr_lakh_yr: r.saveL.toFixed(1), capex_inr_lakh: r.capex, payback_yr: isFinite(r.pay) ? r.pay.toFixed(2) : '', irr_pct: r.irr != null ? (r.irr * 100).toFixed(0) : '', npv_10yr_inr_lakh: r.npv.toFixed(1), tco2_yr: r.tco2.toFixed(0), confidence: r.conf, decision: DECISION[r.decision], mv: r.mv, owner: r.owner }));
 
   return (
     <div className="grid" style={{ gap: 16 }}>
-      <EnStyle /><InvStyle />
+      <EnStyle /><InvStyle />{dr && <DrawerStyle />}
       <Headline>
         <span>The audit finds <b>{m.rows.length} measures worth {inr(t.save)} a year</b> ({gwh(t.kwh)} of electricity, {fmtNum(t.sm3 / 1e5, 1)} lakh Sm³ of gas, {fmtNum(t.tco2, 0)} tCO₂) for <b>{inr(t.capex)}</b> of capex, a blended payback of <b>{yrs(t.pay)}</b>.
           {' '}Recommend approving <b>{now.n} now</b>: {inr(now.capex)} capex returns {inr(now.save)}/yr (payback {yrs(now.pay)}). The large items, rooftop solar and a new CH-02, wait for the next budget.</span>
@@ -59,12 +84,12 @@ export default function CapexBoard({ c }) {
           </div>))}
       </div>
 
-      <Card title="ECM register, fastest payback first" sub={`Baseline measured over ${R.label} · ₹ at ₹${fmtNum(m.tariff, 2)}/kWh blended (solar at ₹${fmtNum(m.energyOnly, 2)}/kWh), gas ₹${NOTES.gasPrice}/Sm³ · IRR and NPV over ${NOTES.years} years at ${NOTES.discount * 100} % · select a row for evidence, risk and M&V`} flush
+      <Card title="ECM register, fastest payback first" sub={`Baseline measured over ${R.label} · ₹ at ₹${fmtNum(m.tariff, 2)}/kWh blended (solar at ₹${fmtNum(m.energyOnly, 2)}/kWh), gas ₹${NOTES.gasPrice}/Sm³ · IRR and NPV over ${NOTES.years} years at ${NOTES.discount * 100} % · ${dr ? 'click a row to open' : 'select a row for'} evidence, risk and M&V`} flush
         csv={{ name: 'ems-ecm-register', rows: csv }} ask="Which energy conservation measures should we approve first, and why?">
-        <div className="en-tbl"><table className="t" style={{ minWidth: 1000 }}>
+        <div className="en-tbl"><table className={`t ${dr ? 'dd-rows' : ''}`} style={{ minWidth: 1000 }}>
           <thead><tr><th>#</th><th>Measure</th><th>Measured → proposed</th><th className="r">Energy /yr</th><th className="r">₹ /yr</th><th className="r">Capex</th><th className="r">Payback</th><th className="r">IRR · NPV</th><th className="r">tCO₂ /yr</th><th>Decision</th></tr></thead>
           <tbody>{m.rows.map((r, i) => (
-            <tr key={r.id} className={`click ${cur.id === r.id ? 'on' : ''}`} onClick={() => setSel(r.id)}>
+            <tr key={r.id} className={`click ${on(r.id) ? 'on' : ''}`} onClick={() => setSel(r.id)}>
               <td className="num muted">{i + 1}</td>
               <td className="wrap" style={{ minWidth: 200 }}><b style={{ fontWeight: 600 }}>{r.name}</b><div className="muted" style={{ fontSize: 11.5 }}>{r.area} · <span className="mono">{r.asset}</span></div></td>
               <td className="wrap" style={{ fontSize: 11.5, minWidth: 190 }}>{r.base}<div style={{ color: 'var(--brand)' }}>→ {r.prop}</div></td>
@@ -79,32 +104,13 @@ export default function CapexBoard({ c }) {
             <tr><td /><td><b>Total</b></td><td /><td className="r num"><b>{gwh(t.kwh)}</b><div>{fmtNum(t.sm3 / 1e3, 0)} k Sm³</div></td><td className="r num"><b>{inr(t.save)}</b></td><td className="r num"><b>{inr(t.capex)}</b></td><td className="r num"><b>{yrs(t.pay)}</b></td><td className="r num"><b>{inr(t.npv)}</b></td><td className="r num"><b>{fmtNum(t.tco2, 0)}</b></td><td /></tr>
           </tbody>
         </table></div>
-        <div className="inv-detail">
-          <div>
-            <h5>Selected · {cur.name}</h5>
-            <div className="inv-ev" style={{ marginBottom: 10 }}>
-              <span className="muted">Electricity</span><span className="num">{cur.kwh ? `${gwh(cur.kwh)} × ₹${fmtNum(cur.value, 2)} = ${inr(cur.elecL)}` : '—'}</span>
-              {cur.sm3 ? <><span className="muted">Gas</span><span className="num">{fmtNum(cur.sm3, 0)} Sm³ × ₹{NOTES.gasPrice} = {inr(cur.fuelL)}</span></> : null}
-              {cur.water ? <><span className="muted">Water and treatment</span><span className="num">{fmtNum(cur.water, 0)} m³ × ₹{NOTES.waterCost} = {inr(cur.waterL)}</span></> : null}
-              {cur.extraL ? <><span className="muted">PF slab protected</span><span className="num">{inr(cur.extraL)}</span></> : null}
-              {cur.opex ? <><span className="muted">Running cost</span><span className="num">− {inr(cur.opex)}</span></> : null}
-              <span className="muted">Net saving · capex · payback</span><span className="num"><b>{inr(cur.saveL)}/yr</b> · {inr(cur.capex)} · {yrs(cur.pay)}</span>
-            </div>
-            <h5>Risk</h5><div style={{ marginBottom: 10 }}>{cur.risk}</div>
-            <h5>Measurement and verification</h5><div>{cur.mv}</div>
-            <div className="muted" style={{ marginTop: 8 }}>Owner: {cur.owner} · Timing: {cur.when}</div>
-          </div>
-          <div>
-            <h5>Evidence · average over {R.label}</h5>
-            <div className="inv-ev">{cur.evidence.map(e => <React.Fragment key={e.asset + e.tag}><span><span className="mono">{e.asset}</span> · {e.name}</span><span className="num"><b>{fmtNum(e.v, e.d)}</b> {e.unit}</span></React.Fragment>)}</div>
-          </div>
-        </div>
+        {!dr && detail}
       </Card>
 
       <div className="grid g2">
         <Card title="Priority matrix: saving vs payback" sub="Bubble size = capex · colour = recommendation · numbers match the register · select a bubble">
           <div className="inv-legend">{['now', 'pilot', 'later'].map(k => <span key={k}><i className="inv-dot" style={{ background: `var(--${DEC_TONE[k]})` }} />{DECISION[k]}</span>)}</div>
-          <PriorityMatrix rows={m.rows} sel={cur.id} onPick={setSel} />
+          <PriorityMatrix rows={m.rows} sel={dr ? sel : cur.id} onPick={setSel} />
         </Card>
         <Card title={`The first ${inr(now.capex)} buys ${fmtNum((now.save / t.save) * 100, 0)} % of the saving`} sub="Cumulative net saving against cumulative capex, measures added in payback order · dots coloured by recommendation">
           <div className="inv-legend">{['now', 'pilot', 'later'].map(k => <span key={k}><i className="inv-dot" style={{ background: `var(--${DEC_TONE[k]})` }} />{DECISION[k]}</span>)}</div>
@@ -135,6 +141,10 @@ export default function CapexBoard({ c }) {
           </ul>
         </Card>
       </div>
+      {dr && <DetailDrawer open={!!sel} wide onClose={() => setSel(null)} {...stepper(m.rows.map(r => r.id), sel, setSel)}
+        title={cur.name} sub={`${cur.area} · ${cur.asset} · owner ${cur.owner}`} badge={<Tag c={DEC_TONE[cur.decision]}>{DECISION[cur.decision]}</Tag>}>
+        <div className="inv-drawer">{detail}</div>
+      </DetailDrawer>}
     </div>
   );
 }
