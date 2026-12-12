@@ -150,3 +150,11 @@ The app never holds a key. It calls `POST https://plant-copilot.us.iosense.io/ap
 - If live is off or unreachable, the Copilot falls back to the in-app engine. Settings › Agents › Live agents shows the status and turns it on or off.
 - Requests to create reports, decks or dashboards stay on the in-app engine, because it writes them to the Artefactory.
 - For local development, set `localStorage["pwc-cpi.liveBase"] = "http://localhost:8787"` in the browser.
+
+### Loading in stages
+
+The first file holds only the sign-in (`web/src/main.jsx`, about 195 KB of JS). The app downloads while the user types.
+Board drawings load per file: `web/src/mimics/registry.js` maps each board to its file. After adding or renaming a board, run
+`node web/scripts/mimic-index.mjs` (`--check` tells if it is out of date). The current demo's boards load first, the rest in
+batches of three when the browser is idle. Pages other than Copilot and Artefactory, the help panel and the Excel library load on demand.
+The master id can download and restore a backup of the app database on the Admin page (`/api/admin/export`, `/api/admin/import`).

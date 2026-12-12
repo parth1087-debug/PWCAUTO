@@ -48,6 +48,7 @@ async function worker() {
       else { if (j.demo !== 'app' && cur !== j.demo) { cur = j.demo; }
         await p.evaluate(d => { localStorage.setItem('pwc-cpi.demo', JSON.stringify(d === 'app' ? 'auto' : d)); localStorage.setItem('pwc-cpi.user', JSON.stringify(d === 'app' ? 'master' : d)); }, j.demo);
         await p.evaluate(a => localStorage.setItem('pwc-cpi.auth', a), AUTH); await p.goto(U + '#/' + j.route); await p.reload(); }
+      await p.waitForFunction(() => !document.querySelector('.mimic-loading,.page-loading,.boot,.help-loading'), null, { timeout: 20000 }).catch(() => {}); // boards and pages load on demand
       await p.waitForTimeout(j.wait || 1300);
       const file = path.join(OUT, j.id + '.jpg'); fs.mkdirSync(path.dirname(file), { recursive: true });
       await p.screenshot({ path: file, type: 'jpeg', quality: 72 });
