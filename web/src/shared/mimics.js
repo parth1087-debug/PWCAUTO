@@ -375,6 +375,7 @@ export const MIMICS = {
     { id: 'acid-emissions', name: 'Acid plant and emissions · SO₂, conversion and fixation', level: 'L2', board: true, desc: 'Stack SO₂ and bed temperature, emissions against the consent, gas strength and sulphur fixation by month.' },
     { id: 'tankhouse-energy', name: 'Tankhouse energy · kWh per tonne, cell voltage and rectifiers', level: 'L2', board: true, desc: 'kWh per tonne cathode for 30 days, cell voltage by section, rectifier current and the plant power split.' },
     { id: 'anode-quality', name: 'Anode quality · weight, rejects and the shorts they cause', level: 'L2', board: true, desc: 'Anode weight through each charge, rejects by fault, shorts in the first 48 hours against anode spread and anode chemistry.' },
+    { id: 'twin-complex', name: 'Copper complex · whole process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Flash furnace, oxygen plant, converters, anode furnaces, casting wheel, acid plant, cell house with crane thermal cameras, rectifiers, stripping and CCR rod line in one 3D twin' },
   ],
   aluminium: [
     { id: 'potline-acd', name: 'Potline anode current map · imbalance of all 240 pots', level: 'L1', desc: 'Anode current imbalance of every pot in both potrooms from the current sensor on every anode, anodes reporting and out of band, localised anode effects, line current, the worst pots with their finding and the two open alerts.' },
