@@ -13,7 +13,7 @@ const dir = path.join(root, 'src/mimics');
 const SHARED = ['auto', 'cement', 'steel', 'pharma', 'solar', 'wind', 'ems', 'ems-utilities', 'pipes', 'power-unit', 'power-ops', 'conveyor', 'sheet-vision', 'safety', 'chemicals', 'logbook', 'textiles', 'textiles-agents'];
 /* A demo's own boards, looked up first for that demo; a later file wins on a repeated id. */
 const DEMO = {
-  lgb: ['lgb-a', 'lgb-b', 'lgb-c', 'lgb-v'], tyre: ['tyre-a', 'tyre-b', 'tyre-c', 'tyre-d', 'tyre-v'], pipes: ['prince-a', 'prince-b', 'prince-c', 'prince-d', 'pipes-twin'],
+  lgb: ['lgb-a', 'lgb-b', 'lgb-c', 'lgb-v', 'lgb-twin'], tyre: ['tyre-a', 'tyre-b', 'tyre-c', 'tyre-d', 'tyre-v'], pipes: ['prince-a', 'prince-b', 'prince-c', 'prince-d', 'pipes-twin'],
   pdm: ['pdm'], chips: ['chips'], airport: ['airport'], cables: ['cables'], biscuits: ['biscuits', 'biscuits-pack'], cmms: ['cmms'], oee: ['oee'],
   copper: ['copper'], aluminium: ['aluminium'], refinery: ['refinery'], automobile: ['automobile'], 'pulp-fibre': ['pulp-fibre'], 'pulp-paper': ['pulp-paper'],
   fertilizers: ['fertilizers'], 'pharma-formulation': ['pharma-formulation'], cement: ['cement-plus', 'cement-pyro'], steel: ['steel-plus', 'steel-twin'], auto: ['auto-plus'], 'pharma-api': ['pharma-api-plus'],

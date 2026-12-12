@@ -145,6 +145,13 @@ export const MIMICS = {
     { id: 'vision-blanking', name: 'Fine blanked plate inspection', level: 'L2', board: true, desc: 'Burr height, die roll, clean shear and hole position of each fine blanked plate, with die wear.' },
     { id: 'vision-kit', name: 'Kit packing and label check', level: 'L2', board: true, desc: 'Each chain and sprocket kit checked for the right parts, sprocket teeth, label and print before it is sealed.' },
     { id: 'vision-forging', name: 'Forging surface and dimension check', level: 'L2', board: true, desc: 'Laps, cracks, underfill, scale and size of each forging at the press, linked to the billet temperature.' },
+    { id: 'twin-heat-treat', name: 'Heat treatment furnaces', level: 'L1', section: 'twins', group: 'Production', order: 1, desc: 'Sealed quench and mesh belt furnaces in 3D with zone temperature, carbon potential and energy per kg' },
+    { id: 'twin-assembly', name: 'Chain assembly line 3', level: 'L1', section: 'twins', group: 'Production', order: 2, desc: 'Assembly line with the seal and assembly cameras and the pitch gauge in 3D' },
+    { id: 'twin-sprocket', name: 'Sprocket line', level: 'L1', section: 'twins', group: 'Production', order: 3, desc: 'CNC hobbers, induction hardening and sprocket vision in 3D' },
+    { id: 'twin-press', name: 'Fine blanking press', level: 'L1', section: 'twins', group: 'Production', order: 4, desc: 'Fine blanking press FB-07 and plate vision in 3D' },
+    { id: 'twin-forging', name: 'Forging cell 3', level: 'L1', section: 'twins', group: 'Production', order: 5, desc: 'Induction billet heater, forging presses and surface camera in 3D with thermal view' },
+    { id: 'twin-utilities', name: 'Utilities', level: 'L1', section: 'twins', group: 'Utilities', order: 6, desc: 'Compressors, chiller, cooling tower, substation, DG and rooftop solar in 3D' },
+    { id: 'twin-bawal', name: 'Bawal kit packing and power', level: 'L1', section: 'twins', group: 'Utilities', order: 7, desc: 'Kit packing line with camera and the Bawal substation in 3D' },
   ],
   pipes: [
     { id: 'extrusion-line', name: 'Extrusion line · process view', level: 'L2', desc: 'Mixer, extruder barrel zones, die, vacuum tank, haul-off, cutter and belling.' },
