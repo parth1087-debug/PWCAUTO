@@ -232,6 +232,7 @@ export const MIMICS = {
     { id: 'golden-batch', name: 'Golden batch · live batch vs golden profile', level: 'L2', desc: 'The running batch against the golden envelope by phase, with deviations, predicted yield and cycle time.' },
     { id: 'reactor-scada', name: 'Reactor section · process view', level: 'L2', desc: 'Reactors, dosing, condensers, distillation and filtration with live values and batch phase.' },
     { id: 'batch-compare', name: 'Batch comparison · cycle time and yield', level: 'L3', desc: 'Recent batches ranked, phase-wise cycle time against golden, yield drivers and the recommended recipe changes.' },
+    { id: 'twin-plant', name: 'Block B · whole process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Dosing vessels, acylation reactors, distillation, crystalliser, centrifuge, dryers and the utility yard in one 3D twin' },
   ],
   logbook: [
     { id: 'logbook-today', name: 'Logbook today · entries due, done and missed', level: 'L1', desc: 'Every logsheet, checklist, lab record and production entry for the shift: due, done, late or missed, by area and person, with open approvals.' },
