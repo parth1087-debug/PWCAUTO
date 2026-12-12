@@ -6,8 +6,9 @@
    4. Where does breakdown downtime come from? (causes, asset classes, bad actors)
    5. What is the downtime avoided by acting early worth?
    Sub-path `sel` selects an asset. Everything time-based follows the period selector (R). */
-import React, { useState } from 'react';
-import { Sparkles, Wrench, Cpu } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Sparkles, Wrench, Cpu, ChevronRight } from 'lucide-react';
+import { DetailDrawer, DrawerStyle, useDrawer, stepper } from '../../components/DetailDrawer.jsx';
 import { useApp } from '../../App.jsx';
 import { Card, HealthBar, Tag, Empty } from '../../components/ui.jsx';
 import { Trend, usePalette } from '../../components/charts.jsx';
@@ -22,9 +23,14 @@ export default function Maintenance({ c, R, sel }) {
   const rel = reliability(db, R.from, R.to); const n = rel.now, pv = rel.prev;
   const wk = weekly(db, R.from, R.to, 12);
   const [all, setAll] = useState(false); const [allCls, setAllCls] = useState(false);
-  const go = id => nav(`artefactory/${c.demo.id}-maintenance/${id}`);
+  // Steel: the asset opens in a drawer and the page stays where it is (no route change, no scroll jump).
+  const dr = useDrawer(c.demo);
+  const [open, setOpen] = useState(sel || null);
+  useEffect(() => { if (dr && sel) setOpen(sel); }, [dr, sel]);
+  const go = id => (dr ? setOpen(id) : nav(`artefactory/${c.demo.id}-maintenance/${id}`));
+  const pick = dr ? open : sel;
 
-  const at = fc.find(x => x.id === sel) || fc[0];
+  const at = fc.find(x => x.id === pick) || fc[0];
   const ev = at.ev; const asset = at.asset;
   const tags = c.demo.classes[asset.cls].tags;
   const [tag, setTag] = useState(null);
@@ -39,7 +45,28 @@ export default function Maintenance({ c, R, sel }) {
   const winLabel = win.inDays === 0 ? 'tonight' : win.inDays === 1 ? 'tomorrow' : `in ${win.inDays} days (${when(win.start)})`;
   const relNote = n.relDays > R.days ? `rolling ${n.relDays} d · ${n.failuresA} failures` : `${n.failuresA} failures`;
 
+  const assetCard = (
+      <Card title={dr ? 'Signals and diagnosis' : `${at.id} · ${at.name}`} sub={dr ? `${R.label || R.days + ' d'} · pick a signal` : `${at.line} · health ${at.health} · ${at.rulDays} d of life left · ${inr(at.riskL)} at risk`}
+        ask={{ kind: 'card', title: `${at.id} · ${at.name}`, summary: ev ? [`${ev.diagnosis.title}. ${ev.diagnosis.reco}`, ...ev.diagnosis.points] : [`${at.id} is healthy (score ${at.health}).`] }}
+        csv={{ name: `${at.id}-${tk}`, rows: () => h.points.map(x => ({ time: new Date(x.t).toISOString(), value: x.v, unit: h.unit })) }}>
+        <div className="chips" style={{ marginBottom: 6 }}>{tags.map(t => <button key={t[0]} className={`tag ${t[0] === tk ? 'brand' : 'line'}`} onClick={() => setTag(t[0])}>{t[1]}</button>)}</div>
+        <Trend data={h.points} series={[{ key: 'v', name: def.name, type: 'line' }]} unit={def.unit} days={R.days} height={dr ? 220 : 170}
+          refs={[...(def.hi != null && def.hi > 0 ? [{ y: def.hi, label: `High ${def.hi}` }] : []), ...(def.lo ? [{ y: def.lo, label: `Low ${def.lo}` }] : [])]} />
+        {ev ? <div style={{ marginTop: 8 }}>
+          <div className="muted" style={{ fontSize: 12 }}>{ev.agent} · confidence {Math.round(ev.diagnosis.confidence * 100)} %</div>
+          <div style={{ fontWeight: 600, margin: '2px 0 6px' }}>{ev.diagnosis.title}</div>
+          <div className="reco" style={{ fontSize: 13 }}><b>Do this: </b>{ev.diagnosis.reco}</div>
+        </div> : <p className="muted" style={{ marginTop: 8 }}>No anomaly. All tags inside learned normal bands; next step: {ACTION[at.action][1].toLowerCase()}.</p>}
+        <div className="chips" style={{ marginTop: 10 }}>
+          {ev && <button className="btn pri sm" onClick={() => actions.raiseWO(at.id, ev.diagnosis.title)}><Wrench />Raise work order</button>}
+          <button className="btn sm" onClick={() => nav(`artefactory/${c.demo.id}-twin/${at.id}`)}><Cpu />Asset twin</button>
+          <button className="btn sm" onClick={() => openPanel({ kind: 'card', title: `${at.id} · ${at.name}`, summary: [ev ? ev.diagnosis.reco : `${at.id} health ${at.health}`] })}><Sparkles />Ask</button>
+        </div>
+      </Card>
+  );
+
   return <>
+    {dr && <DrawerStyle />}
     <Headline tone={before.length ? 'bad' : 'brand'}><div>
       <b>{soon.length} asset{soon.length === 1 ? '' : 's'}</b> need work soon; <b>{inr(risk30)}</b> of failure cost is at risk in the next 30 days
       {fc[0] && <> (largest: <b>{fc[0].id}</b>, {inr(fc[0].riskL)}, about {fc[0].rulDays} d of life left)</>}.
@@ -57,40 +84,40 @@ export default function Maintenance({ c, R, sel }) {
       <MKpi label="Downtime avoided" value={n.avoidedL} fmt={inr} prev={pv.avoidedL} better="up" note={`${fmtNum(n.avoidedH, 0)} h · ${n.pdm} fault${n.pdm === 1 ? '' : 's'} caught early`} spark={wk.map(w => w.avoidedL)} />
     </div>
 
-    <div className="grid g21">
-      <Card title="Failure forecast" sub={`worst risk first · risk = cost of failure × probability in 30 days · select an asset`} flush
+    <div className={dr ? '' : 'grid g21'}>
+      <Card title="Failure forecast" sub={`worst risk first · risk = cost of failure × probability in 30 days · ${dr ? 'click an asset for its trend, diagnosis and next step' : 'select an asset'}`} flush
         actions={<button className="btn sm" onClick={() => setAll(!all)}>{all ? 'Show at-risk only' : `Show all ${fc.length}`}</button>}
         csv={{ name: 'failure-forecast', rows: () => fc.map(x => ({ asset: x.id, name: x.name, criticality: x.crit, health: x.health, life_left_days: x.rulDays, p_fail_30d: +x.p30.toFixed(2), cost_of_failure_lakh: x.consL, risk_lakh: x.riskL, action: ACTION[x.action][1], finding: x.finding || '' })) }}>
-        <div className="scroll-x" style={{ maxHeight: 470, overflowY: 'auto' }}><table className="t"><thead><tr><th>Asset</th><th>Health</th><th className="r">Life left</th><th className="r">P(fail) 30 d</th><th className="r">Risk</th><th>Next step</th></tr></thead><tbody>
-          {rows.map(x => <tr key={x.id} className={`click ${x.id === at.id ? 'on' : ''}`} onClick={() => go(x.id)}>
+        <div className="scroll-x" style={{ maxHeight: 470, overflowY: 'auto' }}><table className={`t ${dr ? 'dd-rows' : ''}`}><thead><tr><th>Asset</th><th>Health</th><th className="r">Life left</th><th className="r">P(fail) 30 d</th><th className="r">Risk</th><th>Next step</th>{dr && <th aria-label="Open" />}</tr></thead><tbody>
+          {rows.map(x => <tr key={x.id} className={`click ${x.id === at.id && (!dr || open) ? 'on' : ''}`} onClick={() => go(x.id)}>
             <td><div className="b">{x.id} <Tag c="line">{x.crit}</Tag></div><div className="muted ellipsis" style={{ fontSize: 11.5, maxWidth: 230 }}>{x.finding || x.name}</div></td>
             <td><HealthBar v={x.health} w={52} /></td>
             <td className="r num" style={{ color: x.rulDays < 15 ? 'var(--bad)' : undefined, fontWeight: x.rulDays < 15 ? 600 : 400 }}>{x.rulDays} d<div className="muted" style={{ fontSize: 11, fontWeight: 400 }}>{when(x.failAt)}</div></td>
             <td className="r num">{pct(x.p30)}</td>
             <td className="r num" style={{ whiteSpace: 'nowrap' }}><b>{inr(x.riskL, true)}</b><div className="muted" style={{ fontSize: 11 }}>of {inr(x.consL, true)}</div></td>
             <td><Tag c={ACTION[x.action][0]}>{ACTION[x.action][1]}</Tag></td>
+            {dr && <td style={{ width: 28, paddingLeft: 0 }}><ChevronRight size={16} className="dd-go" /></td>}
           </tr>)}
         </tbody></table></div>
       </Card>
 
-      <Card title={`${at.id} · ${at.name}`} sub={`${at.line} · health ${at.health} · ${at.rulDays} d of life left · ${inr(at.riskL)} at risk`}
-        ask={{ kind: 'card', title: `${at.id} · ${at.name}`, summary: ev ? [`${ev.diagnosis.title}. ${ev.diagnosis.reco}`, ...ev.diagnosis.points] : [`${at.id} is healthy (score ${at.health}).`] }}
-        csv={{ name: `${at.id}-${tk}`, rows: () => h.points.map(x => ({ time: new Date(x.t).toISOString(), value: x.v, unit: h.unit })) }}>
-        <div className="chips" style={{ marginBottom: 6 }}>{tags.map(t => <button key={t[0]} className={`tag ${t[0] === tk ? 'brand' : 'line'}`} onClick={() => setTag(t[0])}>{t[1]}</button>)}</div>
-        <Trend data={h.points} series={[{ key: 'v', name: def.name, type: 'line' }]} unit={def.unit} days={R.days} height={170}
-          refs={[...(def.hi != null && def.hi > 0 ? [{ y: def.hi, label: `High ${def.hi}` }] : []), ...(def.lo ? [{ y: def.lo, label: `Low ${def.lo}` }] : [])]} />
-        {ev ? <div style={{ marginTop: 8 }}>
-          <div className="muted" style={{ fontSize: 12 }}>{ev.agent} · confidence {Math.round(ev.diagnosis.confidence * 100)} %</div>
-          <div style={{ fontWeight: 600, margin: '2px 0 6px' }}>{ev.diagnosis.title}</div>
-          <div className="reco" style={{ fontSize: 13 }}><b>Do this: </b>{ev.diagnosis.reco}</div>
-        </div> : <p className="muted" style={{ marginTop: 8 }}>No anomaly. All tags inside learned normal bands; next step: {ACTION[at.action][1].toLowerCase()}.</p>}
-        <div className="chips" style={{ marginTop: 10 }}>
-          {ev && <button className="btn pri sm" onClick={() => actions.raiseWO(at.id, ev.diagnosis.title)}><Wrench />Raise work order</button>}
-          <button className="btn sm" onClick={() => nav(`artefactory/${c.demo.id}-twin/${at.id}`)}><Cpu />Asset twin</button>
-          <button className="btn sm" onClick={() => openPanel({ kind: 'card', title: `${at.id} · ${at.name}`, summary: [ev ? ev.diagnosis.reco : `${at.id} health ${at.health}`] })}><Sparkles />Ask</button>
-        </div>
-      </Card>
+      {!dr && assetCard}
     </div>
+
+    {dr && <DetailDrawer open={!!open} onClose={() => setOpen(null)} {...stepper(rows.map(x => x.id).includes(open) ? rows.map(x => x.id) : fc.map(x => x.id), open, setOpen)}
+      title={`${at.id} · ${at.name}`} sub={`${at.line} · criticality ${at.crit} · health ${at.health} · ${at.rulDays} d of life left · ${inr(at.riskL)} at risk`}
+      badge={<Tag c={ACTION[at.action][0]}>{ACTION[at.action][1]}</Tag>}>
+      <div className="en-tiles n4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0,1fr))', gap: 10 }}>
+        {[['Health', at.health, at.health < 50 ? 'bad' : at.health < 75 ? 'warn' : 'good'], ['Life left', `${at.rulDays} d`, at.rulDays < 15 ? 'bad' : null], ['P(fail) 30 d', pct(at.p30)], ['Risk', inr(at.riskL, true)]].map(([l, v, t]) =>
+          <div key={l} style={{ border: '1px solid var(--line)', borderRadius: 8, padding: '8px 10px' }}><div className="muted" style={{ fontSize: 11 }}>{l}</div><div className="num" style={{ fontSize: 18, fontWeight: 600, color: t ? `var(--${t})` : undefined }}>{v}</div></div>)}
+      </div>
+      {assetCard}
+      {(() => { const j = plan.jobs.find(x => x.asset === at.id); return j && <div style={{ border: '1px solid var(--line)', borderRadius: 8, padding: '10px 12px', fontSize: 12.5 }}>
+        <div className="dd-sec">Next window · {win.name}</div>
+        <div><b>{j.what}</b></div>
+        <div className="muted" style={{ marginTop: 2 }}>{j.crewH} crew-h ({j.hours} h × {j.crew}) · {inr(j.costL, true)}{j.spare ? ` · ${j.spare.name}` : ''} {j.spare && <Tag c={SPARE(j.spare)[0]}>{SPARE(j.spare)[1]}</Tag>} <Tag c={FIT[j.fit][0]}>{FIT[j.fit][1]}</Tag></div>
+      </div>; })()}
+    </DetailDrawer>}
 
     <Card title={`Next window: ${win.name}`} sub={`${winLabel} · ${win.hours} h · ${win.crew} technicians`} flush className="mt"
       csv={{ name: 'window-plan', rows: () => plan.jobs.map(j => ({ asset: j.asset, job: j.what, hours: j.hours, crew: j.crew, crew_hours: j.crewH, spare: j.spare ? j.spare.name : '', spare_status: SPARE(j.spare)[1], cost_lakh: j.costL, risk_lakh: j.riskL, plan: FIT[j.fit][1] })) }}>
@@ -114,7 +141,7 @@ export default function Maintenance({ c, R, sel }) {
 
     <div className="grid g2 mt">
       <Card title="Risk matrix" sub="criticality × probability of failure in 30 days · select an asset">
-        <RiskMatrix items={fc} sel={at.id} onPick={go} />
+        <RiskMatrix items={fc} sel={dr ? open : at.id} onPick={go} />
       </Card>
       <Card title="Breakdown downtime by cause" sub={`${R.label || R.days + ' d'} · hours and ₹ lost · Pareto`}
         csv={{ name: 'downtime-by-cause', rows: () => cz.map(x => ({ cause: x.cause, breakdowns: x.n, hours: x.h, loss_lakh: x.lossL, cumulative_pct: x.cum })) }}>
