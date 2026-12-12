@@ -360,6 +360,7 @@ export const MIMICS = {
     { id: 'acrylamide', name: 'Acrylamide · prediction, potato sugars and cold stores', level: 'L2', board: true, desc: 'Predicted acrylamide for 48 h, acrylamide against reducing sugars, store temperatures and the monthly mean.' },
     { id: 'packing-board', name: 'Packing · OEE, residual oxygen and give-away', level: 'L2', board: true, desc: 'Residual O₂ by packer, OEE by packer, give-away by weigher bucket and OEE losses.' },
     { id: 'utilities-board', name: 'Utilities · PNG, power and nitrogen per kg', level: 'L2', board: true, desc: 'PNG per tonne by line, heater combustion, power per kg by use, nitrogen by packer.' },
+    { id: 'twin-chips-plant', name: '3D twin · chips plant', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Cold stores and intake, then peel, slice, fryer, NIR, colour sorter, seasoner and packers on both lines as one live process.' },
   ],
   airport: [
     { id: 'terminal', name: 'Terminal 1 · zones, movers, central plant and open alerts', level: 'L1', desc: 'Every zone with temperature, CO₂, humidity and passengers, the gates pier, reclaim belts, lifts, escalators and travelators, the central plant and the open alerts by system.' },
