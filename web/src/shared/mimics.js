@@ -407,6 +407,7 @@ export const MIMICS = {
     { id: 'margin-yields', name: 'Margin and yields · GRM, product slate and giveaway', level: 'L1', board: true, desc: 'GRM for 30 days, product yields against the LP, giveaway by product and margin by crude.' },
     { id: 'corrosion-desalter', name: 'Overhead corrosion and desalter', level: 'L2', board: true, desc: 'Corrosion rate and chloride for 7 days, salt in desalted crude, wash water and mix valve, and corrosion by circuit.' },
     { id: 'energy-eii', name: 'Refinery energy · EII, fuel and loss and steam', level: 'L2', board: true, desc: 'Fuel and loss for 30 days, energy by unit, EII by month and where the extra fuel goes.' },
+    { id: 'twin-site', name: 'Refinery · whole site', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Tank farm, desalter, preheat train, crude heater, crude and vacuum columns, FCC, DHDT, SRU, flare and captive power in one 3D twin' },
   ],
   automobile: [
     { id: 'plant-line-map', name: 'Car plant line map · shops, buffers, JPH and andon', level: 'L1', desc: 'Press, body, paint and assembly shops with cars per hour, the white and painted body stores, the 48 assembly stations coloured by state, open andon calls and the alerts in each shop.' },
