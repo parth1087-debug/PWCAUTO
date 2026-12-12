@@ -3,8 +3,8 @@
    A curated catalogue per plant sets { section, group, order } on seeded artefacts; other artefacts are classified by type. */
 export const SECTION_LABEL = { decision: 'Decision boards', monitoring: 'Monitoring', overview: 'Overview', production: 'Production', quality: 'Quality', maintenance: 'Maintenance', utility: 'Utility and energy', power: 'Power and utilities', vision: 'Vision quality', process: 'Production and process', energy: 'Energy and utilities', qv: 'Quality and vision', twins: '3D twins' };
 /* A plant can have its own sidebar sections (Prince Pipes: the five heads of the management review). The others use the two default sections. */
-const DEFAULT_SECTIONS = ['decision', 'monitoring'];
-export const DEMO_SECTIONS = { pipes: ['overview', 'production', 'quality', 'maintenance', 'utility'], lgb: ['power', 'vision'], tyre: ['process', 'energy', 'qv'], steel: ['twins', 'decision', 'monitoring'] };
+const DEFAULT_SECTIONS = ['twins', 'decision', 'monitoring'];
+export const DEMO_SECTIONS = { pipes: ['twins', 'overview', 'production', 'quality', 'maintenance', 'utility'], lgb: ['twins', 'power', 'vision'], tyre: ['twins', 'process', 'energy', 'qv'], steel: ['twins', 'decision', 'monitoring'] };
 export const sectionsFor = demoId => DEMO_SECTIONS[demoId] || DEFAULT_SECTIONS;
 
 /* artefact key (without the '<demo>-' prefix) → [section, group, order, name?] */

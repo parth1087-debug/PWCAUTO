@@ -1,0 +1,173 @@
+/* Prince Pipes: 3D twins of the pipe plant. The extrusion hall (lines L03, L05 and L07), IMM cell B, the CPD bay,
+   the utilities (chillers, compressors, main incomer) and the whole plant in one model. Values come from the PLCs,
+   the wall gauges and the EMS; every part opens its asset. */
+import { twinBoards } from './twin3d.jsx';
+import { C, mkLine, tube, box } from './twin-geo.js';
+import { shed, extrusionLine, extrusionLineDyn, imm, immDyn, cpdSet, chiller, compressor, transformer, switchgear, coolingTower, coolingTowerDyn, pipeRack, tank, conveyor, stackLight, pump } from './twin-kit.js';
+
+/* ---------------- layout ---------------- */
+const LN = n => ({ ext: `EXT-L0${n}`, drv: n === 7 ? null : `DRV-L0${n}`, vac: `VAC-L0${n}`, ho: `HO-L0${n}`, utg: n === 7 ? null : `UTG-L0${n}` });
+const LINES = [[3, 0, C.pvc, 0.17], [5, 8, C.pvc, 0.16], [7, 16, C.cpvc, 0.08]];
+const lineIds = n => Object.values(LN(n)).filter(Boolean);
+const IMMS = [['IMM-14', 4, 1.0], ['IMM-22', 16, 0.85], ['IMM-31', 28, 1.15]];
+const IMM_Y = 36;
+const CPD = [['CPD-03', -17, 3], ['CPD-04', -17, 12]];
+const UX = 62;
+
+/* ---------------- scenes ---------------- */
+function sceneExtrusion(F, L) {
+  shed(F, L, { x0: -4, y0: -5, x1: 48, y1: 21, h: 9, ridge: 1.6, bay: 8.7, u: 'hall', crane: true });
+  LINES.forEach(([n, y, col, r]) => extrusionLine(F, L, { at: [0, y, 0], ids: LN(n), u: 'l0' + n, pipeR: r, pipeCol: col, twin: n === 7 }));
+  /* chilled water header along the hall */
+  mkLine(L)([[-3, -3.6, 6.4], [47, -3.6, 6.4]], 0.3, C.water, { u: 'hall', flow: 'chw' });
+  LINES.forEach(([, y]) => mkLine(L)([[12, -3.6, 6.4], [12, y - 1.4, 6.4], [12, y - 1.4, 1.8]], 0.12, C.water, { u: 'hall' }));
+}
+const dynExtrusion = (F, L, t, V, motion) => LINES.forEach(([n, y, col, r]) => { extrusionLineDyn(F, L, t, V, { at: [0, y, 0], ids: LN(n), u: 'l0' + n, pipeR: r, pipeCol: col, motion }); if (n === 7) extrusionLineDyn(F, L, t + 3, V, { at: [0, y + 0.45, 0], ids: LN(n), u: 'l0' + n, pipeR: r, pipeCol: col, motion }); });
+
+function sceneIMM(F, L) {
+  shed(F, L, { x0: -4, y0: IMM_Y - 6, x1: 36, y1: IMM_Y + 7, h: 8, ridge: 1.2, bay: 8, u: 'cell' });
+  IMMS.forEach(([a, x, s]) => imm(F, L, { at: [x, IMM_Y, 0], a, u: a.toLowerCase(), size: s, accent: a === 'IMM-22' ? C.teal : C.blue }));
+  /* granulator, part bins and the chilled water header for the moulds */
+  box(F, { c: [-1.5, IMM_Y + 4, 0], s: [1.6, 1.4, 1.6], col: C.green, u: 'cell' });
+  [8, 20, 33].forEach(x => box(F, { c: [x, IMM_Y + 4.4, 0], s: [1.2, 1.0, 1.0], col: [80, 120, 170], u: 'cell' }));
+  mkLine(L)([[-3, IMM_Y + 2.6, 5.2], [35, IMM_Y + 2.6, 5.2]], 0.26, C.water, { u: 'cell', flow: 'chw' });
+  IMMS.forEach(([a, x]) => mkLine(L)([[x + 1.5, IMM_Y + 2.6, 5.2], [x + 1.5, IMM_Y + 0.6, 5.2], [x + 1.5, IMM_Y + 0.6, 2.4]], 0.08, C.water, { a, u: a.toLowerCase() }));
+  conveyor(F, L, { from: [-3, IMM_Y - 3.2, 0.8], to: [35, IMM_Y - 3.2, 0.8], w: 0.7, u: 'cell' });
+}
+const dynIMM = (F, L, t, V, motion) => IMMS.forEach(([a, x, s]) => immDyn(F, L, t + x, V, { at: [x, IMM_Y, 0], a, u: a.toLowerCase(), size: s, motion }));
+const marksIMM = V => IMMS.flatMap(([a, x, s]) => stackLight([x - 1.6 * s, IMM_Y - 1.2 * s, 2.6 * s], V.st(a)));
+
+function sceneCPD(F, L) {
+  shed(F, L, { x0: -24, y0: -3, x1: -9, y1: 18, h: 12, ridge: 1.2, bay: 7, u: 'bay' });
+  CPD.forEach(([a, x, y]) => cpdSet(F, L, { at: [x, y, 0], a, u: a.toLowerCase() }));
+  /* resin silos outside, bag dump station, conveying lines to the extruders */
+  [[-29, 2], [-29, 8], [-29, 14]].forEach(([x, y], i) => tank(F, L, { at: [x, y, 0], r: 2, h: 9, cone: 2.6, roof: 0.6, col: i === 2 ? C.cream : C.white, legsH: 2.4, u: 'bay' }));
+  [[-29, 2], [-29, 8], [-29, 14]].forEach(([x, y]) => mkLine(L)([[x, y, 2.6], [-24, y, 2.6], [-20, y < 8 ? 3 : 12, 7.4]], 0.18, C.steel, { u: 'bay', flow: 'air' }));
+  box(F, { c: [-12, 8, 0], s: [2, 2, 1.8], col: C.yellow, u: 'bay' });
+  CPD.forEach(([a, x, y]) => mkLine(L)([[x + 2.4, y, 1.4], [-10, y, 1.4], [-10, y, 7.4], [-6, y < 8 ? 0 : 8, 7.4]], 0.16, C.steel, { a, u: a.toLowerCase(), flow: 'product' }));
+}
+
+function sceneUtil(F, L, whole) {
+  const ux = UX;
+  box(F, { c: [ux + 8, 10, 0], s: [24, 30, 0.15], col: C.concrete, u: 'util' });
+  /* chiller house */
+  shed(F, L, { x0: ux - 3, x1: ux + 9, y0: -4, y1: 8, h: 6, ridge: 0.8, bay: 6, u: 'chillers' });
+  chiller(F, L, { at: [ux - 1, -0.5, 0], a: 'CH-02', u: 'chillers', s: 1.1 });
+  chiller(F, L, { at: [ux - 1, 4.5, 0], a: 'CH-05', u: 'chillers', s: 0.95 });
+  pump(F, L, { at: [ux + 6.5, -1.5, 0], a: 'CH-02', u: 'chillers' }); pump(F, L, { at: [ux + 6.5, 4.0, 0], a: 'CH-05', u: 'chillers' });
+  coolingTower(F, L, { at: [ux + 14, -1, 0], cells: 2, u: 'chillers' });
+  tube(F, { path: [[ux + 7.5, -0.5, 1.0], [ux + 11.8, -0.5, 1.0]], r: 0.16, col: C.water, u: 'chillers' });
+  /* compressor room */
+  shed(F, L, { x0: ux - 3, x1: ux + 9, y0: 11, y1: 20, h: 5, ridge: 0.6, bay: 6, u: 'air' });
+  compressor(F, L, { at: [ux, 13.8, 0], a: 'AC-01', u: 'air' });
+  compressor(F, L, { at: [ux, 17.4, 0], a: 'AC-02', u: 'air' });
+  tank(F, L, { at: [ux + 6.4, 15.5, 0], r: 0.9, h: 3.4, roof: 0.5, col: C.white, u: 'air' });
+  /* substation: 33 kV incomer, transformer, switchgear */
+  transformer(F, L, { at: [ux + 15, 15, 0], a: 'MDB-01', u: 'power', s: 1.3 });
+  switchgear(F, L, { at: [ux + 12, 21.5, 0], n: 7, a: 'MDB-01', u: 'power' });
+  mkLine(L)([[ux + 15, 12, 0], [ux + 15, 12, 7], [ux + 15, 4, 7]], 0.2, C.dark, { a: 'MDB-01', u: 'power' });
+  [[ux + 14.3, 12], [ux + 15.7, 12]].forEach(([x, y]) => mkLine(L)([[x, y, 7], [x, y, 7.6]], 0.12, [200, 170, 140], { a: 'MDB-01', u: 'power' }));
+  /* headers to the plant */
+  pipeRack(F, L, { from: [ux - 4, 2, 0], to: [whole ? 48 : ux - 12, 2, 0], h: 6, pipes: [[0.2, C.water, 'chw'], [0.15, C.water], [0.12, C.steel, 'air']], u: 'util' });
+}
+const dynUtil = (F, L, t) => coolingTowerDyn(F, L, t, { at: [UX + 14, -1, 0], cells: 2, u: 'chillers' });
+
+/* ---------------- boards ---------------- */
+const lineView = n => ({ label: `Line L0${n}`, assets: lineIds(n), yaw: -0.5, pitch: 0.42 });
+const lineCalls = n => {
+  const i = LN(n); const out = [[i.ext, 'barrel_z4', 'Barrel zone 4'], [i.ext, 'melt_pressure', 'Melt pressure'], [i.ext, 'throughput', 'Throughput'], [i.vac, 'vacuum', 'Calibrator vacuum'], [i.vac, 'water_temp', 'Spray water'], [i.ho, 'line_speed', 'Line speed']];
+  if (i.drv) out.push([i.drv, 'vel_rms', 'Drive vibration']);
+  if (i.utg) out.push([i.utg, 'wall_min', 'Min wall'], [i.utg, 'weight_m', 'Weight per metre']);
+  return out;
+};
+const lineInfo = n => {
+  const i = LN(n);
+  const title = { 3: 'Line L03 · PVC-U pressure pipe 90–160 mm', 5: 'Line L05 · PVC-U pressure pipe 110 mm', 7: 'Line L07 · CPVC hot and cold water, twin strand' }[n];
+  const tiles = [[i.ext, 'throughput', 'Throughput'], [i.ext, 'melt_pressure', 'Melt pressure'], [i.ext, 'barrel_z4', 'Barrel zone 4'], [i.vac, 'vacuum', 'Calibrator vacuum']];
+  tiles.push(...(i.utg ? [[i.utg, 'weight_m', 'Weight per metre'], [i.utg, 'wall_min', 'Min wall']] : [[i.ho, 'line_speed', 'Line speed'], [i.ho, 'cycle_time', 'Cut cycle']]));
+  return [title, 'Dry blend from the CPD bay is fed to the twin-screw extruder, sized in the vacuum calibrator, cooled in the spray tanks, gauged ultrasonically, pulled by the haul-off and cut and belled to length.', tiles];
+};
+const watchLine = n => V => { const i = LN(n); return `Melt pressure ${Math.round(V.r(i.ext, 'melt_pressure', 230))} bar and barrel zone 4 at ${Math.round(V.r(i.ext, 'barrel_z4', 185))} °C set how the melt reaches the die. ${i.utg ? `The wall gauge reads ${V.r(i.utg, 'weight_m', 1.86).toFixed(3)} kg/m against a 1.80–1.93 band: every 0.01 kg/m over the minimum is resin given away.` : 'The twin haul-off pulls both strands; a cut length drift shows first in the cut cycle.'} Cutaway shows the barrel and the water in the calibrator.`; };
+
+const extrusion = {
+  title: '3D twin · extrusion hall · lines L03, L05, L07 · live', note: '3D model from the hall layout; values from the line PLCs, wall gauges and EMS',
+  build: sceneExtrusion, dyn: dynExtrusion, yaw: -0.55, pitch: 0.5,
+  views: { all: { label: 'Overview' }, l03: lineView(3), l05: lineView(5), l07: lineView(7) },
+  tags: { l03: 'L03 · PVC-U 90–160 mm', l05: 'L05 · PVC-U 110 mm', l07: 'L07 · CPVC twin strand' },
+  calls: { all: [['EXT-L03', 'melt_pressure', 'L03 melt pressure'], ['UTG-L05', 'weight_m', 'L05 weight per metre'], ['VAC-L05', 'vacuum', 'L05 calibrator vacuum'], ['EXT-L07', 'barrel_z4', 'L07 barrel zone 4'], ['HO-L03', 'line_speed', 'L03 line speed'], ['EXT-L05', 'throughput', 'L05 throughput']],
+    l03: lineCalls(3), l05: lineCalls(5), l07: lineCalls(7) },
+  info: { all: ['Extrusion hall · three lines', 'PVC-U and CPVC pipe from dry blend to belled lengths. Every machine on the line is bound to its asset in the UNS: click one for its tags, double-click to fly to the line.',
+    [['EXT-L03', 'throughput', 'L03 throughput'], ['EXT-L05', 'throughput', 'L05 throughput'], ['EXT-L07', 'throughput', 'L07 throughput'], ['UTG-L05', 'weight_m', 'L05 weight per metre'], ['EXT-L03', 'melt_pressure', 'L03 melt pressure'], ['VAC-L05', 'vacuum', 'L05 calibrator vacuum']]],
+    l03: lineInfo(3), l05: lineInfo(5), l07: lineInfo(7) },
+  watch: { all: 'Weight per metre above the band is resin given away; below it the pipe fails the pressure class. Vacuum and spray water temperature set ovality. Melt pressure rising at the same speed points to a blocked screen pack.', l03: watchLine(3), l05: watchLine(5), l07: watchLine(7) },
+  flows: [['Chilled water', 'chw']], flowNote: 'Pipe moves at the live line speed (shown 4× faster)',
+};
+
+const immView = (a, s) => ({ label: a.replace('IMM-', 'IMM '), assets: [a], yaw: -0.45, pitch: 0.4, distK: 1.1 });
+const immInfo = (a, txt) => [txt, 'The injection unit melts the compound and fills the mould; the clamp holds it while the part cools, then opens and the picker takes the sprue. Cycle time is mostly cooling time.',
+  [[a, 'cycle_time', 'Cycle time'], [a, 'cool_time', 'Cooling time'], [a, 'inj_time', 'Injection time'], [a, 'shots_h', 'Shots per hour'], [a, 'kwh_shot', 'Energy per shot']]];
+const immCalls = a => [[a, 'cycle_time', 'Cycle time'], [a, 'cool_time', 'Cooling time'], [a, 'inj_time', 'Injection time'], [a, 'kwh_shot', 'Energy per shot'], [a, 'shots_h', 'Shots per hour']];
+const immCell = {
+  title: '3D twin · IMM cell B · PVC and CPVC fittings · live', note: '3D model from the cell layout; values from the machine controllers and EMS',
+  build: sceneIMM, dyn: dynIMM, marks: marksIMM, yaw: -0.5, pitch: 0.5,
+  views: { all: { label: 'Overview' }, 'imm-14': immView('IMM-14'), 'imm-22': immView('IMM-22'), 'imm-31': immView('IMM-31') },
+  tags: { 'imm-14': 'IMM 14 · 250 T', 'imm-22': 'IMM 22 · 180 T', 'imm-31': 'IMM 31 · 350 T' },
+  calls: { all: [['IMM-14', 'cycle_time', 'IMM 14 cycle'], ['IMM-22', 'cycle_time', 'IMM 22 cycle'], ['IMM-31', 'cycle_time', 'IMM 31 cycle'], ['IMM-14', 'cool_time', 'IMM 14 cooling time']],
+    'imm-14': immCalls('IMM-14'), 'imm-22': immCalls('IMM-22'), 'imm-31': immCalls('IMM-31') },
+  info: { all: ['IMM cell B · three machines', 'Tees, elbows and couplers for the PVC and CPVC ranges. The moving platen and the picker follow each machine’s live cycle; the stack light shows its state.',
+    [['IMM-14', 'cycle_time', 'IMM 14 cycle'], ['IMM-22', 'cycle_time', 'IMM 22 cycle'], ['IMM-31', 'cycle_time', 'IMM 31 cycle'], ['IMM-14', 'shots_h', 'IMM 14 shots/h'], ['IMM-22', 'shots_h', 'IMM 22 shots/h'], ['IMM-31', 'shots_h', 'IMM 31 shots/h']]],
+    'imm-14': immInfo('IMM-14', 'IMM 14 · 250 T · 110 mm tee mould'), 'imm-22': immInfo('IMM-22', 'IMM 22 · 180 T · CPVC elbow, 4 cavities'), 'imm-31': immInfo('IMM-31', 'IMM 31 · 350 T · 160 mm coupler') },
+  watch: { all: 'Cooling time is most of the cycle: mould water temperature and flow from the chiller header decide it. A cycle above 38 s on the tee mould costs about 90 shots a shift.' },
+  flows: [['Mould chilled water', 'chw']], flowNote: 'Platen and picker follow the live cycle (shown 3× faster)',
+};
+
+const cpdInfo = (a, n) => [`CPD set ${n} · hot mixer 500 L and cooler 1,500 L`, 'Resin, stabiliser, filler and lubricants are weighed into the hot mixer, heated by friction to about 120 °C, dropped into the cooler and cooled to below 45 °C before the dry blend goes to the extruders.',
+  [[a, 'hot_temp', 'Hot mixer drop temp'], [a, 'cool_temp', 'Cooler discharge'], [a, 'batch_cycle', 'Batch cycle'], [a, 'heat_duty', 'Heat duty'], [a, 'power', 'Power']]];
+const cpd = {
+  title: '3D twin · CPD bay · PVC compounding · live', note: '3D model from the bay layout; values from the mixer PLCs and EMS',
+  build: sceneCPD, yaw: -0.75, pitch: 0.45,
+  views: { all: { label: 'Overview' }, 'cpd-03': { label: 'CPD set 3', assets: ['CPD-03'] }, 'cpd-04': { label: 'CPD set 4', assets: ['CPD-04'] } },
+  tags: { 'cpd-03': 'CPD set 3', 'cpd-04': 'CPD set 4' },
+  calls: { all: [['CPD-03', 'hot_temp', 'Set 3 hot mixer'], ['CPD-03', 'batch_cycle', 'Set 3 batch cycle'], ['CPD-04', 'hot_temp', 'Set 4 hot mixer'], ['CPD-04', 'cool_temp', 'Set 4 cooler']],
+    'cpd-03': [['CPD-03', 'hot_temp', 'Hot mixer'], ['CPD-03', 'cool_temp', 'Cooler'], ['CPD-03', 'batch_cycle', 'Batch cycle'], ['CPD-03', 'power', 'Power']], 'cpd-04': [['CPD-04', 'hot_temp', 'Hot mixer'], ['CPD-04', 'cool_temp', 'Cooler'], ['CPD-04', 'batch_cycle', 'Batch cycle'], ['CPD-04', 'power', 'Power']] },
+  info: { all: ['CPD bay · dry blend for the extruders', 'Resin from the silos and additives from the bag dump station are mixed in two hot and cooler sets; the dry blend is conveyed to the extruder hoppers in the hall.',
+    [['CPD-03', 'hot_temp', 'Set 3 hot mixer'], ['CPD-04', 'hot_temp', 'Set 4 hot mixer'], ['CPD-03', 'batch_cycle', 'Set 3 batch cycle'], ['CPD-04', 'batch_cycle', 'Set 4 batch cycle'], ['CPD-03', 'cool_temp', 'Set 3 cooler'], ['CPD-04', 'cool_temp', 'Set 4 cooler']]],
+    'cpd-03': cpdInfo('CPD-03', 3), 'cpd-04': cpdInfo('CPD-04', 4) },
+  watch: { all: 'A drop temperature below 110 °C leaves the stabiliser undispersed; above 126 °C the blend starts to degrade. A cooler discharge above 48 °C makes the blend lump in the silo. Cutaway shows both vessels.' },
+  flows: [['Resin by air', 'air'], ['Dry blend to the lines', 'product']],
+};
+
+const util = {
+  title: '3D twin · utilities · chillers, compressors and the main incomer · live', note: '3D model from the utility layout; values from the EMS and the chiller and compressor controllers',
+  build: (F, L) => sceneUtil(F, L, false), dyn: dynUtil, yaw: -0.7, pitch: 0.5,
+  views: { all: { label: 'Overview' }, chillers: { label: 'Chillers', assets: ['CH-02', 'CH-05'] }, air: { label: 'Compressed air', assets: ['AC-01', 'AC-02'] }, power: { label: 'Main incomer', assets: ['MDB-01'] } },
+  tags: { chillers: 'Chiller house', air: 'Compressor room', power: '33 kV incomer' },
+  calls: { all: [['CH-02', 'supply_temp', 'CH-02 supply'], ['CH-05', 'supply_temp', 'CH-05 supply'], ['AC-01', 'load_factor', 'AC-01 load'], ['AC-02', 'starts_h', 'AC-02 starts'], ['MDB-01', 'load', 'Plant load'], ['MDB-01', 'pf', 'Power factor']],
+    chillers: [['CH-02', 'supply_temp', 'CH-02 supply'], ['CH-02', 'delta_t', 'CH-02 ΔT'], ['CH-02', 'power', 'CH-02 power'], ['CH-05', 'supply_temp', 'CH-05 supply'], ['CH-05', 'delta_t', 'CH-05 ΔT'], ['CH-05', 'power', 'CH-05 power']],
+    air: [['AC-01', 'load_factor', 'AC-01 load'], ['AC-01', 'starts_h', 'AC-01 starts'], ['AC-01', 'power', 'AC-01 power'], ['AC-02', 'load_factor', 'AC-02 load'], ['AC-02', 'starts_h', 'AC-02 starts'], ['AC-02', 'power', 'AC-02 power']],
+    power: [['MDB-01', 'load', 'Load'], ['MDB-01', 'pf', 'Power factor']] },
+  info: { all: ['Utilities · water, air and power', 'Chiller 2 serves the extrusion header and chiller 5 the moulding header; two 90 kW screw compressors feed the air ring; the plant is fed at 33 kV through a 5 MVA transformer.',
+    [['CH-02', 'supply_temp', 'CH-02 supply'], ['CH-05', 'supply_temp', 'CH-05 supply'], ['AC-01', 'load_factor', 'AC-01 load'], ['AC-02', 'load_factor', 'AC-02 load'], ['MDB-01', 'load', 'Plant load'], ['MDB-01', 'pf', 'Power factor']]],
+    chillers: ['Chillers · 120 TR and 80 TR', 'Water-cooled screw chillers with the cooling tower on the roof line. A ΔT below 3 °C means more flow than the load needs: pump energy wasted.', [['CH-02', 'supply_temp', 'CH-02 supply'], ['CH-02', 'delta_t', 'CH-02 ΔT'], ['CH-05', 'supply_temp', 'CH-05 supply'], ['CH-05', 'delta_t', 'CH-05 ΔT'], ['CH-02', 'power', 'CH-02 power'], ['CH-05', 'power', 'CH-05 power']]],
+    air: ['Compressed air · 2 × 90 kW screw', 'Load/unload screw compressors with a common receiver. More than 8 starts an hour means the pressure band is too narrow for the receiver.', [['AC-01', 'load_factor', 'AC-01 load'], ['AC-02', 'load_factor', 'AC-02 load'], ['AC-01', 'starts_h', 'AC-01 starts'], ['AC-02', 'starts_h', 'AC-02 starts'], ['AC-01', 'power', 'AC-01 power'], ['AC-02', 'power', 'AC-02 power']]],
+    power: ['Main incomer · 33 kV, 5 MVA', 'Grid supply through the main transformer to the plant switchboard. Power factor below 0.95 is billed as a penalty.', [['MDB-01', 'load', 'Load'], ['MDB-01', 'pf', 'Power factor']]] },
+  flows: [['Chilled water', 'chw'], ['Process water', 'water'], ['Compressed air', 'air']],
+};
+
+function scenePlant(F, L) { sceneCPD(F, L); sceneExtrusion(F, L); sceneIMM(F, L); sceneUtil(F, L, true); }
+const plant = {
+  title: '3D twin · Prince Pipes plant · compounding to finished pipe and fittings · live', note: '3D model from the plant layout; values from PLCs, gauges and EMS',
+  build: scenePlant, dyn: (F, L, t, V, mo) => { dynExtrusion(F, L, t, V, mo); dynIMM(F, L, t, V, mo); dynUtil(F, L, t); }, marks: marksIMM, yaw: -0.6, pitch: 0.62, spin: true,
+  views: { all: { label: 'Overview' }, cpd: { label: 'CPD bay', assets: ['CPD-03', 'CPD-04'] }, hall: { label: 'Extrusion', assets: [...lineIds(3), ...lineIds(5), ...lineIds(7)] }, imm: { label: 'IMM cell', assets: IMMS.map(x => x[0]) }, util: { label: 'Utilities', assets: ['CH-02', 'CH-05', 'AC-01', 'AC-02', 'MDB-01'] } },
+  tags: { cpd: 'CPD bay', hall: 'Extrusion hall', imm: 'IMM cell B', util: 'Utilities' },
+  calls: { all: [['EXT-L03', 'melt_pressure', 'L03 melt pressure'], ['UTG-L05', 'weight_m', 'L05 weight per metre'], ['IMM-14', 'cycle_time', 'IMM 14 cycle'], ['CPD-03', 'hot_temp', 'CPD 3 hot mixer'], ['CH-02', 'supply_temp', 'Chiller 2 supply'], ['MDB-01', 'load', 'Plant load']],
+    cpd: [['CPD-03', 'hot_temp', 'Set 3 hot mixer'], ['CPD-04', 'hot_temp', 'Set 4 hot mixer'], ['CPD-03', 'cool_temp', 'Set 3 cooler'], ['CPD-04', 'cool_temp', 'Set 4 cooler']],
+    hall: [['EXT-L03', 'melt_pressure', 'L03 melt pressure'], ['UTG-L05', 'weight_m', 'L05 weight per metre'], ['VAC-L05', 'vacuum', 'L05 vacuum'], ['EXT-L07', 'barrel_z4', 'L07 barrel zone 4'], ['HO-L03', 'line_speed', 'L03 line speed']],
+    imm: [['IMM-14', 'cycle_time', 'IMM 14 cycle'], ['IMM-22', 'cycle_time', 'IMM 22 cycle'], ['IMM-31', 'cycle_time', 'IMM 31 cycle']],
+    util: [['CH-02', 'supply_temp', 'CH-02 supply'], ['CH-05', 'supply_temp', 'CH-05 supply'], ['AC-01', 'load_factor', 'AC-01 load'], ['MDB-01', 'load', 'Plant load']] },
+  info: { all: ['Plant · from resin to pipe and fittings', 'Dry blend from the CPD bay feeds three extrusion lines; IMM cell B moulds the fittings; chillers, compressors and the 33 kV incomer serve them. Double-click an area to fly to it.',
+    [['EXT-L03', 'throughput', 'L03 throughput'], ['EXT-L05', 'throughput', 'L05 throughput'], ['IMM-14', 'shots_h', 'IMM 14 shots/h'], ['CPD-03', 'batch_cycle', 'CPD 3 batch cycle'], ['MDB-01', 'load', 'Plant load'], ['MDB-01', 'pf', 'Power factor']]] },
+  flows: [['Resin by air', 'air'], ['Dry blend', 'product'], ['Chilled water', 'chw']],
+};
+
+export default twinBoards({ 'twin-plant': plant, 'twin-extrusion': extrusion, 'twin-imm': immCell, 'twin-cpd': cpd, 'twin-utilities': util });
