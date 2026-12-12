@@ -437,6 +437,7 @@ export const MIMICS = {
     { id: 'energy-per-car', name: 'Energy per car · by shop and in breaks', level: 'L2', board: true, desc: 'kWh per car for 30 days, energy by shop, power in breaks and weekends, and gas per car in the paint shop.' },
     { id: 'press-oee', name: 'Press shop OEE · strokes, die changes and losses', level: 'L2', board: true, desc: 'Press line OEE for 30 days, losses, die change times and tonnage by die.' },
     { id: 'ftt-warranty', name: 'First time through and warranty', level: 'L1', board: true, desc: 'FTT for 30 days, defects at the quality gates, warranty claims at 3 months by system and by month.' },
+    { id: 'twin-car-plant', name: 'Car plant · press to end-of-line', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Tandem press line, body shop robot cells, gap and flush, body stores, paint booth, oven and defect tunnel, trim, chassis and final lines and EOL test in one 3D twin' },
   ],
   'pulp-fibre': [
     { id: 'spinneret-map', name: 'Spinneret map · breaks at all 192 spinnerets from the cameras', level: 'L1', desc: 'Filament breaks an hour at every spinneret of both spinning machines from the cameras over each bath, positions above limit, spinneret pressure and bath chemistry, the worst positions with their cause and the open alert.' },
