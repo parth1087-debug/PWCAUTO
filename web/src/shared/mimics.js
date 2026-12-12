@@ -251,6 +251,8 @@ export const MIMICS = {
     { id: 'entry-analytics', name: 'Entry analytics · what the logbooks tell us', level: 'L2', desc: 'Readings out of limit, trends from logged values, checklist failures, breakdown causes and production against plan, all from the entries.' },
     { id: 'workflow-tracker', name: 'Workflow tracker · from entry to closure', level: 'L2', desc: 'Each entry that started a workflow: abnormal reading, failed check, breakdown RCA or lab out-of-spec, with stage, owner, age and escalation.' },
     { id: 'paper-vs-digital', name: 'Paper to digital · adoption and value', level: 'L1', desc: 'Registers digitised, compliance before and after, time saved, errors caught at entry and audit readiness.' },
+    { id: 'twin-log-forge', name: '3D twin: forge shop', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Whole shop: billet shear, two press lines with heaters, forging and trim presses, harden-quench-temper line, shot blast, MPI and machining cell' },
+    { id: 'twin-log-util', name: '3D twin: utilities and lab', level: 'L1', section: 'twins', group: '3D twins', order: 2, desc: '11 kV incomer, compressor, cooling tower and the spectrometer, hardness tester and CMM' },
   ],
   textiles: [
     { id: 'poly-spinning', name: 'Polymer to POY · CP and spinning line', level: 'L2', desc: 'Esterifier, prepolymeriser, finisher and melt pumps to the spin beam, quench, godets and winders, with pack pressure and pack life by position.' },
