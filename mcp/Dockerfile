@@ -7,8 +7,8 @@ WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY web/ ./
-# cap the build heap: the server has 2 GB and also runs the live app
-RUN NODE_OPTIONS=--max-old-space-size=800 npm run build
+# cap the build heap: the server has 4 GB and also runs the live app; the build needs about 1 GB with the 3D twins
+RUN NODE_OPTIONS=--max-old-space-size=1536 npm run build
 
 FROM node:20-alpine
 WORKDIR /app
