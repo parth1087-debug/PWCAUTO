@@ -41,7 +41,7 @@ export const LIGHT = norm([-0.35, -0.55, 0.76]);
 export function face(out, pts, o, ref, extra) {
   let p = pts; let n = newell(p); const c = cen(p);
   if (ref && dot(n, sub(c, ref)) < 0) { p = [...p].reverse(); n = mul(n, -1); }
-  out.push({ p, n, c, col: o.col || C.steel, a: o.a, u: o.u, cut: o.cut, two: o.two, glow: o.glow, onlyCut: o.onlyCut, heat: o.heat, ...extra });
+  out.push({ p, n, c, col: o.col || C.steel, a: o.a, u: o.u, cut: o.cut, two: o.two, glow: o.glow, onlyCut: o.onlyCut, heat: o.heat, bias: o.bias, ...extra });
 }
 /** Basis perpendicular to an axis. */
 export const basis = ax => { const u = norm(cross(ax, Math.abs(ax[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])); return [u, cross(ax, u)]; };

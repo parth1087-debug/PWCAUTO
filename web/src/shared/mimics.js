@@ -313,6 +313,12 @@ export const MIMICS = {
     { id: 'quality-scrap', name: 'Quality and scrap · rejects, defects and give-away', level: 'L2', board: true, desc: 'Reject rate by line for 48 hours, defects by class from every camera, rejects by cavity on IMM-02 and scrap value by month.' },
     { id: 'micro-stops', name: 'Minor stops and speed loss · the hidden losses', level: 'L2', board: true, desc: 'Filler minor stops each hour, minor stops by machine and hour, the V-curve of bottle line 1 and speed against ideal for each machine.' },
     { id: 'energy-per-unit', name: 'Energy per unit · kWh per 1,000 units and idle energy', level: 'L2', board: true, desc: 'kWh per 1,000 units for 30 days and by line, idle energy by machine and the energy split of the plant.' },
+    { id: 'twin-bottle', name: 'Bottle line 1 · rinser to case packer', level: 'L1', section: 'twins', group: 'Lines', order: 1, desc: 'The whole 1 L PET line in one twin: rinser, filler, capper, both camera stations, labeller and case packer with bottles moving at filler speed' },
+    { id: 'twin-pack', name: 'Packaging line 1 · flow-wrap to pallet', level: 'L1', section: 'twins', group: 'Lines', order: 2, desc: 'Flow-wrapper, seal and print camera, checkweigher, cartoner and robot palletiser' },
+    { id: 'twin-cnc', name: 'CNC cell · five machines', level: 'L1', section: 'twins', group: 'Machines', order: 3, desc: 'Three VMC and HMC housing machines and two turning centres with live stack lights' },
+    { id: 'twin-imm', name: 'Moulding bay · four IMMs', level: 'L1', section: 'twins', group: 'Machines', order: 4, desc: 'Four injection moulding machines with dryers, mould temperature controllers and the part camera' },
+    { id: 'twin-extrusion', name: 'Pipe extrusion · two lines', level: 'L1', section: 'twins', group: 'Machines', order: 5, desc: 'HDPE and PVC extrusion lines from doser to belling table' },
+    { id: 'twin-util', name: 'Utilities · air, chilled water, power', level: 'L1', section: 'twins', group: 'Utilities', order: 6, desc: 'Compressor, chiller and main LT incomer' },
   ],
   chips: [
     { id: 'pc-line', name: 'Chips line 2 · potato store to sealed pack', level: 'L1', desc: 'Cold store, intake and sorter, peeler, slicer, fryer, NIR, colour camera, seasoner, three packers and the checkweigher with their live values and the open alert.' },

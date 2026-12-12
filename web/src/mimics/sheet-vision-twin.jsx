@@ -90,7 +90,7 @@ const alMillPath = [[-44, 2.4], [-34, 2], [-12, 2], [-2, 2.4]];
 const alTllPath = [[-46, 2.4], [-36, 2], [-32, 1.2], [-30, 2.6], [-28, 1.2], [-26, 2], [-18, 2], [-14, 2], [-8, 2], [4, 2], [26, 2], [34, 2.4]];
 function sceneAl(F, L) {
   shed(F, L, { x0: -54, y0: -22, x1: 56, y1: 24, h: 14, bay: 11, u: 'hall', crane: true });
-  box(F, { c: [0, 1, -0.02], s: [110, 46, 0.02], col: [186, 188, 186], u: 'hall' });
+  quad(F, [[-55, -22, 0.01], [55, -22, 0.01], [55, 24, 0.01], [-55, 24, 0.01]], { col: [186, 188, 186], u: 'hall', bias: -1000 });
   /* cold mill 1: payoff, 6-high stand, side trimmer, tension reel */
   reelStatic(F, L, -44, AL.mY, 2.4, { a: 'ALCM-01', u: 'mill' }); standHousing(F, L, -24, AL.mY, 2, { a: 'ALCM-01', u: 'mill', h: 8, six: true });
   box(F, { c: [-24, AL.mY, 4.6], s: [4, W + 1.4, 1.2], col: [150, 160, 172], a: 'ALCM-01', u: 'mill' }); /* coolant and fume hood */
@@ -136,7 +136,7 @@ const STX = [-18, -10, -2, 6, 14];
 const crPath = [[-74, 2.6], [-66, 2.2], [-34, 2.2], [-28, 2.2], [32, 2.2], [40, 2.6]];
 function sceneCr(F, L) {
   shed(F, L, { x0: -80, y0: -16, x1: 52, y1: 18, h: 15, bay: 12, u: 'hall', crane: true });
-  box(F, { c: [-14, 1, -0.02], s: [132, 34, 0.02], col: [186, 188, 186], u: 'hall' });
+  quad(F, [[-80, -16, 0.01], [52, -16, 0.01], [52, 18, 0.01], [-80, 18, 0.01]], { col: [186, 188, 186], u: 'hall', bias: -1000 });
   /* pickling line ahead of the mill: payoff, welder, acid tanks, rinse, dryer */
   reelStatic(F, L, -74, CR.y, 2.6, { u: 'pickle' }); box(F, { c: [-68, CR.y, 0], s: [2, W + 2, 2.2], col: C.dark, u: 'pickle' });
   for (let k = 0; k < 4; k++) box(F, { c: [-60 + k * 7, CR.y, 0], s: [6.4, W + 2.4, 2.6], col: k < 3 ? [150, 110, 140] : [150, 186, 206], u: 'pickle', cut: true });
@@ -177,7 +177,7 @@ const PAINT = [70, 108, 150];
 const ccPath = [[-66, 2.6], [-58, 2], [-54, 2], [-54, 8], [-50, 8], [-50, 2], [-24, 2], [-20, 2.4], [-16, 2.4], [-2, 2.4], [2, 2.4], [36, 2.4], [42, 2], [64, 2], [64, 8], [68, 8], [68, 2], [74, 2.6]];
 function sceneCc(F, L) {
   shed(F, L, { x0: -72, y0: -14, x1: 80, y1: 18, h: 13, bay: 12, u: 'hall' });
-  box(F, { c: [4, 2, -0.02], s: [152, 32, 0.02], col: [186, 188, 186], u: 'hall' });
+  quad(F, [[-72, -14, 0.01], [80, -14, 0.01], [80, 18, 0.01], [-72, 18, 0.01]], { col: [186, 188, 186], u: 'hall', bias: -1000 });
   reelStatic(F, L, -66, CC.y, 2.6, { u: 'entry' });
   mkLine(L)([[-55, CC.y, 0], [-55, CC.y, 9], [-49, CC.y, 9], [-49, CC.y, 0]], 0.2, C.struct, { u: 'entry' }); /* entry accumulator tower */
   /* cleaning and pretreatment: alkali spray, brush, rinse, chem coater, dryer */
