@@ -1,0 +1,228 @@
+{
+  "demo": "wind",
+  "workspace": "ws_1dFTBtqhgg",
+  "relations": [
+    {
+      "from": "MP-WTG-03",
+      "relation": "feeds",
+      "to": "MP-SS-01",
+      "note": "33 kV feeder 1, Aralvaimozhi ridge"
+    },
+    {
+      "from": "MP-WTG-05",
+      "relation": "feeds",
+      "to": "MP-SS-01",
+      "note": "33 kV feeder 1, Aralvaimozhi ridge"
+    },
+    {
+      "from": "MP-WTG-07",
+      "relation": "feeds",
+      "to": "MP-SS-01",
+      "note": "33 kV feeder 1, Aralvaimozhi ridge"
+    },
+    {
+      "from": "MP-WTG-09",
+      "relation": "feeds",
+      "to": "MP-SS-01",
+      "note": "33 kV feeder 1, Aralvaimozhi ridge"
+    },
+    {
+      "from": "MP-WTG-12",
+      "relation": "feeds",
+      "to": "MP-SS-01",
+      "note": "33 kV feeder 2, Panagudi side"
+    },
+    {
+      "from": "MP-WTG-14",
+      "relation": "feeds",
+      "to": "MP-SS-01",
+      "note": "33 kV feeder 2, Panagudi side"
+    },
+    {
+      "from": "MP-WTG-16",
+      "relation": "feeds",
+      "to": "MP-SS-01",
+      "note": "33 kV feeder 2, Panagudi side"
+    },
+    {
+      "from": "JS-WTG-01",
+      "relation": "feeds",
+      "to": "JS-SS-01",
+      "note": "33 kV feeder 1, Badabagh"
+    },
+    {
+      "from": "JS-WTG-03",
+      "relation": "feeds",
+      "to": "JS-SS-01",
+      "note": "33 kV feeder 1, Badabagh"
+    },
+    {
+      "from": "JS-WTG-05",
+      "relation": "feeds",
+      "to": "JS-SS-01",
+      "note": "33 kV feeder 1, Badabagh"
+    },
+    {
+      "from": "JS-WTG-08",
+      "relation": "feeds",
+      "to": "JS-SS-01",
+      "note": "33 kV feeder 2, Amarsagar"
+    },
+    {
+      "from": "JS-WTG-10",
+      "relation": "feeds",
+      "to": "JS-SS-01",
+      "note": "33 kV feeder 2, Amarsagar"
+    },
+    {
+      "from": "JS-WTG-12",
+      "relation": "feeds",
+      "to": "JS-SS-01",
+      "note": "33 kV feeder 2, Amarsagar"
+    },
+    {
+      "from": "KT-WTG-02",
+      "relation": "feeds",
+      "to": "KT-SS-01",
+      "note": "33 kV feeder 1, Naliya"
+    },
+    {
+      "from": "KT-WTG-04",
+      "relation": "feeds",
+      "to": "KT-SS-01",
+      "note": "33 kV feeder 1, Naliya"
+    },
+    {
+      "from": "KT-WTG-06",
+      "relation": "feeds",
+      "to": "KT-SS-01",
+      "note": "33 kV feeder 1, Naliya"
+    },
+    {
+      "from": "KT-WTG-08",
+      "relation": "feeds",
+      "to": "KT-SS-01",
+      "note": "33 kV feeder 1, Naliya"
+    },
+    {
+      "from": "KT-WTG-09",
+      "relation": "feeds",
+      "to": "KT-SS-01",
+      "note": "33 kV feeder 2, Jakhau"
+    },
+    {
+      "from": "KT-WTG-11",
+      "relation": "feeds",
+      "to": "KT-SS-01",
+      "note": "33 kV feeder 2, Jakhau"
+    },
+    {
+      "from": "KT-WTG-13",
+      "relation": "feeds",
+      "to": "KT-SS-01",
+      "note": "33 kV feeder 2, Jakhau"
+    },
+    {
+      "from": "MP-MET-01",
+      "relation": "inspects",
+      "to": "MP-WTG-03",
+      "note": "free-stream wind for the power curve"
+    },
+    {
+      "from": "MP-MET-01",
+      "relation": "inspects",
+      "to": "MP-WTG-07",
+      "note": "free-stream wind for the power curve"
+    },
+    {
+      "from": "MP-MET-01",
+      "relation": "inspects",
+      "to": "MP-WTG-12",
+      "note": "free-stream wind for the power curve"
+    },
+    {
+      "from": "MP-MET-01",
+      "relation": "inspects",
+      "to": "MP-WTG-16",
+      "note": "free-stream wind for the power curve"
+    },
+    {
+      "from": "JS-MET-01",
+      "relation": "inspects",
+      "to": "JS-WTG-01",
+      "note": "free-stream wind for the power curve"
+    },
+    {
+      "from": "JS-MET-01",
+      "relation": "inspects",
+      "to": "JS-WTG-03",
+      "note": "free-stream wind for the power curve"
+    },
+    {
+      "from": "JS-MET-01",
+      "relation": "inspects",
+      "to": "JS-WTG-05",
+      "note": "free-stream wind for the power curve"
+    },
+    {
+      "from": "JS-MET-01",
+      "relation": "inspects",
+      "to": "JS-WTG-10",
+      "note": "free-stream wind for the power curve"
+    },
+    {
+      "from": "KT-MET-01",
+      "relation": "inspects",
+      "to": "KT-WTG-02",
+      "note": "free-stream wind for the power curve"
+    },
+    {
+      "from": "KT-MET-01",
+      "relation": "inspects",
+      "to": "KT-WTG-06",
+      "note": "free-stream wind for the power curve"
+    },
+    {
+      "from": "KT-MET-01",
+      "relation": "inspects",
+      "to": "KT-WTG-11",
+      "note": "free-stream wind for the power curve"
+    },
+    {
+      "from": "KT-MET-01",
+      "relation": "inspects",
+      "to": "KT-WTG-13",
+      "note": "free-stream wind for the power curve"
+    },
+    {
+      "from": "MP-WTG-07",
+      "relation": "causes",
+      "to": "MP-SS-01",
+      "note": "gearbox HSS bearing 93 °C: derate and lost generation on feeder 1"
+    },
+    {
+      "from": "JS-WTG-03",
+      "relation": "causes",
+      "to": "JS-SS-01",
+      "note": "yaw misalignment 9.4°: 6 % under the warranty power curve"
+    },
+    {
+      "from": "KT-WTG-11",
+      "relation": "causes",
+      "to": "KT-SS-01",
+      "note": "pitch fault: turbine stopped on feeder 2"
+    },
+    {
+      "from": "JS-WTG-05",
+      "relation": "causes",
+      "to": "JS-SS-01",
+      "note": "generator winding 151 °C: derate imminent"
+    },
+    {
+      "from": "KT-SS-01",
+      "relation": "causes",
+      "to": "KT-WTG-09",
+      "note": "top-oil 88 °C with one cooler group off: curtailment risk for the farm"
+    }
+  ]
+}

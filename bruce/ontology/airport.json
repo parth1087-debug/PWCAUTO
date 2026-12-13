@@ -1,0 +1,556 @@
+{
+  "demo": "airport",
+  "workspace": "ws_-vZ0JmFc16",
+  "relations": [
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "CH-01",
+      "note": "condenser water"
+    },
+    {
+      "from": "CT-02",
+      "relation": "supplies",
+      "to": "CH-02",
+      "note": "condenser water"
+    },
+    {
+      "from": "CT-03",
+      "relation": "supplies",
+      "to": "CH-03",
+      "note": "condenser water"
+    },
+    {
+      "from": "CT-04",
+      "relation": "supplies",
+      "to": "CH-04",
+      "note": "condenser water"
+    },
+    {
+      "from": "CH-04",
+      "relation": "backs_up",
+      "to": "CH-02",
+      "note": "standby chiller"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "CHWP-01",
+      "note": "chilled water"
+    },
+    {
+      "from": "CH-02",
+      "relation": "supplies",
+      "to": "CHWP-01",
+      "note": "chilled water"
+    },
+    {
+      "from": "CH-03",
+      "relation": "supplies",
+      "to": "CHWP-02",
+      "note": "chilled water"
+    },
+    {
+      "from": "CHWP-03",
+      "relation": "backs_up",
+      "to": "CHWP-01",
+      "note": "standby pump"
+    },
+    {
+      "from": "CHWP-01",
+      "relation": "supplies",
+      "to": "AHU-D1",
+      "note": "secondary chilled water"
+    },
+    {
+      "from": "CHWP-01",
+      "relation": "supplies",
+      "to": "AHU-D2",
+      "note": "secondary chilled water"
+    },
+    {
+      "from": "CHWP-01",
+      "relation": "supplies",
+      "to": "AHU-D3",
+      "note": "secondary chilled water"
+    },
+    {
+      "from": "CHWP-01",
+      "relation": "supplies",
+      "to": "AHU-S1",
+      "note": "secondary chilled water"
+    },
+    {
+      "from": "CHWP-02",
+      "relation": "supplies",
+      "to": "AHU-G1",
+      "note": "secondary chilled water"
+    },
+    {
+      "from": "CHWP-02",
+      "relation": "supplies",
+      "to": "AHU-A1",
+      "note": "secondary chilled water"
+    },
+    {
+      "from": "CHWP-02",
+      "relation": "supplies",
+      "to": "AHU-A2",
+      "note": "secondary chilled water"
+    },
+    {
+      "from": "AHU-D1",
+      "relation": "supplies",
+      "to": "IAQ-CK",
+      "note": "conditioned air"
+    },
+    {
+      "from": "AHU-D2",
+      "relation": "supplies",
+      "to": "IAQ-DP",
+      "note": "conditioned air"
+    },
+    {
+      "from": "AHU-D3",
+      "relation": "supplies",
+      "to": "IAQ-DP",
+      "note": "conditioned air"
+    },
+    {
+      "from": "AHU-S1",
+      "relation": "supplies",
+      "to": "IAQ-SH",
+      "note": "conditioned air"
+    },
+    {
+      "from": "AHU-G1",
+      "relation": "supplies",
+      "to": "IAQ-GT",
+      "note": "conditioned air"
+    },
+    {
+      "from": "AHU-A1",
+      "relation": "supplies",
+      "to": "IAQ-AR",
+      "note": "conditioned air"
+    },
+    {
+      "from": "AHU-A2",
+      "relation": "supplies",
+      "to": "IAQ-AR",
+      "note": "conditioned air"
+    },
+    {
+      "from": "PAX-CK",
+      "relation": "inspects",
+      "to": "IAQ-CK",
+      "note": "passenger load drives cooling and fresh air"
+    },
+    {
+      "from": "PAX-SEC",
+      "relation": "inspects",
+      "to": "IAQ-SH",
+      "note": "queue load drives CO₂"
+    },
+    {
+      "from": "PAX-GT",
+      "relation": "inspects",
+      "to": "IAQ-GT",
+      "note": "passenger load"
+    },
+    {
+      "from": "BAG-01",
+      "relation": "inspects",
+      "to": "BD-02",
+      "note": "check-in collector belt"
+    },
+    {
+      "from": "BAG-02",
+      "relation": "inspects",
+      "to": "BD-02",
+      "note": "reclaim belt 2"
+    },
+    {
+      "from": "BAG-03",
+      "relation": "inspects",
+      "to": "BD-02",
+      "note": "reclaim belt 3"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "BD-01",
+      "note": "33 kV / LT"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "BD-02"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "BD-03"
+    },
+    {
+      "from": "DG-01",
+      "relation": "backs_up",
+      "to": "PCC-01",
+      "note": "grid outage"
+    },
+    {
+      "from": "DG-02",
+      "relation": "backs_up",
+      "to": "PCC-01",
+      "note": "grid outage"
+    },
+    {
+      "from": "DG-03",
+      "relation": "backs_up",
+      "to": "PCC-01",
+      "note": "grid outage"
+    },
+    {
+      "from": "BD-01",
+      "relation": "feeds",
+      "to": "CH-01",
+      "note": "HVAC plant room"
+    },
+    {
+      "from": "BD-01",
+      "relation": "feeds",
+      "to": "CH-02",
+      "note": "HVAC plant room"
+    },
+    {
+      "from": "BD-01",
+      "relation": "feeds",
+      "to": "CH-03",
+      "note": "HVAC plant room"
+    },
+    {
+      "from": "BD-01",
+      "relation": "feeds",
+      "to": "CH-04",
+      "note": "HVAC plant room"
+    },
+    {
+      "from": "BD-01",
+      "relation": "feeds",
+      "to": "CHWP-01",
+      "note": "HVAC plant room"
+    },
+    {
+      "from": "BD-01",
+      "relation": "feeds",
+      "to": "CHWP-02",
+      "note": "HVAC plant room"
+    },
+    {
+      "from": "BD-01",
+      "relation": "feeds",
+      "to": "CHWP-03",
+      "note": "HVAC plant room"
+    },
+    {
+      "from": "BD-01",
+      "relation": "feeds",
+      "to": "CT-01",
+      "note": "HVAC plant room"
+    },
+    {
+      "from": "BD-01",
+      "relation": "feeds",
+      "to": "CT-02",
+      "note": "HVAC plant room"
+    },
+    {
+      "from": "BD-01",
+      "relation": "feeds",
+      "to": "CT-03",
+      "note": "HVAC plant room"
+    },
+    {
+      "from": "BD-01",
+      "relation": "feeds",
+      "to": "CT-04",
+      "note": "HVAC plant room"
+    },
+    {
+      "from": "BD-02",
+      "relation": "feeds",
+      "to": "UPS-03",
+      "note": "baggage controls"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "AHU-D1",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "AHU-D2",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "AHU-D3",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "AHU-S1",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "AHU-G1",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "AHU-A1",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "AHU-A2",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "VRF-01",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "VRF-02",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "SAC-F",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "LFT-01",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "LFT-02",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "LFT-03",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "LFT-04",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "LFT-05",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "LFT-06",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "ESC-01",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "ESC-02",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "ESC-03",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "ESC-04",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "TRV-01",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "TRV-02",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "LGT-T1",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "LGT-AP",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "UPS-01",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "UPS-02",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "UPS-04",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "WTP-01",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "FP-01",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "BD-03",
+      "relation": "feeds",
+      "to": "FAP-01",
+      "note": "terminal rising main"
+    },
+    {
+      "from": "UPS-01",
+      "relation": "backs_up",
+      "to": "BD-03",
+      "note": "IT and network core"
+    },
+    {
+      "from": "UPS-02",
+      "relation": "backs_up",
+      "to": "BD-03",
+      "note": "check-in and boarding"
+    },
+    {
+      "from": "UPS-03",
+      "relation": "backs_up",
+      "to": "BD-02",
+      "note": "baggage handling controls"
+    },
+    {
+      "from": "UPS-04",
+      "relation": "backs_up",
+      "to": "BD-03",
+      "note": "CCTV and access control"
+    },
+    {
+      "from": "UGT-01",
+      "relation": "flows",
+      "to": "WTP-01",
+      "note": "raw water"
+    },
+    {
+      "from": "WTP-01",
+      "relation": "flows",
+      "to": "OHT-01",
+      "note": "treated water"
+    },
+    {
+      "from": "UGT-01",
+      "relation": "flows",
+      "to": "FP-01",
+      "note": "fire water"
+    },
+    {
+      "from": "FAP-01",
+      "relation": "inspects",
+      "to": "FP-01",
+      "note": "pump run and pressure signals"
+    },
+    {
+      "from": "AHU-D2",
+      "relation": "causes",
+      "to": "IAQ-DP",
+      "note": "fan bearing defect: supply air temperature creeping up"
+    },
+    {
+      "from": "CT-02",
+      "relation": "causes",
+      "to": "CH-02",
+      "note": "high approach and fouled condenser: 0.73 kW/TR"
+    },
+    {
+      "from": "BD-02",
+      "relation": "causes",
+      "to": "BAG-02",
+      "note": "hot Y-phase joint: baggage trip risk"
+    },
+    {
+      "from": "UPS-03",
+      "relation": "causes",
+      "to": "BAG-02",
+      "note": "16 min backup: baggage controls at risk in an outage"
+    },
+    {
+      "from": "PAX-SEC",
+      "relation": "causes",
+      "to": "AHU-S1",
+      "note": "queue 22 % above forecast: CO₂ climbing in the hold"
+    },
+    {
+      "from": "WTP-01",
+      "relation": "causes",
+      "to": "OHT-01",
+      "note": "dosing pump losing prime: chlorine 0.26 ppm"
+    },
+    {
+      "from": "SAC-F",
+      "relation": "causes",
+      "to": "BD-03",
+      "note": "units left on after hours: 900 kWh a night"
+    }
+  ]
+}

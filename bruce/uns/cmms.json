@@ -1,0 +1,1744 @@
+{
+  "name": "aravali-polymers",
+  "level": "Enterprise",
+  "label": "Aravali Polymers & Engineering",
+  "children": [
+    {
+      "name": "halol",
+      "level": "Site",
+      "label": "Halol works",
+      "children": [
+        {
+          "name": "production",
+          "level": "Area",
+          "label": "Production · compounding, moulding and machining",
+          "children": [
+            {
+              "name": "compounding",
+              "level": "Work center",
+              "label": "Compounding line",
+              "children": [
+                {
+                  "name": "ext-01",
+                  "level": "Work unit",
+                  "label": "Twin-screw extruder 1 · 75 mm, 315 kW, gearbox",
+                  "asset": "EXT-01",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Gearbox vibration velocity RMS (input shaft)",
+                      "unit": "mm/s",
+                      "asset": "EXT-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing condition)",
+                      "unit": "g",
+                      "asset": "EXT-01",
+                      "tag": "accel"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Bearing temperature (drive end)",
+                      "unit": "°C",
+                      "asset": "EXT-01",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 560 A)",
+                      "unit": "A",
+                      "asset": "EXT-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "EXT-01",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "EXT-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "oil_moist",
+                      "level": "Tag",
+                      "label": "Gearbox oil water content",
+                      "unit": "ppm",
+                      "asset": "EXT-01",
+                      "tag": "oil_moist"
+                    },
+                    {
+                      "name": "oil_iso",
+                      "level": "Tag",
+                      "label": "Gearbox oil cleanliness (ISO 4406, ≥ 4 µm code)",
+                      "unit": "code",
+                      "asset": "EXT-01",
+                      "tag": "oil_iso"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil temperature",
+                      "unit": "°C",
+                      "asset": "EXT-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "melt_temp",
+                      "level": "Tag",
+                      "label": "Melt temperature at die",
+                      "unit": "°C",
+                      "asset": "EXT-01",
+                      "tag": "melt_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "ext-02",
+                  "level": "Work unit",
+                  "label": "Twin-screw extruder 2 · 58 mm, 160 kW",
+                  "asset": "EXT-02",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Gearbox vibration velocity RMS (input shaft)",
+                      "unit": "mm/s",
+                      "asset": "EXT-02",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing condition)",
+                      "unit": "g",
+                      "asset": "EXT-02",
+                      "tag": "accel"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Bearing temperature (drive end)",
+                      "unit": "°C",
+                      "asset": "EXT-02",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 560 A)",
+                      "unit": "A",
+                      "asset": "EXT-02",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "EXT-02",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "EXT-02",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "oil_moist",
+                      "level": "Tag",
+                      "label": "Gearbox oil water content",
+                      "unit": "ppm",
+                      "asset": "EXT-02",
+                      "tag": "oil_moist"
+                    },
+                    {
+                      "name": "oil_iso",
+                      "level": "Tag",
+                      "label": "Gearbox oil cleanliness (ISO 4406, ≥ 4 µm code)",
+                      "unit": "code",
+                      "asset": "EXT-02",
+                      "tag": "oil_iso"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil temperature",
+                      "unit": "°C",
+                      "asset": "EXT-02",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "melt_temp",
+                      "level": "Tag",
+                      "label": "Melt temperature at die",
+                      "unit": "°C",
+                      "asset": "EXT-02",
+                      "tag": "melt_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "cnv-01",
+                  "level": "Work unit",
+                  "label": "Granule belt conveyor to the silos",
+                  "asset": "CNV-01",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Drive gearbox vibration velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "CNV-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing condition)",
+                      "unit": "g",
+                      "asset": "CNV-01",
+                      "tag": "accel"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Bearing temperature (drive end)",
+                      "unit": "°C",
+                      "asset": "CNV-01",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 42 A)",
+                      "unit": "A",
+                      "asset": "CNV-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "CNV-01",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "CNV-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "belt_speed",
+                      "level": "Tag",
+                      "label": "Belt speed",
+                      "unit": "m/s",
+                      "asset": "CNV-01",
+                      "tag": "belt_speed"
+                    },
+                    {
+                      "name": "misalign",
+                      "level": "Tag",
+                      "label": "Belt tracking offset from centre",
+                      "unit": "mm",
+                      "asset": "CNV-01",
+                      "tag": "misalign"
+                    },
+                    {
+                      "name": "belt_damage",
+                      "level": "Tag",
+                      "label": "Belt edge damage found by camera",
+                      "unit": "per shift",
+                      "asset": "CNV-01",
+                      "tag": "belt_damage"
+                    }
+                  ]
+                },
+                {
+                  "name": "lub-01",
+                  "level": "Work unit",
+                  "label": "Auto-lubrication system · compounding line, 48 points",
+                  "asset": "LUB-01",
+                  "children": [
+                    {
+                      "name": "grease_lvl",
+                      "level": "Tag",
+                      "label": "Reservoir grease level",
+                      "unit": "%",
+                      "asset": "LUB-01",
+                      "tag": "grease_lvl"
+                    },
+                    {
+                      "name": "line_p",
+                      "level": "Tag",
+                      "label": "Line pressure at the last cycle",
+                      "unit": "bar",
+                      "asset": "LUB-01",
+                      "tag": "line_p"
+                    },
+                    {
+                      "name": "cycles",
+                      "level": "Tag",
+                      "label": "Lubrication cycles today",
+                      "unit": "count",
+                      "asset": "LUB-01",
+                      "tag": "cycles"
+                    },
+                    {
+                      "name": "missed",
+                      "level": "Tag",
+                      "label": "Points not lubricated (line blocked or empty)",
+                      "unit": "count",
+                      "asset": "LUB-01",
+                      "tag": "missed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "moulding",
+              "level": "Work center",
+              "label": "Moulding bay",
+              "children": [
+                {
+                  "name": "imm-01",
+                  "level": "Work unit",
+                  "label": "Injection moulding machine 1 · 450 t",
+                  "asset": "IMM-01",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Hydraulic pump vibration velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "IMM-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing condition)",
+                      "unit": "g",
+                      "asset": "IMM-01",
+                      "tag": "accel"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Bearing temperature (drive end)",
+                      "unit": "°C",
+                      "asset": "IMM-01",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 140 A)",
+                      "unit": "A",
+                      "asset": "IMM-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "IMM-01",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "IMM-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Hydraulic oil temperature",
+                      "unit": "°C",
+                      "asset": "IMM-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cycle time",
+                      "unit": "s",
+                      "asset": "IMM-01",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "filter_dp",
+                      "level": "Tag",
+                      "label": "Return filter ΔP",
+                      "unit": "bar",
+                      "asset": "IMM-01",
+                      "tag": "filter_dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "imm-02",
+                  "level": "Work unit",
+                  "label": "Injection moulding machine 2 · 250 t",
+                  "asset": "IMM-02",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Hydraulic pump vibration velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "IMM-02",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing condition)",
+                      "unit": "g",
+                      "asset": "IMM-02",
+                      "tag": "accel"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Bearing temperature (drive end)",
+                      "unit": "°C",
+                      "asset": "IMM-02",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 140 A)",
+                      "unit": "A",
+                      "asset": "IMM-02",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "IMM-02",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "IMM-02",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Hydraulic oil temperature",
+                      "unit": "°C",
+                      "asset": "IMM-02",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cycle time",
+                      "unit": "s",
+                      "asset": "IMM-02",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "filter_dp",
+                      "level": "Tag",
+                      "label": "Return filter ΔP",
+                      "unit": "bar",
+                      "asset": "IMM-02",
+                      "tag": "filter_dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "crn-01",
+                  "level": "Work unit",
+                  "label": "EOT crane · 10 t, moulding bay",
+                  "asset": "CRN-01",
+                  "children": [
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Hoist motor current (rated 48 A)",
+                      "unit": "A",
+                      "asset": "CRN-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "brake_wear",
+                      "level": "Tag",
+                      "label": "Hoist brake lining remaining",
+                      "unit": "%",
+                      "asset": "CRN-01",
+                      "tag": "brake_wear"
+                    },
+                    {
+                      "name": "lifts",
+                      "level": "Tag",
+                      "label": "Lifts this shift",
+                      "unit": "count",
+                      "asset": "CRN-01",
+                      "tag": "lifts"
+                    },
+                    {
+                      "name": "overload",
+                      "level": "Tag",
+                      "label": "Overload trips this week",
+                      "unit": "count",
+                      "asset": "CRN-01",
+                      "tag": "overload"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "toolroom",
+              "level": "Work center",
+              "label": "Tool room",
+              "children": [
+                {
+                  "name": "cnc-01",
+                  "level": "Work unit",
+                  "label": "Vertical machining centre · tool room",
+                  "asset": "CNC-01",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Spindle vibration velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "CNC-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Spindle bearing temperature",
+                      "unit": "°C",
+                      "asset": "CNC-01",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "spindle_load",
+                      "level": "Tag",
+                      "label": "Spindle load",
+                      "unit": "%",
+                      "asset": "CNC-01",
+                      "tag": "spindle_load"
+                    },
+                    {
+                      "name": "lube_p",
+                      "level": "Tag",
+                      "label": "Way lube pressure",
+                      "unit": "bar",
+                      "asset": "CNC-01",
+                      "tag": "lube_p"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "air",
+              "level": "Work center",
+              "label": "Compressed air",
+              "children": [
+                {
+                  "name": "ac-01",
+                  "level": "Work unit",
+                  "label": "Screw compressor 1 · 132 kW",
+                  "asset": "AC-01",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Vibration velocity RMS (drive-end bearing)",
+                      "unit": "mm/s",
+                      "asset": "AC-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing condition)",
+                      "unit": "g",
+                      "asset": "AC-01",
+                      "tag": "accel"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Bearing temperature (drive end)",
+                      "unit": "°C",
+                      "asset": "AC-01",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 250 A)",
+                      "unit": "A",
+                      "asset": "AC-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "AC-01",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "AC-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "AC-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Airend oil temperature",
+                      "unit": "°C",
+                      "asset": "AC-01",
+                      "tag": "oil_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "ac-02",
+                  "level": "Work unit",
+                  "label": "Screw compressor 2 · 132 kW, VFD",
+                  "asset": "AC-02",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Vibration velocity RMS (drive-end bearing)",
+                      "unit": "mm/s",
+                      "asset": "AC-02",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing condition)",
+                      "unit": "g",
+                      "asset": "AC-02",
+                      "tag": "accel"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Bearing temperature (drive end)",
+                      "unit": "°C",
+                      "asset": "AC-02",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 250 A)",
+                      "unit": "A",
+                      "asset": "AC-02",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "AC-02",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "AC-02",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "AC-02",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Airend oil temperature",
+                      "unit": "°C",
+                      "asset": "AC-02",
+                      "tag": "oil_temp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cooling",
+              "level": "Work center",
+              "label": "Cooling water and chilled water",
+              "children": [
+                {
+                  "name": "ctf-01",
+                  "level": "Work unit",
+                  "label": "Cooling tower fan 1 · 30 kW, right-angle gearbox",
+                  "asset": "CTF-01",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Gearbox vibration velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "CTF-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing condition)",
+                      "unit": "g",
+                      "asset": "CTF-01",
+                      "tag": "accel"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Bearing temperature (drive end)",
+                      "unit": "°C",
+                      "asset": "CTF-01",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 58 A)",
+                      "unit": "A",
+                      "asset": "CTF-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "CTF-01",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "CTF-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "cw_out",
+                      "level": "Tag",
+                      "label": "Cold water temperature",
+                      "unit": "°C",
+                      "asset": "CTF-01",
+                      "tag": "cw_out"
+                    },
+                    {
+                      "name": "oil_level",
+                      "level": "Tag",
+                      "label": "Gearbox oil level",
+                      "unit": "%",
+                      "asset": "CTF-01",
+                      "tag": "oil_level"
+                    }
+                  ]
+                },
+                {
+                  "name": "cwp-01",
+                  "level": "Work unit",
+                  "label": "Cooling water pump 1 · 55 kW",
+                  "asset": "CWP-01",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Vibration velocity RMS (drive-end bearing)",
+                      "unit": "mm/s",
+                      "asset": "CWP-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing condition)",
+                      "unit": "g",
+                      "asset": "CWP-01",
+                      "tag": "accel"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Bearing temperature (drive end)",
+                      "unit": "°C",
+                      "asset": "CWP-01",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 100 A)",
+                      "unit": "A",
+                      "asset": "CWP-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "CWP-01",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "CWP-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Flow",
+                      "unit": "m³/h",
+                      "asset": "CWP-01",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "CWP-01",
+                      "tag": "dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "cwp-02",
+                  "level": "Work unit",
+                  "label": "Cooling water pump 2 · 55 kW",
+                  "asset": "CWP-02",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Vibration velocity RMS (drive-end bearing)",
+                      "unit": "mm/s",
+                      "asset": "CWP-02",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing condition)",
+                      "unit": "g",
+                      "asset": "CWP-02",
+                      "tag": "accel"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Bearing temperature (drive end)",
+                      "unit": "°C",
+                      "asset": "CWP-02",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 100 A)",
+                      "unit": "A",
+                      "asset": "CWP-02",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "CWP-02",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "CWP-02",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Flow",
+                      "unit": "m³/h",
+                      "asset": "CWP-02",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "CWP-02",
+                      "tag": "dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "ch-01",
+                  "level": "Work unit",
+                  "label": "Process chiller · 250 TR screw",
+                  "asset": "CH-01",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Compressor vibration velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "CH-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 420 A)",
+                      "unit": "A",
+                      "asset": "CH-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "CH-01",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "CH-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "supply_temp",
+                      "level": "Tag",
+                      "label": "Chilled water supply temperature",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "supply_temp"
+                    },
+                    {
+                      "name": "kw_tr",
+                      "level": "Tag",
+                      "label": "Specific power",
+                      "unit": "kW/TR",
+                      "asset": "CH-01",
+                      "tag": "kw_tr"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "heat",
+              "level": "Work center",
+              "label": "Thermic fluid heating",
+              "children": [
+                {
+                  "name": "tfh-01",
+                  "level": "Work unit",
+                  "label": "Thermic fluid heater · 2 Mkcal/h",
+                  "asset": "TFH-01",
+                  "children": [
+                    {
+                      "name": "tf_out",
+                      "level": "Tag",
+                      "label": "Thermic fluid outlet temperature",
+                      "unit": "°C",
+                      "asset": "TFH-01",
+                      "tag": "tf_out"
+                    },
+                    {
+                      "name": "flue_o2",
+                      "level": "Tag",
+                      "label": "Flue gas O₂",
+                      "unit": "%",
+                      "asset": "TFH-01",
+                      "tag": "flue_o2"
+                    },
+                    {
+                      "name": "stack_temp",
+                      "level": "Tag",
+                      "label": "Stack temperature",
+                      "unit": "°C",
+                      "asset": "TFH-01",
+                      "tag": "stack_temp"
+                    },
+                    {
+                      "name": "tf_flow",
+                      "level": "Tag",
+                      "label": "Thermic fluid circulation flow",
+                      "unit": "m³/h",
+                      "asset": "TFH-01",
+                      "tag": "tf_flow"
+                    }
+                  ]
+                },
+                {
+                  "name": "idf-01",
+                  "level": "Work unit",
+                  "label": "Heater ID fan · 75 kW",
+                  "asset": "IDF-01",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Vibration velocity RMS (drive-end bearing)",
+                      "unit": "mm/s",
+                      "asset": "IDF-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing condition)",
+                      "unit": "g",
+                      "asset": "IDF-01",
+                      "tag": "accel"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Bearing temperature (drive end)",
+                      "unit": "°C",
+                      "asset": "IDF-01",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 135 A)",
+                      "unit": "A",
+                      "asset": "IDF-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "IDF-01",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "IDF-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "damper",
+                      "level": "Tag",
+                      "label": "Damper opening",
+                      "unit": "%",
+                      "asset": "IDF-01",
+                      "tag": "damper"
+                    }
+                  ]
+                },
+                {
+                  "name": "fdf-01",
+                  "level": "Work unit",
+                  "label": "Heater FD fan · 37 kW",
+                  "asset": "FDF-01",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Vibration velocity RMS (drive-end bearing)",
+                      "unit": "mm/s",
+                      "asset": "FDF-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing condition)",
+                      "unit": "g",
+                      "asset": "FDF-01",
+                      "tag": "accel"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Bearing temperature (drive end)",
+                      "unit": "°C",
+                      "asset": "FDF-01",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current, average of R, Y, B (rated 135 A)",
+                      "unit": "A",
+                      "asset": "FDF-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "i_unbal",
+                      "level": "Tag",
+                      "label": "Current imbalance between phases",
+                      "unit": "%",
+                      "asset": "FDF-01",
+                      "tag": "i_unbal"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Motor load (current ÷ rated)",
+                      "unit": "%",
+                      "asset": "FDF-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "damper",
+                      "level": "Tag",
+                      "label": "Damper opening",
+                      "unit": "%",
+                      "asset": "FDF-01",
+                      "tag": "damper"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "electrical",
+          "level": "Area",
+          "label": "Electrical distribution",
+          "children": [
+            {
+              "name": "ht",
+              "level": "Work center",
+              "label": "HT substation",
+              "children": [
+                {
+                  "name": "ht-01",
+                  "level": "Work unit",
+                  "label": "11 kV HT switchboard · 6 VCB panels",
+                  "asset": "HT-01",
+                  "children": [
+                    {
+                      "name": "pd",
+                      "level": "Tag",
+                      "label": "Partial discharge, worst panel (TEV)",
+                      "unit": "pC",
+                      "asset": "HT-01",
+                      "tag": "pd"
+                    },
+                    {
+                      "name": "pd_count",
+                      "level": "Tag",
+                      "label": "PD pulses per power cycle",
+                      "unit": "count",
+                      "asset": "HT-01",
+                      "tag": "pd_count"
+                    },
+                    {
+                      "name": "chamber_rh",
+                      "level": "Tag",
+                      "label": "Cable chamber humidity",
+                      "unit": "%RH",
+                      "asset": "HT-01",
+                      "tag": "chamber_rh"
+                    },
+                    {
+                      "name": "chamber_temp",
+                      "level": "Tag",
+                      "label": "Cable chamber temperature",
+                      "unit": "°C",
+                      "asset": "HT-01",
+                      "tag": "chamber_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "tr-01",
+                  "level": "Work unit",
+                  "label": "Transformer 1 · 2.5 MVA, 11/0.433 kV",
+                  "asset": "TR-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "TR-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Top oil temperature",
+                      "unit": "°C",
+                      "asset": "TR-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "wdg_temp",
+                      "level": "Tag",
+                      "label": "Winding hot-spot temperature",
+                      "unit": "°C",
+                      "asset": "TR-01",
+                      "tag": "wdg_temp"
+                    },
+                    {
+                      "name": "h2",
+                      "level": "Tag",
+                      "label": "Dissolved hydrogen (online DGA)",
+                      "unit": "ppm",
+                      "asset": "TR-01",
+                      "tag": "h2"
+                    }
+                  ]
+                },
+                {
+                  "name": "tr-02",
+                  "level": "Work unit",
+                  "label": "Transformer 2 · 1.6 MVA, 11/0.433 kV",
+                  "asset": "TR-02",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "TR-02",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Top oil temperature",
+                      "unit": "°C",
+                      "asset": "TR-02",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "wdg_temp",
+                      "level": "Tag",
+                      "label": "Winding hot-spot temperature",
+                      "unit": "°C",
+                      "asset": "TR-02",
+                      "tag": "wdg_temp"
+                    },
+                    {
+                      "name": "h2",
+                      "level": "Tag",
+                      "label": "Dissolved hydrogen (online DGA)",
+                      "unit": "ppm",
+                      "asset": "TR-02",
+                      "tag": "h2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "lt",
+              "level": "Work center",
+              "label": "LT distribution",
+              "children": [
+                {
+                  "name": "pcc-01",
+                  "level": "Work unit",
+                  "label": "Main LT PCC · 4,000 A bus bar, two sections",
+                  "asset": "PCC-01",
+                  "children": [
+                    {
+                      "name": "bb_r",
+                      "level": "Tag",
+                      "label": "Bus bar joint temperature · R phase (hottest link)",
+                      "unit": "°C",
+                      "asset": "PCC-01",
+                      "tag": "bb_r"
+                    },
+                    {
+                      "name": "bb_y",
+                      "level": "Tag",
+                      "label": "Bus bar joint temperature · Y phase (hottest link)",
+                      "unit": "°C",
+                      "asset": "PCC-01",
+                      "tag": "bb_y"
+                    },
+                    {
+                      "name": "bb_b",
+                      "level": "Tag",
+                      "label": "Bus bar joint temperature · B phase (hottest link)",
+                      "unit": "°C",
+                      "asset": "PCC-01",
+                      "tag": "bb_b"
+                    },
+                    {
+                      "name": "bb_n",
+                      "level": "Tag",
+                      "label": "Neutral link temperature",
+                      "unit": "°C",
+                      "asset": "PCC-01",
+                      "tag": "bb_n"
+                    },
+                    {
+                      "name": "amb",
+                      "level": "Tag",
+                      "label": "Panel ambient",
+                      "unit": "°C",
+                      "asset": "PCC-01",
+                      "tag": "amb"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Incomer current, average of R, Y, B",
+                      "unit": "A",
+                      "asset": "PCC-01",
+                      "tag": "current"
+                    }
+                  ]
+                },
+                {
+                  "name": "mcc-01",
+                  "level": "Work unit",
+                  "label": "MCC 1 · compounding and moulding motors",
+                  "asset": "MCC-01",
+                  "children": [
+                    {
+                      "name": "bb_r",
+                      "level": "Tag",
+                      "label": "Bus bar joint temperature · R phase (hottest link)",
+                      "unit": "°C",
+                      "asset": "MCC-01",
+                      "tag": "bb_r"
+                    },
+                    {
+                      "name": "bb_y",
+                      "level": "Tag",
+                      "label": "Bus bar joint temperature · Y phase (hottest link)",
+                      "unit": "°C",
+                      "asset": "MCC-01",
+                      "tag": "bb_y"
+                    },
+                    {
+                      "name": "bb_b",
+                      "level": "Tag",
+                      "label": "Bus bar joint temperature · B phase (hottest link)",
+                      "unit": "°C",
+                      "asset": "MCC-01",
+                      "tag": "bb_b"
+                    },
+                    {
+                      "name": "bb_n",
+                      "level": "Tag",
+                      "label": "Neutral link temperature",
+                      "unit": "°C",
+                      "asset": "MCC-01",
+                      "tag": "bb_n"
+                    },
+                    {
+                      "name": "amb",
+                      "level": "Tag",
+                      "label": "Panel ambient",
+                      "unit": "°C",
+                      "asset": "MCC-01",
+                      "tag": "amb"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Incomer current, average of R, Y, B",
+                      "unit": "A",
+                      "asset": "MCC-01",
+                      "tag": "current"
+                    }
+                  ]
+                },
+                {
+                  "name": "mcc-02",
+                  "level": "Work unit",
+                  "label": "MCC 2 · utility motors",
+                  "asset": "MCC-02",
+                  "children": [
+                    {
+                      "name": "bb_r",
+                      "level": "Tag",
+                      "label": "Bus bar joint temperature · R phase (hottest link)",
+                      "unit": "°C",
+                      "asset": "MCC-02",
+                      "tag": "bb_r"
+                    },
+                    {
+                      "name": "bb_y",
+                      "level": "Tag",
+                      "label": "Bus bar joint temperature · Y phase (hottest link)",
+                      "unit": "°C",
+                      "asset": "MCC-02",
+                      "tag": "bb_y"
+                    },
+                    {
+                      "name": "bb_b",
+                      "level": "Tag",
+                      "label": "Bus bar joint temperature · B phase (hottest link)",
+                      "unit": "°C",
+                      "asset": "MCC-02",
+                      "tag": "bb_b"
+                    },
+                    {
+                      "name": "bb_n",
+                      "level": "Tag",
+                      "label": "Neutral link temperature",
+                      "unit": "°C",
+                      "asset": "MCC-02",
+                      "tag": "bb_n"
+                    },
+                    {
+                      "name": "amb",
+                      "level": "Tag",
+                      "label": "Panel ambient",
+                      "unit": "°C",
+                      "asset": "MCC-02",
+                      "tag": "amb"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Incomer current, average of R, Y, B",
+                      "unit": "A",
+                      "asset": "MCC-02",
+                      "tag": "current"
+                    }
+                  ]
+                },
+                {
+                  "name": "apfc-01",
+                  "level": "Work unit",
+                  "label": "APFC panel · 900 kVAr, detuned",
+                  "asset": "APFC-01",
+                  "children": [
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor at the PCC",
+                      "unit": "",
+                      "asset": "APFC-01",
+                      "tag": "pf"
+                    },
+                    {
+                      "name": "kvar",
+                      "level": "Tag",
+                      "label": "Capacitor kVAr in service",
+                      "unit": "kVAr",
+                      "asset": "APFC-01",
+                      "tag": "kvar"
+                    },
+                    {
+                      "name": "thd_v",
+                      "level": "Tag",
+                      "label": "Voltage THD",
+                      "unit": "%",
+                      "asset": "APFC-01",
+                      "tag": "thd_v"
+                    },
+                    {
+                      "name": "cap_temp",
+                      "level": "Tag",
+                      "label": "Capacitor bank temperature",
+                      "unit": "°C",
+                      "asset": "APFC-01",
+                      "tag": "cap_temp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "backup",
+              "level": "Work center",
+              "label": "Backup power",
+              "children": [
+                {
+                  "name": "dg-01",
+                  "level": "Work unit",
+                  "label": "DG set · 1,010 kVA",
+                  "asset": "DG-01",
+                  "children": [
+                    {
+                      "name": "batt_v",
+                      "level": "Tag",
+                      "label": "Starting battery voltage",
+                      "unit": "V",
+                      "asset": "DG-01",
+                      "tag": "batt_v"
+                    },
+                    {
+                      "name": "coolant",
+                      "level": "Tag",
+                      "label": "Coolant temperature at standby",
+                      "unit": "°C",
+                      "asset": "DG-01",
+                      "tag": "coolant"
+                    },
+                    {
+                      "name": "run_h",
+                      "level": "Tag",
+                      "label": "Running hours since the last service",
+                      "unit": "h",
+                      "asset": "DG-01",
+                      "tag": "run_h"
+                    },
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "Day tank fuel level",
+                      "unit": "%",
+                      "asset": "DG-01",
+                      "tag": "fuel"
+                    }
+                  ]
+                },
+                {
+                  "name": "ups-01",
+                  "level": "Work unit",
+                  "label": "UPS 60 kVA · PLC, SCADA and IT",
+                  "asset": "UPS-01",
+                  "children": [
+                    {
+                      "name": "batt_temp",
+                      "level": "Tag",
+                      "label": "Battery room temperature",
+                      "unit": "°C",
+                      "asset": "UPS-01",
+                      "tag": "batt_temp"
+                    },
+                    {
+                      "name": "batt_v",
+                      "level": "Tag",
+                      "label": "Battery string voltage",
+                      "unit": "V",
+                      "asset": "UPS-01",
+                      "tag": "batt_v"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "UPS load",
+                      "unit": "%",
+                      "asset": "UPS-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "cell_dev",
+                      "level": "Tag",
+                      "label": "Worst cell voltage deviation",
+                      "unit": "%",
+                      "asset": "UPS-01",
+                      "tag": "cell_dev"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cbm",
+          "level": "Area",
+          "label": "Maintenance vision",
+          "children": [
+            {
+              "name": "vision",
+              "level": "Work center",
+              "label": "Cameras read by the on-site model server",
+              "children": [
+                {
+                  "name": "vis-01",
+                  "level": "Work unit",
+                  "label": "Thermal camera · PCC and MCC room",
+                  "asset": "VIS-01",
+                  "children": [
+                    {
+                      "name": "max_rise",
+                      "level": "Tag",
+                      "label": "Hottest spot rise over ambient",
+                      "unit": "°C",
+                      "asset": "VIS-01",
+                      "tag": "max_rise"
+                    },
+                    {
+                      "name": "hot_spots",
+                      "level": "Tag",
+                      "label": "Hot spots above 15 °C rise",
+                      "unit": "count",
+                      "asset": "VIS-01",
+                      "tag": "hot_spots"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-02",
+                  "level": "Work unit",
+                  "label": "Belt and leak camera · conveyor and pump house",
+                  "asset": "VIS-02",
+                  "children": [
+                    {
+                      "name": "belt_flags",
+                      "level": "Tag",
+                      "label": "Belt damage or tracking flags",
+                      "unit": "per shift",
+                      "asset": "VIS-02",
+                      "tag": "belt_flags"
+                    },
+                    {
+                      "name": "oil_leak",
+                      "level": "Tag",
+                      "label": "Oil or water leaks found",
+                      "unit": "count",
+                      "asset": "VIS-02",
+                      "tag": "oil_leak"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-03",
+                  "level": "Work unit",
+                  "label": "Gauge reading camera · utilities",
+                  "asset": "VIS-03",
+                  "children": [
+                    {
+                      "name": "gauges_read",
+                      "level": "Tag",
+                      "label": "Analog gauges read this hour",
+                      "unit": "count",
+                      "asset": "VIS-03",
+                      "tag": "gauges_read"
+                    },
+                    {
+                      "name": "gauge_out",
+                      "level": "Tag",
+                      "label": "Gauges outside their green band",
+                      "unit": "count",
+                      "asset": "VIS-03",
+                      "tag": "gauge_out"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-04",
+                  "level": "Work unit",
+                  "label": "Safety and LOTO camera · shop floor",
+                  "asset": "VIS-04",
+                  "children": [
+                    {
+                      "name": "loto_miss",
+                      "level": "Tag",
+                      "label": "Jobs seen without a lock and tag",
+                      "unit": "per week",
+                      "asset": "VIS-04",
+                      "tag": "loto_miss"
+                    },
+                    {
+                      "name": "ppe_viol",
+                      "level": "Tag",
+                      "label": "PPE misses at maintenance jobs",
+                      "unit": "per shift",
+                      "asset": "VIS-04",
+                      "tag": "ppe_viol"
+                    },
+                    {
+                      "name": "smoke",
+                      "level": "Tag",
+                      "label": "Smoke, steam or oil-mist alarms",
+                      "unit": "per day",
+                      "asset": "VIS-04",
+                      "tag": "smoke"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

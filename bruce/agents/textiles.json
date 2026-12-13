@@ -1,0 +1,340 @@
+{
+  "demo": "textiles",
+  "live": {
+    "copilot": "6b10ffdfbd3cbb3e0c8f98fa",
+    "uns": "ws_89I0k4ocrN"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "textiles"
+    }
+  },
+  "agents": [
+    {
+      "id": "textiles.spinning",
+      "name": "Spinning Process Agent",
+      "version": "2.2.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch the CP plant, the POY and FDY lines and the cotton ring frames. When breaks, pack pressure, IV, quench air or end breaks drift, find what moved first, compare with the sister line and name the cause by position. Give the loss in ₹ a day and the action with its window. The spinning manager decides.",
+      "skills": [
+        "break-rca"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.anomaly_explain",
+        "mes.get_doff_log",
+        "mes.get_pack_history",
+        "lims.get_results",
+        "vision.get_detections"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "break_rate > 2.6 for 2h"
+        },
+        {
+          "type": "event",
+          "on": "end_breaks > 6"
+        }
+      ],
+      "can_call": [
+        "textiles.quality",
+        "textiles.asset-health"
+      ],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "textiles",
+        "uns": "sanathan-textiles/silvassa/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "textiles.texturising",
+      "name": "Texturising Agent",
+      "version": "1.7.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch every DTY and ATY machine: heater zones, D/Y ratio, tensions T1 and T2, online tension faults, breaks and efficiency. When a position runs outside the process sheet, list the packages made in that time and ask for a hold. Recommend settings that cut breaks without a change in dye uptake.",
+      "skills": [
+        "dty-merge"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.anomaly_explain",
+        "mes.get_doff_log",
+        "lims.get_results",
+        "qm.create_quality_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "heater_temp outside 202–208 for 30m"
+        }
+      ],
+      "can_call": [
+        "textiles.quality"
+      ],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-05"
+      ],
+      "data_scope": {
+        "demo": "textiles",
+        "uns": "sanathan-textiles/silvassa/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "textiles.asset-health",
+      "name": "Asset Health Agent",
+      "version": "3.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch vibration, temperature and run hours on winder chucks, godets, melt pumps, compressors and fans. Diagnose the fault from the spectrum, estimate remaining life, compare the cost of a failure with a planned change, and draft the work order for the next pack change window.",
+      "skills": [
+        "vibration-rul"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.anomaly_explain",
+        "cmms.create_notification",
+        "cmms.create_work_order",
+        "cmms.get_spares"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "spindle_vibration > 4.5"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "textiles",
+        "uns": "sanathan-textiles/silvassa/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "textiles.quality",
+      "name": "Quality & Vision Agent",
+      "version": "1.9.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Grade every package from the inspection cameras and the lab results: A, B or C with the reason. Trace defects to the line, position and doff, and tell the line when a defect repeats. Check carton labels, lot and merge at packing and dispatch. Scope holds and draft them with evidence. Never release a held lot.",
+      "skills": [
+        "package-grading"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "plantdb.search_docs",
+        "plantdb.uns_search",
+        "vision.get_detections",
+        "lims.get_results",
+        "mes.get_doff_log",
+        "qm.create_quality_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "a_grade < 94"
+        },
+        {
+          "type": "event",
+          "on": "smoke_score > 30"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-05",
+        "P-09"
+      ],
+      "data_scope": {
+        "demo": "textiles",
+        "uns": "sanathan-textiles/silvassa/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "textiles.energy",
+      "name": "Energy & Utilities Agent",
+      "version": "1.5.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track power per tonne by line, and the specific energy of compressors, chillers and humidification plants. Compare sister machines, separate leak and idle load from production load, watch dew point, power factor and maximum demand, and give each gap a ₹ value and an owner.",
+      "skills": [
+        "utility-peer"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_kpis",
+        "cmms.create_work_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "specific_energy > 0.125"
+        },
+        {
+          "type": "schedule",
+          "cron": "30 10 * * 1"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "textiles",
+        "uns": "sanathan-textiles/silvassa/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "textiles.briefing",
+      "name": "Daily Promoter Briefing Agent",
+      "version": "1.2.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write the one-page daily briefing for the promoters: production against plan, A-grade, waste, conversion cost and specific power in ₹, the three items that cost the most money now with their cause and action, orders at risk and open holds. Write the shift report at each shift end.",
+      "skills": [
+        "promoter-brief"
+      ],
+      "tools": [
+        "plantdb.get_production",
+        "plantdb.get_kpis",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.list_messages",
+        "erp.get_orders",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "30 7 * * *"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 6,14,22 * * *"
+        },
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "textiles",
+        "uns": "sanathan-textiles/silvassa/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

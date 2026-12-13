@@ -1,0 +1,582 @@
+{
+  "demo": "textiles",
+  "workspace": "ws_89I0k4ocrN",
+  "relations": [
+    {
+      "from": "ES-101",
+      "relation": "flows",
+      "to": "PP-102",
+      "note": "oligomer"
+    },
+    {
+      "from": "PP-102",
+      "relation": "flows",
+      "to": "FN-103",
+      "note": "prepolymer"
+    },
+    {
+      "from": "FN-103",
+      "relation": "flows",
+      "to": "MP-106",
+      "note": "melt, IV 0.64 dl/g"
+    },
+    {
+      "from": "MP-106",
+      "relation": "flows",
+      "to": "SB-201",
+      "note": "melt to POY line 1"
+    },
+    {
+      "from": "MP-106",
+      "relation": "flows",
+      "to": "SB-202",
+      "note": "melt to POY line 2"
+    },
+    {
+      "from": "MP-106",
+      "relation": "flows",
+      "to": "SB-211",
+      "note": "melt to FDY line 1"
+    },
+    {
+      "from": "MP-106",
+      "relation": "flows",
+      "to": "CH-107",
+      "note": "melt to the chip line"
+    },
+    {
+      "from": "CH-107",
+      "relation": "flows",
+      "to": "IY-01",
+      "note": "chips, after solid-state polymerisation"
+    },
+    {
+      "from": "SB-201",
+      "relation": "flows",
+      "to": "WB-201A",
+      "note": "POY 250/48, positions 1–24"
+    },
+    {
+      "from": "SB-202",
+      "relation": "flows",
+      "to": "WB-202A",
+      "note": "POY 250/48, positions 1–24"
+    },
+    {
+      "from": "SB-211",
+      "relation": "flows",
+      "to": "GD-211",
+      "note": "FDY threadline"
+    },
+    {
+      "from": "GD-211",
+      "relation": "flows",
+      "to": "WB-211A",
+      "note": "drawn and heat-set yarn"
+    },
+    {
+      "from": "WB-201A",
+      "relation": "flows",
+      "to": "DTY-01",
+      "note": "POY packages, merge M-2504"
+    },
+    {
+      "from": "WB-201A",
+      "relation": "flows",
+      "to": "DTY-02",
+      "note": "POY packages, merge M-2504"
+    },
+    {
+      "from": "WB-201A",
+      "relation": "flows",
+      "to": "DTY-04",
+      "note": "POY packages, merge M-2504"
+    },
+    {
+      "from": "WB-202A",
+      "relation": "flows",
+      "to": "DTY-03",
+      "note": "POY packages"
+    },
+    {
+      "from": "WB-202A",
+      "relation": "flows",
+      "to": "DTY-05",
+      "note": "POY packages, dope-dyed black"
+    },
+    {
+      "from": "WB-202A",
+      "relation": "flows",
+      "to": "ATY-01",
+      "note": "POY packages"
+    },
+    {
+      "from": "IY-01",
+      "relation": "flows",
+      "to": "TW-01",
+      "note": "high-tenacity yarn"
+    },
+    {
+      "from": "DTY-01",
+      "relation": "flows",
+      "to": "PIS-01",
+      "note": "DTY packages"
+    },
+    {
+      "from": "DTY-02",
+      "relation": "flows",
+      "to": "PIS-01",
+      "note": "DTY packages"
+    },
+    {
+      "from": "DTY-03",
+      "relation": "flows",
+      "to": "PIS-01",
+      "note": "DTY packages"
+    },
+    {
+      "from": "DTY-04",
+      "relation": "flows",
+      "to": "PIS-01",
+      "note": "DTY packages"
+    },
+    {
+      "from": "DTY-05",
+      "relation": "flows",
+      "to": "PIS-01",
+      "note": "DTY packages"
+    },
+    {
+      "from": "ATY-01",
+      "relation": "flows",
+      "to": "PIS-01",
+      "note": "ATY packages"
+    },
+    {
+      "from": "WB-211A",
+      "relation": "flows",
+      "to": "PIS-01",
+      "note": "FDY packages"
+    },
+    {
+      "from": "PIS-01",
+      "relation": "flows",
+      "to": "PK-01",
+      "note": "graded packages"
+    },
+    {
+      "from": "TW-01",
+      "relation": "flows",
+      "to": "PK-01",
+      "note": "twisted and cabled yarn"
+    },
+    {
+      "from": "PK-01",
+      "relation": "flows",
+      "to": "DSP-01",
+      "note": "cartons and pallets"
+    },
+    {
+      "from": "BR-01",
+      "relation": "flows",
+      "to": "CD-01",
+      "note": "opened and cleaned cotton"
+    },
+    {
+      "from": "CD-01",
+      "relation": "flows",
+      "to": "DF-01",
+      "note": "card sliver"
+    },
+    {
+      "from": "DF-01",
+      "relation": "flows",
+      "to": "CB-01",
+      "note": "breaker sliver"
+    },
+    {
+      "from": "CB-01",
+      "relation": "flows",
+      "to": "SX-01",
+      "note": "combed sliver, through the finisher draw frame"
+    },
+    {
+      "from": "SX-01",
+      "relation": "flows",
+      "to": "RF-01",
+      "note": "roving"
+    },
+    {
+      "from": "SX-01",
+      "relation": "flows",
+      "to": "RF-02",
+      "note": "roving"
+    },
+    {
+      "from": "RF-01",
+      "relation": "flows",
+      "to": "AW-01",
+      "note": "ring cops"
+    },
+    {
+      "from": "RF-02",
+      "relation": "flows",
+      "to": "AW-01",
+      "note": "ring cops"
+    },
+    {
+      "from": "AW-01",
+      "relation": "flows",
+      "to": "PK-01",
+      "note": "cones"
+    },
+    {
+      "from": "HTM-105",
+      "relation": "supplies",
+      "to": "ES-101",
+      "note": "heat, HTM loop"
+    },
+    {
+      "from": "HTM-105",
+      "relation": "supplies",
+      "to": "PP-102",
+      "note": "heat, HTM loop"
+    },
+    {
+      "from": "HTM-105",
+      "relation": "supplies",
+      "to": "FN-103",
+      "note": "heat, HTM loop"
+    },
+    {
+      "from": "HTM-105",
+      "relation": "supplies",
+      "to": "SB-201",
+      "note": "beam heat"
+    },
+    {
+      "from": "HTM-105",
+      "relation": "supplies",
+      "to": "SB-202",
+      "note": "beam heat"
+    },
+    {
+      "from": "HTM-105",
+      "relation": "supplies",
+      "to": "SB-211",
+      "note": "beam heat"
+    },
+    {
+      "from": "VJ-104",
+      "relation": "supplies",
+      "to": "FN-103",
+      "note": "vacuum"
+    },
+    {
+      "from": "QA-201",
+      "relation": "supplies",
+      "to": "SB-201",
+      "note": "quench air"
+    },
+    {
+      "from": "CMP-01",
+      "relation": "supplies",
+      "to": "DRY-01",
+      "note": "compressed air"
+    },
+    {
+      "from": "CMP-02",
+      "relation": "supplies",
+      "to": "DRY-01",
+      "note": "compressed air"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "supplies",
+      "to": "ATY-01",
+      "note": "jet air"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "supplies",
+      "to": "WB-201A",
+      "note": "intermingling and doffing air"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "supplies",
+      "to": "WB-202A",
+      "note": "intermingling and doffing air"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "supplies",
+      "to": "WB-211A",
+      "note": "intermingling and doffing air"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "supplies",
+      "to": "DTY-01",
+      "note": "intermingling air"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "supplies",
+      "to": "DTY-02",
+      "note": "intermingling air"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "supplies",
+      "to": "DTY-03",
+      "note": "intermingling air"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "supplies",
+      "to": "DTY-04",
+      "note": "intermingling air"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "supplies",
+      "to": "DTY-05",
+      "note": "intermingling air"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "supplies",
+      "to": "AW-01",
+      "note": "splicing air"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "supplies",
+      "to": "IY-01",
+      "note": "intermingling air"
+    },
+    {
+      "from": "CHL-01",
+      "relation": "supplies",
+      "to": "QA-201",
+      "note": "chilled water"
+    },
+    {
+      "from": "CHL-01",
+      "relation": "supplies",
+      "to": "HP-01",
+      "note": "chilled water"
+    },
+    {
+      "from": "CHL-01",
+      "relation": "supplies",
+      "to": "HP-02",
+      "note": "chilled water"
+    },
+    {
+      "from": "CHL-01",
+      "relation": "supplies",
+      "to": "HP-03",
+      "note": "chilled water"
+    },
+    {
+      "from": "HP-01",
+      "relation": "supplies",
+      "to": "RF-01",
+      "note": "temperature and humidity"
+    },
+    {
+      "from": "HP-01",
+      "relation": "supplies",
+      "to": "RF-02",
+      "note": "temperature and humidity"
+    },
+    {
+      "from": "HP-02",
+      "relation": "supplies",
+      "to": "BR-01",
+      "note": "temperature and humidity"
+    },
+    {
+      "from": "HP-02",
+      "relation": "supplies",
+      "to": "CD-01",
+      "note": "temperature and humidity"
+    },
+    {
+      "from": "HP-03",
+      "relation": "supplies",
+      "to": "DF-01",
+      "note": "temperature and humidity"
+    },
+    {
+      "from": "HP-03",
+      "relation": "supplies",
+      "to": "CB-01",
+      "note": "temperature and humidity"
+    },
+    {
+      "from": "HP-03",
+      "relation": "supplies",
+      "to": "SX-01",
+      "note": "temperature and humidity"
+    },
+    {
+      "from": "ZLD-01",
+      "relation": "supplies",
+      "to": "CHL-01",
+      "note": "recycled water for cooling tower make-up"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CMP-01",
+      "note": "11 kV motor"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CMP-02",
+      "note": "11 kV motor"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CHL-01",
+      "note": "chiller plant"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "SB-201",
+      "note": "POY line 1"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "SB-202",
+      "note": "POY line 2"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "SB-211",
+      "note": "FDY line 1"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "RF-01",
+      "note": "ring frame shed"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "RF-02",
+      "note": "ring frame shed"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "IY-01",
+      "note": "industrial yarn line"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "ZLD-01",
+      "note": "ETP and ZLD"
+    },
+    {
+      "from": "SPV-01",
+      "relation": "inspects",
+      "to": "SB-201",
+      "note": "spinneret faces"
+    },
+    {
+      "from": "SPV-01",
+      "relation": "inspects",
+      "to": "SB-202",
+      "note": "spinneret faces"
+    },
+    {
+      "from": "BRV-01",
+      "relation": "inspects",
+      "to": "BR-01",
+      "note": "foreign fibre in the cotton"
+    },
+    {
+      "from": "WHC-01",
+      "relation": "inspects",
+      "to": "DSP-01",
+      "note": "smoke, forklift and PPE"
+    },
+    {
+      "from": "WHC-01",
+      "relation": "inspects",
+      "to": "BR-01",
+      "note": "smoke and fire"
+    },
+    {
+      "from": "LAB-01",
+      "relation": "tests",
+      "to": "FN-103",
+      "note": "IV and COOH"
+    },
+    {
+      "from": "LAB-01",
+      "relation": "tests",
+      "to": "DTY-01",
+      "note": "denier, tenacity, dye uptake"
+    },
+    {
+      "from": "LAB-01",
+      "relation": "tests",
+      "to": "DTY-04",
+      "note": "denier, tenacity, dye uptake"
+    },
+    {
+      "from": "LAB-01",
+      "relation": "tests",
+      "to": "WB-201A",
+      "note": "denier and Uster"
+    },
+    {
+      "from": "LAB-01",
+      "relation": "tests",
+      "to": "IY-01",
+      "note": "tenacity and elongation"
+    },
+    {
+      "from": "LAB-01",
+      "relation": "tests",
+      "to": "RF-01",
+      "note": "count, strength and Uster"
+    },
+    {
+      "from": "QA-201",
+      "relation": "causes",
+      "to": "SB-201",
+      "note": "low quench air velocity raises the break rate on POY line 1"
+    },
+    {
+      "from": "SB-201",
+      "relation": "causes",
+      "to": "WB-201A",
+      "note": "breaks give short packages and a lower full doff"
+    },
+    {
+      "from": "DTY-04",
+      "relation": "causes",
+      "to": "PIS-01",
+      "note": "heater zone 7 deviation: 312 packages held for dye-ability"
+    },
+    {
+      "from": "CMP-01",
+      "relation": "causes",
+      "to": "DRY-01",
+      "note": "higher specific energy of the air header"
+    }
+  ]
+}

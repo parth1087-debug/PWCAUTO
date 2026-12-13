@@ -1,0 +1,298 @@
+{
+  "demo": "auto",
+  "workspace": "ws_ZsvYBbez4H",
+  "relations": [
+    {
+      "from": "PR-01",
+      "relation": "flows",
+      "to": "HB-01",
+      "note": "fine-blanked sprocket blanks"
+    },
+    {
+      "from": "PR-01",
+      "relation": "flows",
+      "to": "HB-02",
+      "note": "fine-blanked sprocket blanks"
+    },
+    {
+      "from": "PR-01",
+      "relation": "flows",
+      "to": "HB-03",
+      "note": "fine-blanked sprocket blanks"
+    },
+    {
+      "from": "PR-01",
+      "relation": "flows",
+      "to": "HB-04",
+      "note": "fine-blanked sprocket blanks"
+    },
+    {
+      "from": "PR-02",
+      "relation": "flows",
+      "to": "MBF-01",
+      "note": "chain link plates"
+    },
+    {
+      "from": "HB-01",
+      "relation": "flows",
+      "to": "IH-01",
+      "note": "hobbed sprockets"
+    },
+    {
+      "from": "HB-02",
+      "relation": "flows",
+      "to": "IH-01",
+      "note": "hobbed sprockets"
+    },
+    {
+      "from": "HB-03",
+      "relation": "flows",
+      "to": "IH-02",
+      "note": "hobbed sprockets"
+    },
+    {
+      "from": "HB-04",
+      "relation": "flows",
+      "to": "IH-02",
+      "note": "hobbed sprockets"
+    },
+    {
+      "from": "IH-01",
+      "relation": "flows",
+      "to": "VI-01",
+      "note": "hardened sprockets"
+    },
+    {
+      "from": "IH-02",
+      "relation": "flows",
+      "to": "VI-01",
+      "note": "hardened sprockets"
+    },
+    {
+      "from": "MBF-01",
+      "relation": "flows",
+      "to": "CA-01",
+      "note": "through-hardened plates and rollers"
+    },
+    {
+      "from": "MBF-01",
+      "relation": "flows",
+      "to": "CA-02",
+      "note": "through-hardened plates and rollers"
+    },
+    {
+      "from": "SQF-01",
+      "relation": "flows",
+      "to": "CA-01",
+      "note": "case-carburised pins and bushes"
+    },
+    {
+      "from": "SQF-01",
+      "relation": "flows",
+      "to": "CA-02",
+      "note": "case-carburised pins and bushes"
+    },
+    {
+      "from": "CA-01",
+      "relation": "flows",
+      "to": "VI-02",
+      "note": "assembled chain"
+    },
+    {
+      "from": "CA-02",
+      "relation": "flows",
+      "to": "VI-02",
+      "note": "assembled chain"
+    },
+    {
+      "from": "VI-02",
+      "relation": "flows",
+      "to": "KIT-01",
+      "note": "passed chain to kit packing"
+    },
+    {
+      "from": "VI-01",
+      "relation": "flows",
+      "to": "KIT-01",
+      "note": "passed sprockets to kit packing"
+    },
+    {
+      "from": "VI-01",
+      "relation": "inspects",
+      "to": "IH-02",
+      "note": "tooth cracks and profile"
+    },
+    {
+      "from": "VI-02",
+      "relation": "inspects",
+      "to": "CA-01",
+      "note": "missing pins and link defects"
+    },
+    {
+      "from": "CG-01",
+      "relation": "inspects",
+      "to": "CA-01",
+      "note": "chain wear and pitch"
+    },
+    {
+      "from": "CG-01",
+      "relation": "inspects",
+      "to": "CA-02",
+      "note": "chain wear and pitch"
+    },
+    {
+      "from": "SCAM-01",
+      "relation": "inspects",
+      "to": "PR-01",
+      "note": "press guarding and zone entry"
+    },
+    {
+      "from": "KIT-01",
+      "relation": "inspects",
+      "to": "VI-02",
+      "note": "kit content against the BOM"
+    },
+    {
+      "from": "HL-01",
+      "relation": "tests",
+      "to": "SQF-01",
+      "note": "pin case depth and hardness"
+    },
+    {
+      "from": "HL-01",
+      "relation": "tests",
+      "to": "IH-01",
+      "note": "sprocket surface hardness"
+    },
+    {
+      "from": "HL-01",
+      "relation": "tests",
+      "to": "IH-02",
+      "note": "sprocket surface hardness"
+    },
+    {
+      "from": "HL-01",
+      "relation": "tests",
+      "to": "MBF-01",
+      "note": "plate core hardness"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "PR-01",
+      "note": "clutch and die cushion air"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "PR-02",
+      "note": "clutch air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "CA-01",
+      "note": "pressing and riveting air"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "CA-02",
+      "note": "pressing and riveting air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "SQF-01",
+      "note": "door and handler air"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "PR-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "PR-02"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "HB-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "HB-02"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "HB-03"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "HB-04"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "IH-01",
+      "note": "induction power supply"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "IH-02",
+      "note": "induction power supply"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "SQF-01",
+      "note": "heaters and fans"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "MBF-01",
+      "note": "heaters and belt drive"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "AC-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "AC-02"
+    },
+    {
+      "from": "IH-02",
+      "relation": "causes",
+      "to": "VI-01",
+      "note": "low quench flow: tooth crack rejects 3.2× up"
+    },
+    {
+      "from": "HB-04",
+      "relation": "causes",
+      "to": "IH-02",
+      "note": "spindle bearing defect: profile error on hobbed teeth"
+    },
+    {
+      "from": "SQF-01",
+      "relation": "causes",
+      "to": "HL-01",
+      "note": "carburising potential drift: pin case depth near the 0.50 mm minimum"
+    },
+    {
+      "from": "AC-02",
+      "relation": "causes",
+      "to": "CA-02",
+      "note": "compressor trip risk would stop riveting on line B"
+    }
+  ]
+}

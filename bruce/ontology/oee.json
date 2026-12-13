@@ -1,0 +1,288 @@
+{
+  "demo": "oee",
+  "workspace": "ws_7HkHFSc60k",
+  "relations": [
+    {
+      "from": "CNC-01",
+      "relation": "flows",
+      "to": "CNC-02",
+      "note": "housing after op 10"
+    },
+    {
+      "from": "CNC-02",
+      "relation": "flows",
+      "to": "CNC-03",
+      "note": "housing after op 20"
+    },
+    {
+      "from": "CNC-04",
+      "relation": "flows",
+      "to": "CNC-05",
+      "note": "shafts"
+    },
+    {
+      "from": "CNC-06",
+      "relation": "flows",
+      "to": "CNC-03",
+      "note": "covers to housing assembly"
+    },
+    {
+      "from": "RIN-01",
+      "relation": "flows",
+      "to": "FIL-01",
+      "note": "rinsed bottles"
+    },
+    {
+      "from": "FIL-01",
+      "relation": "flows",
+      "to": "CAP-01",
+      "note": "filled bottles"
+    },
+    {
+      "from": "CAP-01",
+      "relation": "flows",
+      "to": "LAB-01",
+      "note": "capped bottles"
+    },
+    {
+      "from": "LAB-01",
+      "relation": "flows",
+      "to": "CPK-01",
+      "note": "labelled bottles"
+    },
+    {
+      "from": "IMM-01",
+      "relation": "flows",
+      "to": "CAP-01",
+      "note": "closures"
+    },
+    {
+      "from": "IMM-02",
+      "relation": "flows",
+      "to": "CAP-01",
+      "note": "closures"
+    },
+    {
+      "from": "PK-01",
+      "relation": "flows",
+      "to": "CTN-01",
+      "note": "flow-wrapped packs"
+    },
+    {
+      "from": "CTN-01",
+      "relation": "flows",
+      "to": "CWG-01",
+      "note": "cartons"
+    },
+    {
+      "from": "CWG-01",
+      "relation": "flows",
+      "to": "PAL-01",
+      "note": "checked cartons"
+    },
+    {
+      "from": "VIS-01",
+      "relation": "inspects",
+      "to": "CAP-01",
+      "note": "fill level and cap"
+    },
+    {
+      "from": "VIS-02",
+      "relation": "inspects",
+      "to": "LAB-01",
+      "note": "label and code"
+    },
+    {
+      "from": "VIS-03",
+      "relation": "inspects",
+      "to": "IMM-02",
+      "note": "short shots and flash"
+    },
+    {
+      "from": "VIS-03",
+      "relation": "inspects",
+      "to": "IMM-03",
+      "note": "housing defects"
+    },
+    {
+      "from": "VIS-04",
+      "relation": "inspects",
+      "to": "PK-01",
+      "note": "seal and print"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "IMM-01",
+      "note": "mould water"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "IMM-02",
+      "note": "mould water"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "IMM-03",
+      "note": "mould water"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "IMM-04",
+      "note": "mould water"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "EXL-01",
+      "note": "vacuum tank water"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "EXL-02",
+      "note": "vacuum tank water"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "FIL-01",
+      "note": "valve air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "CAP-01"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "PK-01"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "PAL-01",
+      "note": "gripper vacuum"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "IMM-02",
+      "note": "ejector air"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CNC-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CNC-02"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CNC-03"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CNC-04"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CNC-05"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CNC-06"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "IMM-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "IMM-02"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "IMM-03"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "IMM-04"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "EXL-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "EXL-02"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "FIL-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "PK-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "AC-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CH-01"
+    },
+    {
+      "from": "CNC-03",
+      "relation": "causes",
+      "to": "CNC-02",
+      "note": "bore op 166 s against 142 s: housings queue at op 30"
+    },
+    {
+      "from": "FIL-01",
+      "relation": "causes",
+      "to": "CAP-01",
+      "note": "infeed jams: 19 minor stops an hour"
+    },
+    {
+      "from": "CH-01",
+      "relation": "causes",
+      "to": "IMM-02",
+      "note": "warm mould water on cavities 17–24: short shots"
+    },
+    {
+      "from": "EXL-01",
+      "relation": "causes",
+      "to": "VIS-03",
+      "note": "pipe weight 3.8 % over nominal: HDPE give-away"
+    },
+    {
+      "from": "PK-01",
+      "relation": "causes",
+      "to": "VIS-04",
+      "note": "jaw 154 °C: leaking packs"
+    }
+  ]
+}

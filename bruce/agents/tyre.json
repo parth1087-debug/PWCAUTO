@@ -1,0 +1,293 @@
+{
+  "demo": "tyre",
+  "live": {
+    "copilot": "6b1a9b3924238907674115a8",
+    "uns": "ws_685rLyXStF"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "tyre"
+    }
+  },
+  "agents": [
+    {
+      "id": "tyre.production",
+      "name": "Production Agent",
+      "version": "1.6.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track output, OEE and downtime of all three plants from mixing to final finish. Find the bottleneck of each shift.",
+      "skills": [
+        "golden-batch"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "mes.get_wip"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "30 7 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "tyre",
+        "uns": "navya/tyres/#"
+      },
+      "domain": "production"
+    },
+    {
+      "id": "tyre.curing",
+      "name": "Curing Agent",
+      "version": "1.2.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch each curing press: platen temperature, bladder pressure, steam and nitrogen for each cure. Find bladder leaks and under-cure risk.",
+      "skills": [
+        "bladder-watch"
+      ],
+      "tools": [
+        "plantdb.get_tag_history",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "bladder_drop > 0.3"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "tyre",
+        "uns": "navya/tyres/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "tyre.compound",
+      "name": "Compound Quality Agent",
+      "version": "2.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Compare each mixer batch with the golden batch. Link dump temperature, power and time to Mooney and rheometer results. Hold suspect batches.",
+      "skills": [
+        "golden-batch"
+      ],
+      "tools": [
+        "plantdb.get_tag_history",
+        "lims.get_results",
+        "sap_qm.create_quality_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "batch_temp > 118"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "tyre",
+        "uns": "navya/tyres/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "tyre.steam",
+      "name": "Steam and Utilities Agent",
+      "version": "1.7.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Run boilers, nitrogen, compressors and chillers at the best specific energy. Find trap losses, low condensate return and leaks.",
+      "skills": [
+        "steam-balance"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpi_trend"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 2 * * 0"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "tyre",
+        "uns": "navya/tyres/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "tyre.energy",
+      "name": "Energy Agent",
+      "version": "2.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track energy per tyre and per kg, demand, power quality and renewables. Plan mixer starts against the tariff and the contract demand.",
+      "skills": [
+        "md-forecast"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "ems.get_demand",
+        "ems.get_tod"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 6 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "tyre",
+        "uns": "navya/tyres/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "tyre.vision",
+      "name": "Vision Quality Agent",
+      "version": "2.2.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch the X-ray, uniformity and camera stations. Trace each reject to the components and machines. Hold suspect tyres.",
+      "skills": [
+        "vision-rca",
+        "uniformity-rca"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "sap_qm.create_quality_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "reject_pct > 3 sigma"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "tyre",
+        "uns": "navya/tyres/#"
+      },
+      "domain": "quality"
+    }
+  ]
+}

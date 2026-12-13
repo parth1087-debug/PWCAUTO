@@ -1,0 +1,257 @@
+{
+  "demo": "chemicals",
+  "workspace": "ws_n6P46JMbAu",
+  "relations": [
+    {
+      "from": "DV-201",
+      "relation": "flows",
+      "to": "R-201",
+      "note": "CAC dosing"
+    },
+    {
+      "from": "DV-202",
+      "relation": "flows",
+      "to": "R-202",
+      "note": "CAC dosing"
+    },
+    {
+      "from": "R-201",
+      "relation": "flows",
+      "to": "R-203",
+      "note": "reaction mass to wash"
+    },
+    {
+      "from": "R-202",
+      "relation": "flows",
+      "to": "R-203",
+      "note": "reaction mass to wash"
+    },
+    {
+      "from": "R-203",
+      "relation": "flows",
+      "to": "DC-201",
+      "note": "toluene vapour"
+    },
+    {
+      "from": "DC-201",
+      "relation": "flows",
+      "to": "R-201",
+      "note": "recovered toluene"
+    },
+    {
+      "from": "DC-201",
+      "relation": "flows",
+      "to": "R-202",
+      "note": "recovered toluene"
+    },
+    {
+      "from": "VP-201",
+      "relation": "supplies",
+      "to": "DC-201",
+      "note": "vacuum"
+    },
+    {
+      "from": "VP-201",
+      "relation": "supplies",
+      "to": "RVD-201",
+      "note": "vacuum"
+    },
+    {
+      "from": "VP-201",
+      "relation": "supplies",
+      "to": "RVD-202",
+      "note": "vacuum"
+    },
+    {
+      "from": "R-203",
+      "relation": "flows",
+      "to": "CR-201",
+      "note": "concentrated product solution"
+    },
+    {
+      "from": "CR-201",
+      "relation": "flows",
+      "to": "CF-201",
+      "note": "slurry"
+    },
+    {
+      "from": "CF-201",
+      "relation": "flows",
+      "to": "RVD-201",
+      "note": "wet cake"
+    },
+    {
+      "from": "CF-201",
+      "relation": "flows",
+      "to": "RVD-202",
+      "note": "wet cake"
+    },
+    {
+      "from": "CHB-01",
+      "relation": "supplies",
+      "to": "R-201",
+      "note": "brine to the jacket"
+    },
+    {
+      "from": "CHB-01",
+      "relation": "supplies",
+      "to": "R-202",
+      "note": "brine to the jacket"
+    },
+    {
+      "from": "CHB-01",
+      "relation": "supplies",
+      "to": "CR-201",
+      "note": "brine for cooling crystallisation"
+    },
+    {
+      "from": "CHB-01",
+      "relation": "supplies",
+      "to": "DC-201",
+      "note": "brine to the vent condenser"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "CHB-01",
+      "note": "condenser water"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "DC-201",
+      "note": "cooling water to the condenser"
+    },
+    {
+      "from": "BLR-01",
+      "relation": "supplies",
+      "to": "R-203",
+      "note": "steam to the jacket"
+    },
+    {
+      "from": "BLR-01",
+      "relation": "supplies",
+      "to": "RVD-201",
+      "note": "hot water and steam"
+    },
+    {
+      "from": "BLR-01",
+      "relation": "supplies",
+      "to": "RVD-202",
+      "note": "hot water and steam"
+    },
+    {
+      "from": "N2-01",
+      "relation": "supplies",
+      "to": "R-201",
+      "note": "nitrogen blanket"
+    },
+    {
+      "from": "N2-01",
+      "relation": "supplies",
+      "to": "R-202",
+      "note": "nitrogen blanket"
+    },
+    {
+      "from": "N2-01",
+      "relation": "supplies",
+      "to": "CF-201",
+      "note": "nitrogen inerting"
+    },
+    {
+      "from": "N2-01",
+      "relation": "supplies",
+      "to": "DV-201",
+      "note": "nitrogen pad"
+    },
+    {
+      "from": "N2-01",
+      "relation": "supplies",
+      "to": "DV-202",
+      "note": "nitrogen pad"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CHB-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CT-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "VP-201"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "N2-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CF-201"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "RVD-201"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "RVD-202"
+    },
+    {
+      "from": "QC-01",
+      "relation": "tests",
+      "to": "R-201",
+      "note": "in-process conversion"
+    },
+    {
+      "from": "QC-01",
+      "relation": "tests",
+      "to": "RVD-201",
+      "note": "LOD and purity before release"
+    },
+    {
+      "from": "QC-01",
+      "relation": "tests",
+      "to": "RVD-202",
+      "note": "LOD and purity before release"
+    },
+    {
+      "from": "CHB-01",
+      "relation": "causes",
+      "to": "R-201",
+      "note": "brine −6.4 °C: slower heat removal, dosing off the golden profile"
+    },
+    {
+      "from": "CHB-01",
+      "relation": "causes",
+      "to": "CR-201",
+      "note": "warm brine limits controlled cooling"
+    },
+    {
+      "from": "CR-201",
+      "relation": "causes",
+      "to": "CF-201",
+      "note": "cooling 21 °C/h: fines and slow filtration"
+    },
+    {
+      "from": "CF-201",
+      "relation": "causes",
+      "to": "RVD-201",
+      "note": "wet cake with fines: LOD 0.82 % and QA hold"
+    },
+    {
+      "from": "VP-201",
+      "relation": "causes",
+      "to": "DC-201",
+      "note": "weak vacuum: top pressure 184 mbar, distillation 1.9 h behind"
+    }
+  ]
+}

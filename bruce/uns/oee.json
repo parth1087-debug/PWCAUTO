@@ -1,0 +1,1145 @@
+{
+  "name": "vardhan-industries",
+  "level": "Enterprise",
+  "label": "Vardhan Industries",
+  "children": [
+    {
+      "name": "chakan",
+      "level": "Site",
+      "label": "Chakan works",
+      "children": [
+        {
+          "name": "machining",
+          "level": "Area",
+          "label": "Machining",
+          "children": [
+            {
+              "name": "cnc-cell",
+              "level": "Work center",
+              "label": "CNC cell · gearbox housings and shafts",
+              "children": [
+                {
+                  "name": "cnc-01",
+                  "level": "Work unit",
+                  "label": "VMC 1 · housing op 10",
+                  "asset": "CNC-01",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "CNC-01",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cycle time of the last part (ideal 142 s)",
+                      "unit": "s",
+                      "asset": "CNC-01",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "spindle_load",
+                      "level": "Tag",
+                      "label": "Spindle load",
+                      "unit": "%",
+                      "asset": "CNC-01",
+                      "tag": "spindle_load"
+                    },
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Spindle vibration velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "CNC-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "parts",
+                      "level": "Tag",
+                      "label": "Good parts this hour",
+                      "unit": "count",
+                      "asset": "CNC-01",
+                      "tag": "parts"
+                    }
+                  ]
+                },
+                {
+                  "name": "cnc-02",
+                  "level": "Work unit",
+                  "label": "VMC 2 · housing op 20",
+                  "asset": "CNC-02",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "CNC-02",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cycle time of the last part (ideal 142 s)",
+                      "unit": "s",
+                      "asset": "CNC-02",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "spindle_load",
+                      "level": "Tag",
+                      "label": "Spindle load",
+                      "unit": "%",
+                      "asset": "CNC-02",
+                      "tag": "spindle_load"
+                    },
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Spindle vibration velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "CNC-02",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "parts",
+                      "level": "Tag",
+                      "label": "Good parts this hour",
+                      "unit": "count",
+                      "asset": "CNC-02",
+                      "tag": "parts"
+                    }
+                  ]
+                },
+                {
+                  "name": "cnc-03",
+                  "level": "Work unit",
+                  "label": "HMC 3 · housing op 30 (bores)",
+                  "asset": "CNC-03",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "CNC-03",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cycle time of the last part (ideal 142 s)",
+                      "unit": "s",
+                      "asset": "CNC-03",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "spindle_load",
+                      "level": "Tag",
+                      "label": "Spindle load",
+                      "unit": "%",
+                      "asset": "CNC-03",
+                      "tag": "spindle_load"
+                    },
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Spindle vibration velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "CNC-03",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "parts",
+                      "level": "Tag",
+                      "label": "Good parts this hour",
+                      "unit": "count",
+                      "asset": "CNC-03",
+                      "tag": "parts"
+                    }
+                  ]
+                },
+                {
+                  "name": "cnc-04",
+                  "level": "Work unit",
+                  "label": "Turning centre 4 · shafts",
+                  "asset": "CNC-04",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "CNC-04",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cycle time of the last part (ideal 142 s)",
+                      "unit": "s",
+                      "asset": "CNC-04",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "spindle_load",
+                      "level": "Tag",
+                      "label": "Spindle load",
+                      "unit": "%",
+                      "asset": "CNC-04",
+                      "tag": "spindle_load"
+                    },
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Spindle vibration velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "CNC-04",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "parts",
+                      "level": "Tag",
+                      "label": "Good parts this hour",
+                      "unit": "count",
+                      "asset": "CNC-04",
+                      "tag": "parts"
+                    }
+                  ]
+                },
+                {
+                  "name": "cnc-05",
+                  "level": "Work unit",
+                  "label": "Turning centre 5 · shafts",
+                  "asset": "CNC-05",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "CNC-05",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cycle time of the last part (ideal 142 s)",
+                      "unit": "s",
+                      "asset": "CNC-05",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "spindle_load",
+                      "level": "Tag",
+                      "label": "Spindle load",
+                      "unit": "%",
+                      "asset": "CNC-05",
+                      "tag": "spindle_load"
+                    },
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Spindle vibration velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "CNC-05",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "parts",
+                      "level": "Tag",
+                      "label": "Good parts this hour",
+                      "unit": "count",
+                      "asset": "CNC-05",
+                      "tag": "parts"
+                    }
+                  ]
+                },
+                {
+                  "name": "cnc-06",
+                  "level": "Work unit",
+                  "label": "VMC 6 · covers",
+                  "asset": "CNC-06",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "CNC-06",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cycle time of the last part (ideal 142 s)",
+                      "unit": "s",
+                      "asset": "CNC-06",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "spindle_load",
+                      "level": "Tag",
+                      "label": "Spindle load",
+                      "unit": "%",
+                      "asset": "CNC-06",
+                      "tag": "spindle_load"
+                    },
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Spindle vibration velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "CNC-06",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "parts",
+                      "level": "Tag",
+                      "label": "Good parts this hour",
+                      "unit": "count",
+                      "asset": "CNC-06",
+                      "tag": "parts"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "moulding",
+          "level": "Area",
+          "label": "Moulding and extrusion",
+          "children": [
+            {
+              "name": "imm-bay",
+              "level": "Work center",
+              "label": "Moulding bay · caps, closures and housings",
+              "children": [
+                {
+                  "name": "imm-01",
+                  "level": "Work unit",
+                  "label": "IMM 1 · 250 t · 32-cavity closures",
+                  "asset": "IMM-01",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "IMM-01",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cycle time (ideal 28 s)",
+                      "unit": "s",
+                      "asset": "IMM-01",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "rejects",
+                      "level": "Tag",
+                      "label": "Reject rate (short shot, flash, sink)",
+                      "unit": "%",
+                      "asset": "IMM-01",
+                      "tag": "rejects"
+                    },
+                    {
+                      "name": "barrel_z3",
+                      "level": "Tag",
+                      "label": "Barrel zone 3 temperature",
+                      "unit": "°C",
+                      "asset": "IMM-01",
+                      "tag": "barrel_z3"
+                    },
+                    {
+                      "name": "mould_temp",
+                      "level": "Tag",
+                      "label": "Mould temperature (fixed half)",
+                      "unit": "°C",
+                      "asset": "IMM-01",
+                      "tag": "mould_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "imm-02",
+                  "level": "Work unit",
+                  "label": "IMM 2 · 250 t · 32-cavity closures",
+                  "asset": "IMM-02",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "IMM-02",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cycle time (ideal 28 s)",
+                      "unit": "s",
+                      "asset": "IMM-02",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "rejects",
+                      "level": "Tag",
+                      "label": "Reject rate (short shot, flash, sink)",
+                      "unit": "%",
+                      "asset": "IMM-02",
+                      "tag": "rejects"
+                    },
+                    {
+                      "name": "barrel_z3",
+                      "level": "Tag",
+                      "label": "Barrel zone 3 temperature",
+                      "unit": "°C",
+                      "asset": "IMM-02",
+                      "tag": "barrel_z3"
+                    },
+                    {
+                      "name": "mould_temp",
+                      "level": "Tag",
+                      "label": "Mould temperature (fixed half)",
+                      "unit": "°C",
+                      "asset": "IMM-02",
+                      "tag": "mould_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "imm-03",
+                  "level": "Work unit",
+                  "label": "IMM 3 · 450 t · housings",
+                  "asset": "IMM-03",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "IMM-03",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cycle time (ideal 28 s)",
+                      "unit": "s",
+                      "asset": "IMM-03",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "rejects",
+                      "level": "Tag",
+                      "label": "Reject rate (short shot, flash, sink)",
+                      "unit": "%",
+                      "asset": "IMM-03",
+                      "tag": "rejects"
+                    },
+                    {
+                      "name": "barrel_z3",
+                      "level": "Tag",
+                      "label": "Barrel zone 3 temperature",
+                      "unit": "°C",
+                      "asset": "IMM-03",
+                      "tag": "barrel_z3"
+                    },
+                    {
+                      "name": "mould_temp",
+                      "level": "Tag",
+                      "label": "Mould temperature (fixed half)",
+                      "unit": "°C",
+                      "asset": "IMM-03",
+                      "tag": "mould_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "imm-04",
+                  "level": "Work unit",
+                  "label": "IMM 4 · 150 t · inserts",
+                  "asset": "IMM-04",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "IMM-04",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cycle time (ideal 28 s)",
+                      "unit": "s",
+                      "asset": "IMM-04",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "rejects",
+                      "level": "Tag",
+                      "label": "Reject rate (short shot, flash, sink)",
+                      "unit": "%",
+                      "asset": "IMM-04",
+                      "tag": "rejects"
+                    },
+                    {
+                      "name": "barrel_z3",
+                      "level": "Tag",
+                      "label": "Barrel zone 3 temperature",
+                      "unit": "°C",
+                      "asset": "IMM-04",
+                      "tag": "barrel_z3"
+                    },
+                    {
+                      "name": "mould_temp",
+                      "level": "Tag",
+                      "label": "Mould temperature (fixed half)",
+                      "unit": "°C",
+                      "asset": "IMM-04",
+                      "tag": "mould_temp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "pipe",
+              "level": "Work center",
+              "label": "Pipe extrusion · HDPE and PVC",
+              "children": [
+                {
+                  "name": "exl-01",
+                  "level": "Work unit",
+                  "label": "Extrusion line 1 · HDPE 110 mm",
+                  "asset": "EXL-01",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "EXL-01",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Haul-off line speed",
+                      "unit": "m/min",
+                      "asset": "EXL-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "melt_p",
+                      "level": "Tag",
+                      "label": "Melt pressure at the die",
+                      "unit": "bar",
+                      "asset": "EXL-01",
+                      "tag": "melt_p"
+                    },
+                    {
+                      "name": "wt_dev",
+                      "level": "Tag",
+                      "label": "Weight per metre above nominal (give-away)",
+                      "unit": "%",
+                      "asset": "EXL-01",
+                      "tag": "wt_dev"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Extruder motor load",
+                      "unit": "%",
+                      "asset": "EXL-01",
+                      "tag": "load"
+                    }
+                  ]
+                },
+                {
+                  "name": "exl-02",
+                  "level": "Work unit",
+                  "label": "Extrusion line 2 · PVC 75 mm",
+                  "asset": "EXL-02",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "EXL-02",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Haul-off line speed",
+                      "unit": "m/min",
+                      "asset": "EXL-02",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "melt_p",
+                      "level": "Tag",
+                      "label": "Melt pressure at the die",
+                      "unit": "bar",
+                      "asset": "EXL-02",
+                      "tag": "melt_p"
+                    },
+                    {
+                      "name": "wt_dev",
+                      "level": "Tag",
+                      "label": "Weight per metre above nominal (give-away)",
+                      "unit": "%",
+                      "asset": "EXL-02",
+                      "tag": "wt_dev"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Extruder motor load",
+                      "unit": "%",
+                      "asset": "EXL-02",
+                      "tag": "load"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bottling",
+          "level": "Area",
+          "label": "Bottling",
+          "children": [
+            {
+              "name": "bl1",
+              "level": "Work center",
+              "label": "Bottle line 1 · 1 L PET, 250 bpm",
+              "children": [
+                {
+                  "name": "rin-01",
+                  "level": "Work unit",
+                  "label": "Rinser",
+                  "asset": "RIN-01",
+                  "children": [
+                    {
+                      "name": "bpm",
+                      "level": "Tag",
+                      "label": "Bottles per minute",
+                      "unit": "bpm",
+                      "asset": "RIN-01",
+                      "tag": "bpm"
+                    },
+                    {
+                      "name": "water_p",
+                      "level": "Tag",
+                      "label": "Rinse water pressure",
+                      "unit": "bar",
+                      "asset": "RIN-01",
+                      "tag": "water_p"
+                    }
+                  ]
+                },
+                {
+                  "name": "fil-01",
+                  "level": "Work unit",
+                  "label": "Filler · 40 valves",
+                  "asset": "FIL-01",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "FIL-01",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "bpm",
+                      "level": "Tag",
+                      "label": "Bottles per minute (rated 250)",
+                      "unit": "bpm",
+                      "asset": "FIL-01",
+                      "tag": "bpm"
+                    },
+                    {
+                      "name": "minor_stops",
+                      "level": "Tag",
+                      "label": "Minor stops this hour (under 5 min)",
+                      "unit": "count",
+                      "asset": "FIL-01",
+                      "tag": "minor_stops"
+                    },
+                    {
+                      "name": "underfill",
+                      "level": "Tag",
+                      "label": "Under-filled bottles rejected",
+                      "unit": "ppm",
+                      "asset": "FIL-01",
+                      "tag": "underfill"
+                    },
+                    {
+                      "name": "bowl_lvl",
+                      "level": "Tag",
+                      "label": "Filler bowl level",
+                      "unit": "%",
+                      "asset": "FIL-01",
+                      "tag": "bowl_lvl"
+                    }
+                  ]
+                },
+                {
+                  "name": "cap-01",
+                  "level": "Work unit",
+                  "label": "Capper · 12 heads",
+                  "asset": "CAP-01",
+                  "children": [
+                    {
+                      "name": "bpm",
+                      "level": "Tag",
+                      "label": "Bottles per minute",
+                      "unit": "bpm",
+                      "asset": "CAP-01",
+                      "tag": "bpm"
+                    },
+                    {
+                      "name": "torque",
+                      "level": "Tag",
+                      "label": "Cap application torque",
+                      "unit": "N·cm",
+                      "asset": "CAP-01",
+                      "tag": "torque"
+                    },
+                    {
+                      "name": "rejects",
+                      "level": "Tag",
+                      "label": "Cap rejects (cocked or missing)",
+                      "unit": "ppm",
+                      "asset": "CAP-01",
+                      "tag": "rejects"
+                    }
+                  ]
+                },
+                {
+                  "name": "lab-01",
+                  "level": "Work unit",
+                  "label": "Labeller",
+                  "asset": "LAB-01",
+                  "children": [
+                    {
+                      "name": "bpm",
+                      "level": "Tag",
+                      "label": "Bottles per minute",
+                      "unit": "bpm",
+                      "asset": "LAB-01",
+                      "tag": "bpm"
+                    },
+                    {
+                      "name": "label_rej",
+                      "level": "Tag",
+                      "label": "Label rejects (skew, missing, code)",
+                      "unit": "%",
+                      "asset": "LAB-01",
+                      "tag": "label_rej"
+                    },
+                    {
+                      "name": "reel",
+                      "level": "Tag",
+                      "label": "Label reel remaining",
+                      "unit": "%",
+                      "asset": "LAB-01",
+                      "tag": "reel"
+                    }
+                  ]
+                },
+                {
+                  "name": "cpk-01",
+                  "level": "Work unit",
+                  "label": "Case packer",
+                  "asset": "CPK-01",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "CPK-01",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "cpm",
+                      "level": "Tag",
+                      "label": "Cases per minute",
+                      "unit": "cpm",
+                      "asset": "CPK-01",
+                      "tag": "cpm"
+                    },
+                    {
+                      "name": "jams",
+                      "level": "Tag",
+                      "label": "Carton jams this hour",
+                      "unit": "count",
+                      "asset": "CPK-01",
+                      "tag": "jams"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "packing",
+          "level": "Area",
+          "label": "Packaging",
+          "children": [
+            {
+              "name": "pk1",
+              "level": "Work center",
+              "label": "Packaging line 1 · flow-wrap to pallet",
+              "children": [
+                {
+                  "name": "pk-01",
+                  "level": "Work unit",
+                  "label": "Flow-wrapper",
+                  "asset": "PK-01",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "PK-01",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "ppm",
+                      "level": "Tag",
+                      "label": "Packs per minute (rated 180)",
+                      "unit": "ppm",
+                      "asset": "PK-01",
+                      "tag": "ppm"
+                    },
+                    {
+                      "name": "seal_temp",
+                      "level": "Tag",
+                      "label": "End-seal jaw temperature",
+                      "unit": "°C",
+                      "asset": "PK-01",
+                      "tag": "seal_temp"
+                    },
+                    {
+                      "name": "seal_rej",
+                      "level": "Tag",
+                      "label": "Seal leak rejects",
+                      "unit": "%",
+                      "asset": "PK-01",
+                      "tag": "seal_rej"
+                    }
+                  ]
+                },
+                {
+                  "name": "ctn-01",
+                  "level": "Work unit",
+                  "label": "Cartoner",
+                  "asset": "CTN-01",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "CTN-01",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "cpm",
+                      "level": "Tag",
+                      "label": "Cartons per minute",
+                      "unit": "cpm",
+                      "asset": "CTN-01",
+                      "tag": "cpm"
+                    },
+                    {
+                      "name": "jams",
+                      "level": "Tag",
+                      "label": "Carton jams this hour",
+                      "unit": "count",
+                      "asset": "CTN-01",
+                      "tag": "jams"
+                    }
+                  ]
+                },
+                {
+                  "name": "cwg-01",
+                  "level": "Work unit",
+                  "label": "Checkweigher",
+                  "asset": "CWG-01",
+                  "children": [
+                    {
+                      "name": "mean_wt",
+                      "level": "Tag",
+                      "label": "Mean shipper weight above nominal",
+                      "unit": "g",
+                      "asset": "CWG-01",
+                      "tag": "mean_wt"
+                    },
+                    {
+                      "name": "rej",
+                      "level": "Tag",
+                      "label": "Under-weight rejects",
+                      "unit": "%",
+                      "asset": "CWG-01",
+                      "tag": "rej"
+                    }
+                  ]
+                },
+                {
+                  "name": "pal-01",
+                  "level": "Work unit",
+                  "label": "Robot palletiser",
+                  "asset": "PAL-01",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE (availability × performance × quality), this shift",
+                      "unit": "%",
+                      "asset": "PAL-01",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "layers",
+                      "level": "Tag",
+                      "label": "Layers per hour",
+                      "unit": "count",
+                      "asset": "PAL-01",
+                      "tag": "layers"
+                    },
+                    {
+                      "name": "faults",
+                      "level": "Tag",
+                      "label": "Gripper faults this shift",
+                      "unit": "count",
+                      "asset": "PAL-01",
+                      "tag": "faults"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "vision",
+          "level": "Area",
+          "label": "Line vision",
+          "children": [
+            {
+              "name": "cams",
+              "level": "Work center",
+              "label": "Camera stations",
+              "children": [
+                {
+                  "name": "vis-01",
+                  "level": "Work unit",
+                  "label": "Fill level and cap camera · bottle line",
+                  "asset": "VIS-01",
+                  "children": [
+                    {
+                      "name": "insp",
+                      "level": "Tag",
+                      "label": "Items inspected this hour",
+                      "unit": "count",
+                      "asset": "VIS-01",
+                      "tag": "insp"
+                    },
+                    {
+                      "name": "reject_rate",
+                      "level": "Tag",
+                      "label": "Reject rate",
+                      "unit": "%",
+                      "asset": "VIS-01",
+                      "tag": "reject_rate"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-02",
+                  "level": "Work unit",
+                  "label": "Label and code camera · bottle line",
+                  "asset": "VIS-02",
+                  "children": [
+                    {
+                      "name": "insp",
+                      "level": "Tag",
+                      "label": "Items inspected this hour",
+                      "unit": "count",
+                      "asset": "VIS-02",
+                      "tag": "insp"
+                    },
+                    {
+                      "name": "reject_rate",
+                      "level": "Tag",
+                      "label": "Reject rate",
+                      "unit": "%",
+                      "asset": "VIS-02",
+                      "tag": "reject_rate"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-03",
+                  "level": "Work unit",
+                  "label": "Part camera · moulding bay",
+                  "asset": "VIS-03",
+                  "children": [
+                    {
+                      "name": "insp",
+                      "level": "Tag",
+                      "label": "Items inspected this hour",
+                      "unit": "count",
+                      "asset": "VIS-03",
+                      "tag": "insp"
+                    },
+                    {
+                      "name": "reject_rate",
+                      "level": "Tag",
+                      "label": "Reject rate",
+                      "unit": "%",
+                      "asset": "VIS-03",
+                      "tag": "reject_rate"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-04",
+                  "level": "Work unit",
+                  "label": "Seal and print camera · packaging",
+                  "asset": "VIS-04",
+                  "children": [
+                    {
+                      "name": "insp",
+                      "level": "Tag",
+                      "label": "Items inspected this hour",
+                      "unit": "count",
+                      "asset": "VIS-04",
+                      "tag": "insp"
+                    },
+                    {
+                      "name": "reject_rate",
+                      "level": "Tag",
+                      "label": "Reject rate",
+                      "unit": "%",
+                      "asset": "VIS-04",
+                      "tag": "reject_rate"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "util",
+              "level": "Work center",
+              "label": "Air, chilled water and power",
+              "children": [
+                {
+                  "name": "ac-01",
+                  "level": "Work unit",
+                  "label": "Screw compressor 1 · 132 kW",
+                  "asset": "AC-01",
+                  "children": [
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Header pressure",
+                      "unit": "bar",
+                      "asset": "AC-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "AC-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ch-01",
+                  "level": "Work unit",
+                  "label": "Process chiller · 120 TR",
+                  "asset": "CH-01",
+                  "children": [
+                    {
+                      "name": "supply",
+                      "level": "Tag",
+                      "label": "Chilled water supply",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "supply"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "CH-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "mdb-01",
+                  "level": "Work unit",
+                  "label": "Main LT incomer",
+                  "asset": "MDB-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MDB-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "MDB-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

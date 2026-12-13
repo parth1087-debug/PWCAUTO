@@ -1,0 +1,994 @@
+{
+  "name": "prince-pipes",
+  "level": "Enterprise",
+  "label": "Prince Pipes and Fittings",
+  "children": [
+    {
+      "name": "haridwar",
+      "level": "Site",
+      "label": "Haridwar plant (PPH)",
+      "children": [
+        {
+          "name": "compounding",
+          "level": "Area",
+          "label": "Compounding (CPD)",
+          "children": [
+            {
+              "name": "cpd-bay",
+              "level": "Work center",
+              "label": "CPD bay",
+              "children": [
+                {
+                  "name": "cpd-03",
+                  "level": "Work unit",
+                  "label": "Hot mixer 500 L / cooler 1,500 L set 3",
+                  "asset": "CPD-03",
+                  "children": [
+                    {
+                      "name": "batch_cycle",
+                      "level": "Tag",
+                      "label": "Batch cycle time (intake to discharge)",
+                      "unit": "min",
+                      "asset": "CPD-03",
+                      "tag": "batch_cycle"
+                    },
+                    {
+                      "name": "heat_duty",
+                      "level": "Tag",
+                      "label": "Hot mixer heating duty",
+                      "unit": "%",
+                      "asset": "CPD-03",
+                      "tag": "heat_duty"
+                    },
+                    {
+                      "name": "hot_temp",
+                      "level": "Tag",
+                      "label": "Hot mixer discharge temperature",
+                      "unit": "°C",
+                      "asset": "CPD-03",
+                      "tag": "hot_temp"
+                    },
+                    {
+                      "name": "cool_temp",
+                      "level": "Tag",
+                      "label": "Cooler discharge temperature",
+                      "unit": "°C",
+                      "asset": "CPD-03",
+                      "tag": "cool_temp"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Mixer set power",
+                      "unit": "kW",
+                      "asset": "CPD-03",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "cpd-04",
+                  "level": "Work unit",
+                  "label": "Hot mixer 500 L / cooler 1,500 L set 4",
+                  "asset": "CPD-04",
+                  "children": [
+                    {
+                      "name": "batch_cycle",
+                      "level": "Tag",
+                      "label": "Batch cycle time (intake to discharge)",
+                      "unit": "min",
+                      "asset": "CPD-04",
+                      "tag": "batch_cycle"
+                    },
+                    {
+                      "name": "heat_duty",
+                      "level": "Tag",
+                      "label": "Hot mixer heating duty",
+                      "unit": "%",
+                      "asset": "CPD-04",
+                      "tag": "heat_duty"
+                    },
+                    {
+                      "name": "hot_temp",
+                      "level": "Tag",
+                      "label": "Hot mixer discharge temperature",
+                      "unit": "°C",
+                      "asset": "CPD-04",
+                      "tag": "hot_temp"
+                    },
+                    {
+                      "name": "cool_temp",
+                      "level": "Tag",
+                      "label": "Cooler discharge temperature",
+                      "unit": "°C",
+                      "asset": "CPD-04",
+                      "tag": "cool_temp"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Mixer set power",
+                      "unit": "kW",
+                      "asset": "CPD-04",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "extrusion",
+          "level": "Area",
+          "label": "Extrusion",
+          "children": [
+            {
+              "name": "ext-l03",
+              "level": "Work center",
+              "label": "Extrusion L03 · PVC-U pressure pipe 90–160 mm",
+              "children": [
+                {
+                  "name": "ext-l03",
+                  "level": "Work unit",
+                  "label": "L03 twin-screw extruder 90 mm",
+                  "asset": "EXT-L03",
+                  "children": [
+                    {
+                      "name": "barrel_z4",
+                      "level": "Tag",
+                      "label": "Barrel zone 4 temperature",
+                      "unit": "°C",
+                      "asset": "EXT-L03",
+                      "tag": "barrel_z4"
+                    },
+                    {
+                      "name": "melt_pressure",
+                      "level": "Tag",
+                      "label": "Melt pressure at die",
+                      "unit": "bar",
+                      "asset": "EXT-L03",
+                      "tag": "melt_pressure"
+                    },
+                    {
+                      "name": "screw_rpm",
+                      "level": "Tag",
+                      "label": "Screw speed",
+                      "unit": "rpm",
+                      "asset": "EXT-L03",
+                      "tag": "screw_rpm"
+                    },
+                    {
+                      "name": "throughput",
+                      "level": "Tag",
+                      "label": "Throughput",
+                      "unit": "kg/h",
+                      "asset": "EXT-L03",
+                      "tag": "throughput"
+                    },
+                    {
+                      "name": "drive_kw",
+                      "level": "Tag",
+                      "label": "Screw drive power",
+                      "unit": "kW",
+                      "asset": "EXT-L03",
+                      "tag": "drive_kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "drv-l03",
+                  "level": "Work unit",
+                  "label": "L03 extruder drive 160 kW",
+                  "asset": "DRV-L03",
+                  "children": [
+                    {
+                      "name": "vel_rms",
+                      "level": "Tag",
+                      "label": "Gearbox input velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "DRV-L03",
+                      "tag": "vel_rms"
+                    },
+                    {
+                      "name": "bearing_temp",
+                      "level": "Tag",
+                      "label": "Motor DE bearing temperature",
+                      "unit": "°C",
+                      "asset": "DRV-L03",
+                      "tag": "bearing_temp"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Envelope acceleration",
+                      "unit": "g",
+                      "asset": "DRV-L03",
+                      "tag": "accel"
+                    }
+                  ]
+                },
+                {
+                  "name": "vac-l03",
+                  "level": "Work unit",
+                  "label": "L03 vacuum calibration tank",
+                  "asset": "VAC-L03",
+                  "children": [
+                    {
+                      "name": "vacuum",
+                      "level": "Tag",
+                      "label": "Calibration tank vacuum",
+                      "unit": "kPa",
+                      "asset": "VAC-L03",
+                      "tag": "vacuum"
+                    },
+                    {
+                      "name": "water_temp",
+                      "level": "Tag",
+                      "label": "Spray cooling water temperature",
+                      "unit": "°C",
+                      "asset": "VAC-L03",
+                      "tag": "water_temp"
+                    },
+                    {
+                      "name": "pump_kw",
+                      "level": "Tag",
+                      "label": "Vacuum pump power",
+                      "unit": "kW",
+                      "asset": "VAC-L03",
+                      "tag": "pump_kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ho-l03",
+                  "level": "Work unit",
+                  "label": "L03 haul-off and cutter",
+                  "asset": "HO-L03",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed (encoder)",
+                      "unit": "m/min",
+                      "asset": "HO-L03",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "length_dev",
+                      "level": "Tag",
+                      "label": "Pipe length deviation from set",
+                      "unit": "mm",
+                      "asset": "HO-L03",
+                      "tag": "length_dev"
+                    },
+                    {
+                      "name": "cycle_time",
+                      "level": "Tag",
+                      "label": "Cut-to-cut cycle time",
+                      "unit": "s",
+                      "asset": "HO-L03",
+                      "tag": "cycle_time"
+                    },
+                    {
+                      "name": "off_length",
+                      "level": "Tag",
+                      "label": "Off-length cut rate",
+                      "unit": "%",
+                      "asset": "HO-L03",
+                      "tag": "off_length"
+                    }
+                  ]
+                },
+                {
+                  "name": "utg-l03",
+                  "level": "Work unit",
+                  "label": "L03 ultrasonic wall gauge",
+                  "asset": "UTG-L03",
+                  "children": [
+                    {
+                      "name": "wall_min",
+                      "level": "Tag",
+                      "label": "Minimum wall thickness",
+                      "unit": "mm",
+                      "asset": "UTG-L03",
+                      "tag": "wall_min"
+                    },
+                    {
+                      "name": "ovality",
+                      "level": "Tag",
+                      "label": "Ovality",
+                      "unit": "mm",
+                      "asset": "UTG-L03",
+                      "tag": "ovality"
+                    },
+                    {
+                      "name": "weight_m",
+                      "level": "Tag",
+                      "label": "Weight per metre",
+                      "unit": "kg/m",
+                      "asset": "UTG-L03",
+                      "tag": "weight_m"
+                    },
+                    {
+                      "name": "od",
+                      "level": "Tag",
+                      "label": "Mean outside diameter",
+                      "unit": "mm",
+                      "asset": "UTG-L03",
+                      "tag": "od"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ext-l05",
+              "level": "Work center",
+              "label": "Extrusion L05 · PVC-U pressure pipe 110 mm",
+              "children": [
+                {
+                  "name": "ext-l05",
+                  "level": "Work unit",
+                  "label": "L05 twin-screw extruder 90 mm",
+                  "asset": "EXT-L05",
+                  "children": [
+                    {
+                      "name": "barrel_z4",
+                      "level": "Tag",
+                      "label": "Barrel zone 4 temperature",
+                      "unit": "°C",
+                      "asset": "EXT-L05",
+                      "tag": "barrel_z4"
+                    },
+                    {
+                      "name": "melt_pressure",
+                      "level": "Tag",
+                      "label": "Melt pressure at die",
+                      "unit": "bar",
+                      "asset": "EXT-L05",
+                      "tag": "melt_pressure"
+                    },
+                    {
+                      "name": "screw_rpm",
+                      "level": "Tag",
+                      "label": "Screw speed",
+                      "unit": "rpm",
+                      "asset": "EXT-L05",
+                      "tag": "screw_rpm"
+                    },
+                    {
+                      "name": "throughput",
+                      "level": "Tag",
+                      "label": "Throughput",
+                      "unit": "kg/h",
+                      "asset": "EXT-L05",
+                      "tag": "throughput"
+                    },
+                    {
+                      "name": "drive_kw",
+                      "level": "Tag",
+                      "label": "Screw drive power",
+                      "unit": "kW",
+                      "asset": "EXT-L05",
+                      "tag": "drive_kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "drv-l05",
+                  "level": "Work unit",
+                  "label": "L05 extruder drive 160 kW",
+                  "asset": "DRV-L05",
+                  "children": [
+                    {
+                      "name": "vel_rms",
+                      "level": "Tag",
+                      "label": "Gearbox input velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "DRV-L05",
+                      "tag": "vel_rms"
+                    },
+                    {
+                      "name": "bearing_temp",
+                      "level": "Tag",
+                      "label": "Motor DE bearing temperature",
+                      "unit": "°C",
+                      "asset": "DRV-L05",
+                      "tag": "bearing_temp"
+                    },
+                    {
+                      "name": "accel",
+                      "level": "Tag",
+                      "label": "Envelope acceleration",
+                      "unit": "g",
+                      "asset": "DRV-L05",
+                      "tag": "accel"
+                    }
+                  ]
+                },
+                {
+                  "name": "vac-l05",
+                  "level": "Work unit",
+                  "label": "L05 vacuum calibration tank",
+                  "asset": "VAC-L05",
+                  "children": [
+                    {
+                      "name": "vacuum",
+                      "level": "Tag",
+                      "label": "Calibration tank vacuum",
+                      "unit": "kPa",
+                      "asset": "VAC-L05",
+                      "tag": "vacuum"
+                    },
+                    {
+                      "name": "water_temp",
+                      "level": "Tag",
+                      "label": "Spray cooling water temperature",
+                      "unit": "°C",
+                      "asset": "VAC-L05",
+                      "tag": "water_temp"
+                    },
+                    {
+                      "name": "pump_kw",
+                      "level": "Tag",
+                      "label": "Vacuum pump power",
+                      "unit": "kW",
+                      "asset": "VAC-L05",
+                      "tag": "pump_kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ho-l05",
+                  "level": "Work unit",
+                  "label": "L05 haul-off and cutter",
+                  "asset": "HO-L05",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed (encoder)",
+                      "unit": "m/min",
+                      "asset": "HO-L05",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "length_dev",
+                      "level": "Tag",
+                      "label": "Pipe length deviation from set",
+                      "unit": "mm",
+                      "asset": "HO-L05",
+                      "tag": "length_dev"
+                    },
+                    {
+                      "name": "cycle_time",
+                      "level": "Tag",
+                      "label": "Cut-to-cut cycle time",
+                      "unit": "s",
+                      "asset": "HO-L05",
+                      "tag": "cycle_time"
+                    },
+                    {
+                      "name": "off_length",
+                      "level": "Tag",
+                      "label": "Off-length cut rate",
+                      "unit": "%",
+                      "asset": "HO-L05",
+                      "tag": "off_length"
+                    }
+                  ]
+                },
+                {
+                  "name": "utg-l05",
+                  "level": "Work unit",
+                  "label": "L05 ultrasonic wall gauge",
+                  "asset": "UTG-L05",
+                  "children": [
+                    {
+                      "name": "wall_min",
+                      "level": "Tag",
+                      "label": "Minimum wall thickness",
+                      "unit": "mm",
+                      "asset": "UTG-L05",
+                      "tag": "wall_min"
+                    },
+                    {
+                      "name": "ovality",
+                      "level": "Tag",
+                      "label": "Ovality",
+                      "unit": "mm",
+                      "asset": "UTG-L05",
+                      "tag": "ovality"
+                    },
+                    {
+                      "name": "weight_m",
+                      "level": "Tag",
+                      "label": "Weight per metre",
+                      "unit": "kg/m",
+                      "asset": "UTG-L05",
+                      "tag": "weight_m"
+                    },
+                    {
+                      "name": "od",
+                      "level": "Tag",
+                      "label": "Mean outside diameter",
+                      "unit": "mm",
+                      "asset": "UTG-L05",
+                      "tag": "od"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ext-l07",
+              "level": "Work center",
+              "label": "Extrusion L07 · CPVC hot and cold water pipe",
+              "children": [
+                {
+                  "name": "ext-l07",
+                  "level": "Work unit",
+                  "label": "L07 CPVC extruder 65 mm (twin-strand)",
+                  "asset": "EXT-L07",
+                  "children": [
+                    {
+                      "name": "barrel_z4",
+                      "level": "Tag",
+                      "label": "Barrel zone 4 temperature",
+                      "unit": "°C",
+                      "asset": "EXT-L07",
+                      "tag": "barrel_z4"
+                    },
+                    {
+                      "name": "melt_pressure",
+                      "level": "Tag",
+                      "label": "Melt pressure at die",
+                      "unit": "bar",
+                      "asset": "EXT-L07",
+                      "tag": "melt_pressure"
+                    },
+                    {
+                      "name": "screw_rpm",
+                      "level": "Tag",
+                      "label": "Screw speed",
+                      "unit": "rpm",
+                      "asset": "EXT-L07",
+                      "tag": "screw_rpm"
+                    },
+                    {
+                      "name": "throughput",
+                      "level": "Tag",
+                      "label": "Throughput",
+                      "unit": "kg/h",
+                      "asset": "EXT-L07",
+                      "tag": "throughput"
+                    },
+                    {
+                      "name": "drive_kw",
+                      "level": "Tag",
+                      "label": "Screw drive power",
+                      "unit": "kW",
+                      "asset": "EXT-L07",
+                      "tag": "drive_kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "vac-l07",
+                  "level": "Work unit",
+                  "label": "L07 vacuum calibration tank",
+                  "asset": "VAC-L07",
+                  "children": [
+                    {
+                      "name": "vacuum",
+                      "level": "Tag",
+                      "label": "Calibration tank vacuum",
+                      "unit": "kPa",
+                      "asset": "VAC-L07",
+                      "tag": "vacuum"
+                    },
+                    {
+                      "name": "water_temp",
+                      "level": "Tag",
+                      "label": "Spray cooling water temperature",
+                      "unit": "°C",
+                      "asset": "VAC-L07",
+                      "tag": "water_temp"
+                    },
+                    {
+                      "name": "pump_kw",
+                      "level": "Tag",
+                      "label": "Vacuum pump power",
+                      "unit": "kW",
+                      "asset": "VAC-L07",
+                      "tag": "pump_kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ho-l07",
+                  "level": "Work unit",
+                  "label": "L07 twin haul-off and cutter",
+                  "asset": "HO-L07",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed (encoder)",
+                      "unit": "m/min",
+                      "asset": "HO-L07",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "length_dev",
+                      "level": "Tag",
+                      "label": "Pipe length deviation from set",
+                      "unit": "mm",
+                      "asset": "HO-L07",
+                      "tag": "length_dev"
+                    },
+                    {
+                      "name": "cycle_time",
+                      "level": "Tag",
+                      "label": "Cut-to-cut cycle time",
+                      "unit": "s",
+                      "asset": "HO-L07",
+                      "tag": "cycle_time"
+                    },
+                    {
+                      "name": "off_length",
+                      "level": "Tag",
+                      "label": "Off-length cut rate",
+                      "unit": "%",
+                      "asset": "HO-L07",
+                      "tag": "off_length"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "moulding",
+          "level": "Area",
+          "label": "Injection moulding",
+          "children": [
+            {
+              "name": "imm-cell-b",
+              "level": "Work center",
+              "label": "IMM cell B · PVC and CPVC fittings",
+              "children": [
+                {
+                  "name": "imm-14",
+                  "level": "Work unit",
+                  "label": "IMM 14 · 250 T, 110 mm tee mould",
+                  "asset": "IMM-14",
+                  "children": [
+                    {
+                      "name": "cycle_time",
+                      "level": "Tag",
+                      "label": "Cycle time (mould close)",
+                      "unit": "s",
+                      "asset": "IMM-14",
+                      "tag": "cycle_time"
+                    },
+                    {
+                      "name": "inj_time",
+                      "level": "Tag",
+                      "label": "Injection time",
+                      "unit": "s",
+                      "asset": "IMM-14",
+                      "tag": "inj_time"
+                    },
+                    {
+                      "name": "cool_time",
+                      "level": "Tag",
+                      "label": "Hold and cooling time",
+                      "unit": "s",
+                      "asset": "IMM-14",
+                      "tag": "cool_time"
+                    },
+                    {
+                      "name": "kwh_shot",
+                      "level": "Tag",
+                      "label": "Energy per shot",
+                      "unit": "kWh",
+                      "asset": "IMM-14",
+                      "tag": "kwh_shot"
+                    },
+                    {
+                      "name": "shots_h",
+                      "level": "Tag",
+                      "label": "True shots per hour",
+                      "unit": "shots/h",
+                      "asset": "IMM-14",
+                      "tag": "shots_h"
+                    }
+                  ]
+                },
+                {
+                  "name": "imm-22",
+                  "level": "Work unit",
+                  "label": "IMM 22 · 180 T, CPVC elbow 4-cavity",
+                  "asset": "IMM-22",
+                  "children": [
+                    {
+                      "name": "cycle_time",
+                      "level": "Tag",
+                      "label": "Cycle time (mould close)",
+                      "unit": "s",
+                      "asset": "IMM-22",
+                      "tag": "cycle_time"
+                    },
+                    {
+                      "name": "inj_time",
+                      "level": "Tag",
+                      "label": "Injection time",
+                      "unit": "s",
+                      "asset": "IMM-22",
+                      "tag": "inj_time"
+                    },
+                    {
+                      "name": "cool_time",
+                      "level": "Tag",
+                      "label": "Hold and cooling time",
+                      "unit": "s",
+                      "asset": "IMM-22",
+                      "tag": "cool_time"
+                    },
+                    {
+                      "name": "kwh_shot",
+                      "level": "Tag",
+                      "label": "Energy per shot",
+                      "unit": "kWh",
+                      "asset": "IMM-22",
+                      "tag": "kwh_shot"
+                    },
+                    {
+                      "name": "shots_h",
+                      "level": "Tag",
+                      "label": "True shots per hour",
+                      "unit": "shots/h",
+                      "asset": "IMM-22",
+                      "tag": "shots_h"
+                    }
+                  ]
+                },
+                {
+                  "name": "imm-31",
+                  "level": "Work unit",
+                  "label": "IMM 31 · 350 T, 160 mm coupler",
+                  "asset": "IMM-31",
+                  "children": [
+                    {
+                      "name": "cycle_time",
+                      "level": "Tag",
+                      "label": "Cycle time (mould close)",
+                      "unit": "s",
+                      "asset": "IMM-31",
+                      "tag": "cycle_time"
+                    },
+                    {
+                      "name": "inj_time",
+                      "level": "Tag",
+                      "label": "Injection time",
+                      "unit": "s",
+                      "asset": "IMM-31",
+                      "tag": "inj_time"
+                    },
+                    {
+                      "name": "cool_time",
+                      "level": "Tag",
+                      "label": "Hold and cooling time",
+                      "unit": "s",
+                      "asset": "IMM-31",
+                      "tag": "cool_time"
+                    },
+                    {
+                      "name": "kwh_shot",
+                      "level": "Tag",
+                      "label": "Energy per shot",
+                      "unit": "kWh",
+                      "asset": "IMM-31",
+                      "tag": "kwh_shot"
+                    },
+                    {
+                      "name": "shots_h",
+                      "level": "Tag",
+                      "label": "True shots per hour",
+                      "unit": "shots/h",
+                      "asset": "IMM-31",
+                      "tag": "shots_h"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "water",
+              "level": "Work center",
+              "label": "Water delivery system",
+              "children": [
+                {
+                  "name": "ch-02",
+                  "level": "Work unit",
+                  "label": "Chiller 2 · 120 TR (extrusion header)",
+                  "asset": "CH-02",
+                  "children": [
+                    {
+                      "name": "supply_temp",
+                      "level": "Tag",
+                      "label": "Evaporator outlet (supply) temperature",
+                      "unit": "°C",
+                      "asset": "CH-02",
+                      "tag": "supply_temp"
+                    },
+                    {
+                      "name": "delta_t",
+                      "level": "Tag",
+                      "label": "Evaporator ΔT",
+                      "unit": "°C",
+                      "asset": "CH-02",
+                      "tag": "delta_t"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "CH-02",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "ch-05",
+                  "level": "Work unit",
+                  "label": "Chiller 5 · 80 TR (moulding header)",
+                  "asset": "CH-05",
+                  "children": [
+                    {
+                      "name": "supply_temp",
+                      "level": "Tag",
+                      "label": "Evaporator outlet (supply) temperature",
+                      "unit": "°C",
+                      "asset": "CH-05",
+                      "tag": "supply_temp"
+                    },
+                    {
+                      "name": "delta_t",
+                      "level": "Tag",
+                      "label": "Evaporator ΔT",
+                      "unit": "°C",
+                      "asset": "CH-05",
+                      "tag": "delta_t"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "CH-05",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "air",
+              "level": "Work center",
+              "label": "Air delivery system",
+              "children": [
+                {
+                  "name": "ac-01",
+                  "level": "Work unit",
+                  "label": "Screw compressor 90 kW #1",
+                  "asset": "AC-01",
+                  "children": [
+                    {
+                      "name": "load_factor",
+                      "level": "Tag",
+                      "label": "Load factor (loaded ÷ running)",
+                      "unit": "%",
+                      "asset": "AC-01",
+                      "tag": "load_factor"
+                    },
+                    {
+                      "name": "starts_h",
+                      "level": "Tag",
+                      "label": "Starts per hour",
+                      "unit": "per h",
+                      "asset": "AC-01",
+                      "tag": "starts_h"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "AC-01",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "ac-02",
+                  "level": "Work unit",
+                  "label": "Screw compressor 90 kW #2",
+                  "asset": "AC-02",
+                  "children": [
+                    {
+                      "name": "load_factor",
+                      "level": "Tag",
+                      "label": "Load factor (loaded ÷ running)",
+                      "unit": "%",
+                      "asset": "AC-02",
+                      "tag": "load_factor"
+                    },
+                    {
+                      "name": "starts_h",
+                      "level": "Tag",
+                      "label": "Starts per hour",
+                      "unit": "per h",
+                      "asset": "AC-02",
+                      "tag": "starts_h"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "AC-02",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "power",
+              "level": "Work center",
+              "label": "Power distribution",
+              "children": [
+                {
+                  "name": "mdb-01",
+                  "level": "Work unit",
+                  "label": "Main incomer 33 kV / 5 MVA",
+                  "asset": "MDB-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MDB-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "MDB-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

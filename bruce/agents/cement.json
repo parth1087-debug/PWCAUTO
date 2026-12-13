@@ -1,5 +1,9 @@
 {
   "demo": "cement",
+  "live": {
+    "copilot": "6b093961bee99942f628db1b",
+    "uns": "ws_MKjfM9LH3n"
+  },
   "connector": {
     "name": "plantdb",
     "transport": "stdio",
@@ -75,7 +79,8 @@
       },
       "instructions": "Detect developing faults on mills, fans and kiln, and estimate remaining life.",
       "skills": [
-        "bearing-diagnosis"
+        "bearing-diagnosis",
+        "ball-media-wear"
       ],
       "tools": [
         "plantdb.uns_browse",
@@ -204,7 +209,8 @@
       ],
       "tools": [
         "plantdb.get_energy",
-        "plantdb.get_kpi_trend"
+        "plantdb.get_kpi_trend",
+        "plantdb.get_tag_history"
       ],
       "triggers": [
         {

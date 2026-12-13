@@ -1,0 +1,1026 @@
+{
+  "name": "vardhan",
+  "level": "Enterprise",
+  "label": "Vardhan Life Sciences",
+  "children": [
+    {
+      "name": "api-unit-3",
+      "level": "Site",
+      "label": "API Unit 3",
+      "children": [
+        {
+          "name": "reaction",
+          "level": "Area",
+          "label": "Reaction",
+          "children": [
+            {
+              "name": "reactor-bay",
+              "level": "Work center",
+              "label": "Reactor bay (Block B)",
+              "children": [
+                {
+                  "name": "r-101",
+                  "level": "Work unit",
+                  "label": "Glass-lined reactor 6 KL",
+                  "asset": "R-101",
+                  "children": [
+                    {
+                      "name": "mass_temp",
+                      "level": "Tag",
+                      "label": "Mass temperature",
+                      "unit": "°C",
+                      "asset": "R-101",
+                      "tag": "mass_temp"
+                    },
+                    {
+                      "name": "jacket_temp",
+                      "level": "Tag",
+                      "label": "Jacket outlet temperature",
+                      "unit": "°C",
+                      "asset": "R-101",
+                      "tag": "jacket_temp"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Reactor pressure",
+                      "unit": "barg",
+                      "asset": "R-101",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "agitator_current",
+                      "level": "Tag",
+                      "label": "Agitator motor current",
+                      "unit": "A",
+                      "asset": "R-101",
+                      "tag": "agitator_current"
+                    },
+                    {
+                      "name": "ph",
+                      "level": "Tag",
+                      "label": "Reaction mass pH",
+                      "unit": "pH",
+                      "asset": "R-101",
+                      "tag": "ph"
+                    }
+                  ]
+                },
+                {
+                  "name": "r-102",
+                  "level": "Work unit",
+                  "label": "Glass-lined reactor 4 KL",
+                  "asset": "R-102",
+                  "children": [
+                    {
+                      "name": "mass_temp",
+                      "level": "Tag",
+                      "label": "Mass temperature",
+                      "unit": "°C",
+                      "asset": "R-102",
+                      "tag": "mass_temp"
+                    },
+                    {
+                      "name": "jacket_temp",
+                      "level": "Tag",
+                      "label": "Jacket outlet temperature",
+                      "unit": "°C",
+                      "asset": "R-102",
+                      "tag": "jacket_temp"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Reactor pressure",
+                      "unit": "barg",
+                      "asset": "R-102",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "agitator_current",
+                      "level": "Tag",
+                      "label": "Agitator motor current",
+                      "unit": "A",
+                      "asset": "R-102",
+                      "tag": "agitator_current"
+                    },
+                    {
+                      "name": "ph",
+                      "level": "Tag",
+                      "label": "Reaction mass pH",
+                      "unit": "pH",
+                      "asset": "R-102",
+                      "tag": "ph"
+                    }
+                  ]
+                },
+                {
+                  "name": "r-103",
+                  "level": "Work unit",
+                  "label": "SS 316 reactor 6 KL",
+                  "asset": "R-103",
+                  "children": [
+                    {
+                      "name": "mass_temp",
+                      "level": "Tag",
+                      "label": "Mass temperature",
+                      "unit": "°C",
+                      "asset": "R-103",
+                      "tag": "mass_temp"
+                    },
+                    {
+                      "name": "jacket_temp",
+                      "level": "Tag",
+                      "label": "Jacket outlet temperature",
+                      "unit": "°C",
+                      "asset": "R-103",
+                      "tag": "jacket_temp"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Reactor pressure",
+                      "unit": "barg",
+                      "asset": "R-103",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "agitator_current",
+                      "level": "Tag",
+                      "label": "Agitator motor current",
+                      "unit": "A",
+                      "asset": "R-103",
+                      "tag": "agitator_current"
+                    },
+                    {
+                      "name": "ph",
+                      "level": "Tag",
+                      "label": "Reaction mass pH",
+                      "unit": "pH",
+                      "asset": "R-103",
+                      "tag": "ph"
+                    }
+                  ]
+                },
+                {
+                  "name": "r-104",
+                  "level": "Work unit",
+                  "label": "SS 316 reactor 3 KL",
+                  "asset": "R-104",
+                  "children": [
+                    {
+                      "name": "mass_temp",
+                      "level": "Tag",
+                      "label": "Mass temperature",
+                      "unit": "°C",
+                      "asset": "R-104",
+                      "tag": "mass_temp"
+                    },
+                    {
+                      "name": "jacket_temp",
+                      "level": "Tag",
+                      "label": "Jacket outlet temperature",
+                      "unit": "°C",
+                      "asset": "R-104",
+                      "tag": "jacket_temp"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Reactor pressure",
+                      "unit": "barg",
+                      "asset": "R-104",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "agitator_current",
+                      "level": "Tag",
+                      "label": "Agitator motor current",
+                      "unit": "A",
+                      "asset": "R-104",
+                      "tag": "agitator_current"
+                    },
+                    {
+                      "name": "ph",
+                      "level": "Tag",
+                      "label": "Reaction mass pH",
+                      "unit": "pH",
+                      "asset": "R-104",
+                      "tag": "ph"
+                    }
+                  ]
+                },
+                {
+                  "name": "pat-101",
+                  "level": "Work unit",
+                  "label": "Raman probe on R-101",
+                  "asset": "PAT-101",
+                  "children": [
+                    {
+                      "name": "conversion",
+                      "level": "Tag",
+                      "label": "Reaction conversion",
+                      "unit": "%",
+                      "asset": "PAT-101",
+                      "tag": "conversion"
+                    },
+                    {
+                      "name": "impurity",
+                      "level": "Tag",
+                      "label": "Des-ethyl impurity",
+                      "unit": "%",
+                      "asset": "PAT-101",
+                      "tag": "impurity"
+                    },
+                    {
+                      "name": "endpoint_h",
+                      "level": "Tag",
+                      "label": "Predicted time to end point",
+                      "unit": "h",
+                      "asset": "PAT-101",
+                      "tag": "endpoint_h"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "isolation",
+          "level": "Area",
+          "label": "Isolation",
+          "children": [
+            {
+              "name": "isolation-suite",
+              "level": "Work center",
+              "label": "Isolation suite",
+              "children": [
+                {
+                  "name": "cf-201",
+                  "level": "Work unit",
+                  "label": "Top-discharge centrifuge 48\"",
+                  "asset": "CF-201",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Basket speed",
+                      "unit": "rpm",
+                      "asset": "CF-201",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Bearing vibration",
+                      "unit": "mm/s",
+                      "asset": "CF-201",
+                      "tag": "vibration"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Main drive current",
+                      "unit": "A",
+                      "asset": "CF-201",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "cake_lod",
+                      "level": "Tag",
+                      "label": "Wet cake LOD",
+                      "unit": "%",
+                      "asset": "CF-201",
+                      "tag": "cake_lod"
+                    }
+                  ]
+                },
+                {
+                  "name": "cf-202",
+                  "level": "Work unit",
+                  "label": "Top-discharge centrifuge 48\"",
+                  "asset": "CF-202",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Basket speed",
+                      "unit": "rpm",
+                      "asset": "CF-202",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Bearing vibration",
+                      "unit": "mm/s",
+                      "asset": "CF-202",
+                      "tag": "vibration"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Main drive current",
+                      "unit": "A",
+                      "asset": "CF-202",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "cake_lod",
+                      "level": "Tag",
+                      "label": "Wet cake LOD",
+                      "unit": "%",
+                      "asset": "CF-202",
+                      "tag": "cake_lod"
+                    }
+                  ]
+                },
+                {
+                  "name": "anfd-201",
+                  "level": "Work unit",
+                  "label": "ANFD 2.5 m²",
+                  "asset": "ANFD-201",
+                  "children": [
+                    {
+                      "name": "vacuum",
+                      "level": "Tag",
+                      "label": "Vacuum",
+                      "unit": "mbar",
+                      "asset": "ANFD-201",
+                      "tag": "vacuum"
+                    },
+                    {
+                      "name": "product_temp",
+                      "level": "Tag",
+                      "label": "Product temperature",
+                      "unit": "°C",
+                      "asset": "ANFD-201",
+                      "tag": "product_temp"
+                    },
+                    {
+                      "name": "torque",
+                      "level": "Tag",
+                      "label": "Agitator torque",
+                      "unit": "%",
+                      "asset": "ANFD-201",
+                      "tag": "torque"
+                    },
+                    {
+                      "name": "lod",
+                      "level": "Tag",
+                      "label": "Loss on drying",
+                      "unit": "%",
+                      "asset": "ANFD-201",
+                      "tag": "lod"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drying",
+          "level": "Area",
+          "label": "Drying & milling",
+          "children": [
+            {
+              "name": "drying-suite",
+              "level": "Work center",
+              "label": "Drying suite",
+              "children": [
+                {
+                  "name": "vtd-301",
+                  "level": "Work unit",
+                  "label": "Vacuum tray dryer 48 trays",
+                  "asset": "VTD-301",
+                  "children": [
+                    {
+                      "name": "vacuum",
+                      "level": "Tag",
+                      "label": "Chamber vacuum",
+                      "unit": "mbar",
+                      "asset": "VTD-301",
+                      "tag": "vacuum"
+                    },
+                    {
+                      "name": "shelf_temp",
+                      "level": "Tag",
+                      "label": "Shelf temperature",
+                      "unit": "°C",
+                      "asset": "VTD-301",
+                      "tag": "shelf_temp"
+                    },
+                    {
+                      "name": "lod",
+                      "level": "Tag",
+                      "label": "Loss on drying",
+                      "unit": "%",
+                      "asset": "VTD-301",
+                      "tag": "lod"
+                    }
+                  ]
+                },
+                {
+                  "name": "rcvd-301",
+                  "level": "Work unit",
+                  "label": "Rotary cone vacuum dryer 3 KL",
+                  "asset": "RCVD-301",
+                  "children": [
+                    {
+                      "name": "vacuum",
+                      "level": "Tag",
+                      "label": "Vacuum",
+                      "unit": "mbar",
+                      "asset": "RCVD-301",
+                      "tag": "vacuum"
+                    },
+                    {
+                      "name": "jacket_temp",
+                      "level": "Tag",
+                      "label": "Hot-water jacket temperature",
+                      "unit": "°C",
+                      "asset": "RCVD-301",
+                      "tag": "jacket_temp"
+                    },
+                    {
+                      "name": "dry_time",
+                      "level": "Tag",
+                      "label": "Time to LOD endpoint",
+                      "unit": "h",
+                      "asset": "RCVD-301",
+                      "tag": "dry_time"
+                    },
+                    {
+                      "name": "lod",
+                      "level": "Tag",
+                      "label": "Loss on drying",
+                      "unit": "%",
+                      "asset": "RCVD-301",
+                      "tag": "lod"
+                    }
+                  ]
+                },
+                {
+                  "name": "mm-301",
+                  "level": "Work unit",
+                  "label": "Multi-mill",
+                  "asset": "MM-301",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "MM-301",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current",
+                      "unit": "A",
+                      "asset": "MM-301",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "energy",
+                      "level": "Tag",
+                      "label": "Energy",
+                      "unit": "kWh",
+                      "asset": "MM-301",
+                      "tag": "energy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "solvent-recovery",
+          "level": "Area",
+          "label": "Solvent recovery",
+          "children": [
+            {
+              "name": "srp",
+              "level": "Work center",
+              "label": "Solvent recovery plant",
+              "children": [
+                {
+                  "name": "dc-401",
+                  "level": "Work unit",
+                  "label": "Packed distillation column (methanol)",
+                  "asset": "DC-401",
+                  "children": [
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Column differential pressure",
+                      "unit": "mbar",
+                      "asset": "DC-401",
+                      "tag": "dp"
+                    },
+                    {
+                      "name": "top_temp",
+                      "level": "Tag",
+                      "label": "Column top temperature",
+                      "unit": "°C",
+                      "asset": "DC-401",
+                      "tag": "top_temp"
+                    },
+                    {
+                      "name": "reflux_ratio",
+                      "level": "Tag",
+                      "label": "Reflux ratio",
+                      "unit": "R/D",
+                      "asset": "DC-401",
+                      "tag": "reflux_ratio"
+                    },
+                    {
+                      "name": "purity",
+                      "level": "Tag",
+                      "label": "Recovered methanol purity",
+                      "unit": "%",
+                      "asset": "DC-401",
+                      "tag": "purity"
+                    },
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Reboiler steam",
+                      "unit": "kg/h",
+                      "asset": "DC-401",
+                      "tag": "steam"
+                    }
+                  ]
+                },
+                {
+                  "name": "cn-401",
+                  "level": "Work unit",
+                  "label": "Primary condenser 40 m²",
+                  "asset": "CN-401",
+                  "children": [
+                    {
+                      "name": "vent_temp",
+                      "level": "Tag",
+                      "label": "Vent gas temperature",
+                      "unit": "°C",
+                      "asset": "CN-401",
+                      "tag": "vent_temp"
+                    },
+                    {
+                      "name": "cw_dt",
+                      "level": "Tag",
+                      "label": "Cooling water ΔT",
+                      "unit": "°C",
+                      "asset": "CN-401",
+                      "tag": "cw_dt"
+                    }
+                  ]
+                },
+                {
+                  "name": "gd-401",
+                  "level": "Work unit",
+                  "label": "Solvent vapour detectors · SRP and tank farm",
+                  "asset": "GD-401",
+                  "children": [
+                    {
+                      "name": "lel",
+                      "level": "Tag",
+                      "label": "Highest LEL reading",
+                      "unit": "%LEL",
+                      "asset": "GD-401",
+                      "tag": "lel"
+                    },
+                    {
+                      "name": "voc",
+                      "level": "Tag",
+                      "label": "VOC at the tank farm fence",
+                      "unit": "ppm",
+                      "asset": "GD-401",
+                      "tag": "voc"
+                    }
+                  ]
+                },
+                {
+                  "name": "scr-401",
+                  "level": "Work unit",
+                  "label": "Vent scrubber (HCl)",
+                  "asset": "SCR-401",
+                  "children": [
+                    {
+                      "name": "ph",
+                      "level": "Tag",
+                      "label": "Scrubber liquor pH",
+                      "unit": "pH",
+                      "asset": "SCR-401",
+                      "tag": "ph"
+                    },
+                    {
+                      "name": "vent_hcl",
+                      "level": "Tag",
+                      "label": "HCl at the vent",
+                      "unit": "mg/Nm³",
+                      "asset": "SCR-401",
+                      "tag": "vent_hcl"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "clean-room",
+          "level": "Area",
+          "label": "Clean room & packing",
+          "children": [
+            {
+              "name": "grade-d",
+              "level": "Work center",
+              "label": "Grade D powder processing",
+              "children": [
+                {
+                  "name": "ahu-501",
+                  "level": "Work unit",
+                  "label": "AHU · milling & sifting room",
+                  "asset": "AHU-501",
+                  "children": [
+                    {
+                      "name": "room_dp",
+                      "level": "Tag",
+                      "label": "Room differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-501",
+                      "tag": "room_dp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Room relative humidity",
+                      "unit": "%",
+                      "asset": "AHU-501",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "room_temp",
+                      "level": "Tag",
+                      "label": "Room temperature",
+                      "unit": "°C",
+                      "asset": "AHU-501",
+                      "tag": "room_temp"
+                    },
+                    {
+                      "name": "energy",
+                      "level": "Tag",
+                      "label": "Energy",
+                      "unit": "kWh",
+                      "asset": "AHU-501",
+                      "tag": "energy"
+                    }
+                  ]
+                },
+                {
+                  "name": "ahu-502",
+                  "level": "Work unit",
+                  "label": "AHU · packing room",
+                  "asset": "AHU-502",
+                  "children": [
+                    {
+                      "name": "room_dp",
+                      "level": "Tag",
+                      "label": "Room differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-502",
+                      "tag": "room_dp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Room relative humidity",
+                      "unit": "%",
+                      "asset": "AHU-502",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "room_temp",
+                      "level": "Tag",
+                      "label": "Room temperature",
+                      "unit": "°C",
+                      "asset": "AHU-502",
+                      "tag": "room_temp"
+                    },
+                    {
+                      "name": "energy",
+                      "level": "Tag",
+                      "label": "Energy",
+                      "unit": "kWh",
+                      "asset": "AHU-502",
+                      "tag": "energy"
+                    }
+                  ]
+                },
+                {
+                  "name": "drm-501",
+                  "level": "Work unit",
+                  "label": "Drum filling and label camera",
+                  "asset": "DRM-501",
+                  "children": [
+                    {
+                      "name": "label_ok",
+                      "level": "Tag",
+                      "label": "Labels verified",
+                      "unit": "%",
+                      "asset": "DRM-501",
+                      "tag": "label_ok"
+                    },
+                    {
+                      "name": "fill_dev",
+                      "level": "Tag",
+                      "label": "Net weight deviation",
+                      "unit": "g",
+                      "asset": "DRM-501",
+                      "tag": "fill_dev"
+                    },
+                    {
+                      "name": "seal_ok",
+                      "level": "Tag",
+                      "label": "Tamper seals present",
+                      "unit": "%",
+                      "asset": "DRM-501",
+                      "tag": "seal_ok"
+                    }
+                  ]
+                },
+                {
+                  "name": "gwn-501",
+                  "level": "Work unit",
+                  "label": "Gowning and PPE camera",
+                  "asset": "GWN-501",
+                  "children": [
+                    {
+                      "name": "ppe_viol",
+                      "level": "Tag",
+                      "label": "Gowning and PPE misses",
+                      "unit": "per shift",
+                      "asset": "GWN-501",
+                      "tag": "ppe_viol"
+                    },
+                    {
+                      "name": "door_open",
+                      "level": "Tag",
+                      "label": "Airlock doors open together",
+                      "unit": "per shift",
+                      "asset": "GWN-501",
+                      "tag": "door_open"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "utility-block",
+              "level": "Work center",
+              "label": "Utility block",
+              "children": [
+                {
+                  "name": "ch-601",
+                  "level": "Work unit",
+                  "label": "Screw chiller 300 TR",
+                  "asset": "CH-601",
+                  "children": [
+                    {
+                      "name": "supply_temp",
+                      "level": "Tag",
+                      "label": "Chilled water supply temperature",
+                      "unit": "°C",
+                      "asset": "CH-601",
+                      "tag": "supply_temp"
+                    },
+                    {
+                      "name": "cop",
+                      "level": "Tag",
+                      "label": "Coefficient of performance",
+                      "unit": "COP",
+                      "asset": "CH-601",
+                      "tag": "cop"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Compressor power",
+                      "unit": "kW",
+                      "asset": "CH-601",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "br-601",
+                  "level": "Work unit",
+                  "label": "Brine plant −20 °C, 120 TR",
+                  "asset": "BR-601",
+                  "children": [
+                    {
+                      "name": "supply_temp",
+                      "level": "Tag",
+                      "label": "Brine supply temperature",
+                      "unit": "°C",
+                      "asset": "BR-601",
+                      "tag": "supply_temp"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Brine flow",
+                      "unit": "m³/h",
+                      "asset": "BR-601",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Compressor power",
+                      "unit": "kW",
+                      "asset": "BR-601",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "bl-601",
+                  "level": "Work unit",
+                  "label": "Coal-fired boiler 6 TPH",
+                  "asset": "BL-601",
+                  "children": [
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Steam generation",
+                      "unit": "kg/h",
+                      "asset": "BL-601",
+                      "tag": "steam"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Steam header pressure",
+                      "unit": "barg",
+                      "asset": "BL-601",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Boiler efficiency",
+                      "unit": "%",
+                      "asset": "BL-601",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "ng-601",
+                  "level": "Work unit",
+                  "label": "PSA nitrogen generator 200 Nm³/h",
+                  "asset": "NG-601",
+                  "children": [
+                    {
+                      "name": "purity",
+                      "level": "Tag",
+                      "label": "Nitrogen purity",
+                      "unit": "%",
+                      "asset": "NG-601",
+                      "tag": "purity"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Residual oxygen",
+                      "unit": "ppm",
+                      "asset": "NG-601",
+                      "tag": "o2"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Nitrogen flow",
+                      "unit": "Nm³/h",
+                      "asset": "NG-601",
+                      "tag": "flow"
+                    }
+                  ]
+                },
+                {
+                  "name": "ct-601",
+                  "level": "Work unit",
+                  "label": "Cooling tower 800 m³/h",
+                  "asset": "CT-601",
+                  "children": [
+                    {
+                      "name": "return_temp",
+                      "level": "Tag",
+                      "label": "Cooling water return temperature",
+                      "unit": "°C",
+                      "asset": "CT-601",
+                      "tag": "return_temp"
+                    },
+                    {
+                      "name": "approach",
+                      "level": "Tag",
+                      "label": "Approach",
+                      "unit": "°C",
+                      "asset": "CT-601",
+                      "tag": "approach"
+                    },
+                    {
+                      "name": "fan_power",
+                      "level": "Tag",
+                      "label": "Fan power",
+                      "unit": "kW",
+                      "asset": "CT-601",
+                      "tag": "fan_power"
+                    }
+                  ]
+                },
+                {
+                  "name": "tr-601",
+                  "level": "Work unit",
+                  "label": "Main incomer 33 kV / 3 MVA",
+                  "asset": "TR-601",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "kVA",
+                      "asset": "TR-601",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "energy",
+                      "level": "Tag",
+                      "label": "Energy",
+                      "unit": "kWh",
+                      "asset": "TR-601",
+                      "tag": "energy"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "PF",
+                      "asset": "TR-601",
+                      "tag": "pf"
+                    }
+                  ]
+                },
+                {
+                  "name": "etp-701",
+                  "level": "Work unit",
+                  "label": "ETP, stripper and MEE (ZLD)",
+                  "asset": "ETP-701",
+                  "children": [
+                    {
+                      "name": "cod_in",
+                      "level": "Tag",
+                      "label": "COD to the MEE",
+                      "unit": "mg/L",
+                      "asset": "ETP-701",
+                      "tag": "cod_in"
+                    },
+                    {
+                      "name": "mee_steam",
+                      "level": "Tag",
+                      "label": "MEE steam economy",
+                      "unit": "kg water/kg steam",
+                      "asset": "ETP-701",
+                      "tag": "mee_steam"
+                    },
+                    {
+                      "name": "zld_recovery",
+                      "level": "Tag",
+                      "label": "Water recovered (ZLD)",
+                      "unit": "%",
+                      "asset": "ETP-701",
+                      "tag": "zld_recovery"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

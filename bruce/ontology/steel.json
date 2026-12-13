@@ -1,0 +1,288 @@
+{
+  "demo": "steel",
+  "workspace": "ws_TGBJVxMdCC",
+  "relations": [
+    {
+      "from": "BD-01",
+      "relation": "flows",
+      "to": "IND-01",
+      "note": "green pellets"
+    },
+    {
+      "from": "IND-01",
+      "relation": "flows",
+      "to": "IND-02",
+      "note": "dried and preheated pellets"
+    },
+    {
+      "from": "IND-02",
+      "relation": "flows",
+      "to": "DRK-01",
+      "note": "fired pellets"
+    },
+    {
+      "from": "IND-02",
+      "relation": "flows",
+      "to": "BF-01",
+      "note": "fired pellets"
+    },
+    {
+      "from": "DRK-01",
+      "relation": "flows",
+      "to": "RC-01",
+      "note": "hot sponge iron"
+    },
+    {
+      "from": "RC-01",
+      "relation": "flows",
+      "to": "EAF-01",
+      "note": "DRI"
+    },
+    {
+      "from": "RC-01",
+      "relation": "flows",
+      "to": "IF-01",
+      "note": "DRI"
+    },
+    {
+      "from": "BF-01",
+      "relation": "flows",
+      "to": "BFH-01",
+      "note": "hot metal and slag"
+    },
+    {
+      "from": "BFH-01",
+      "relation": "flows",
+      "to": "EAF-01",
+      "note": "hot metal charge"
+    },
+    {
+      "from": "PCI-01",
+      "relation": "flows",
+      "to": "BF-01",
+      "note": "pulverised coal at the tuyeres"
+    },
+    {
+      "from": "STV-01",
+      "relation": "supplies",
+      "to": "BF-01",
+      "note": "hot blast"
+    },
+    {
+      "from": "STV-02",
+      "relation": "supplies",
+      "to": "BF-01",
+      "note": "hot blast"
+    },
+    {
+      "from": "STV-03",
+      "relation": "supplies",
+      "to": "BF-01",
+      "note": "hot blast"
+    },
+    {
+      "from": "BF-01",
+      "relation": "flows",
+      "to": "BFT-01",
+      "note": "top gas"
+    },
+    {
+      "from": "BFT-01",
+      "relation": "supplies",
+      "to": "STV-01",
+      "note": "cleaned BF gas as fuel"
+    },
+    {
+      "from": "BFT-01",
+      "relation": "supplies",
+      "to": "STV-02",
+      "note": "cleaned BF gas as fuel"
+    },
+    {
+      "from": "BFT-01",
+      "relation": "supplies",
+      "to": "STV-03",
+      "note": "cleaned BF gas as fuel"
+    },
+    {
+      "from": "PF-01",
+      "relation": "supplies",
+      "to": "IND-02",
+      "note": "cooling air"
+    },
+    {
+      "from": "PF-02",
+      "relation": "supplies",
+      "to": "IND-01",
+      "note": "recuperated wind-box gas"
+    },
+    {
+      "from": "PF-03",
+      "relation": "supplies",
+      "to": "IND-01",
+      "note": "waste gas draft"
+    },
+    {
+      "from": "DRK-01",
+      "relation": "supplies",
+      "to": "WHB-01",
+      "note": "kiln off-gas"
+    },
+    {
+      "from": "DRT-01",
+      "relation": "inspects",
+      "to": "DRK-01",
+      "note": "axial kiln temperature profile"
+    },
+    {
+      "from": "EAF-01",
+      "relation": "flows",
+      "to": "LF-01",
+      "note": "liquid steel"
+    },
+    {
+      "from": "IF-01",
+      "relation": "flows",
+      "to": "LF-01",
+      "note": "liquid steel"
+    },
+    {
+      "from": "LF-01",
+      "relation": "flows",
+      "to": "CCM-01",
+      "note": "refined steel in the ladle"
+    },
+    {
+      "from": "CCM-01",
+      "relation": "flows",
+      "to": "RHF-01",
+      "note": "billets"
+    },
+    {
+      "from": "RHF-01",
+      "relation": "flows",
+      "to": "RS-01",
+      "note": "hot billets"
+    },
+    {
+      "from": "RS-01",
+      "relation": "flows",
+      "to": "IS-01",
+      "note": "roughed bar"
+    },
+    {
+      "from": "IS-01",
+      "relation": "flows",
+      "to": "FS-01",
+      "note": "intermediate bar"
+    },
+    {
+      "from": "FS-01",
+      "relation": "flows",
+      "to": "TMT-01",
+      "note": "finished TMT bar"
+    },
+    {
+      "from": "FES-01",
+      "relation": "supplies",
+      "to": "EAF-01",
+      "note": "fume extraction"
+    },
+    {
+      "from": "IFC-01",
+      "relation": "supplies",
+      "to": "IF-01",
+      "note": "coil cooling water"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "CCM-01",
+      "note": "mould and spray water"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "EAF-01",
+      "note": "panel cooling water"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "RS-01",
+      "note": "roll cooling water"
+    },
+    {
+      "from": "AC-21",
+      "relation": "supplies",
+      "to": "CCM-01",
+      "note": "instrument air"
+    },
+    {
+      "from": "AC-21",
+      "relation": "supplies",
+      "to": "FES-01",
+      "note": "bag house pulse air"
+    },
+    {
+      "from": "SCAM-01",
+      "relation": "inspects",
+      "to": "EAF-01",
+      "note": "scrap mix in each bucket"
+    },
+    {
+      "from": "LIR-01",
+      "relation": "inspects",
+      "to": "LF-01",
+      "note": "ladle shell temperature"
+    },
+    {
+      "from": "BCAM-01",
+      "relation": "inspects",
+      "to": "CCM-01",
+      "note": "billet surface cracks per strand"
+    },
+    {
+      "from": "MCAM-01",
+      "relation": "inspects",
+      "to": "FS-01",
+      "note": "cobbles and loops in stands 12–18"
+    },
+    {
+      "from": "TMT-01",
+      "relation": "inspects",
+      "to": "FS-01",
+      "note": "bar count and bundle tags"
+    },
+    {
+      "from": "CCM-01",
+      "relation": "causes",
+      "to": "BCAM-01",
+      "note": "unstable mould level on strand 3 and cracks on strand 2"
+    },
+    {
+      "from": "FS-01",
+      "relation": "causes",
+      "to": "TMT-01",
+      "note": "gear mesh defect: bar size variation and stand stop risk"
+    },
+    {
+      "from": "IFC-01",
+      "relation": "causes",
+      "to": "IF-01",
+      "note": "coil cooling ΔT high: coil failure risk"
+    },
+    {
+      "from": "SCAM-01",
+      "relation": "causes",
+      "to": "EAF-01",
+      "note": "heavy melting scrap down to 36 %: EAF energy up 14 kWh/t"
+    },
+    {
+      "from": "RHF-01",
+      "relation": "causes",
+      "to": "RS-01",
+      "note": "fuel up 7 %: uneven billet temperature at the roughing stand"
+    }
+  ]
+}

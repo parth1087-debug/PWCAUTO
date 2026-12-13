@@ -1,0 +1,1247 @@
+{
+  "name": "narmada-flat",
+  "level": "Enterprise",
+  "label": "Narmada Flat Products",
+  "children": [
+    {
+      "name": "bharuch",
+      "level": "Site",
+      "label": "Bharuch aluminium rolling works",
+      "children": [
+        {
+          "name": "al-rolling",
+          "level": "Area",
+          "label": "Bharuch · Cold rolling",
+          "children": [
+            {
+              "name": "al-crm",
+              "level": "Work center",
+              "label": "Aluminium cold mill 1 · 6-high",
+              "children": [
+                {
+                  "name": "alcm-01",
+                  "level": "Work unit",
+                  "label": "Cold rolling mill 1 · 6-high, 1,850 mm",
+                  "asset": "ALCM-01",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Mill speed",
+                      "unit": "m/min",
+                      "asset": "ALCM-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "force",
+                      "level": "Tag",
+                      "label": "Roll force",
+                      "unit": "t",
+                      "asset": "ALCM-01",
+                      "tag": "force"
+                    },
+                    {
+                      "name": "oil_conc",
+                      "level": "Tag",
+                      "label": "Rolling oil additive concentration",
+                      "unit": "%",
+                      "asset": "ALCM-01",
+                      "tag": "oil_conc"
+                    },
+                    {
+                      "name": "mark_rep",
+                      "level": "Tag",
+                      "label": "Periodic marks at work roll pitch",
+                      "unit": "per 100 m",
+                      "asset": "ALCM-01",
+                      "tag": "mark_rep"
+                    }
+                  ]
+                },
+                {
+                  "name": "altr-01",
+                  "level": "Work unit",
+                  "label": "Side trimmer (mill exit)",
+                  "asset": "ALTR-01",
+                  "children": [
+                    {
+                      "name": "burr",
+                      "level": "Tag",
+                      "label": "Edge burr height",
+                      "unit": "µm",
+                      "asset": "ALTR-01",
+                      "tag": "burr"
+                    },
+                    {
+                      "name": "clearance",
+                      "level": "Tag",
+                      "label": "Knife horizontal clearance",
+                      "unit": "% of gauge",
+                      "asset": "ALTR-01",
+                      "tag": "clearance"
+                    },
+                    {
+                      "name": "trim",
+                      "level": "Tag",
+                      "label": "Trim width per side",
+                      "unit": "mm",
+                      "asset": "ALTR-01",
+                      "tag": "trim"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "al-finishing",
+          "level": "Area",
+          "label": "Bharuch · Finishing",
+          "children": [
+            {
+              "name": "al-tll",
+              "level": "Work center",
+              "label": "Tension levelling line 1",
+              "children": [
+                {
+                  "name": "albr-02",
+                  "level": "Work unit",
+                  "label": "Entry bridle roll set 2",
+                  "asset": "ALBR-02",
+                  "children": [
+                    {
+                      "name": "slip",
+                      "level": "Tag",
+                      "label": "Roll to strip speed mismatch",
+                      "unit": "%",
+                      "asset": "ALBR-02",
+                      "tag": "slip"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Drive current",
+                      "unit": "A",
+                      "asset": "ALBR-02",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Bearing vibration",
+                      "unit": "mm/s",
+                      "asset": "ALBR-02",
+                      "tag": "vib"
+                    }
+                  ]
+                },
+                {
+                  "name": "altl-01",
+                  "level": "Work unit",
+                  "label": "Tension leveller and degreaser",
+                  "asset": "ALTL-01",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "ALTL-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "width",
+                      "level": "Tag",
+                      "label": "Strip width",
+                      "unit": "mm",
+                      "asset": "ALTL-01",
+                      "tag": "width"
+                    },
+                    {
+                      "name": "thick",
+                      "level": "Tag",
+                      "label": "Strip thickness",
+                      "unit": "mm",
+                      "asset": "ALTL-01",
+                      "tag": "thick"
+                    },
+                    {
+                      "name": "tension",
+                      "level": "Tag",
+                      "label": "Exit strip tension",
+                      "unit": "kN",
+                      "asset": "ALTL-01",
+                      "tag": "tension"
+                    }
+                  ]
+                },
+                {
+                  "name": "alsis-01",
+                  "level": "Work unit",
+                  "label": "Surface inspection station · levelling line exit",
+                  "asset": "ALSIS-01",
+                  "children": [
+                    {
+                      "name": "defects_k",
+                      "level": "Tag",
+                      "label": "Defect density (top and bottom)",
+                      "unit": "per 1,000 m²",
+                      "asset": "ALSIS-01",
+                      "tag": "defects_k"
+                    },
+                    {
+                      "name": "severe",
+                      "level": "Tag",
+                      "label": "Severity A defects per coil",
+                      "unit": "per coil",
+                      "asset": "ALSIS-01",
+                      "tag": "severe"
+                    },
+                    {
+                      "name": "edge_def",
+                      "level": "Tag",
+                      "label": "Edge defects per 100 m",
+                      "unit": "per 100 m",
+                      "asset": "ALSIS-01",
+                      "tag": "edge_def"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency (frame to class)",
+                      "unit": "ms",
+                      "asset": "ALSIS-01",
+                      "tag": "latency"
+                    }
+                  ]
+                },
+                {
+                  "name": "alcam-t",
+                  "level": "Work unit",
+                  "label": "Top camera bank (4 cameras)",
+                  "asset": "ALCAM-T",
+                  "children": [
+                    {
+                      "name": "illum",
+                      "level": "Tag",
+                      "label": "Illumination level",
+                      "unit": "%",
+                      "asset": "ALCAM-T",
+                      "tag": "illum"
+                    },
+                    {
+                      "name": "lens",
+                      "level": "Tag",
+                      "label": "Lens contamination index",
+                      "unit": "%",
+                      "asset": "ALCAM-T",
+                      "tag": "lens"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Mean detection confidence",
+                      "unit": "%",
+                      "asset": "ALCAM-T",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "line_rate",
+                      "level": "Tag",
+                      "label": "Line rate",
+                      "unit": "kHz",
+                      "asset": "ALCAM-T",
+                      "tag": "line_rate"
+                    },
+                    {
+                      "name": "purge",
+                      "level": "Tag",
+                      "label": "Lens air purge pressure",
+                      "unit": "bar",
+                      "asset": "ALCAM-T",
+                      "tag": "purge"
+                    }
+                  ]
+                },
+                {
+                  "name": "alcam-b",
+                  "level": "Work unit",
+                  "label": "Bottom camera bank (4 cameras)",
+                  "asset": "ALCAM-B",
+                  "children": [
+                    {
+                      "name": "illum",
+                      "level": "Tag",
+                      "label": "Illumination level",
+                      "unit": "%",
+                      "asset": "ALCAM-B",
+                      "tag": "illum"
+                    },
+                    {
+                      "name": "lens",
+                      "level": "Tag",
+                      "label": "Lens contamination index",
+                      "unit": "%",
+                      "asset": "ALCAM-B",
+                      "tag": "lens"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Mean detection confidence",
+                      "unit": "%",
+                      "asset": "ALCAM-B",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "line_rate",
+                      "level": "Tag",
+                      "label": "Line rate",
+                      "unit": "kHz",
+                      "asset": "ALCAM-B",
+                      "tag": "line_rate"
+                    },
+                    {
+                      "name": "purge",
+                      "level": "Tag",
+                      "label": "Lens air purge pressure",
+                      "unit": "bar",
+                      "asset": "ALCAM-B",
+                      "tag": "purge"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "al-services",
+              "level": "Work center",
+              "label": "Vision server and power",
+              "children": [
+                {
+                  "name": "al-gpu",
+                  "level": "Work unit",
+                  "label": "Vision analytics server · Bharuch",
+                  "asset": "AL-GPU",
+                  "children": [
+                    {
+                      "name": "util",
+                      "level": "Tag",
+                      "label": "GPU utilisation",
+                      "unit": "%",
+                      "asset": "AL-GPU",
+                      "tag": "util"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "GPU temperature",
+                      "unit": "°C",
+                      "asset": "AL-GPU",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "queue",
+                      "level": "Tag",
+                      "label": "Frame queue",
+                      "unit": "frames",
+                      "asset": "AL-GPU",
+                      "tag": "queue"
+                    }
+                  ]
+                },
+                {
+                  "name": "al-inc",
+                  "level": "Work unit",
+                  "label": "Main incomer 33 kV · Bharuch",
+                  "asset": "AL-INC",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "AL-INC",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "AL-INC",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "khopoli",
+      "level": "Site",
+      "label": "Khopoli cold rolling works",
+      "children": [
+        {
+          "name": "cr-mill",
+          "level": "Area",
+          "label": "Khopoli · Tandem cold mill",
+          "children": [
+            {
+              "name": "cr-tcm",
+              "level": "Work center",
+              "label": "Pickling line and 5-stand tandem cold mill",
+              "children": [
+                {
+                  "name": "crm-s1",
+                  "level": "Work unit",
+                  "label": "Stand 1",
+                  "asset": "CRM-S1",
+                  "children": [
+                    {
+                      "name": "force",
+                      "level": "Tag",
+                      "label": "Roll force",
+                      "unit": "t",
+                      "asset": "CRM-S1",
+                      "tag": "force"
+                    },
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Chatter vibration (chock)",
+                      "unit": "mm/s",
+                      "asset": "CRM-S1",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "mark_rep",
+                      "level": "Tag",
+                      "label": "Periodic marks at work roll pitch",
+                      "unit": "per 100 m",
+                      "asset": "CRM-S1",
+                      "tag": "mark_rep"
+                    }
+                  ]
+                },
+                {
+                  "name": "crm-s2",
+                  "level": "Work unit",
+                  "label": "Stand 2",
+                  "asset": "CRM-S2",
+                  "children": [
+                    {
+                      "name": "force",
+                      "level": "Tag",
+                      "label": "Roll force",
+                      "unit": "t",
+                      "asset": "CRM-S2",
+                      "tag": "force"
+                    },
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Chatter vibration (chock)",
+                      "unit": "mm/s",
+                      "asset": "CRM-S2",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "mark_rep",
+                      "level": "Tag",
+                      "label": "Periodic marks at work roll pitch",
+                      "unit": "per 100 m",
+                      "asset": "CRM-S2",
+                      "tag": "mark_rep"
+                    }
+                  ]
+                },
+                {
+                  "name": "crm-s3",
+                  "level": "Work unit",
+                  "label": "Stand 3",
+                  "asset": "CRM-S3",
+                  "children": [
+                    {
+                      "name": "force",
+                      "level": "Tag",
+                      "label": "Roll force",
+                      "unit": "t",
+                      "asset": "CRM-S3",
+                      "tag": "force"
+                    },
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Chatter vibration (chock)",
+                      "unit": "mm/s",
+                      "asset": "CRM-S3",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "mark_rep",
+                      "level": "Tag",
+                      "label": "Periodic marks at work roll pitch",
+                      "unit": "per 100 m",
+                      "asset": "CRM-S3",
+                      "tag": "mark_rep"
+                    }
+                  ]
+                },
+                {
+                  "name": "crm-s4",
+                  "level": "Work unit",
+                  "label": "Stand 4",
+                  "asset": "CRM-S4",
+                  "children": [
+                    {
+                      "name": "force",
+                      "level": "Tag",
+                      "label": "Roll force",
+                      "unit": "t",
+                      "asset": "CRM-S4",
+                      "tag": "force"
+                    },
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Chatter vibration (chock)",
+                      "unit": "mm/s",
+                      "asset": "CRM-S4",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "mark_rep",
+                      "level": "Tag",
+                      "label": "Periodic marks at work roll pitch",
+                      "unit": "per 100 m",
+                      "asset": "CRM-S4",
+                      "tag": "mark_rep"
+                    }
+                  ]
+                },
+                {
+                  "name": "crm-s5",
+                  "level": "Work unit",
+                  "label": "Stand 5 (finishing stand)",
+                  "asset": "CRM-S5",
+                  "children": [
+                    {
+                      "name": "force",
+                      "level": "Tag",
+                      "label": "Roll force",
+                      "unit": "t",
+                      "asset": "CRM-S5",
+                      "tag": "force"
+                    },
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Chatter vibration (chock)",
+                      "unit": "mm/s",
+                      "asset": "CRM-S5",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "mark_rep",
+                      "level": "Tag",
+                      "label": "Periodic marks at work roll pitch",
+                      "unit": "per 100 m",
+                      "asset": "CRM-S5",
+                      "tag": "mark_rep"
+                    }
+                  ]
+                },
+                {
+                  "name": "crem-01",
+                  "level": "Work unit",
+                  "label": "Emulsion system (stands 1–5)",
+                  "asset": "CREM-01",
+                  "children": [
+                    {
+                      "name": "conc",
+                      "level": "Tag",
+                      "label": "Emulsion concentration",
+                      "unit": "%",
+                      "asset": "CREM-01",
+                      "tag": "conc"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Emulsion temperature",
+                      "unit": "°C",
+                      "asset": "CREM-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "iron",
+                      "level": "Tag",
+                      "label": "Iron fines",
+                      "unit": "ppm",
+                      "asset": "CREM-01",
+                      "tag": "iron"
+                    }
+                  ]
+                },
+                {
+                  "name": "crm-ex",
+                  "level": "Work unit",
+                  "label": "Mill exit and tension reel",
+                  "asset": "CRM-EX",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "CRM-EX",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "width",
+                      "level": "Tag",
+                      "label": "Strip width",
+                      "unit": "mm",
+                      "asset": "CRM-EX",
+                      "tag": "width"
+                    },
+                    {
+                      "name": "thick",
+                      "level": "Tag",
+                      "label": "Strip thickness",
+                      "unit": "mm",
+                      "asset": "CRM-EX",
+                      "tag": "thick"
+                    },
+                    {
+                      "name": "tension",
+                      "level": "Tag",
+                      "label": "Exit strip tension",
+                      "unit": "kN",
+                      "asset": "CRM-EX",
+                      "tag": "tension"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cr-sis",
+              "level": "Work center",
+              "label": "Mill exit inspection",
+              "children": [
+                {
+                  "name": "crsis-01",
+                  "level": "Work unit",
+                  "label": "Surface inspection station · mill exit",
+                  "asset": "CRSIS-01",
+                  "children": [
+                    {
+                      "name": "defects_k",
+                      "level": "Tag",
+                      "label": "Defect density (top and bottom)",
+                      "unit": "per 1,000 m²",
+                      "asset": "CRSIS-01",
+                      "tag": "defects_k"
+                    },
+                    {
+                      "name": "severe",
+                      "level": "Tag",
+                      "label": "Severity A defects per coil",
+                      "unit": "per coil",
+                      "asset": "CRSIS-01",
+                      "tag": "severe"
+                    },
+                    {
+                      "name": "edge_def",
+                      "level": "Tag",
+                      "label": "Edge defects per 100 m",
+                      "unit": "per 100 m",
+                      "asset": "CRSIS-01",
+                      "tag": "edge_def"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency (frame to class)",
+                      "unit": "ms",
+                      "asset": "CRSIS-01",
+                      "tag": "latency"
+                    }
+                  ]
+                },
+                {
+                  "name": "crcam-t",
+                  "level": "Work unit",
+                  "label": "Top camera bank (4 cameras)",
+                  "asset": "CRCAM-T",
+                  "children": [
+                    {
+                      "name": "illum",
+                      "level": "Tag",
+                      "label": "Illumination level",
+                      "unit": "%",
+                      "asset": "CRCAM-T",
+                      "tag": "illum"
+                    },
+                    {
+                      "name": "lens",
+                      "level": "Tag",
+                      "label": "Lens contamination index",
+                      "unit": "%",
+                      "asset": "CRCAM-T",
+                      "tag": "lens"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Mean detection confidence",
+                      "unit": "%",
+                      "asset": "CRCAM-T",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "line_rate",
+                      "level": "Tag",
+                      "label": "Line rate",
+                      "unit": "kHz",
+                      "asset": "CRCAM-T",
+                      "tag": "line_rate"
+                    },
+                    {
+                      "name": "purge",
+                      "level": "Tag",
+                      "label": "Lens air purge pressure",
+                      "unit": "bar",
+                      "asset": "CRCAM-T",
+                      "tag": "purge"
+                    }
+                  ]
+                },
+                {
+                  "name": "crcam-b",
+                  "level": "Work unit",
+                  "label": "Bottom camera bank (4 cameras)",
+                  "asset": "CRCAM-B",
+                  "children": [
+                    {
+                      "name": "illum",
+                      "level": "Tag",
+                      "label": "Illumination level",
+                      "unit": "%",
+                      "asset": "CRCAM-B",
+                      "tag": "illum"
+                    },
+                    {
+                      "name": "lens",
+                      "level": "Tag",
+                      "label": "Lens contamination index",
+                      "unit": "%",
+                      "asset": "CRCAM-B",
+                      "tag": "lens"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Mean detection confidence",
+                      "unit": "%",
+                      "asset": "CRCAM-B",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "line_rate",
+                      "level": "Tag",
+                      "label": "Line rate",
+                      "unit": "kHz",
+                      "asset": "CRCAM-B",
+                      "tag": "line_rate"
+                    },
+                    {
+                      "name": "purge",
+                      "level": "Tag",
+                      "label": "Lens air purge pressure",
+                      "unit": "bar",
+                      "asset": "CRCAM-B",
+                      "tag": "purge"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cr-services",
+              "level": "Work center",
+              "label": "Vision server and power",
+              "children": [
+                {
+                  "name": "cr-gpu",
+                  "level": "Work unit",
+                  "label": "Vision analytics server · Khopoli",
+                  "asset": "CR-GPU",
+                  "children": [
+                    {
+                      "name": "util",
+                      "level": "Tag",
+                      "label": "GPU utilisation",
+                      "unit": "%",
+                      "asset": "CR-GPU",
+                      "tag": "util"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "GPU temperature",
+                      "unit": "°C",
+                      "asset": "CR-GPU",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "queue",
+                      "level": "Tag",
+                      "label": "Frame queue",
+                      "unit": "frames",
+                      "asset": "CR-GPU",
+                      "tag": "queue"
+                    }
+                  ]
+                },
+                {
+                  "name": "cr-inc",
+                  "level": "Work unit",
+                  "label": "Main incomer 132 kV · Khopoli",
+                  "asset": "CR-INC",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "CR-INC",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "CR-INC",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ranjangaon",
+      "level": "Site",
+      "label": "Ranjangaon colour coating works",
+      "children": [
+        {
+          "name": "cc-line",
+          "level": "Area",
+          "label": "Ranjangaon · Colour coating line",
+          "children": [
+            {
+              "name": "cc-process",
+              "level": "Work center",
+              "label": "Colour coating line 1 · 2-coat 2-bake",
+              "children": [
+                {
+                  "name": "cccl-01",
+                  "level": "Work unit",
+                  "label": "Cleaning and pretreatment",
+                  "asset": "CCCL-01",
+                  "children": [
+                    {
+                      "name": "alkali",
+                      "level": "Tag",
+                      "label": "Cleaner free alkalinity",
+                      "unit": "points",
+                      "asset": "CCCL-01",
+                      "tag": "alkali"
+                    },
+                    {
+                      "name": "rinse_cond",
+                      "level": "Tag",
+                      "label": "Final rinse conductivity",
+                      "unit": "µS/cm",
+                      "asset": "CCCL-01",
+                      "tag": "rinse_cond"
+                    },
+                    {
+                      "name": "cleanliness",
+                      "level": "Tag",
+                      "label": "Strip cleanliness (reflectance)",
+                      "unit": "%",
+                      "asset": "CCCL-01",
+                      "tag": "cleanliness"
+                    }
+                  ]
+                },
+                {
+                  "name": "ccfc-01",
+                  "level": "Work unit",
+                  "label": "Finish coater (top coat)",
+                  "asset": "CCFC-01",
+                  "children": [
+                    {
+                      "name": "app_ratio",
+                      "level": "Tag",
+                      "label": "Applicator roll speed ratio",
+                      "unit": "% of line",
+                      "asset": "CCFC-01",
+                      "tag": "app_ratio"
+                    },
+                    {
+                      "name": "visc",
+                      "level": "Tag",
+                      "label": "Paint viscosity (Ford cup 4)",
+                      "unit": "s",
+                      "asset": "CCFC-01",
+                      "tag": "visc"
+                    },
+                    {
+                      "name": "nip",
+                      "level": "Tag",
+                      "label": "Applicator nip pressure",
+                      "unit": "kN/m",
+                      "asset": "CCFC-01",
+                      "tag": "nip"
+                    }
+                  ]
+                },
+                {
+                  "name": "ccov-02",
+                  "level": "Work unit",
+                  "label": "Finish curing oven",
+                  "asset": "CCOV-02",
+                  "children": [
+                    {
+                      "name": "pmt",
+                      "level": "Tag",
+                      "label": "Peak metal temperature",
+                      "unit": "°C",
+                      "asset": "CCOV-02",
+                      "tag": "pmt"
+                    },
+                    {
+                      "name": "zone3",
+                      "level": "Tag",
+                      "label": "Zone 3 air temperature",
+                      "unit": "°C",
+                      "asset": "CCOV-02",
+                      "tag": "zone3"
+                    },
+                    {
+                      "name": "lel",
+                      "level": "Tag",
+                      "label": "Solvent concentration",
+                      "unit": "% LEL",
+                      "asset": "CCOV-02",
+                      "tag": "lel"
+                    },
+                    {
+                      "name": "gas",
+                      "level": "Tag",
+                      "label": "Natural gas flow",
+                      "unit": "Nm³/h",
+                      "asset": "CCOV-02",
+                      "tag": "gas"
+                    }
+                  ]
+                },
+                {
+                  "name": "ccsp-01",
+                  "level": "Work unit",
+                  "label": "Inline colour and film gauge",
+                  "asset": "CCSP-01",
+                  "children": [
+                    {
+                      "name": "delta_e",
+                      "level": "Tag",
+                      "label": "Colour difference to master (ΔE)",
+                      "unit": "ΔE",
+                      "asset": "CCSP-01",
+                      "tag": "delta_e"
+                    },
+                    {
+                      "name": "gloss",
+                      "level": "Tag",
+                      "label": "Gloss at 60°",
+                      "unit": "GU",
+                      "asset": "CCSP-01",
+                      "tag": "gloss"
+                    },
+                    {
+                      "name": "dft",
+                      "level": "Tag",
+                      "label": "Top coat dry film thickness",
+                      "unit": "µm",
+                      "asset": "CCSP-01",
+                      "tag": "dft"
+                    }
+                  ]
+                },
+                {
+                  "name": "ccex-01",
+                  "level": "Work unit",
+                  "label": "Exit section and recoiler",
+                  "asset": "CCEX-01",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "CCEX-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "width",
+                      "level": "Tag",
+                      "label": "Strip width",
+                      "unit": "mm",
+                      "asset": "CCEX-01",
+                      "tag": "width"
+                    },
+                    {
+                      "name": "thick",
+                      "level": "Tag",
+                      "label": "Strip thickness",
+                      "unit": "mm",
+                      "asset": "CCEX-01",
+                      "tag": "thick"
+                    },
+                    {
+                      "name": "tension",
+                      "level": "Tag",
+                      "label": "Exit strip tension",
+                      "unit": "kN",
+                      "asset": "CCEX-01",
+                      "tag": "tension"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cc-sis",
+              "level": "Work center",
+              "label": "Exit inspection",
+              "children": [
+                {
+                  "name": "ccsis-01",
+                  "level": "Work unit",
+                  "label": "Surface inspection station · line exit",
+                  "asset": "CCSIS-01",
+                  "children": [
+                    {
+                      "name": "defects_k",
+                      "level": "Tag",
+                      "label": "Defect density (top and bottom)",
+                      "unit": "per 1,000 m²",
+                      "asset": "CCSIS-01",
+                      "tag": "defects_k"
+                    },
+                    {
+                      "name": "severe",
+                      "level": "Tag",
+                      "label": "Severity A defects per coil",
+                      "unit": "per coil",
+                      "asset": "CCSIS-01",
+                      "tag": "severe"
+                    },
+                    {
+                      "name": "edge_def",
+                      "level": "Tag",
+                      "label": "Edge defects per 100 m",
+                      "unit": "per 100 m",
+                      "asset": "CCSIS-01",
+                      "tag": "edge_def"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency (frame to class)",
+                      "unit": "ms",
+                      "asset": "CCSIS-01",
+                      "tag": "latency"
+                    }
+                  ]
+                },
+                {
+                  "name": "cccam-t",
+                  "level": "Work unit",
+                  "label": "Top camera bank (3 cameras)",
+                  "asset": "CCCAM-T",
+                  "children": [
+                    {
+                      "name": "illum",
+                      "level": "Tag",
+                      "label": "Illumination level",
+                      "unit": "%",
+                      "asset": "CCCAM-T",
+                      "tag": "illum"
+                    },
+                    {
+                      "name": "lens",
+                      "level": "Tag",
+                      "label": "Lens contamination index",
+                      "unit": "%",
+                      "asset": "CCCAM-T",
+                      "tag": "lens"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Mean detection confidence",
+                      "unit": "%",
+                      "asset": "CCCAM-T",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "line_rate",
+                      "level": "Tag",
+                      "label": "Line rate",
+                      "unit": "kHz",
+                      "asset": "CCCAM-T",
+                      "tag": "line_rate"
+                    },
+                    {
+                      "name": "purge",
+                      "level": "Tag",
+                      "label": "Lens air purge pressure",
+                      "unit": "bar",
+                      "asset": "CCCAM-T",
+                      "tag": "purge"
+                    }
+                  ]
+                },
+                {
+                  "name": "cccam-b",
+                  "level": "Work unit",
+                  "label": "Bottom camera bank (3 cameras)",
+                  "asset": "CCCAM-B",
+                  "children": [
+                    {
+                      "name": "illum",
+                      "level": "Tag",
+                      "label": "Illumination level",
+                      "unit": "%",
+                      "asset": "CCCAM-B",
+                      "tag": "illum"
+                    },
+                    {
+                      "name": "lens",
+                      "level": "Tag",
+                      "label": "Lens contamination index",
+                      "unit": "%",
+                      "asset": "CCCAM-B",
+                      "tag": "lens"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Mean detection confidence",
+                      "unit": "%",
+                      "asset": "CCCAM-B",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "line_rate",
+                      "level": "Tag",
+                      "label": "Line rate",
+                      "unit": "kHz",
+                      "asset": "CCCAM-B",
+                      "tag": "line_rate"
+                    },
+                    {
+                      "name": "purge",
+                      "level": "Tag",
+                      "label": "Lens air purge pressure",
+                      "unit": "bar",
+                      "asset": "CCCAM-B",
+                      "tag": "purge"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cc-services",
+              "level": "Work center",
+              "label": "Vision server and power",
+              "children": [
+                {
+                  "name": "cc-gpu",
+                  "level": "Work unit",
+                  "label": "Vision analytics server · Ranjangaon",
+                  "asset": "CC-GPU",
+                  "children": [
+                    {
+                      "name": "util",
+                      "level": "Tag",
+                      "label": "GPU utilisation",
+                      "unit": "%",
+                      "asset": "CC-GPU",
+                      "tag": "util"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "GPU temperature",
+                      "unit": "°C",
+                      "asset": "CC-GPU",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "queue",
+                      "level": "Tag",
+                      "label": "Frame queue",
+                      "unit": "frames",
+                      "asset": "CC-GPU",
+                      "tag": "queue"
+                    }
+                  ]
+                },
+                {
+                  "name": "cc-inc",
+                  "level": "Work unit",
+                  "label": "Main incomer 33 kV · Ranjangaon",
+                  "asset": "CC-INC",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "CC-INC",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "CC-INC",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

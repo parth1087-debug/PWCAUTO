@@ -1,0 +1,302 @@
+{
+  "demo": "wind",
+  "live": {
+    "copilot": "6b0d73e7bee99942f628dfc0",
+    "uns": "ws_1dFTBtqhgg"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "wind"
+    }
+  },
+  "agents": [
+    {
+      "id": "wind.performance",
+      "name": "Performance Agent",
+      "version": "2.2.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track availability, CUF and lost production across the three farms. Classify every stop, cost it in MWh and ₹, and rank the actions with the biggest gain.",
+      "skills": [
+        "lost-production",
+        "power-curve-analysis"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "sap_co.get_actuals"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "wtg_stopped > 30m and wind > 5"
+        }
+      ],
+      "can_call": [
+        "wind.om-planner"
+      ],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "wind",
+        "uns": "pavan/portfolio/#"
+      },
+      "domain": "cost"
+    },
+    {
+      "id": "wind.drivetrain-health",
+      "name": "Drivetrain Health Agent",
+      "version": "2.4.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch gearbox, main bearing and generator signals from SCADA and CMS. Diagnose failure modes, estimate remaining life and advise derates. Cite tags and documents.",
+      "skills": [
+        "drivetrain-diagnosis"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.fft_diagnose",
+        "deepsense.rul_predict",
+        "sap_pm.create_notification"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "health < 50"
+        }
+      ],
+      "can_call": [
+        "wind.om-planner"
+      ],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "wind",
+        "uns": "pavan/portfolio/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "wind.power-curve",
+      "name": "Power Curve Agent",
+      "version": "3.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Compare each turbine with its warranty power curve and its neighbours. Find yaw, pitch, sensor and blade causes, and draft controller corrections for approval.",
+      "skills": [
+        "power-curve-analysis"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "plantdb.get_kpi_trend"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 6 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "wind",
+        "uns": "pavan/portfolio/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "wind.forecast-grid",
+      "name": "Forecast & Grid Agent",
+      "version": "1.8.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Build day-ahead and intraday schedules, track DSM exposure and grid curtailment, and watch substation health.",
+      "skills": [
+        "abt-schedule"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpi_trend",
+        "forecast.get_wind"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "30 9 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "wind",
+        "uns": "pavan/portfolio/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "wind.om-planner",
+      "name": "O&M Planner",
+      "version": "1.6.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Fit jobs into low-wind windows, check climb limits, crew and spares, and draft SAP PM work orders and permits for approval.",
+      "skills": [
+        "low-wind-window"
+      ],
+      "tools": [
+        "plantdb.get_asset_health",
+        "plantdb.get_production",
+        "forecast.get_wind",
+        "sap_pm.create_order",
+        "sap_mm.get_stock"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 16 * * 5"
+        },
+        {
+          "type": "call"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03",
+        "P-04"
+      ],
+      "data_scope": {
+        "demo": "wind",
+        "uns": "pavan/portfolio/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "wind.daily-report",
+      "name": "Daily Generation Report Agent",
+      "version": "2.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write the daily generation report: energy vs P50 and budget per farm, availability, top losses and open alerts.",
+      "skills": [
+        "daily-gen-report"
+      ],
+      "tools": [
+        "plantdb.get_production",
+        "plantdb.get_kpis",
+        "plantdb.get_oee_losses",
+        "plantdb.list_messages",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 8 * * *"
+        },
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "wind",
+        "uns": "pavan/portfolio/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

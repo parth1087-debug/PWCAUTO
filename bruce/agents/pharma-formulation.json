@@ -1,0 +1,297 @@
+{
+  "demo": "pharma-formulation",
+  "live": {
+    "copilot": "6b0d796abee99942f628dfec",
+    "uns": "ws_fi6O5L0TkF"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "pharma-formulation"
+    }
+  },
+  "agents": [
+    {
+      "id": "pharma-formulation.process",
+      "name": "Process Agent",
+      "version": "1.5.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Keep granulation, compression and coating inside the validated process window. Find station-level causes and draft recipe changes as change requests.",
+      "skills": [
+        "weight-variation-rca",
+        "coating-window"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.forecast",
+        "pasx.get_batch_record"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "weight_rsd > 2.0"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pharma-formulation",
+        "uns": "aarogya/osd-plant-2/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "pharma-formulation.asset-health",
+      "name": "Asset Health Agent",
+      "version": "2.3.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Detect developing faults on presses, coater, blister lines and utilities. Track punch life and draft SAP PM work orders.",
+      "skills": [
+        "weight-variation-rca"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.rul_predict",
+        "sap_pm.create_notification",
+        "sap_pm.create_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "health < 50"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "pharma-formulation",
+        "uns": "aarogya/osd-plant-2/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "pharma-formulation.quality",
+      "name": "Quality & Compliance Agent",
+      "version": "2.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch IPQC, vision and utilities against GMP limits. Scope holds, draft deviations and CAPA with evidence, and never close a deviation by itself.",
+      "skills": [
+        "deviation-drafting"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "labware.get_results",
+        "sap_qm.create_quality_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "leak_test fail"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-05",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pharma-formulation",
+        "uns": "aarogya/osd-plant-2/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "pharma-formulation.packaging-oee",
+      "name": "Packaging OEE Agent",
+      "version": "1.8.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Explain packaging OEE and cost per 1,000 tablets. Rank losses in ₹, with focus on line clearance and format change.",
+      "skills": [
+        "packaging-oee"
+      ],
+      "tools": [
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_oee_losses",
+        "plantdb.get_production",
+        "sap_co.get_actuals"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "line_oee < 55 for 60m"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pharma-formulation",
+        "uns": "aarogya/osd-plant-2/#"
+      },
+      "domain": "cost"
+    },
+    {
+      "id": "pharma-formulation.energy-hvac",
+      "name": "Energy & HVAC Agent",
+      "version": "1.6.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Keep clean rooms in their qualified state at the lowest energy. Forecast filter changes and find savings in AHUs, chillers and compressed air.",
+      "skills": [
+        "hvac-health"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpi_trend"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "room_dp < 10"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pharma-formulation",
+        "uns": "aarogya/osd-plant-2/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "pharma-formulation.batch-report",
+      "name": "Batch Report Agent",
+      "version": "3.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write shift summaries and review-by-exception batch summaries for QA release from eBMR, IPQC and LIMS data.",
+      "skills": [
+        "batch-report"
+      ],
+      "tools": [
+        "plantdb.get_production",
+        "plantdb.get_kpis",
+        "plantdb.list_messages",
+        "pasx.get_batch_record",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 6,14,22 * * *"
+        },
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pharma-formulation",
+        "uns": "aarogya/osd-plant-2/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

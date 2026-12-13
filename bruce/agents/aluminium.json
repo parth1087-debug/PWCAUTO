@@ -1,0 +1,326 @@
+{
+  "demo": "aluminium",
+  "live": {
+    "copilot": "6b16bba588c0b2586e3815fb",
+    "uns": "ws_LFvrCuWngf"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "aluminium"
+    }
+  },
+  "agents": [
+    {
+      "id": "aluminium.acd",
+      "name": "Anode Current Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Read the current of every anode of every pot from the ACD sensors. Find low and high anodes, current imbalance and localised anode effects. Find the cause (setting, rodding, feeder) and draft the action for the tending crew.",
+      "skills": [
+        "acd",
+        "carbon"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "acd.get_pot_currents",
+        "acd.get_anode_history",
+        "pcs.get_pot"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "imbalance > 12 %"
+        },
+        {
+          "type": "event",
+          "on": "localised anode effect"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "aluminium",
+        "uns": "vindhya-aluminium/bargarh/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "aluminium.pot",
+      "name": "Pot Process Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Keep every pot in its heat balance window; propose target voltage and tap changes; report potline current efficiency and energy.",
+      "skills": [
+        "pot-process"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "pcs.get_pot",
+        "lims.get_bath"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "30 7 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02"
+      ],
+      "data_scope": {
+        "demo": "aluminium",
+        "uns": "vindhya-aluminium/bargarh/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "aluminium.carbon",
+      "name": "Carbon Quality Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Follow anode quality from the green anode plant, baking and rodding to the current the anode carries in the pot; hold bad batches.",
+      "skills": [
+        "carbon"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "lims.get_anode_properties"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "stub drop > 140 mV"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "aluminium",
+        "uns": "vindhya-aluminium/bargarh/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "aluminium.fume",
+      "name": "Fume & Emissions Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch HF, dust, PFC and the fume treatment plant; plan repairs before pot suction falls.",
+      "skills": [
+        "fume"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "cems.get_values",
+        "cmms.create_work_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "dp > 18 mbar"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "aluminium",
+        "uns": "vindhya-aluminium/bargarh/#"
+      },
+      "domain": "environment"
+    },
+    {
+      "id": "aluminium.cast",
+      "name": "Cast House Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch holding furnace metal, billet and ingot casting; find the cause of cracks and dross and plan metal to orders by purity.",
+      "skills": [
+        "pot-process"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "lims.get_metal",
+        "sap.get_orders"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "reject > limit"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "aluminium",
+        "uns": "vindhya-aluminium/bargarh/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "aluminium.reports",
+      "name": "Potline Report Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write the shift anode report and the daily potline performance report.",
+      "skills": [
+        "acd"
+      ],
+      "tools": [
+        "plantdb.get_kpis",
+        "plantdb.get_oee_losses",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 6,14,22 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "aluminium",
+        "uns": "vindhya-aluminium/bargarh/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

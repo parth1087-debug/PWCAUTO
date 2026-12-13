@@ -1,0 +1,310 @@
+{
+  "demo": "safety",
+  "live": {
+    "copilot": "6b0d7968bee99942f628dfdc",
+    "uns": "ws_BTm3cLNHhE"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "safety"
+    }
+  },
+  "agents": [
+    {
+      "id": "safety.ppe-compliance",
+      "name": "PPE Compliance Agent",
+      "version": "2.4.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch helmet, vest, gloves, goggles, harness and safety-shoe compliance by camera, zone, shift and employee or contractor group. People are anonymous track IDs; never try to identify a person. Find the crew, time and place behind a drop and draft the action.",
+      "skills": [
+        "ppe-compliance",
+        "incident-evidence"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "hr.get_contractor_groups",
+        "ehs.create_observation"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "compliance < 92"
+        }
+      ],
+      "can_call": [
+        "safety.contractor-safety"
+      ],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-05",
+        "P-06",
+        "P-07"
+      ],
+      "data_scope": {
+        "demo": "safety",
+        "uns": "trinetra/hosur-works/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "safety.zone-intrusion",
+      "name": "Zone & Intrusion Agent",
+      "version": "2.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch restricted and machine danger zones, marked walkways, phone use, forklift–pedestrian proximity and head count against area limits. Link each pattern to machine state and access-control data and propose rule or layout changes.",
+      "skills": [
+        "zone-intrusion",
+        "incident-evidence"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "access.get_turnstile_status",
+        "ehs.create_observation"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "intrusions > 1 or headcount > limit"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02"
+      ],
+      "data_scope": {
+        "demo": "safety",
+        "uns": "trinetra/hosur-works/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "safety.perimeter-security",
+      "name": "Perimeter & Security Agent",
+      "version": "1.7.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch the boundary fence, yards and gates for line crossings, loitering, material passed over the fence and material leaving without a gate pass. Reconcile with ERP gate passes and weighbridge data and keep evidence clips.",
+      "skills": [
+        "perimeter-security"
+      ],
+      "tools": [
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "plantdb.list_messages",
+        "erp.get_gate_passes",
+        "msg.send_sms"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "breaches > 0.5 or material_move > 0.5"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "safety",
+        "uns": "trinetra/hosur-works/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "safety.vision-health",
+      "name": "Vision System Health Agent",
+      "version": "1.5.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch camera uptime, frame rate, detection confidence, image sharpness, inference latency and GPU load. Separate lens, lighting, network and server causes and draft cleaning or repair work orders.",
+      "skills": [
+        "camera-health"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "cmms.create_work_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "conf < 85 or uptime < 97"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "safety",
+        "uns": "trinetra/hosur-works/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "safety.contractor-safety",
+      "name": "Contractor Safety Agent",
+      "version": "1.2.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Rank contractor groups by violations per 1,000 man-hours and repeat violations, check induction and permit records in the contractor management system, and draft notices and penalty recoveries under the contract.",
+      "skills": [
+        "ppe-compliance"
+      ],
+      "tools": [
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_quality",
+        "hr.get_contractor_groups",
+        "hr.get_induction_status"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 9 * * 1"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "safety",
+        "uns": "trinetra/hosur-works/#"
+      },
+      "domain": "cost"
+    },
+    {
+      "id": "safety.daily-report",
+      "name": "Daily Safety Report Agent",
+      "version": "1.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write the daily safety report: compliance and violations per 1,000 man-hours by zone and shift, open alerts and time to acknowledge, contractor ranking and camera health.",
+      "skills": [
+        "daily-safety-report"
+      ],
+      "tools": [
+        "plantdb.get_kpis",
+        "plantdb.get_quality",
+        "plantdb.get_production",
+        "plantdb.list_messages",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "30 7 * * *"
+        },
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "safety",
+        "uns": "trinetra/hosur-works/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

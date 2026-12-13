@@ -1,0 +1,392 @@
+{
+  "demo": "cmms",
+  "live": {
+    "copilot": "6b16bba688c0b2586e38160b",
+    "uns": "ws_0ujXMGzdP8"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "cmms"
+    }
+  },
+  "agents": [
+    {
+      "id": "cmms.cbm",
+      "name": "Reliability & CBM Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch vibration, FFT spectra, bearing temperature and the acceleration envelope of every rotating machine. Diagnose the fault (unbalance, misalignment, looseness, bearing, gear, belt), grade it by ISO 10816, estimate remaining life and draft the work order with the spare checked.",
+      "skills": [
+        "vib-diagnosis"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.fft_diagnose",
+        "deepsense.rul_predict",
+        "cmms.create_work_order",
+        "oracle.get_stock"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "vib > 4.5"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "cmms",
+        "uns": "aravali-polymers/halol/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "cmms.electrical",
+      "name": "Electrical Health Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch bus bar joints, motor feeder currents, partial discharge, transformers, the APFC, DG and UPS. Find loose joints, imbalance, insulation and battery faults and draft jobs with the shutdown and permit they need.",
+      "skills": [
+        "electrical-health"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "cmms.create_work_order",
+        "cmms.draft_permit"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "bb_y > 90"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "cmms",
+        "uns": "aravali-polymers/halol/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "cmms.planner",
+      "name": "Maintenance Planner Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Run the work order lifecycle: triage requests, plan PMs against manpower, skills, permits and production windows, check spares and tools, escalate stuck jobs and keep statutory, calibration and AMC dates.",
+      "skills": [
+        "pm-planning"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "cmms.list_work_orders",
+        "cmms.create_work_order",
+        "cmms.assign",
+        "cmms.draft_permit",
+        "msg.send_whatsapp"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 16 * * 6"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03",
+        "P-11"
+      ],
+      "data_scope": {
+        "demo": "cmms",
+        "uns": "aravali-polymers/halol/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "cmms.lube",
+      "name": "Lubrication Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Keep every lubrication point on time and every gearbox oil clean and dry. Watch auto-lubricators and oil sensors, find ingress and missed points and update the lubrication routes.",
+      "skills": [
+        "lube"
+      ],
+      "tools": [
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "plantdb.search_docs",
+        "cmms.create_work_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "oil_moist > 400"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "cmms",
+        "uns": "aravali-polymers/halol/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "cmms.tpm",
+      "name": "TPM & JH Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track OEE and the 16 major losses, JH steps, CLITA adherence and abnormality tags. Rank chronic losses for Kobetsu Kaizen and keep the TPM pillar scores.",
+      "skills": [
+        "tpm"
+      ],
+      "tools": [
+        "plantdb.get_oee_losses",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.list_form_submissions",
+        "cmms.list_tags"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 11 2 * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "cmms",
+        "uns": "aravali-polymers/halol/#"
+      },
+      "domain": "production"
+    },
+    {
+      "id": "cmms.spares",
+      "name": "Spares & Inventory Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Keep critical spares above safety stock, adding the demand of predicted failures and planned PMs. Raise requisitions on rate contracts and track PR, PO and GRN to the work order.",
+      "skills": [
+        "spares"
+      ],
+      "tools": [
+        "oracle.get_stock",
+        "oracle.create_requisition",
+        "oracle.get_po_status",
+        "cmms.list_work_orders"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "stock < safety_stock"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-04"
+      ],
+      "data_scope": {
+        "demo": "cmms",
+        "uns": "aravali-polymers/halol/#"
+      },
+      "domain": "cost"
+    },
+    {
+      "id": "cmms.vision",
+      "name": "Vision Inspection Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Read the thermal, belt, leak, gauge and safety cameras. Join each finding with its asset and live data, keep the snapshot and raise the work request or the safety alert.",
+      "skills": [
+        "vision"
+      ],
+      "tools": [
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "cmms.create_work_request",
+        "msg.send_whatsapp"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "max_rise > 30"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "cmms",
+        "uns": "aravali-polymers/halol/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "cmms.reports",
+      "name": "Shift Logbook Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Keep the digital shift logbook: equipment status changes, readings, jobs done and open, permits in force and assets on LOTO. Write the handover at shift change and collect the sign-off.",
+      "skills": [
+        "shift-log"
+      ],
+      "tools": [
+        "plantdb.list_messages",
+        "plantdb.list_form_submissions",
+        "plantdb.get_kpis",
+        "cmms.list_work_orders",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 6,14,22 * * *"
+        },
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "cmms",
+        "uns": "aravali-polymers/halol/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

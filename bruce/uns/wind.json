@@ -1,0 +1,1967 @@
+{
+  "name": "pavan",
+  "level": "Enterprise",
+  "label": "Pavan Wind Energy",
+  "children": [
+    {
+      "name": "muppandal",
+      "level": "Site",
+      "label": "Muppandal wind farm · 150 MW",
+      "children": [
+        {
+          "name": "mp-feeder-1",
+          "level": "Area",
+          "label": "Muppandal · Feeder 1",
+          "children": [
+            {
+              "name": "mp-f1",
+              "level": "Work center",
+              "label": "Feeder 1 · 33 kV (Aralvaimozhi ridge)",
+              "children": [
+                {
+                  "name": "mp-wtg-03",
+                  "level": "Work unit",
+                  "label": "WTG 03 · 2.1 MW",
+                  "asset": "MP-WTG-03",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MP-WTG-03",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "MP-WTG-03",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "MP-WTG-03",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-03",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-03",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-03",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "MP-WTG-03",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "MP-WTG-03",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "MP-WTG-03",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "mp-wtg-05",
+                  "level": "Work unit",
+                  "label": "WTG 05 · 2.1 MW",
+                  "asset": "MP-WTG-05",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MP-WTG-05",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "MP-WTG-05",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "MP-WTG-05",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-05",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-05",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-05",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "MP-WTG-05",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "MP-WTG-05",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "MP-WTG-05",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "mp-wtg-07",
+                  "level": "Work unit",
+                  "label": "WTG 07 · 2.1 MW",
+                  "asset": "MP-WTG-07",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MP-WTG-07",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "MP-WTG-07",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "MP-WTG-07",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-07",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-07",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-07",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "MP-WTG-07",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "MP-WTG-07",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "MP-WTG-07",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "mp-wtg-09",
+                  "level": "Work unit",
+                  "label": "WTG 09 · 2.1 MW",
+                  "asset": "MP-WTG-09",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MP-WTG-09",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "MP-WTG-09",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "MP-WTG-09",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-09",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-09",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-09",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "MP-WTG-09",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "MP-WTG-09",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "MP-WTG-09",
+                      "tag": "vibration"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "mp-feeder-2",
+          "level": "Area",
+          "label": "Muppandal · Feeder 2",
+          "children": [
+            {
+              "name": "mp-f2",
+              "level": "Work center",
+              "label": "Feeder 2 · 33 kV (Panagudi side)",
+              "children": [
+                {
+                  "name": "mp-wtg-12",
+                  "level": "Work unit",
+                  "label": "WTG 12 · 2.1 MW",
+                  "asset": "MP-WTG-12",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MP-WTG-12",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "MP-WTG-12",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "MP-WTG-12",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-12",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-12",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-12",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "MP-WTG-12",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "MP-WTG-12",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "MP-WTG-12",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "mp-wtg-14",
+                  "level": "Work unit",
+                  "label": "WTG 14 · 2.1 MW",
+                  "asset": "MP-WTG-14",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MP-WTG-14",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "MP-WTG-14",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "MP-WTG-14",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-14",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-14",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-14",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "MP-WTG-14",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "MP-WTG-14",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "MP-WTG-14",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "mp-wtg-16",
+                  "level": "Work unit",
+                  "label": "WTG 16 · 2.1 MW",
+                  "asset": "MP-WTG-16",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MP-WTG-16",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "MP-WTG-16",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "MP-WTG-16",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-16",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-16",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "MP-WTG-16",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "MP-WTG-16",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "MP-WTG-16",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "MP-WTG-16",
+                      "tag": "vibration"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "mp-substation",
+          "level": "Area",
+          "label": "Muppandal · Substation & met mast",
+          "children": [
+            {
+              "name": "mp-ss",
+              "level": "Work center",
+              "label": "Pooling substation",
+              "children": [
+                {
+                  "name": "mp-ss-01",
+                  "level": "Work unit",
+                  "label": "Muppandal 33/110 kV pooling substation",
+                  "asset": "MP-SS-01",
+                  "children": [
+                    {
+                      "name": "export_mw",
+                      "level": "Tag",
+                      "label": "Export power (ABT meter)",
+                      "unit": "MW",
+                      "asset": "MP-SS-01",
+                      "tag": "export_mw"
+                    },
+                    {
+                      "name": "xfmr_oil_temp",
+                      "level": "Tag",
+                      "label": "Power transformer oil temp",
+                      "unit": "°C",
+                      "asset": "MP-SS-01",
+                      "tag": "xfmr_oil_temp"
+                    },
+                    {
+                      "name": "grid_freq",
+                      "level": "Tag",
+                      "label": "Grid frequency",
+                      "unit": "Hz",
+                      "asset": "MP-SS-01",
+                      "tag": "grid_freq"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mp-met",
+              "level": "Work center",
+              "label": "Met mast",
+              "children": [
+                {
+                  "name": "mp-met-01",
+                  "level": "Work unit",
+                  "label": "Met mast 100 m",
+                  "asset": "MP-MET-01",
+                  "children": [
+                    {
+                      "name": "hub_wind",
+                      "level": "Tag",
+                      "label": "Hub-height wind speed",
+                      "unit": "m/s",
+                      "asset": "MP-MET-01",
+                      "tag": "hub_wind"
+                    },
+                    {
+                      "name": "wind_dir",
+                      "level": "Tag",
+                      "label": "Wind direction",
+                      "unit": "°",
+                      "asset": "MP-MET-01",
+                      "tag": "wind_dir"
+                    },
+                    {
+                      "name": "air_density",
+                      "level": "Tag",
+                      "label": "Air density",
+                      "unit": "kg/m³",
+                      "asset": "MP-MET-01",
+                      "tag": "air_density"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "jaisalmer",
+      "level": "Site",
+      "label": "Jaisalmer wind farm · 120 MW",
+      "children": [
+        {
+          "name": "js-feeder-1",
+          "level": "Area",
+          "label": "Jaisalmer · Feeder 1",
+          "children": [
+            {
+              "name": "js-f1",
+              "level": "Work center",
+              "label": "Feeder 1 · 33 kV (Badabagh)",
+              "children": [
+                {
+                  "name": "js-wtg-01",
+                  "level": "Work unit",
+                  "label": "WTG 01 · 2.1 MW",
+                  "asset": "JS-WTG-01",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "JS-WTG-01",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "JS-WTG-01",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "JS-WTG-01",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-01",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-01",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-01",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "JS-WTG-01",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "JS-WTG-01",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "JS-WTG-01",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "js-wtg-03",
+                  "level": "Work unit",
+                  "label": "WTG 03 · 2.1 MW",
+                  "asset": "JS-WTG-03",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "JS-WTG-03",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "JS-WTG-03",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "JS-WTG-03",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-03",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-03",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-03",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "JS-WTG-03",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "JS-WTG-03",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "JS-WTG-03",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "js-wtg-05",
+                  "level": "Work unit",
+                  "label": "WTG 05 · 2.1 MW",
+                  "asset": "JS-WTG-05",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "JS-WTG-05",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "JS-WTG-05",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "JS-WTG-05",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-05",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-05",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-05",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "JS-WTG-05",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "JS-WTG-05",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "JS-WTG-05",
+                      "tag": "vibration"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "js-feeder-2",
+          "level": "Area",
+          "label": "Jaisalmer · Feeder 2",
+          "children": [
+            {
+              "name": "js-f2",
+              "level": "Work center",
+              "label": "Feeder 2 · 33 kV (Amarsagar)",
+              "children": [
+                {
+                  "name": "js-wtg-08",
+                  "level": "Work unit",
+                  "label": "WTG 08 · 2.1 MW",
+                  "asset": "JS-WTG-08",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "JS-WTG-08",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "JS-WTG-08",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "JS-WTG-08",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-08",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-08",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-08",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "JS-WTG-08",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "JS-WTG-08",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "JS-WTG-08",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "js-wtg-10",
+                  "level": "Work unit",
+                  "label": "WTG 10 · 2.1 MW",
+                  "asset": "JS-WTG-10",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "JS-WTG-10",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "JS-WTG-10",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "JS-WTG-10",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-10",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-10",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-10",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "JS-WTG-10",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "JS-WTG-10",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "JS-WTG-10",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "js-wtg-12",
+                  "level": "Work unit",
+                  "label": "WTG 12 · 2.1 MW",
+                  "asset": "JS-WTG-12",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "JS-WTG-12",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "JS-WTG-12",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "JS-WTG-12",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-12",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-12",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "JS-WTG-12",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "JS-WTG-12",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "JS-WTG-12",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "JS-WTG-12",
+                      "tag": "vibration"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "js-substation",
+          "level": "Area",
+          "label": "Jaisalmer · Substation & met mast",
+          "children": [
+            {
+              "name": "js-ss",
+              "level": "Work center",
+              "label": "Pooling substation",
+              "children": [
+                {
+                  "name": "js-ss-01",
+                  "level": "Work unit",
+                  "label": "Jaisalmer 33/132 kV pooling substation",
+                  "asset": "JS-SS-01",
+                  "children": [
+                    {
+                      "name": "export_mw",
+                      "level": "Tag",
+                      "label": "Export power (ABT meter)",
+                      "unit": "MW",
+                      "asset": "JS-SS-01",
+                      "tag": "export_mw"
+                    },
+                    {
+                      "name": "xfmr_oil_temp",
+                      "level": "Tag",
+                      "label": "Power transformer oil temp",
+                      "unit": "°C",
+                      "asset": "JS-SS-01",
+                      "tag": "xfmr_oil_temp"
+                    },
+                    {
+                      "name": "grid_freq",
+                      "level": "Tag",
+                      "label": "Grid frequency",
+                      "unit": "Hz",
+                      "asset": "JS-SS-01",
+                      "tag": "grid_freq"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "js-met",
+              "level": "Work center",
+              "label": "Met mast",
+              "children": [
+                {
+                  "name": "js-met-01",
+                  "level": "Work unit",
+                  "label": "Met mast 120 m",
+                  "asset": "JS-MET-01",
+                  "children": [
+                    {
+                      "name": "hub_wind",
+                      "level": "Tag",
+                      "label": "Hub-height wind speed",
+                      "unit": "m/s",
+                      "asset": "JS-MET-01",
+                      "tag": "hub_wind"
+                    },
+                    {
+                      "name": "wind_dir",
+                      "level": "Tag",
+                      "label": "Wind direction",
+                      "unit": "°",
+                      "asset": "JS-MET-01",
+                      "tag": "wind_dir"
+                    },
+                    {
+                      "name": "air_density",
+                      "level": "Tag",
+                      "label": "Air density",
+                      "unit": "kg/m³",
+                      "asset": "JS-MET-01",
+                      "tag": "air_density"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kutch",
+      "level": "Site",
+      "label": "Kutch wind farm · 100 MW",
+      "children": [
+        {
+          "name": "kt-feeder-1",
+          "level": "Area",
+          "label": "Kutch · Feeder 1",
+          "children": [
+            {
+              "name": "kt-f1",
+              "level": "Work center",
+              "label": "Feeder 1 · 33 kV (Naliya)",
+              "children": [
+                {
+                  "name": "kt-wtg-02",
+                  "level": "Work unit",
+                  "label": "WTG 02 · 3.0 MW",
+                  "asset": "KT-WTG-02",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "KT-WTG-02",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "KT-WTG-02",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "KT-WTG-02",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-02",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-02",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-02",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "KT-WTG-02",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "KT-WTG-02",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "KT-WTG-02",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "kt-wtg-04",
+                  "level": "Work unit",
+                  "label": "WTG 04 · 3.0 MW",
+                  "asset": "KT-WTG-04",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "KT-WTG-04",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "KT-WTG-04",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "KT-WTG-04",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-04",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-04",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-04",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "KT-WTG-04",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "KT-WTG-04",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "KT-WTG-04",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "kt-wtg-06",
+                  "level": "Work unit",
+                  "label": "WTG 06 · 3.0 MW",
+                  "asset": "KT-WTG-06",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "KT-WTG-06",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "KT-WTG-06",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "KT-WTG-06",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-06",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-06",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-06",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "KT-WTG-06",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "KT-WTG-06",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "KT-WTG-06",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "kt-wtg-08",
+                  "level": "Work unit",
+                  "label": "WTG 08 · 3.0 MW",
+                  "asset": "KT-WTG-08",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "KT-WTG-08",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "KT-WTG-08",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "KT-WTG-08",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-08",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-08",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-08",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "KT-WTG-08",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "KT-WTG-08",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "KT-WTG-08",
+                      "tag": "vibration"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "kt-feeder-2",
+          "level": "Area",
+          "label": "Kutch · Feeder 2",
+          "children": [
+            {
+              "name": "kt-f2",
+              "level": "Work center",
+              "label": "Feeder 2 · 33 kV (Jakhau)",
+              "children": [
+                {
+                  "name": "kt-wtg-09",
+                  "level": "Work unit",
+                  "label": "WTG 09 · 3.0 MW",
+                  "asset": "KT-WTG-09",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "KT-WTG-09",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "KT-WTG-09",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "KT-WTG-09",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-09",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-09",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-09",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "KT-WTG-09",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "KT-WTG-09",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "KT-WTG-09",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "kt-wtg-11",
+                  "level": "Work unit",
+                  "label": "WTG 11 · 3.0 MW",
+                  "asset": "KT-WTG-11",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "KT-WTG-11",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "KT-WTG-11",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "KT-WTG-11",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-11",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-11",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-11",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "KT-WTG-11",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "KT-WTG-11",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "KT-WTG-11",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "kt-wtg-13",
+                  "level": "Work unit",
+                  "label": "WTG 13 · 3.0 MW",
+                  "asset": "KT-WTG-13",
+                  "children": [
+                    {
+                      "name": "active_power",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "KT-WTG-13",
+                      "tag": "active_power"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Nacelle wind speed",
+                      "unit": "m/s",
+                      "asset": "KT-WTG-13",
+                      "tag": "wind_speed"
+                    },
+                    {
+                      "name": "rotor_rpm",
+                      "level": "Tag",
+                      "label": "Rotor speed",
+                      "unit": "rpm",
+                      "asset": "KT-WTG-13",
+                      "tag": "rotor_rpm"
+                    },
+                    {
+                      "name": "gbx_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil sump temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-13",
+                      "tag": "gbx_oil_temp"
+                    },
+                    {
+                      "name": "gbx_hss_temp",
+                      "level": "Tag",
+                      "label": "Gearbox HSS bearing temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-13",
+                      "tag": "gbx_hss_temp"
+                    },
+                    {
+                      "name": "gen_wind_temp",
+                      "level": "Tag",
+                      "label": "Generator winding temp",
+                      "unit": "°C",
+                      "asset": "KT-WTG-13",
+                      "tag": "gen_wind_temp"
+                    },
+                    {
+                      "name": "pitch_angle",
+                      "level": "Tag",
+                      "label": "Pitch angle (blade A)",
+                      "unit": "°",
+                      "asset": "KT-WTG-13",
+                      "tag": "pitch_angle"
+                    },
+                    {
+                      "name": "yaw_misalign",
+                      "level": "Tag",
+                      "label": "Yaw misalignment (10-min mean)",
+                      "unit": "°",
+                      "asset": "KT-WTG-13",
+                      "tag": "yaw_misalign"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Nacelle vibration",
+                      "unit": "mm/s",
+                      "asset": "KT-WTG-13",
+                      "tag": "vibration"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "kt-substation",
+          "level": "Area",
+          "label": "Kutch · Substation & met mast",
+          "children": [
+            {
+              "name": "kt-ss",
+              "level": "Work center",
+              "label": "Pooling substation",
+              "children": [
+                {
+                  "name": "kt-ss-01",
+                  "level": "Work unit",
+                  "label": "Kutch 33/220 kV pooling substation",
+                  "asset": "KT-SS-01",
+                  "children": [
+                    {
+                      "name": "export_mw",
+                      "level": "Tag",
+                      "label": "Export power (ABT meter)",
+                      "unit": "MW",
+                      "asset": "KT-SS-01",
+                      "tag": "export_mw"
+                    },
+                    {
+                      "name": "xfmr_oil_temp",
+                      "level": "Tag",
+                      "label": "Power transformer oil temp",
+                      "unit": "°C",
+                      "asset": "KT-SS-01",
+                      "tag": "xfmr_oil_temp"
+                    },
+                    {
+                      "name": "grid_freq",
+                      "level": "Tag",
+                      "label": "Grid frequency",
+                      "unit": "Hz",
+                      "asset": "KT-SS-01",
+                      "tag": "grid_freq"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "kt-met",
+              "level": "Work center",
+              "label": "Met mast",
+              "children": [
+                {
+                  "name": "kt-met-01",
+                  "level": "Work unit",
+                  "label": "Met mast 120 m",
+                  "asset": "KT-MET-01",
+                  "children": [
+                    {
+                      "name": "hub_wind",
+                      "level": "Tag",
+                      "label": "Hub-height wind speed",
+                      "unit": "m/s",
+                      "asset": "KT-MET-01",
+                      "tag": "hub_wind"
+                    },
+                    {
+                      "name": "wind_dir",
+                      "level": "Tag",
+                      "label": "Wind direction",
+                      "unit": "°",
+                      "asset": "KT-MET-01",
+                      "tag": "wind_dir"
+                    },
+                    {
+                      "name": "air_density",
+                      "level": "Tag",
+                      "label": "Air density",
+                      "unit": "kg/m³",
+                      "asset": "KT-MET-01",
+                      "tag": "air_density"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

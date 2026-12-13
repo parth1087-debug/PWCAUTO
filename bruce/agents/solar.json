@@ -1,0 +1,291 @@
+{
+  "demo": "solar",
+  "live": {
+    "copilot": "6b0d73e6bee99942f628dfbc",
+    "uns": "ws_-EvBjF_s0W"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "solar"
+    }
+  },
+  "agents": [
+    {
+      "id": "solar.performance",
+      "name": "Performance Agent",
+      "version": "2.2.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Explain PR, CUF and energy vs P50 for each plant and block. Split losses into soiling, availability, clipping, curtailment and electrical, in MWh and ₹.",
+      "skills": [
+        "pr-loss-waterfall"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.forecast"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 9 * * 1"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "solar",
+        "uns": "suryodaya/portfolio/#"
+      },
+      "domain": "cost"
+    },
+    {
+      "id": "solar.asset-health",
+      "name": "Asset Health Agent",
+      "version": "2.3.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Detect developing faults on inverters, trackers and transformers across all plants, diagnose the cause and estimate time to derate or trip.",
+      "skills": [
+        "inverter-thermal",
+        "tracker-health"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.rul_predict",
+        "cmms.create_notification"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "health < 50"
+        }
+      ],
+      "can_call": [
+        "solar.om-planner"
+      ],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "solar",
+        "uns": "suryodaya/portfolio/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "solar.soiling",
+      "name": "Soiling & Cleaning Agent",
+      "version": "1.4.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track soiling ratio and string current per block, and plan cleaning when the energy loss is worth more than the cleaning cost.",
+      "skills": [
+        "soiling-cleaning-optimiser"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "weather.rain_outlook"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "soiling_ratio < 0.95"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-04"
+      ],
+      "data_scope": {
+        "demo": "solar",
+        "uns": "suryodaya/portfolio/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "solar.forecast-grid",
+      "name": "Forecast & Grid Agent",
+      "version": "2.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Make day-ahead and intraday forecasts, submit schedules, keep DSM charges low and manage PF and curtailment at each POI.",
+      "skills": [
+        "forecast-dsm"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpi_trend",
+        "forecast.get_schedule"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "30 9 * * *"
+        },
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02"
+      ],
+      "data_scope": {
+        "demo": "solar",
+        "uns": "suryodaya/portfolio/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "solar.om-planner",
+      "name": "O&M Planner",
+      "version": "1.6.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Plan jobs into low-irradiance windows (early morning, night) and draft CMMS work orders with spares and permits.",
+      "skills": [],
+      "tools": [
+        "plantdb.get_asset_health",
+        "plantdb.get_production",
+        "cmms.create_order",
+        "sap_mm.get_stock"
+      ],
+      "triggers": [
+        {
+          "type": "call"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 17 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "solar",
+        "uns": "suryodaya/portfolio/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "solar.daily-report",
+      "name": "Daily Generation Report Agent",
+      "version": "3.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write the daily generation report for each plant and the portfolio, and send it at 07:00 IST.",
+      "skills": [
+        "daily-gen-report"
+      ],
+      "tools": [
+        "plantdb.get_production",
+        "plantdb.get_kpis",
+        "plantdb.list_messages",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 7 * * *"
+        },
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "solar",
+        "uns": "suryodaya/portfolio/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

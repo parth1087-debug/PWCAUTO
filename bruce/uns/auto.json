@@ -97,6 +97,30 @@
                       "tag": "energy"
                     }
                   ]
+                },
+                {
+                  "name": "scam-01",
+                  "level": "Work unit",
+                  "label": "Press shop safety camera",
+                  "asset": "SCAM-01",
+                  "children": [
+                    {
+                      "name": "zone_entries",
+                      "level": "Tag",
+                      "label": "Entries into the press danger zone",
+                      "unit": "per shift",
+                      "asset": "SCAM-01",
+                      "tag": "zone_entries"
+                    },
+                    {
+                      "name": "ppe_viol",
+                      "level": "Tag",
+                      "label": "Gloves, shoes and glasses misses",
+                      "unit": "per shift",
+                      "asset": "SCAM-01",
+                      "tag": "ppe_viol"
+                    }
+                  ]
                 }
               ]
             }
@@ -537,6 +561,54 @@
                       "tag": "energy"
                     }
                   ]
+                },
+                {
+                  "name": "cg-01",
+                  "level": "Work unit",
+                  "label": "Chain wear and pitch gauge",
+                  "asset": "CG-01",
+                  "children": [
+                    {
+                      "name": "elongation",
+                      "level": "Tag",
+                      "label": "Chain elongation after run-in",
+                      "unit": "%",
+                      "asset": "CG-01",
+                      "tag": "elongation"
+                    },
+                    {
+                      "name": "pitch_dev",
+                      "level": "Tag",
+                      "label": "Pitch deviation",
+                      "unit": "µm",
+                      "asset": "CG-01",
+                      "tag": "pitch_dev"
+                    }
+                  ]
+                },
+                {
+                  "name": "kit-01",
+                  "level": "Work unit",
+                  "label": "Kit packing camera",
+                  "asset": "KIT-01",
+                  "children": [
+                    {
+                      "name": "kit_err",
+                      "level": "Tag",
+                      "label": "Kit errors caught",
+                      "unit": "per 1,000 kits",
+                      "asset": "KIT-01",
+                      "tag": "kit_err"
+                    },
+                    {
+                      "name": "label_ok",
+                      "level": "Tag",
+                      "label": "Kit labels read",
+                      "unit": "%",
+                      "asset": "KIT-01",
+                      "tag": "label_ok"
+                    }
+                  ]
                 }
               ]
             }
@@ -597,6 +669,30 @@
                       "unit": "%",
                       "asset": "VI-02",
                       "tag": "confidence"
+                    }
+                  ]
+                },
+                {
+                  "name": "hl-01",
+                  "level": "Work unit",
+                  "label": "Hardness and case depth lab",
+                  "asset": "HL-01",
+                  "children": [
+                    {
+                      "name": "surface_hrc",
+                      "level": "Tag",
+                      "label": "Pin surface hardness",
+                      "unit": "HRC",
+                      "asset": "HL-01",
+                      "tag": "surface_hrc"
+                    },
+                    {
+                      "name": "case_depth",
+                      "level": "Tag",
+                      "label": "Pin effective case depth",
+                      "unit": "mm",
+                      "asset": "HL-01",
+                      "tag": "case_depth"
                     }
                   ]
                 }

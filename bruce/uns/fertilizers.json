@@ -1,0 +1,652 @@
+{
+  "name": "dhanvarsha-fertilisers",
+  "level": "Enterprise",
+  "label": "Dhanvarsha Fertilisers",
+  "children": [
+    {
+      "name": "haldia",
+      "level": "Site",
+      "label": "Haldia complex",
+      "children": [
+        {
+          "name": "ammonia",
+          "level": "Area",
+          "label": "Ammonia plant",
+          "children": [
+            {
+              "name": "nh3",
+              "level": "Work center",
+              "label": "Reforming to synthesis",
+              "children": [
+                {
+                  "name": "ref-01",
+                  "level": "Work unit",
+                  "label": "Primary reformer",
+                  "asset": "REF-01",
+                  "children": [
+                    {
+                      "name": "skin",
+                      "level": "Tag",
+                      "label": "Hottest tube skin (IR)",
+                      "unit": "°C",
+                      "asset": "REF-01",
+                      "tag": "skin"
+                    },
+                    {
+                      "name": "out",
+                      "level": "Tag",
+                      "label": "Outlet temperature",
+                      "unit": "°C",
+                      "asset": "REF-01",
+                      "tag": "out"
+                    },
+                    {
+                      "name": "sc",
+                      "level": "Tag",
+                      "label": "Steam to carbon ratio",
+                      "unit": "",
+                      "asset": "REF-01",
+                      "tag": "sc"
+                    }
+                  ]
+                },
+                {
+                  "name": "sec-01",
+                  "level": "Work unit",
+                  "label": "Secondary reformer",
+                  "asset": "SEC-01",
+                  "children": [
+                    {
+                      "name": "slip",
+                      "level": "Tag",
+                      "label": "Methane slip",
+                      "unit": "%",
+                      "asset": "SEC-01",
+                      "tag": "slip"
+                    },
+                    {
+                      "name": "out",
+                      "level": "Tag",
+                      "label": "Outlet temperature",
+                      "unit": "°C",
+                      "asset": "SEC-01",
+                      "tag": "out"
+                    }
+                  ]
+                },
+                {
+                  "name": "co2r-01",
+                  "level": "Work unit",
+                  "label": "CO₂ removal",
+                  "asset": "CO2R-01",
+                  "children": [
+                    {
+                      "name": "slip",
+                      "level": "Tag",
+                      "label": "CO₂ slip",
+                      "unit": "ppm",
+                      "asset": "CO2R-01",
+                      "tag": "slip"
+                    },
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Regeneration steam",
+                      "unit": "t/h",
+                      "asset": "CO2R-01",
+                      "tag": "steam"
+                    }
+                  ]
+                },
+                {
+                  "name": "sgc-01",
+                  "level": "Work unit",
+                  "label": "Syngas compressor",
+                  "asset": "SGC-01",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Radial vibration (HP case)",
+                      "unit": "µm",
+                      "asset": "SGC-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "axial",
+                      "level": "Tag",
+                      "label": "Axial position",
+                      "unit": "mm",
+                      "asset": "SGC-01",
+                      "tag": "axial"
+                    },
+                    {
+                      "name": "brg",
+                      "level": "Tag",
+                      "label": "Thrust bearing temperature",
+                      "unit": "°C",
+                      "asset": "SGC-01",
+                      "tag": "brg"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Speed",
+                      "unit": "rpm",
+                      "asset": "SGC-01",
+                      "tag": "speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "nh3-01",
+                  "level": "Work unit",
+                  "label": "Ammonia converter",
+                  "asset": "NH3-01",
+                  "children": [
+                    {
+                      "name": "conv",
+                      "level": "Tag",
+                      "label": "Conversion per pass",
+                      "unit": "%",
+                      "asset": "NH3-01",
+                      "tag": "conv"
+                    },
+                    {
+                      "name": "bed",
+                      "level": "Tag",
+                      "label": "Bed 1 outlet temperature",
+                      "unit": "°C",
+                      "asset": "NH3-01",
+                      "tag": "bed"
+                    },
+                    {
+                      "name": "nh3",
+                      "level": "Tag",
+                      "label": "Ammonia made",
+                      "unit": "t/d",
+                      "asset": "NH3-01",
+                      "tag": "nh3"
+                    }
+                  ]
+                },
+                {
+                  "name": "tk-01",
+                  "level": "Work unit",
+                  "label": "Ammonia storage tank",
+                  "asset": "TK-01",
+                  "children": [
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Level",
+                      "unit": "%",
+                      "asset": "TK-01",
+                      "tag": "level"
+                    },
+                    {
+                      "name": "press",
+                      "level": "Tag",
+                      "label": "Tank pressure",
+                      "unit": "mbar",
+                      "asset": "TK-01",
+                      "tag": "press"
+                    },
+                    {
+                      "name": "leak",
+                      "level": "Tag",
+                      "label": "Highest ammonia detector",
+                      "unit": "ppm",
+                      "asset": "TK-01",
+                      "tag": "leak"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "urea",
+          "level": "Area",
+          "label": "Urea plant",
+          "children": [
+            {
+              "name": "urea",
+              "level": "Work center",
+              "label": "Synthesis and prilling",
+              "children": [
+                {
+                  "name": "co2c-01",
+                  "level": "Work unit",
+                  "label": "CO₂ compressor",
+                  "asset": "CO2C-01",
+                  "children": [
+                    {
+                      "name": "vib",
+                      "level": "Tag",
+                      "label": "Radial vibration (HP case)",
+                      "unit": "µm",
+                      "asset": "CO2C-01",
+                      "tag": "vib"
+                    },
+                    {
+                      "name": "axial",
+                      "level": "Tag",
+                      "label": "Axial position",
+                      "unit": "mm",
+                      "asset": "CO2C-01",
+                      "tag": "axial"
+                    },
+                    {
+                      "name": "brg",
+                      "level": "Tag",
+                      "label": "Thrust bearing temperature",
+                      "unit": "°C",
+                      "asset": "CO2C-01",
+                      "tag": "brg"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Speed",
+                      "unit": "rpm",
+                      "asset": "CO2C-01",
+                      "tag": "speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "ur-01",
+                  "level": "Work unit",
+                  "label": "Urea HP synthesis",
+                  "asset": "UR-01",
+                  "children": [
+                    {
+                      "name": "nc",
+                      "level": "Tag",
+                      "label": "NH₃ to CO₂ ratio",
+                      "unit": "",
+                      "asset": "UR-01",
+                      "tag": "nc"
+                    },
+                    {
+                      "name": "conv",
+                      "level": "Tag",
+                      "label": "CO₂ conversion in reactor",
+                      "unit": "%",
+                      "asset": "UR-01",
+                      "tag": "conv"
+                    },
+                    {
+                      "name": "strip",
+                      "level": "Tag",
+                      "label": "Stripper efficiency",
+                      "unit": "%",
+                      "asset": "UR-01",
+                      "tag": "strip"
+                    },
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Urea made",
+                      "unit": "t/d",
+                      "asset": "UR-01",
+                      "tag": "rate"
+                    }
+                  ]
+                },
+                {
+                  "name": "prl-01",
+                  "level": "Work unit",
+                  "label": "Prilling tower",
+                  "asset": "PRL-01",
+                  "children": [
+                    {
+                      "name": "dust",
+                      "level": "Tag",
+                      "label": "Urea dust at the top",
+                      "unit": "mg/Nm³",
+                      "asset": "PRL-01",
+                      "tag": "dust"
+                    },
+                    {
+                      "name": "size",
+                      "level": "Tag",
+                      "label": "Prills 1–2.8 mm",
+                      "unit": "%",
+                      "asset": "PRL-01",
+                      "tag": "size"
+                    },
+                    {
+                      "name": "biuret",
+                      "level": "Tag",
+                      "label": "Biuret",
+                      "unit": "%",
+                      "asset": "PRL-01",
+                      "tag": "biuret"
+                    },
+                    {
+                      "name": "moist",
+                      "level": "Tag",
+                      "label": "Prill moisture",
+                      "unit": "%",
+                      "asset": "PRL-01",
+                      "tag": "moist"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "npk",
+          "level": "Area",
+          "label": "NPK plant",
+          "children": [
+            {
+              "name": "npk",
+              "level": "Work center",
+              "label": "Granulation train",
+              "children": [
+                {
+                  "name": "grn-01",
+                  "level": "Work unit",
+                  "label": "Granulator and screens",
+                  "asset": "GRN-01",
+                  "children": [
+                    {
+                      "name": "onspec",
+                      "level": "Tag",
+                      "label": "Granules 2–4 mm (camera)",
+                      "unit": "%",
+                      "asset": "GRN-01",
+                      "tag": "onspec"
+                    },
+                    {
+                      "name": "over",
+                      "level": "Tag",
+                      "label": "Oversize above 4 mm (camera)",
+                      "unit": "%",
+                      "asset": "GRN-01",
+                      "tag": "over"
+                    },
+                    {
+                      "name": "recycle",
+                      "level": "Tag",
+                      "label": "Recycle ratio",
+                      "unit": "",
+                      "asset": "GRN-01",
+                      "tag": "recycle"
+                    },
+                    {
+                      "name": "mr",
+                      "level": "Tag",
+                      "label": "Slurry N : P mole ratio",
+                      "unit": "",
+                      "asset": "GRN-01",
+                      "tag": "mr"
+                    },
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "NPK made",
+                      "unit": "t/d",
+                      "asset": "GRN-01",
+                      "tag": "rate"
+                    }
+                  ]
+                },
+                {
+                  "name": "dry-01",
+                  "level": "Work unit",
+                  "label": "Rotary dryer and cooler",
+                  "asset": "DRY-01",
+                  "children": [
+                    {
+                      "name": "moist",
+                      "level": "Tag",
+                      "label": "Product moisture",
+                      "unit": "%",
+                      "asset": "DRY-01",
+                      "tag": "moist"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Product temperature after cooler",
+                      "unit": "°C",
+                      "asset": "DRY-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "Dryer fuel",
+                      "unit": "Nm³/t",
+                      "asset": "DRY-01",
+                      "tag": "fuel"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bagging",
+          "level": "Area",
+          "label": "Bagging and dispatch",
+          "children": [
+            {
+              "name": "bag",
+              "level": "Work center",
+              "label": "Bagging lines",
+              "children": [
+                {
+                  "name": "bag-01",
+                  "level": "Work unit",
+                  "label": "Bagging line 1 · urea",
+                  "asset": "BAG-01",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE",
+                      "unit": "%",
+                      "asset": "BAG-01",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Bags per hour",
+                      "unit": "per h",
+                      "asset": "BAG-01",
+                      "tag": "rate"
+                    },
+                    {
+                      "name": "rej",
+                      "level": "Tag",
+                      "label": "Rejected bags (camera)",
+                      "unit": "%",
+                      "asset": "BAG-01",
+                      "tag": "rej"
+                    },
+                    {
+                      "name": "wsd",
+                      "level": "Tag",
+                      "label": "Bag weight spread (1σ)",
+                      "unit": "g",
+                      "asset": "BAG-01",
+                      "tag": "wsd"
+                    }
+                  ]
+                },
+                {
+                  "name": "bag-02",
+                  "level": "Work unit",
+                  "label": "Bagging line 2 · urea",
+                  "asset": "BAG-02",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE",
+                      "unit": "%",
+                      "asset": "BAG-02",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Bags per hour",
+                      "unit": "per h",
+                      "asset": "BAG-02",
+                      "tag": "rate"
+                    },
+                    {
+                      "name": "rej",
+                      "level": "Tag",
+                      "label": "Rejected bags (camera)",
+                      "unit": "%",
+                      "asset": "BAG-02",
+                      "tag": "rej"
+                    },
+                    {
+                      "name": "wsd",
+                      "level": "Tag",
+                      "label": "Bag weight spread (1σ)",
+                      "unit": "g",
+                      "asset": "BAG-02",
+                      "tag": "wsd"
+                    }
+                  ]
+                },
+                {
+                  "name": "bag-03",
+                  "level": "Work unit",
+                  "label": "Bagging line 3 · NPK",
+                  "asset": "BAG-03",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE",
+                      "unit": "%",
+                      "asset": "BAG-03",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Bags per hour",
+                      "unit": "per h",
+                      "asset": "BAG-03",
+                      "tag": "rate"
+                    },
+                    {
+                      "name": "rej",
+                      "level": "Tag",
+                      "label": "Rejected bags (camera)",
+                      "unit": "%",
+                      "asset": "BAG-03",
+                      "tag": "rej"
+                    },
+                    {
+                      "name": "wsd",
+                      "level": "Tag",
+                      "label": "Bag weight spread (1σ)",
+                      "unit": "g",
+                      "asset": "BAG-03",
+                      "tag": "wsd"
+                    }
+                  ]
+                },
+                {
+                  "name": "bag-04",
+                  "level": "Work unit",
+                  "label": "Bagging line 4 · NPK",
+                  "asset": "BAG-04",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "OEE",
+                      "unit": "%",
+                      "asset": "BAG-04",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Bags per hour",
+                      "unit": "per h",
+                      "asset": "BAG-04",
+                      "tag": "rate"
+                    },
+                    {
+                      "name": "rej",
+                      "level": "Tag",
+                      "label": "Rejected bags (camera)",
+                      "unit": "%",
+                      "asset": "BAG-04",
+                      "tag": "rej"
+                    },
+                    {
+                      "name": "wsd",
+                      "level": "Tag",
+                      "label": "Bag weight spread (1σ)",
+                      "unit": "g",
+                      "asset": "BAG-04",
+                      "tag": "wsd"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "util",
+              "level": "Work center",
+              "label": "Gas and power",
+              "children": [
+                {
+                  "name": "grid-01",
+                  "level": "Work unit",
+                  "label": "Gas and power metering",
+                  "asset": "GRID-01",
+                  "children": [
+                    {
+                      "name": "gas",
+                      "level": "Tag",
+                      "label": "Energy per tonne ammonia",
+                      "unit": "GJ/t",
+                      "asset": "GRID-01",
+                      "tag": "gas"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "MW",
+                      "asset": "GRID-01",
+                      "tag": "load"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

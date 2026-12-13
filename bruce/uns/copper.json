@@ -1,0 +1,1104 @@
+{
+  "name": "tamravati-copper",
+  "level": "Enterprise",
+  "label": "Tamravati Copper",
+  "children": [
+    {
+      "name": "kakinada",
+      "level": "Site",
+      "label": "Kakinada smelter and refinery",
+      "children": [
+        {
+          "name": "smelter",
+          "level": "Area",
+          "label": "Smelter",
+          "children": [
+            {
+              "name": "flash",
+              "level": "Work center",
+              "label": "Flash smelting and boiler",
+              "children": [
+                {
+                  "name": "fsf-01",
+                  "level": "Work unit",
+                  "label": "Flash smelting furnace",
+                  "asset": "FSF-01",
+                  "children": [
+                    {
+                      "name": "feed",
+                      "level": "Tag",
+                      "label": "Concentrate feed rate",
+                      "unit": "t/h",
+                      "asset": "FSF-01",
+                      "tag": "feed"
+                    },
+                    {
+                      "name": "matte_grade",
+                      "level": "Tag",
+                      "label": "Matte grade (Cu in matte)",
+                      "unit": "%",
+                      "asset": "FSF-01",
+                      "tag": "matte_grade"
+                    },
+                    {
+                      "name": "slag_temp",
+                      "level": "Tag",
+                      "label": "Slag tapping temperature",
+                      "unit": "°C",
+                      "asset": "FSF-01",
+                      "tag": "slag_temp"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Process air oxygen enrichment",
+                      "unit": "%",
+                      "asset": "FSF-01",
+                      "tag": "o2"
+                    },
+                    {
+                      "name": "slag_cu",
+                      "level": "Tag",
+                      "label": "Copper in slag",
+                      "unit": "%",
+                      "asset": "FSF-01",
+                      "tag": "slag_cu"
+                    }
+                  ]
+                },
+                {
+                  "name": "whb-01",
+                  "level": "Work unit",
+                  "label": "Waste heat boiler",
+                  "asset": "WHB-01",
+                  "children": [
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Steam generation",
+                      "unit": "t/h",
+                      "asset": "WHB-01",
+                      "tag": "steam"
+                    },
+                    {
+                      "name": "drum_p",
+                      "level": "Tag",
+                      "label": "Drum pressure",
+                      "unit": "bar",
+                      "asset": "WHB-01",
+                      "tag": "drum_p"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Radiation section draught loss",
+                      "unit": "mmWC",
+                      "asset": "WHB-01",
+                      "tag": "dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "oxy-01",
+                  "level": "Work unit",
+                  "label": "Oxygen plant · VPSA 600 t/d",
+                  "asset": "OXY-01",
+                  "children": [
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Oxygen flow",
+                      "unit": "Nm³/h",
+                      "asset": "OXY-01",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "purity",
+                      "level": "Tag",
+                      "label": "Oxygen purity",
+                      "unit": "%",
+                      "asset": "OXY-01",
+                      "tag": "purity"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "OXY-01",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "converting",
+              "level": "Work center",
+              "label": "Converting",
+              "children": [
+                {
+                  "name": "psc-01",
+                  "level": "Work unit",
+                  "label": "Peirce-Smith converter 1",
+                  "asset": "PSC-01",
+                  "children": [
+                    {
+                      "name": "blow",
+                      "level": "Tag",
+                      "label": "Blowing rate",
+                      "unit": "Nm³/min",
+                      "asset": "PSC-01",
+                      "tag": "blow"
+                    },
+                    {
+                      "name": "bath",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "PSC-01",
+                      "tag": "bath"
+                    },
+                    {
+                      "name": "shell",
+                      "level": "Tag",
+                      "label": "Shell hottest point (thermal scan)",
+                      "unit": "°C",
+                      "asset": "PSC-01",
+                      "tag": "shell"
+                    },
+                    {
+                      "name": "so2",
+                      "level": "Tag",
+                      "label": "SO₂ in off-gas to the acid plant",
+                      "unit": "%",
+                      "asset": "PSC-01",
+                      "tag": "so2"
+                    }
+                  ]
+                },
+                {
+                  "name": "psc-02",
+                  "level": "Work unit",
+                  "label": "Peirce-Smith converter 2",
+                  "asset": "PSC-02",
+                  "children": [
+                    {
+                      "name": "blow",
+                      "level": "Tag",
+                      "label": "Blowing rate",
+                      "unit": "Nm³/min",
+                      "asset": "PSC-02",
+                      "tag": "blow"
+                    },
+                    {
+                      "name": "bath",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "PSC-02",
+                      "tag": "bath"
+                    },
+                    {
+                      "name": "shell",
+                      "level": "Tag",
+                      "label": "Shell hottest point (thermal scan)",
+                      "unit": "°C",
+                      "asset": "PSC-02",
+                      "tag": "shell"
+                    },
+                    {
+                      "name": "so2",
+                      "level": "Tag",
+                      "label": "SO₂ in off-gas to the acid plant",
+                      "unit": "%",
+                      "asset": "PSC-02",
+                      "tag": "so2"
+                    }
+                  ]
+                },
+                {
+                  "name": "psc-03",
+                  "level": "Work unit",
+                  "label": "Peirce-Smith converter 3 (standby)",
+                  "asset": "PSC-03",
+                  "children": [
+                    {
+                      "name": "blow",
+                      "level": "Tag",
+                      "label": "Blowing rate",
+                      "unit": "Nm³/min",
+                      "asset": "PSC-03",
+                      "tag": "blow"
+                    },
+                    {
+                      "name": "bath",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "PSC-03",
+                      "tag": "bath"
+                    },
+                    {
+                      "name": "shell",
+                      "level": "Tag",
+                      "label": "Shell hottest point (thermal scan)",
+                      "unit": "°C",
+                      "asset": "PSC-03",
+                      "tag": "shell"
+                    },
+                    {
+                      "name": "so2",
+                      "level": "Tag",
+                      "label": "SO₂ in off-gas to the acid plant",
+                      "unit": "%",
+                      "asset": "PSC-03",
+                      "tag": "so2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "anode",
+              "level": "Work center",
+              "label": "Anode furnaces and casting",
+              "children": [
+                {
+                  "name": "af-01",
+                  "level": "Work unit",
+                  "label": "Anode furnace 1",
+                  "asset": "AF-01",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "AF-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "o_ppm",
+                      "level": "Tag",
+                      "label": "Oxygen in anode copper",
+                      "unit": "ppm",
+                      "asset": "AF-01",
+                      "tag": "o_ppm"
+                    },
+                    {
+                      "name": "s_ppm",
+                      "level": "Tag",
+                      "label": "Sulphur in anode copper",
+                      "unit": "ppm",
+                      "asset": "AF-01",
+                      "tag": "s_ppm"
+                    }
+                  ]
+                },
+                {
+                  "name": "af-02",
+                  "level": "Work unit",
+                  "label": "Anode furnace 2",
+                  "asset": "AF-02",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "AF-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "o_ppm",
+                      "level": "Tag",
+                      "label": "Oxygen in anode copper",
+                      "unit": "ppm",
+                      "asset": "AF-02",
+                      "tag": "o_ppm"
+                    },
+                    {
+                      "name": "s_ppm",
+                      "level": "Tag",
+                      "label": "Sulphur in anode copper",
+                      "unit": "ppm",
+                      "asset": "AF-02",
+                      "tag": "s_ppm"
+                    }
+                  ]
+                },
+                {
+                  "name": "cw-01",
+                  "level": "Work unit",
+                  "label": "Twin anode casting wheel",
+                  "asset": "CW-01",
+                  "children": [
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Anodes cast per hour",
+                      "unit": "count",
+                      "asset": "CW-01",
+                      "tag": "rate"
+                    },
+                    {
+                      "name": "wt_dev",
+                      "level": "Tag",
+                      "label": "Anode weight deviation (σ)",
+                      "unit": "kg",
+                      "asset": "CW-01",
+                      "tag": "wt_dev"
+                    },
+                    {
+                      "name": "reject",
+                      "level": "Tag",
+                      "label": "Anodes rejected (shape, lugs, fins)",
+                      "unit": "%",
+                      "asset": "CW-01",
+                      "tag": "reject"
+                    },
+                    {
+                      "name": "mould_temp",
+                      "level": "Tag",
+                      "label": "Mould temperature before pour",
+                      "unit": "°C",
+                      "asset": "CW-01",
+                      "tag": "mould_temp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "acid",
+          "level": "Area",
+          "label": "Acid plant",
+          "children": [
+            {
+              "name": "acp",
+              "level": "Work center",
+              "label": "Double-contact double-absorption acid plant",
+              "children": [
+                {
+                  "name": "acp-01",
+                  "level": "Work unit",
+                  "label": "Acid plant · 3,200 t/d",
+                  "asset": "ACP-01",
+                  "children": [
+                    {
+                      "name": "conv",
+                      "level": "Tag",
+                      "label": "SO₂ conversion",
+                      "unit": "%",
+                      "asset": "ACP-01",
+                      "tag": "conv"
+                    },
+                    {
+                      "name": "stack",
+                      "level": "Tag",
+                      "label": "Stack SO₂",
+                      "unit": "mg/Nm³",
+                      "asset": "ACP-01",
+                      "tag": "stack"
+                    },
+                    {
+                      "name": "bed1",
+                      "level": "Tag",
+                      "label": "Converter bed 1 inlet temperature",
+                      "unit": "°C",
+                      "asset": "ACP-01",
+                      "tag": "bed1"
+                    },
+                    {
+                      "name": "acid",
+                      "level": "Tag",
+                      "label": "Product acid strength",
+                      "unit": "%",
+                      "asset": "ACP-01",
+                      "tag": "acid"
+                    },
+                    {
+                      "name": "make",
+                      "level": "Tag",
+                      "label": "Acid make",
+                      "unit": "t/h",
+                      "asset": "ACP-01",
+                      "tag": "make"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "refinery",
+          "level": "Area",
+          "label": "Refinery (cell house)",
+          "children": [
+            {
+              "name": "cells",
+              "level": "Work center",
+              "label": "Cell house · 6 sections × 40 cells",
+              "children": [
+                {
+                  "name": "sec-a",
+                  "level": "Work unit",
+                  "label": "Section A · cells A01–A40",
+                  "asset": "SEC-A",
+                  "children": [
+                    {
+                      "name": "shorts",
+                      "level": "Tag",
+                      "label": "Shorts found this shift (thermal and voltage)",
+                      "unit": "count",
+                      "asset": "SEC-A",
+                      "tag": "shorts"
+                    },
+                    {
+                      "name": "cell_v",
+                      "level": "Tag",
+                      "label": "Average cell voltage",
+                      "unit": "V",
+                      "asset": "SEC-A",
+                      "tag": "cell_v"
+                    },
+                    {
+                      "name": "hot_max",
+                      "level": "Tag",
+                      "label": "Hottest contact found this pass",
+                      "unit": "°C",
+                      "asset": "SEC-A",
+                      "tag": "hot_max"
+                    },
+                    {
+                      "name": "ce",
+                      "level": "Tag",
+                      "label": "Current efficiency (section, rolling 24 h)",
+                      "unit": "%",
+                      "asset": "SEC-A",
+                      "tag": "ce"
+                    },
+                    {
+                      "name": "el_temp",
+                      "level": "Tag",
+                      "label": "Electrolyte temperature",
+                      "unit": "°C",
+                      "asset": "SEC-A",
+                      "tag": "el_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "sec-b",
+                  "level": "Work unit",
+                  "label": "Section B · cells B01–B40",
+                  "asset": "SEC-B",
+                  "children": [
+                    {
+                      "name": "shorts",
+                      "level": "Tag",
+                      "label": "Shorts found this shift (thermal and voltage)",
+                      "unit": "count",
+                      "asset": "SEC-B",
+                      "tag": "shorts"
+                    },
+                    {
+                      "name": "cell_v",
+                      "level": "Tag",
+                      "label": "Average cell voltage",
+                      "unit": "V",
+                      "asset": "SEC-B",
+                      "tag": "cell_v"
+                    },
+                    {
+                      "name": "hot_max",
+                      "level": "Tag",
+                      "label": "Hottest contact found this pass",
+                      "unit": "°C",
+                      "asset": "SEC-B",
+                      "tag": "hot_max"
+                    },
+                    {
+                      "name": "ce",
+                      "level": "Tag",
+                      "label": "Current efficiency (section, rolling 24 h)",
+                      "unit": "%",
+                      "asset": "SEC-B",
+                      "tag": "ce"
+                    },
+                    {
+                      "name": "el_temp",
+                      "level": "Tag",
+                      "label": "Electrolyte temperature",
+                      "unit": "°C",
+                      "asset": "SEC-B",
+                      "tag": "el_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "sec-c",
+                  "level": "Work unit",
+                  "label": "Section C · cells C01–C40",
+                  "asset": "SEC-C",
+                  "children": [
+                    {
+                      "name": "shorts",
+                      "level": "Tag",
+                      "label": "Shorts found this shift (thermal and voltage)",
+                      "unit": "count",
+                      "asset": "SEC-C",
+                      "tag": "shorts"
+                    },
+                    {
+                      "name": "cell_v",
+                      "level": "Tag",
+                      "label": "Average cell voltage",
+                      "unit": "V",
+                      "asset": "SEC-C",
+                      "tag": "cell_v"
+                    },
+                    {
+                      "name": "hot_max",
+                      "level": "Tag",
+                      "label": "Hottest contact found this pass",
+                      "unit": "°C",
+                      "asset": "SEC-C",
+                      "tag": "hot_max"
+                    },
+                    {
+                      "name": "ce",
+                      "level": "Tag",
+                      "label": "Current efficiency (section, rolling 24 h)",
+                      "unit": "%",
+                      "asset": "SEC-C",
+                      "tag": "ce"
+                    },
+                    {
+                      "name": "el_temp",
+                      "level": "Tag",
+                      "label": "Electrolyte temperature",
+                      "unit": "°C",
+                      "asset": "SEC-C",
+                      "tag": "el_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "sec-d",
+                  "level": "Work unit",
+                  "label": "Section D · cells D01–D40",
+                  "asset": "SEC-D",
+                  "children": [
+                    {
+                      "name": "shorts",
+                      "level": "Tag",
+                      "label": "Shorts found this shift (thermal and voltage)",
+                      "unit": "count",
+                      "asset": "SEC-D",
+                      "tag": "shorts"
+                    },
+                    {
+                      "name": "cell_v",
+                      "level": "Tag",
+                      "label": "Average cell voltage",
+                      "unit": "V",
+                      "asset": "SEC-D",
+                      "tag": "cell_v"
+                    },
+                    {
+                      "name": "hot_max",
+                      "level": "Tag",
+                      "label": "Hottest contact found this pass",
+                      "unit": "°C",
+                      "asset": "SEC-D",
+                      "tag": "hot_max"
+                    },
+                    {
+                      "name": "ce",
+                      "level": "Tag",
+                      "label": "Current efficiency (section, rolling 24 h)",
+                      "unit": "%",
+                      "asset": "SEC-D",
+                      "tag": "ce"
+                    },
+                    {
+                      "name": "el_temp",
+                      "level": "Tag",
+                      "label": "Electrolyte temperature",
+                      "unit": "°C",
+                      "asset": "SEC-D",
+                      "tag": "el_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "sec-e",
+                  "level": "Work unit",
+                  "label": "Section E · cells E01–E40",
+                  "asset": "SEC-E",
+                  "children": [
+                    {
+                      "name": "shorts",
+                      "level": "Tag",
+                      "label": "Shorts found this shift (thermal and voltage)",
+                      "unit": "count",
+                      "asset": "SEC-E",
+                      "tag": "shorts"
+                    },
+                    {
+                      "name": "cell_v",
+                      "level": "Tag",
+                      "label": "Average cell voltage",
+                      "unit": "V",
+                      "asset": "SEC-E",
+                      "tag": "cell_v"
+                    },
+                    {
+                      "name": "hot_max",
+                      "level": "Tag",
+                      "label": "Hottest contact found this pass",
+                      "unit": "°C",
+                      "asset": "SEC-E",
+                      "tag": "hot_max"
+                    },
+                    {
+                      "name": "ce",
+                      "level": "Tag",
+                      "label": "Current efficiency (section, rolling 24 h)",
+                      "unit": "%",
+                      "asset": "SEC-E",
+                      "tag": "ce"
+                    },
+                    {
+                      "name": "el_temp",
+                      "level": "Tag",
+                      "label": "Electrolyte temperature",
+                      "unit": "°C",
+                      "asset": "SEC-E",
+                      "tag": "el_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "sec-f",
+                  "level": "Work unit",
+                  "label": "Section F · cells F01–F40",
+                  "asset": "SEC-F",
+                  "children": [
+                    {
+                      "name": "shorts",
+                      "level": "Tag",
+                      "label": "Shorts found this shift (thermal and voltage)",
+                      "unit": "count",
+                      "asset": "SEC-F",
+                      "tag": "shorts"
+                    },
+                    {
+                      "name": "cell_v",
+                      "level": "Tag",
+                      "label": "Average cell voltage",
+                      "unit": "V",
+                      "asset": "SEC-F",
+                      "tag": "cell_v"
+                    },
+                    {
+                      "name": "hot_max",
+                      "level": "Tag",
+                      "label": "Hottest contact found this pass",
+                      "unit": "°C",
+                      "asset": "SEC-F",
+                      "tag": "hot_max"
+                    },
+                    {
+                      "name": "ce",
+                      "level": "Tag",
+                      "label": "Current efficiency (section, rolling 24 h)",
+                      "unit": "%",
+                      "asset": "SEC-F",
+                      "tag": "ce"
+                    },
+                    {
+                      "name": "el_temp",
+                      "level": "Tag",
+                      "label": "Electrolyte temperature",
+                      "unit": "°C",
+                      "asset": "SEC-F",
+                      "tag": "el_temp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "dc",
+              "level": "Work center",
+              "label": "Rectifiers and electrolyte",
+              "children": [
+                {
+                  "name": "rect-01",
+                  "level": "Work unit",
+                  "label": "Rectifier 1 · sections A–C",
+                  "asset": "RECT-01",
+                  "children": [
+                    {
+                      "name": "amps",
+                      "level": "Tag",
+                      "label": "DC current",
+                      "unit": "kA",
+                      "asset": "RECT-01",
+                      "tag": "amps"
+                    },
+                    {
+                      "name": "volts",
+                      "level": "Tag",
+                      "label": "DC voltage, circuit",
+                      "unit": "V",
+                      "asset": "RECT-01",
+                      "tag": "volts"
+                    },
+                    {
+                      "name": "oil",
+                      "level": "Tag",
+                      "label": "Transformer top oil temperature",
+                      "unit": "°C",
+                      "asset": "RECT-01",
+                      "tag": "oil"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "RECT-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "rect-02",
+                  "level": "Work unit",
+                  "label": "Rectifier 2 · sections D–F",
+                  "asset": "RECT-02",
+                  "children": [
+                    {
+                      "name": "amps",
+                      "level": "Tag",
+                      "label": "DC current",
+                      "unit": "kA",
+                      "asset": "RECT-02",
+                      "tag": "amps"
+                    },
+                    {
+                      "name": "volts",
+                      "level": "Tag",
+                      "label": "DC voltage, circuit",
+                      "unit": "V",
+                      "asset": "RECT-02",
+                      "tag": "volts"
+                    },
+                    {
+                      "name": "oil",
+                      "level": "Tag",
+                      "label": "Transformer top oil temperature",
+                      "unit": "°C",
+                      "asset": "RECT-02",
+                      "tag": "oil"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "RECT-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "elc-01",
+                  "level": "Work unit",
+                  "label": "Electrolyte circulation and additives",
+                  "asset": "ELC-01",
+                  "children": [
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Circulation flow per cell",
+                      "unit": "L/min",
+                      "asset": "ELC-01",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "cu",
+                      "level": "Tag",
+                      "label": "Copper in electrolyte",
+                      "unit": "g/L",
+                      "asset": "ELC-01",
+                      "tag": "cu"
+                    },
+                    {
+                      "name": "h2so4",
+                      "level": "Tag",
+                      "label": "Free acid",
+                      "unit": "g/L",
+                      "asset": "ELC-01",
+                      "tag": "h2so4"
+                    },
+                    {
+                      "name": "glue",
+                      "level": "Tag",
+                      "label": "Glue dosing",
+                      "unit": "g/t Cu",
+                      "asset": "ELC-01",
+                      "tag": "glue"
+                    },
+                    {
+                      "name": "thio",
+                      "level": "Tag",
+                      "label": "Thiourea dosing",
+                      "unit": "g/t Cu",
+                      "asset": "ELC-01",
+                      "tag": "thio"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "handling",
+              "level": "Work center",
+              "label": "Cathode handling and thermal cameras",
+              "children": [
+                {
+                  "name": "csm-01",
+                  "level": "Work unit",
+                  "label": "Cathode stripping machine",
+                  "asset": "CSM-01",
+                  "children": [
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Cathodes stripped per hour",
+                      "unit": "count",
+                      "asset": "CSM-01",
+                      "tag": "rate"
+                    },
+                    {
+                      "name": "reject",
+                      "level": "Tag",
+                      "label": "Cathodes rejected (nodules, stains)",
+                      "unit": "%",
+                      "asset": "CSM-01",
+                      "tag": "reject"
+                    },
+                    {
+                      "name": "weight",
+                      "level": "Tag",
+                      "label": "Average cathode weight",
+                      "unit": "kg",
+                      "asset": "CSM-01",
+                      "tag": "weight"
+                    }
+                  ]
+                },
+                {
+                  "name": "thc-01",
+                  "level": "Work unit",
+                  "label": "Thermal camera · crane 1 (A, B)",
+                  "asset": "THC-01",
+                  "children": [
+                    {
+                      "name": "cells",
+                      "level": "Tag",
+                      "label": "Cells scanned in the last hour",
+                      "unit": "count",
+                      "asset": "THC-01",
+                      "tag": "cells"
+                    },
+                    {
+                      "name": "hot",
+                      "level": "Tag",
+                      "label": "Hot contacts in the last pass",
+                      "unit": "count",
+                      "asset": "THC-01",
+                      "tag": "hot"
+                    },
+                    {
+                      "name": "max",
+                      "level": "Tag",
+                      "label": "Hottest contact in the last pass",
+                      "unit": "°C",
+                      "asset": "THC-01",
+                      "tag": "max"
+                    }
+                  ]
+                },
+                {
+                  "name": "thc-02",
+                  "level": "Work unit",
+                  "label": "Thermal camera · crane 2 (C, D)",
+                  "asset": "THC-02",
+                  "children": [
+                    {
+                      "name": "cells",
+                      "level": "Tag",
+                      "label": "Cells scanned in the last hour",
+                      "unit": "count",
+                      "asset": "THC-02",
+                      "tag": "cells"
+                    },
+                    {
+                      "name": "hot",
+                      "level": "Tag",
+                      "label": "Hot contacts in the last pass",
+                      "unit": "count",
+                      "asset": "THC-02",
+                      "tag": "hot"
+                    },
+                    {
+                      "name": "max",
+                      "level": "Tag",
+                      "label": "Hottest contact in the last pass",
+                      "unit": "°C",
+                      "asset": "THC-02",
+                      "tag": "max"
+                    }
+                  ]
+                },
+                {
+                  "name": "thc-03",
+                  "level": "Work unit",
+                  "label": "Thermal camera · crane 3 (E, F)",
+                  "asset": "THC-03",
+                  "children": [
+                    {
+                      "name": "cells",
+                      "level": "Tag",
+                      "label": "Cells scanned in the last hour",
+                      "unit": "count",
+                      "asset": "THC-03",
+                      "tag": "cells"
+                    },
+                    {
+                      "name": "hot",
+                      "level": "Tag",
+                      "label": "Hot contacts in the last pass",
+                      "unit": "count",
+                      "asset": "THC-03",
+                      "tag": "hot"
+                    },
+                    {
+                      "name": "max",
+                      "level": "Tag",
+                      "label": "Hottest contact in the last pass",
+                      "unit": "°C",
+                      "asset": "THC-03",
+                      "tag": "max"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rod",
+          "level": "Area",
+          "label": "Rod mill",
+          "children": [
+            {
+              "name": "ccr",
+              "level": "Work center",
+              "label": "CCR rod mill · 8 mm",
+              "children": [
+                {
+                  "name": "rod-01",
+                  "level": "Work unit",
+                  "label": "CCR rod mill",
+                  "asset": "ROD-01",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Casting rate",
+                      "unit": "t/h",
+                      "asset": "ROD-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "o_ppm",
+                      "level": "Tag",
+                      "label": "Oxygen in rod",
+                      "unit": "ppm",
+                      "asset": "ROD-01",
+                      "tag": "o_ppm"
+                    },
+                    {
+                      "name": "cond",
+                      "level": "Tag",
+                      "label": "Rod conductivity",
+                      "unit": "% IACS",
+                      "asset": "ROD-01",
+                      "tag": "cond"
+                    },
+                    {
+                      "name": "surface",
+                      "level": "Tag",
+                      "label": "Surface defects per coil",
+                      "unit": "count",
+                      "asset": "ROD-01",
+                      "tag": "surface"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Power",
+          "children": [
+            {
+              "name": "power",
+              "level": "Work center",
+              "label": "220 kV supply",
+              "children": [
+                {
+                  "name": "grid-01",
+                  "level": "Work unit",
+                  "label": "Main 220 kV incomer",
+                  "asset": "GRID-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "MW",
+                      "asset": "GRID-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "GRID-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
