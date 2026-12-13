@@ -58,7 +58,8 @@ function applyCatalogue(demo, list) {
   return list.map(a => {
     const c = cat[a.id.slice(demo.id.length + 1)];
     const spec = { ...a.spec }; delete spec.shortcut;
-    if (!c) return { ...a, spec: { ...spec, section: 'none' } };
+    /* 3D twins carry their own section, group and order: keep them even when the plant's catalogue does not list them */
+    if (!c) return a.spec?.section === 'twins' ? { ...a, spec } : { ...a, spec: { ...spec, section: 'none' } };
     return { ...a, name: c[3] || a.name, spec: { ...spec, section: c[0], group: c[1], order: c[2] } };
   });
 }
