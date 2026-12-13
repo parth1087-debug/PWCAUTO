@@ -113,9 +113,9 @@ These were created through the Bruce gateway MCP. Every demo has a UNS workspace
 
 | Demo | UNS workspace | Nodes / lineage edges | Bruce agents |
 |---|---|---|---|
-| Auto components | [ws_ZsvYBbez4H](https://uns.us.iosense.io/uns/ws_ZsvYBbez4H) | 94 / 27 | Plant Copilot + 6 specialists |
-| Cement | [ws_MKjfM9LH3n](https://uns.us.iosense.io/uns/ws_MKjfM9LH3n) | 62 / 15 | Plant Copilot + 6 specialists |
-| Steel | [ws_TGBJVxMdCC](https://uns.us.iosense.io/uns/ws_TGBJVxMdCC) | 45 / 10 | Plant Copilot + 6 specialists |
+| Auto components | [ws_ZsvYBbez4H](https://uns.us.iosense.io/uns/ws_ZsvYBbez4H) | 98 / 61 | Plant Copilot + 6 specialists |
+| Cement | [ws_MKjfM9LH3n](https://uns.us.iosense.io/uns/ws_MKjfM9LH3n) | 73 / 40 | Plant Copilot + 6 specialists |
+| Steel | [ws_TGBJVxMdCC](https://uns.us.iosense.io/uns/ws_TGBJVxMdCC) | 80 / 49 | Plant Copilot + 6 specialists |
 | Pharma API | [ws_jFlvZaI-EE](https://uns.us.iosense.io/uns/ws_jFlvZaI-EE) | 40 / 51 | Plant Copilot |
 | Pharma formulation | [ws_fi6O5L0TkF](https://uns.us.iosense.io/uns/ws_fi6O5L0TkF) | 41 / 50 | Plant Copilot |
 | Solar portfolio | [ws_-EvBjF_s0W](https://uns.us.iosense.io/uns/ws_-EvBjF_s0W) | 51 / 32 | Plant Copilot |
