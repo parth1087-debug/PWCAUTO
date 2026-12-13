@@ -1,0 +1,276 @@
+{
+  "demo": "conveyor",
+  "workspace": "ws_QFY2mYj8Xl",
+  "relations": [
+    {
+      "from": "WT-01",
+      "relation": "flows",
+      "to": "BC-01",
+      "note": "unloaded ore and coal"
+    },
+    {
+      "from": "BC-01",
+      "relation": "flows",
+      "to": "BC-02",
+      "note": "transfer at JH-1"
+    },
+    {
+      "from": "BC-02",
+      "relation": "flows",
+      "to": "SR-01",
+      "note": "stacking"
+    },
+    {
+      "from": "SR-01",
+      "relation": "flows",
+      "to": "BC-05",
+      "note": "reclaiming"
+    },
+    {
+      "from": "BC-05",
+      "relation": "flows",
+      "to": "BC-07",
+      "note": "transfer at JH-3"
+    },
+    {
+      "from": "BC-07",
+      "relation": "flows",
+      "to": "BC-09",
+      "note": "to the sinter plant"
+    },
+    {
+      "from": "BC-09",
+      "relation": "flows",
+      "to": "CHN-01",
+      "note": "proportioned mix to the sinter machine; hot sinter onto the tray conveyor"
+    },
+    {
+      "from": "CHN-01",
+      "relation": "flows",
+      "to": "BC-12",
+      "note": "cooled sinter"
+    },
+    {
+      "from": "CHN-02",
+      "relation": "flows",
+      "to": "CHN-01",
+      "note": "hot return fines back to the mix"
+    },
+    {
+      "from": "DRV-01",
+      "relation": "drives",
+      "to": "BC-01",
+      "note": "drive pulley"
+    },
+    {
+      "from": "VS-01",
+      "relation": "inspects",
+      "to": "BC-01",
+      "note": "belt surface, splice and tracking"
+    },
+    {
+      "from": "IDL-01",
+      "relation": "supplies",
+      "to": "BC-01",
+      "note": "carrying and return idlers"
+    },
+    {
+      "from": "DRV-02",
+      "relation": "drives",
+      "to": "BC-02",
+      "note": "drive pulley"
+    },
+    {
+      "from": "VS-02",
+      "relation": "inspects",
+      "to": "BC-02",
+      "note": "belt surface, splice and tracking"
+    },
+    {
+      "from": "IDL-02",
+      "relation": "supplies",
+      "to": "BC-02",
+      "note": "carrying and return idlers"
+    },
+    {
+      "from": "DRV-05",
+      "relation": "drives",
+      "to": "BC-05",
+      "note": "drive pulley"
+    },
+    {
+      "from": "VS-05",
+      "relation": "inspects",
+      "to": "BC-05",
+      "note": "belt surface, splice and tracking"
+    },
+    {
+      "from": "IDL-05",
+      "relation": "supplies",
+      "to": "BC-05",
+      "note": "carrying and return idlers"
+    },
+    {
+      "from": "DRV-07",
+      "relation": "drives",
+      "to": "BC-07",
+      "note": "drive pulley"
+    },
+    {
+      "from": "VS-07",
+      "relation": "inspects",
+      "to": "BC-07",
+      "note": "belt surface, splice and tracking"
+    },
+    {
+      "from": "IDL-07",
+      "relation": "supplies",
+      "to": "BC-07",
+      "note": "carrying and return idlers"
+    },
+    {
+      "from": "DRV-09",
+      "relation": "drives",
+      "to": "BC-09",
+      "note": "drive pulley"
+    },
+    {
+      "from": "VS-09",
+      "relation": "inspects",
+      "to": "BC-09",
+      "note": "belt surface, splice and tracking"
+    },
+    {
+      "from": "IDL-09",
+      "relation": "supplies",
+      "to": "BC-09",
+      "note": "carrying and return idlers"
+    },
+    {
+      "from": "DRV-12",
+      "relation": "drives",
+      "to": "BC-12",
+      "note": "drive pulley"
+    },
+    {
+      "from": "VS-12",
+      "relation": "inspects",
+      "to": "BC-12",
+      "note": "belt surface, splice and tracking"
+    },
+    {
+      "from": "IDL-12",
+      "relation": "supplies",
+      "to": "BC-12",
+      "note": "carrying and return idlers"
+    },
+    {
+      "from": "TRV-01",
+      "relation": "inspects",
+      "to": "CHN-01",
+      "note": "cracked or missing trays"
+    },
+    {
+      "from": "TRV-02",
+      "relation": "inspects",
+      "to": "CHN-02",
+      "note": "cracked or missing trays"
+    },
+    {
+      "from": "MCC-RM",
+      "relation": "feeds",
+      "to": "DRV-01",
+      "note": "6.6 kV / LT drive"
+    },
+    {
+      "from": "MCC-RM",
+      "relation": "feeds",
+      "to": "DRV-02",
+      "note": "6.6 kV / LT drive"
+    },
+    {
+      "from": "MCC-RM",
+      "relation": "feeds",
+      "to": "DRV-05",
+      "note": "6.6 kV / LT drive"
+    },
+    {
+      "from": "MCC-RM",
+      "relation": "feeds",
+      "to": "DRV-07",
+      "note": "6.6 kV / LT drive"
+    },
+    {
+      "from": "MCC-RM",
+      "relation": "feeds",
+      "to": "DRV-09",
+      "note": "6.6 kV / LT drive"
+    },
+    {
+      "from": "MCC-RM",
+      "relation": "feeds",
+      "to": "DRV-12",
+      "note": "6.6 kV / LT drive"
+    },
+    {
+      "from": "MCC-RM",
+      "relation": "feeds",
+      "to": "CHN-01",
+      "note": "6.6 kV / LT drive"
+    },
+    {
+      "from": "MCC-RM",
+      "relation": "feeds",
+      "to": "CHN-02",
+      "note": "6.6 kV / LT drive"
+    },
+    {
+      "from": "MCC-RM",
+      "relation": "feeds",
+      "to": "WT-01",
+      "note": "6.6 kV / LT drive"
+    },
+    {
+      "from": "MCC-RM",
+      "relation": "feeds",
+      "to": "SR-01",
+      "note": "6.6 kV / LT drive"
+    },
+    {
+      "from": "VS-07",
+      "relation": "causes",
+      "to": "BC-07",
+      "note": "longitudinal cut 420 mm and growing"
+    },
+    {
+      "from": "VS-09",
+      "relation": "causes",
+      "to": "BC-09",
+      "note": "mistracking 96 mm with edge damage"
+    },
+    {
+      "from": "IDL-05",
+      "relation": "causes",
+      "to": "BC-05",
+      "note": "hot idler 104 °C: belt fire risk"
+    },
+    {
+      "from": "VS-12",
+      "relation": "causes",
+      "to": "BC-12",
+      "note": "splice J3 opening 7.8 mm"
+    },
+    {
+      "from": "TRV-01",
+      "relation": "causes",
+      "to": "CHN-01",
+      "note": "three cracked trays and one missing"
+    },
+    {
+      "from": "BC-07",
+      "relation": "causes",
+      "to": "BC-09",
+      "note": "a BC-07 stop starves the sinter plant feed"
+    }
+  ]
+}

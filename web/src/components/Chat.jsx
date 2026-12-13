@@ -38,6 +38,11 @@ export default function Chat({ turns: extTurns, onTurns, context, compact, hello
   const [pending, setPending] = useState(null);
   const [text, setText] = useState(context?.prompt || '');   // a caller can open the panel with a prompt ready to send
   const body = useRef(null);
+  const ta = useRef(null);
+  /* the composer grows with what is typed, up to half the screen, instead of scrolling inside one line */
+  const fit = () => { const el = ta.current; if (!el) return; el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; };
+  useEffect(fit, [text]);
+  useEffect(() => { let w = 0; const ro = new ResizeObserver(([e]) => { if (Math.abs(e.contentRect.width - w) > 1) { w = e.contentRect.width; fit(); } }); if (ta.current) ro.observe(ta.current); return () => ro.disconnect(); }, []);
   useEffect(() => { if (body.current && (turns.length || pending)) body.current.scrollTop = body.current.scrollHeight; }, [turns, pending]);
 
   const act = a => {
@@ -144,7 +149,7 @@ export default function Chat({ turns: extTurns, onTurns, context, compact, hello
       <div className="chat-foot">
         {(turns.length > 0 || pending || !hello) && <div className="sugg">{sugg.map(s => <button key={s} onClick={() => send(s)}>{s}</button>)}</div>}
         <div className="composer">
-          <textarea value={text} onChange={e => setText(e.target.value)} placeholder={compact ? 'Ask about this…' : 'Ask about any asset, KPI, report or policy'} rows={1}
+          <textarea ref={ta} value={text} onChange={e => setText(e.target.value)} placeholder={compact ? 'Ask about this…' : 'Ask about any asset, KPI, report or policy'} rows={1}
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }} aria-label="Message" />
           <button className="send" onClick={() => send()} disabled={!text.trim() || !!pending} aria-label="Send"><Send size={15} /></button>
         </div>

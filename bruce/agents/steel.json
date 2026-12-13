@@ -1,5 +1,9 @@
 {
   "demo": "steel",
+  "live": {
+    "copilot": "6b093961bee99942f628db1f",
+    "uns": "ws_TGBJVxMdCC"
+  },
   "connector": {
     "name": "plantdb",
     "transport": "stdio",

@@ -1,0 +1,1030 @@
+{
+  "name": "aarogya",
+  "level": "Enterprise",
+  "label": "Aarogya Pharmaceuticals",
+  "children": [
+    {
+      "name": "osd-plant-2",
+      "level": "Site",
+      "label": "OSD Plant 2",
+      "children": [
+        {
+          "name": "granulation",
+          "level": "Area",
+          "label": "Granulation",
+          "children": [
+            {
+              "name": "granulation-train-1",
+              "level": "Work center",
+              "label": "Granulation train 1",
+              "children": [
+                {
+                  "name": "rmg-01",
+                  "level": "Work unit",
+                  "label": "Rapid mixer granulator 600 L",
+                  "asset": "RMG-01",
+                  "children": [
+                    {
+                      "name": "impeller_power",
+                      "level": "Tag",
+                      "label": "Impeller power",
+                      "unit": "kW",
+                      "asset": "RMG-01",
+                      "tag": "impeller_power"
+                    },
+                    {
+                      "name": "impeller_speed",
+                      "level": "Tag",
+                      "label": "Impeller speed",
+                      "unit": "rpm",
+                      "asset": "RMG-01",
+                      "tag": "impeller_speed"
+                    },
+                    {
+                      "name": "binder_rate",
+                      "level": "Tag",
+                      "label": "Binder addition rate",
+                      "unit": "kg/min",
+                      "asset": "RMG-01",
+                      "tag": "binder_rate"
+                    },
+                    {
+                      "name": "product_temp",
+                      "level": "Tag",
+                      "label": "Product temperature",
+                      "unit": "°C",
+                      "asset": "RMG-01",
+                      "tag": "product_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "fbd-01",
+                  "level": "Work unit",
+                  "label": "Fluid bed dryer 300 kg",
+                  "asset": "FBD-01",
+                  "children": [
+                    {
+                      "name": "inlet_temp",
+                      "level": "Tag",
+                      "label": "Inlet air temperature",
+                      "unit": "°C",
+                      "asset": "FBD-01",
+                      "tag": "inlet_temp"
+                    },
+                    {
+                      "name": "exhaust_temp",
+                      "level": "Tag",
+                      "label": "Exhaust air temperature",
+                      "unit": "°C",
+                      "asset": "FBD-01",
+                      "tag": "exhaust_temp"
+                    },
+                    {
+                      "name": "lod",
+                      "level": "Tag",
+                      "label": "Granule LOD",
+                      "unit": "%",
+                      "asset": "FBD-01",
+                      "tag": "lod"
+                    },
+                    {
+                      "name": "airflow",
+                      "level": "Tag",
+                      "label": "Air flow",
+                      "unit": "m³/h",
+                      "asset": "FBD-01",
+                      "tag": "airflow"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "blending",
+          "level": "Area",
+          "label": "Blending",
+          "children": [
+            {
+              "name": "blending-1",
+              "level": "Work center",
+              "label": "Blending suite",
+              "children": [
+                {
+                  "name": "bb-01",
+                  "level": "Work unit",
+                  "label": "Bin blender 1,200 L",
+                  "asset": "BB-01",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Blender speed",
+                      "unit": "rpm",
+                      "asset": "BB-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "blend_rsd",
+                      "level": "Tag",
+                      "label": "Blend uniformity RSD",
+                      "unit": "%",
+                      "asset": "BB-01",
+                      "tag": "blend_rsd"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Drive power",
+                      "unit": "kW",
+                      "asset": "BB-01",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "compression",
+          "level": "Area",
+          "label": "Compression",
+          "children": [
+            {
+              "name": "compression-suite",
+              "level": "Work center",
+              "label": "Compression suite",
+              "children": [
+                {
+                  "name": "tp-01",
+                  "level": "Work unit",
+                  "label": "Tablet press 45-station",
+                  "asset": "TP-01",
+                  "children": [
+                    {
+                      "name": "turret_speed",
+                      "level": "Tag",
+                      "label": "Turret speed",
+                      "unit": "rpm",
+                      "asset": "TP-01",
+                      "tag": "turret_speed"
+                    },
+                    {
+                      "name": "main_force",
+                      "level": "Tag",
+                      "label": "Main compression force",
+                      "unit": "kN",
+                      "asset": "TP-01",
+                      "tag": "main_force"
+                    },
+                    {
+                      "name": "weight",
+                      "level": "Tag",
+                      "label": "Tablet weight (avg)",
+                      "unit": "mg",
+                      "asset": "TP-01",
+                      "tag": "weight"
+                    },
+                    {
+                      "name": "weight_rsd",
+                      "level": "Tag",
+                      "label": "Tablet weight RSD",
+                      "unit": "%",
+                      "asset": "TP-01",
+                      "tag": "weight_rsd"
+                    },
+                    {
+                      "name": "hardness",
+                      "level": "Tag",
+                      "label": "Hardness",
+                      "unit": "kP",
+                      "asset": "TP-01",
+                      "tag": "hardness"
+                    }
+                  ]
+                },
+                {
+                  "name": "tp-02",
+                  "level": "Work unit",
+                  "label": "Tablet press 45-station",
+                  "asset": "TP-02",
+                  "children": [
+                    {
+                      "name": "turret_speed",
+                      "level": "Tag",
+                      "label": "Turret speed",
+                      "unit": "rpm",
+                      "asset": "TP-02",
+                      "tag": "turret_speed"
+                    },
+                    {
+                      "name": "main_force",
+                      "level": "Tag",
+                      "label": "Main compression force",
+                      "unit": "kN",
+                      "asset": "TP-02",
+                      "tag": "main_force"
+                    },
+                    {
+                      "name": "weight",
+                      "level": "Tag",
+                      "label": "Tablet weight (avg)",
+                      "unit": "mg",
+                      "asset": "TP-02",
+                      "tag": "weight"
+                    },
+                    {
+                      "name": "weight_rsd",
+                      "level": "Tag",
+                      "label": "Tablet weight RSD",
+                      "unit": "%",
+                      "asset": "TP-02",
+                      "tag": "weight_rsd"
+                    },
+                    {
+                      "name": "hardness",
+                      "level": "Tag",
+                      "label": "Hardness",
+                      "unit": "kP",
+                      "asset": "TP-02",
+                      "tag": "hardness"
+                    }
+                  ]
+                },
+                {
+                  "name": "tp-03",
+                  "level": "Work unit",
+                  "label": "Tablet press 37-station",
+                  "asset": "TP-03",
+                  "children": [
+                    {
+                      "name": "turret_speed",
+                      "level": "Tag",
+                      "label": "Turret speed",
+                      "unit": "rpm",
+                      "asset": "TP-03",
+                      "tag": "turret_speed"
+                    },
+                    {
+                      "name": "main_force",
+                      "level": "Tag",
+                      "label": "Main compression force",
+                      "unit": "kN",
+                      "asset": "TP-03",
+                      "tag": "main_force"
+                    },
+                    {
+                      "name": "weight",
+                      "level": "Tag",
+                      "label": "Tablet weight (avg)",
+                      "unit": "mg",
+                      "asset": "TP-03",
+                      "tag": "weight"
+                    },
+                    {
+                      "name": "weight_rsd",
+                      "level": "Tag",
+                      "label": "Tablet weight RSD",
+                      "unit": "%",
+                      "asset": "TP-03",
+                      "tag": "weight_rsd"
+                    },
+                    {
+                      "name": "hardness",
+                      "level": "Tag",
+                      "label": "Hardness",
+                      "unit": "kP",
+                      "asset": "TP-03",
+                      "tag": "hardness"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "coating",
+          "level": "Area",
+          "label": "Coating",
+          "children": [
+            {
+              "name": "coating-suite",
+              "level": "Work center",
+              "label": "Coating suite",
+              "children": [
+                {
+                  "name": "cot-01",
+                  "level": "Work unit",
+                  "label": "Auto coater 48\"",
+                  "asset": "COT-01",
+                  "children": [
+                    {
+                      "name": "inlet_temp",
+                      "level": "Tag",
+                      "label": "Inlet air temperature",
+                      "unit": "°C",
+                      "asset": "COT-01",
+                      "tag": "inlet_temp"
+                    },
+                    {
+                      "name": "exhaust_temp",
+                      "level": "Tag",
+                      "label": "Exhaust air temperature",
+                      "unit": "°C",
+                      "asset": "COT-01",
+                      "tag": "exhaust_temp"
+                    },
+                    {
+                      "name": "spray_rate",
+                      "level": "Tag",
+                      "label": "Spray rate",
+                      "unit": "g/min",
+                      "asset": "COT-01",
+                      "tag": "spray_rate"
+                    },
+                    {
+                      "name": "pan_speed",
+                      "level": "Tag",
+                      "label": "Pan speed",
+                      "unit": "rpm",
+                      "asset": "COT-01",
+                      "tag": "pan_speed"
+                    },
+                    {
+                      "name": "airflow",
+                      "level": "Tag",
+                      "label": "Exhaust air flow",
+                      "unit": "m³/h",
+                      "asset": "COT-01",
+                      "tag": "airflow"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "packaging",
+          "level": "Area",
+          "label": "Packaging",
+          "children": [
+            {
+              "name": "pack-line-1",
+              "level": "Work center",
+              "label": "Pack line 1",
+              "children": [
+                {
+                  "name": "bl-01",
+                  "level": "Work unit",
+                  "label": "Blister line 1 (Alu-PVC)",
+                  "asset": "BL-01",
+                  "children": [
+                    {
+                      "name": "seal_temp",
+                      "level": "Tag",
+                      "label": "Sealing roller temperature",
+                      "unit": "°C",
+                      "asset": "BL-01",
+                      "tag": "seal_temp"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "blisters/min",
+                      "asset": "BL-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "reject_rate",
+                      "level": "Tag",
+                      "label": "Reject rate",
+                      "unit": "%",
+                      "asset": "BL-01",
+                      "tag": "reject_rate"
+                    },
+                    {
+                      "name": "form_temp",
+                      "level": "Tag",
+                      "label": "Forming temperature",
+                      "unit": "°C",
+                      "asset": "BL-01",
+                      "tag": "form_temp"
+                    },
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "Line OEE",
+                      "unit": "%",
+                      "asset": "BL-01",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "microstops",
+                      "level": "Tag",
+                      "label": "Micro-stops",
+                      "unit": "per h",
+                      "asset": "BL-01",
+                      "tag": "microstops"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-01",
+                  "level": "Work unit",
+                  "label": "Blister vision station 1",
+                  "asset": "VIS-01",
+                  "children": [
+                    {
+                      "name": "reject_rate",
+                      "level": "Tag",
+                      "label": "Reject rate",
+                      "unit": "%",
+                      "asset": "VIS-01",
+                      "tag": "reject_rate"
+                    },
+                    {
+                      "name": "false_reject",
+                      "level": "Tag",
+                      "label": "False reject rate",
+                      "unit": "%",
+                      "asset": "VIS-01",
+                      "tag": "false_reject"
+                    },
+                    {
+                      "name": "confidence",
+                      "level": "Tag",
+                      "label": "Model confidence",
+                      "unit": "%",
+                      "asset": "VIS-01",
+                      "tag": "confidence"
+                    }
+                  ]
+                },
+                {
+                  "name": "ct-01",
+                  "level": "Work unit",
+                  "label": "Cartonator 1",
+                  "asset": "CT-01",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Cartons per minute",
+                      "unit": "cpm",
+                      "asset": "CT-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "reject_rate",
+                      "level": "Tag",
+                      "label": "Reject rate",
+                      "unit": "%",
+                      "asset": "CT-01",
+                      "tag": "reject_rate"
+                    },
+                    {
+                      "name": "microstops",
+                      "level": "Tag",
+                      "label": "Micro-stops",
+                      "unit": "per h",
+                      "asset": "CT-01",
+                      "tag": "microstops"
+                    }
+                  ]
+                },
+                {
+                  "name": "ser-01",
+                  "level": "Work unit",
+                  "label": "Serialisation station 1",
+                  "asset": "SER-01",
+                  "children": [
+                    {
+                      "name": "read",
+                      "level": "Tag",
+                      "label": "Code read rate",
+                      "unit": "%",
+                      "asset": "SER-01",
+                      "tag": "read"
+                    },
+                    {
+                      "name": "agg_err",
+                      "level": "Tag",
+                      "label": "Aggregation errors",
+                      "unit": "per h",
+                      "asset": "SER-01",
+                      "tag": "agg_err"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Cartons per minute",
+                      "unit": "cpm",
+                      "asset": "SER-01",
+                      "tag": "speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "cp-01",
+                  "level": "Work unit",
+                  "label": "Case packer 1",
+                  "asset": "CP-01",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Shippers per hour",
+                      "unit": "per h",
+                      "asset": "CP-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "microstops",
+                      "level": "Tag",
+                      "label": "Micro-stops",
+                      "unit": "per h",
+                      "asset": "CP-01",
+                      "tag": "microstops"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "pack-line-2",
+              "level": "Work center",
+              "label": "Pack line 2",
+              "children": [
+                {
+                  "name": "bl-02",
+                  "level": "Work unit",
+                  "label": "Blister line 2 (Alu-Alu)",
+                  "asset": "BL-02",
+                  "children": [
+                    {
+                      "name": "seal_temp",
+                      "level": "Tag",
+                      "label": "Sealing roller temperature",
+                      "unit": "°C",
+                      "asset": "BL-02",
+                      "tag": "seal_temp"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "blisters/min",
+                      "asset": "BL-02",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "reject_rate",
+                      "level": "Tag",
+                      "label": "Reject rate",
+                      "unit": "%",
+                      "asset": "BL-02",
+                      "tag": "reject_rate"
+                    },
+                    {
+                      "name": "form_temp",
+                      "level": "Tag",
+                      "label": "Forming temperature",
+                      "unit": "°C",
+                      "asset": "BL-02",
+                      "tag": "form_temp"
+                    },
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "Line OEE",
+                      "unit": "%",
+                      "asset": "BL-02",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "microstops",
+                      "level": "Tag",
+                      "label": "Micro-stops",
+                      "unit": "per h",
+                      "asset": "BL-02",
+                      "tag": "microstops"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-02",
+                  "level": "Work unit",
+                  "label": "Blister vision station 2",
+                  "asset": "VIS-02",
+                  "children": [
+                    {
+                      "name": "reject_rate",
+                      "level": "Tag",
+                      "label": "Reject rate",
+                      "unit": "%",
+                      "asset": "VIS-02",
+                      "tag": "reject_rate"
+                    },
+                    {
+                      "name": "false_reject",
+                      "level": "Tag",
+                      "label": "False reject rate",
+                      "unit": "%",
+                      "asset": "VIS-02",
+                      "tag": "false_reject"
+                    },
+                    {
+                      "name": "confidence",
+                      "level": "Tag",
+                      "label": "Model confidence",
+                      "unit": "%",
+                      "asset": "VIS-02",
+                      "tag": "confidence"
+                    }
+                  ]
+                },
+                {
+                  "name": "ct-02",
+                  "level": "Work unit",
+                  "label": "Cartonator 2",
+                  "asset": "CT-02",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Cartons per minute",
+                      "unit": "cpm",
+                      "asset": "CT-02",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "reject_rate",
+                      "level": "Tag",
+                      "label": "Reject rate",
+                      "unit": "%",
+                      "asset": "CT-02",
+                      "tag": "reject_rate"
+                    },
+                    {
+                      "name": "microstops",
+                      "level": "Tag",
+                      "label": "Micro-stops",
+                      "unit": "per h",
+                      "asset": "CT-02",
+                      "tag": "microstops"
+                    }
+                  ]
+                },
+                {
+                  "name": "ser-02",
+                  "level": "Work unit",
+                  "label": "Serialisation station 2",
+                  "asset": "SER-02",
+                  "children": [
+                    {
+                      "name": "read",
+                      "level": "Tag",
+                      "label": "Code read rate",
+                      "unit": "%",
+                      "asset": "SER-02",
+                      "tag": "read"
+                    },
+                    {
+                      "name": "agg_err",
+                      "level": "Tag",
+                      "label": "Aggregation errors",
+                      "unit": "per h",
+                      "asset": "SER-02",
+                      "tag": "agg_err"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Cartons per minute",
+                      "unit": "cpm",
+                      "asset": "SER-02",
+                      "tag": "speed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "hvac",
+              "level": "Work center",
+              "label": "HVAC",
+              "children": [
+                {
+                  "name": "ahu-03",
+                  "level": "Work unit",
+                  "label": "AHU 03 · compression suite",
+                  "asset": "AHU-03",
+                  "children": [
+                    {
+                      "name": "room_dp",
+                      "level": "Tag",
+                      "label": "Room differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-03",
+                      "tag": "room_dp"
+                    },
+                    {
+                      "name": "filter_dp",
+                      "level": "Tag",
+                      "label": "HEPA filter differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-03",
+                      "tag": "filter_dp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Room RH",
+                      "unit": "%",
+                      "asset": "AHU-03",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Room temperature",
+                      "unit": "°C",
+                      "asset": "AHU-03",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "fan_speed",
+                      "level": "Tag",
+                      "label": "Supply fan speed",
+                      "unit": "%",
+                      "asset": "AHU-03",
+                      "tag": "fan_speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "ahu-05",
+                  "level": "Work unit",
+                  "label": "AHU 05 · coating suite",
+                  "asset": "AHU-05",
+                  "children": [
+                    {
+                      "name": "room_dp",
+                      "level": "Tag",
+                      "label": "Room differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-05",
+                      "tag": "room_dp"
+                    },
+                    {
+                      "name": "filter_dp",
+                      "level": "Tag",
+                      "label": "HEPA filter differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-05",
+                      "tag": "filter_dp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Room RH",
+                      "unit": "%",
+                      "asset": "AHU-05",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Room temperature",
+                      "unit": "°C",
+                      "asset": "AHU-05",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "fan_speed",
+                      "level": "Tag",
+                      "label": "Supply fan speed",
+                      "unit": "%",
+                      "asset": "AHU-05",
+                      "tag": "fan_speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "ahu-07",
+                  "level": "Work unit",
+                  "label": "AHU 07 · primary packing",
+                  "asset": "AHU-07",
+                  "children": [
+                    {
+                      "name": "room_dp",
+                      "level": "Tag",
+                      "label": "Room differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-07",
+                      "tag": "room_dp"
+                    },
+                    {
+                      "name": "filter_dp",
+                      "level": "Tag",
+                      "label": "HEPA filter differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-07",
+                      "tag": "filter_dp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Room RH",
+                      "unit": "%",
+                      "asset": "AHU-07",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Room temperature",
+                      "unit": "°C",
+                      "asset": "AHU-07",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "fan_speed",
+                      "level": "Tag",
+                      "label": "Supply fan speed",
+                      "unit": "%",
+                      "asset": "AHU-07",
+                      "tag": "fan_speed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "water",
+              "level": "Work center",
+              "label": "Purified water",
+              "children": [
+                {
+                  "name": "pw-01",
+                  "level": "Work unit",
+                  "label": "Purified water loop 1",
+                  "asset": "PW-01",
+                  "children": [
+                    {
+                      "name": "conductivity",
+                      "level": "Tag",
+                      "label": "Return loop conductivity",
+                      "unit": "µS/cm",
+                      "asset": "PW-01",
+                      "tag": "conductivity"
+                    },
+                    {
+                      "name": "toc",
+                      "level": "Tag",
+                      "label": "TOC",
+                      "unit": "ppb",
+                      "asset": "PW-01",
+                      "tag": "toc"
+                    },
+                    {
+                      "name": "loop_temp",
+                      "level": "Tag",
+                      "label": "Loop temperature",
+                      "unit": "°C",
+                      "asset": "PW-01",
+                      "tag": "loop_temp"
+                    },
+                    {
+                      "name": "return_flow",
+                      "level": "Tag",
+                      "label": "Return velocity",
+                      "unit": "m/s",
+                      "asset": "PW-01",
+                      "tag": "return_flow"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "compressed-air",
+              "level": "Work center",
+              "label": "Compressed air",
+              "children": [
+                {
+                  "name": "acp-01",
+                  "level": "Work unit",
+                  "label": "Oil-free compressor 90 kW #1",
+                  "asset": "ACP-01",
+                  "children": [
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "ACP-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "dew_point",
+                      "level": "Tag",
+                      "label": "Pressure dew point",
+                      "unit": "°C",
+                      "asset": "ACP-01",
+                      "tag": "dew_point"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "ACP-01",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "acp-02",
+                  "level": "Work unit",
+                  "label": "Oil-free compressor 90 kW #2",
+                  "asset": "ACP-02",
+                  "children": [
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "ACP-02",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "dew_point",
+                      "level": "Tag",
+                      "label": "Pressure dew point",
+                      "unit": "°C",
+                      "asset": "ACP-02",
+                      "tag": "dew_point"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "ACP-02",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "power",
+              "level": "Work center",
+              "label": "Power distribution",
+              "children": [
+                {
+                  "name": "mdb-01",
+                  "level": "Work unit",
+                  "label": "Main incomer 2.5 MVA",
+                  "asset": "MDB-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MDB-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "MDB-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

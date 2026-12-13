@@ -1,0 +1,278 @@
+{
+  "demo": "logbook",
+  "workspace": "ws_36eNDvoQhN",
+  "relations": [
+    {
+      "from": "BS-01",
+      "relation": "flows",
+      "to": "IH-01",
+      "note": "cut billets, press line 1"
+    },
+    {
+      "from": "BS-01",
+      "relation": "flows",
+      "to": "IH-02",
+      "note": "cut billets, press line 2"
+    },
+    {
+      "from": "IH-01",
+      "relation": "flows",
+      "to": "FP-01",
+      "note": "hot billets"
+    },
+    {
+      "from": "IH-02",
+      "relation": "flows",
+      "to": "FP-02",
+      "note": "hot billets"
+    },
+    {
+      "from": "FP-01",
+      "relation": "flows",
+      "to": "TP-01",
+      "note": "forgings with flash"
+    },
+    {
+      "from": "FP-02",
+      "relation": "flows",
+      "to": "TP-02",
+      "note": "crankshafts with flash"
+    },
+    {
+      "from": "TP-01",
+      "relation": "flows",
+      "to": "HF-01",
+      "note": "trimmed forgings"
+    },
+    {
+      "from": "TP-02",
+      "relation": "flows",
+      "to": "HF-01",
+      "note": "trimmed forgings"
+    },
+    {
+      "from": "HF-01",
+      "relation": "flows",
+      "to": "QT-01",
+      "note": "austenitised parts"
+    },
+    {
+      "from": "QT-01",
+      "relation": "flows",
+      "to": "TF-01",
+      "note": "quenched parts"
+    },
+    {
+      "from": "TF-01",
+      "relation": "flows",
+      "to": "SB-01",
+      "note": "tempered parts"
+    },
+    {
+      "from": "SB-01",
+      "relation": "flows",
+      "to": "MPI-01",
+      "note": "blasted parts"
+    },
+    {
+      "from": "MPI-01",
+      "relation": "flows",
+      "to": "CNC-01",
+      "note": "crack-free forgings"
+    },
+    {
+      "from": "MPI-01",
+      "relation": "flows",
+      "to": "CNC-02",
+      "note": "crack-free forgings"
+    },
+    {
+      "from": "MPI-01",
+      "relation": "flows",
+      "to": "VMC-01",
+      "note": "crack-free forgings"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "FP-01",
+      "note": "hydraulic oil cooling"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "FP-02",
+      "note": "hydraulic oil cooling"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "IH-01",
+      "note": "coil cooling"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "IH-02",
+      "note": "coil cooling"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "QT-01",
+      "note": "quench oil cooler"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "TP-01",
+      "note": "clutch air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "TP-02",
+      "note": "clutch air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "SB-01",
+      "note": "blast air"
+    },
+    {
+      "from": "EM-01",
+      "relation": "feeds",
+      "to": "IH-01"
+    },
+    {
+      "from": "EM-01",
+      "relation": "feeds",
+      "to": "IH-02"
+    },
+    {
+      "from": "EM-01",
+      "relation": "feeds",
+      "to": "FP-01"
+    },
+    {
+      "from": "EM-01",
+      "relation": "feeds",
+      "to": "FP-02"
+    },
+    {
+      "from": "EM-01",
+      "relation": "feeds",
+      "to": "HF-01"
+    },
+    {
+      "from": "EM-01",
+      "relation": "feeds",
+      "to": "TF-01"
+    },
+    {
+      "from": "EM-01",
+      "relation": "feeds",
+      "to": "AC-01"
+    },
+    {
+      "from": "EM-01",
+      "relation": "feeds",
+      "to": "CNC-01"
+    },
+    {
+      "from": "EM-01",
+      "relation": "feeds",
+      "to": "CNC-02"
+    },
+    {
+      "from": "EM-01",
+      "relation": "feeds",
+      "to": "VMC-01"
+    },
+    {
+      "from": "SPM-01",
+      "relation": "tests",
+      "to": "BS-01",
+      "note": "billet chemistry per heat"
+    },
+    {
+      "from": "HBT-01",
+      "relation": "tests",
+      "to": "TF-01",
+      "note": "hardness per heat-treatment lot"
+    },
+    {
+      "from": "CMM-01",
+      "relation": "tests",
+      "to": "CNC-01",
+      "note": "machined dimensions"
+    },
+    {
+      "from": "CMM-01",
+      "relation": "tests",
+      "to": "VMC-01",
+      "note": "machined dimensions"
+    },
+    {
+      "from": "REG-LOG",
+      "relation": "inspects",
+      "to": "FP-02",
+      "note": "hourly logsheet"
+    },
+    {
+      "from": "REG-LOG",
+      "relation": "inspects",
+      "to": "CNC-01",
+      "note": "hourly logsheet"
+    },
+    {
+      "from": "REG-PM",
+      "relation": "inspects",
+      "to": "QT-01",
+      "note": "PM checklist"
+    },
+    {
+      "from": "REG-LAB",
+      "relation": "inspects",
+      "to": "HBT-01",
+      "note": "test records"
+    },
+    {
+      "from": "REG-BD",
+      "relation": "inspects",
+      "to": "TP-01",
+      "note": "breakdown and RCA"
+    },
+    {
+      "from": "REG-PROD",
+      "relation": "inspects",
+      "to": "FP-01",
+      "note": "production entries"
+    },
+    {
+      "from": "REG-SHO",
+      "relation": "inspects",
+      "to": "FP-02",
+      "note": "shift handover"
+    },
+    {
+      "from": "CT-01",
+      "relation": "causes",
+      "to": "FP-02",
+      "note": "cooling short of demand: hydraulic oil 67 °C"
+    },
+    {
+      "from": "QT-01",
+      "relation": "causes",
+      "to": "HBT-01",
+      "note": "quench oil 84 °C: lot L-4417 hardness 263 HBW"
+    },
+    {
+      "from": "AC-01",
+      "relation": "causes",
+      "to": "TP-01",
+      "note": "clutch slip: 4th breakdown in 30 days"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "demo": "automobile",
+  "workspace": "ws_LRaFF_-RTk",
+  "relations": [
+    {
+      "from": "PR-01",
+      "relation": "flows",
+      "to": "BW-R27",
+      "note": "stamped panels"
+    },
+    {
+      "from": "PR-01",
+      "relation": "flows",
+      "to": "BW-R12",
+      "note": "side frames and roof"
+    },
+    {
+      "from": "BW-R27",
+      "relation": "flows",
+      "to": "BW-R12",
+      "note": "underbody"
+    },
+    {
+      "from": "BW-R12",
+      "relation": "flows",
+      "to": "BW-GF",
+      "note": "body-in-white"
+    },
+    {
+      "from": "BW-GF",
+      "relation": "flows",
+      "to": "BUF-WBS"
+    },
+    {
+      "from": "BUF-WBS",
+      "relation": "flows",
+      "to": "PT-BOOTH",
+      "note": "white bodies"
+    },
+    {
+      "from": "PT-BOOTH",
+      "relation": "flows",
+      "to": "PT-OVEN",
+      "note": "wet topcoat"
+    },
+    {
+      "from": "PT-OVEN",
+      "relation": "flows",
+      "to": "PT-INSP",
+      "note": "cured body"
+    },
+    {
+      "from": "PT-INSP",
+      "relation": "flows",
+      "to": "BUF-PBS"
+    },
+    {
+      "from": "BUF-PBS",
+      "relation": "flows",
+      "to": "ASM-TRIM",
+      "note": "painted bodies"
+    },
+    {
+      "from": "ASM-TRIM",
+      "relation": "flows",
+      "to": "ASM-CHS"
+    },
+    {
+      "from": "ASM-CHS",
+      "relation": "flows",
+      "to": "ASM-FIN",
+      "note": "married body and chassis"
+    },
+    {
+      "from": "ASM-FIN",
+      "relation": "flows",
+      "to": "EOL-01",
+      "note": "finished cars"
+    },
+    {
+      "from": "BW-GF",
+      "relation": "inspects",
+      "to": "BW-R12",
+      "note": "gap and flush"
+    },
+    {
+      "from": "PT-INSP",
+      "relation": "inspects",
+      "to": "PT-BOOTH",
+      "note": "dirt, fibre and runs"
+    },
+    {
+      "from": "TQ-07",
+      "relation": "tests",
+      "to": "ASM-CHS",
+      "note": "front suspension bolt torque and angle"
+    },
+    {
+      "from": "EOL-01",
+      "relation": "inspects",
+      "to": "ASM-FIN",
+      "note": "wheel alignment, roll test and electrical"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "PR-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "BW-R12"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "BW-R27"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "PT-BOOTH"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "PT-OVEN"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "ASM-TRIM"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "ASM-CHS"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "ASM-FIN"
+    },
+    {
+      "from": "PT-BOOTH",
+      "relation": "causes",
+      "to": "PT-INSP",
+      "note": "downdraft 0.36 m/s in zone 2: dirt 0.33 per car"
+    },
+    {
+      "from": "TQ-07",
+      "relation": "causes",
+      "to": "EOL-01",
+      "note": "3.6 % NOK suspension joints"
+    },
+    {
+      "from": "BW-R12",
+      "relation": "causes",
+      "to": "BW-GF",
+      "note": "worn tips, weld expulsion 8.6 %: rear door flush 1.3 mm on the right"
+    },
+    {
+      "from": "ASM-TRIM",
+      "relation": "causes",
+      "to": "ASM-FIN",
+      "note": "harness kits short at F-14: 22 min of stops"
+    }
+  ]
+}

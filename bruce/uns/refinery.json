@@ -1,0 +1,647 @@
+{
+  "name": "sagartat-refining",
+  "level": "Enterprise",
+  "label": "Sagartat Refining",
+  "children": [
+    {
+      "name": "dahej",
+      "level": "Site",
+      "label": "Dahej refinery",
+      "children": [
+        {
+          "name": "crude",
+          "level": "Area",
+          "label": "Crude and vacuum units",
+          "children": [
+            {
+              "name": "cdu",
+              "level": "Work center",
+              "label": "Crude unit · desalter, preheat train, heater, column",
+              "children": [
+                {
+                  "name": "des-01",
+                  "level": "Work unit",
+                  "label": "Desalter",
+                  "asset": "DES-01",
+                  "children": [
+                    {
+                      "name": "salt",
+                      "level": "Tag",
+                      "label": "Salt in desalted crude",
+                      "unit": "PTB",
+                      "asset": "DES-01",
+                      "tag": "salt"
+                    },
+                    {
+                      "name": "bsw",
+                      "level": "Tag",
+                      "label": "Water in desalted crude",
+                      "unit": "%",
+                      "asset": "DES-01",
+                      "tag": "bsw"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Desalter temperature",
+                      "unit": "°C",
+                      "asset": "DES-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "mixdp",
+                      "level": "Tag",
+                      "label": "Mix valve pressure drop",
+                      "unit": "bar",
+                      "asset": "DES-01",
+                      "tag": "mixdp"
+                    }
+                  ]
+                },
+                {
+                  "name": "e-101",
+                  "level": "Work unit",
+                  "label": "Preheat exchanger E-101 (kero pumparound)",
+                  "asset": "E-101",
+                  "children": [
+                    {
+                      "name": "ua",
+                      "level": "Tag",
+                      "label": "Heat transfer against clean",
+                      "unit": "%",
+                      "asset": "E-101",
+                      "tag": "ua"
+                    },
+                    {
+                      "name": "rf",
+                      "level": "Tag",
+                      "label": "Fouling resistance",
+                      "unit": "m²K/kW",
+                      "asset": "E-101",
+                      "tag": "rf"
+                    },
+                    {
+                      "name": "duty",
+                      "level": "Tag",
+                      "label": "Exchanger duty",
+                      "unit": "Gcal/h",
+                      "asset": "E-101",
+                      "tag": "duty"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Crude side pressure drop",
+                      "unit": "bar",
+                      "asset": "E-101",
+                      "tag": "dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "e-104",
+                  "level": "Work unit",
+                  "label": "Preheat exchanger E-104 (diesel)",
+                  "asset": "E-104",
+                  "children": [
+                    {
+                      "name": "ua",
+                      "level": "Tag",
+                      "label": "Heat transfer against clean",
+                      "unit": "%",
+                      "asset": "E-104",
+                      "tag": "ua"
+                    },
+                    {
+                      "name": "rf",
+                      "level": "Tag",
+                      "label": "Fouling resistance",
+                      "unit": "m²K/kW",
+                      "asset": "E-104",
+                      "tag": "rf"
+                    },
+                    {
+                      "name": "duty",
+                      "level": "Tag",
+                      "label": "Exchanger duty",
+                      "unit": "Gcal/h",
+                      "asset": "E-104",
+                      "tag": "duty"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Crude side pressure drop",
+                      "unit": "bar",
+                      "asset": "E-104",
+                      "tag": "dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "e-107",
+                  "level": "Work unit",
+                  "label": "Preheat exchanger E-107 (vacuum residue)",
+                  "asset": "E-107",
+                  "children": [
+                    {
+                      "name": "ua",
+                      "level": "Tag",
+                      "label": "Heat transfer against clean",
+                      "unit": "%",
+                      "asset": "E-107",
+                      "tag": "ua"
+                    },
+                    {
+                      "name": "rf",
+                      "level": "Tag",
+                      "label": "Fouling resistance",
+                      "unit": "m²K/kW",
+                      "asset": "E-107",
+                      "tag": "rf"
+                    },
+                    {
+                      "name": "duty",
+                      "level": "Tag",
+                      "label": "Exchanger duty",
+                      "unit": "Gcal/h",
+                      "asset": "E-107",
+                      "tag": "duty"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Crude side pressure drop",
+                      "unit": "bar",
+                      "asset": "E-107",
+                      "tag": "dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "e-110",
+                  "level": "Work unit",
+                  "label": "Preheat exchanger E-110 (HVGO)",
+                  "asset": "E-110",
+                  "children": [
+                    {
+                      "name": "ua",
+                      "level": "Tag",
+                      "label": "Heat transfer against clean",
+                      "unit": "%",
+                      "asset": "E-110",
+                      "tag": "ua"
+                    },
+                    {
+                      "name": "rf",
+                      "level": "Tag",
+                      "label": "Fouling resistance",
+                      "unit": "m²K/kW",
+                      "asset": "E-110",
+                      "tag": "rf"
+                    },
+                    {
+                      "name": "duty",
+                      "level": "Tag",
+                      "label": "Exchanger duty",
+                      "unit": "Gcal/h",
+                      "asset": "E-110",
+                      "tag": "duty"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Crude side pressure drop",
+                      "unit": "bar",
+                      "asset": "E-110",
+                      "tag": "dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "htr-01",
+                  "level": "Work unit",
+                  "label": "Crude charge heater",
+                  "asset": "HTR-01",
+                  "children": [
+                    {
+                      "name": "cot",
+                      "level": "Tag",
+                      "label": "Coil outlet temperature",
+                      "unit": "°C",
+                      "asset": "HTR-01",
+                      "tag": "cot"
+                    },
+                    {
+                      "name": "cit",
+                      "level": "Tag",
+                      "label": "Coil inlet temperature",
+                      "unit": "°C",
+                      "asset": "HTR-01",
+                      "tag": "cit"
+                    },
+                    {
+                      "name": "skin",
+                      "level": "Tag",
+                      "label": "Hottest tube skin (IR)",
+                      "unit": "°C",
+                      "asset": "HTR-01",
+                      "tag": "skin"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Flue gas oxygen",
+                      "unit": "%",
+                      "asset": "HTR-01",
+                      "tag": "o2"
+                    },
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "Fuel fired",
+                      "unit": "Gcal/h",
+                      "asset": "HTR-01",
+                      "tag": "fuel"
+                    },
+                    {
+                      "name": "eff",
+                      "level": "Tag",
+                      "label": "Heater efficiency",
+                      "unit": "%",
+                      "asset": "HTR-01",
+                      "tag": "eff"
+                    }
+                  ]
+                },
+                {
+                  "name": "cdu-01",
+                  "level": "Work unit",
+                  "label": "Crude column",
+                  "asset": "CDU-01",
+                  "children": [
+                    {
+                      "name": "feed",
+                      "level": "Tag",
+                      "label": "Crude charge",
+                      "unit": "kbpd",
+                      "asset": "CDU-01",
+                      "tag": "feed"
+                    },
+                    {
+                      "name": "ovhd",
+                      "level": "Tag",
+                      "label": "Column overhead temperature",
+                      "unit": "°C",
+                      "asset": "CDU-01",
+                      "tag": "ovhd"
+                    },
+                    {
+                      "name": "dist",
+                      "level": "Tag",
+                      "label": "Kero and diesel yield",
+                      "unit": "%",
+                      "asset": "CDU-01",
+                      "tag": "dist"
+                    }
+                  ]
+                },
+                {
+                  "name": "cor-01",
+                  "level": "Work unit",
+                  "label": "Crude overhead corrosion probe",
+                  "asset": "COR-01",
+                  "children": [
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Corrosion rate (ER probe)",
+                      "unit": "mpy",
+                      "asset": "COR-01",
+                      "tag": "rate"
+                    },
+                    {
+                      "name": "cl",
+                      "level": "Tag",
+                      "label": "Chloride in overhead water",
+                      "unit": "ppm",
+                      "asset": "COR-01",
+                      "tag": "cl"
+                    },
+                    {
+                      "name": "ph",
+                      "level": "Tag",
+                      "label": "Overhead water pH",
+                      "unit": "",
+                      "asset": "COR-01",
+                      "tag": "ph"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "vdu",
+              "level": "Work center",
+              "label": "Vacuum unit",
+              "children": [
+                {
+                  "name": "vdu-01",
+                  "level": "Work unit",
+                  "label": "Vacuum column",
+                  "asset": "VDU-01",
+                  "children": [
+                    {
+                      "name": "vac",
+                      "level": "Tag",
+                      "label": "Column top pressure",
+                      "unit": "mmHg",
+                      "asset": "VDU-01",
+                      "tag": "vac"
+                    },
+                    {
+                      "name": "hvgo",
+                      "level": "Tag",
+                      "label": "HVGO yield",
+                      "unit": "%",
+                      "asset": "VDU-01",
+                      "tag": "hvgo"
+                    },
+                    {
+                      "name": "wash",
+                      "level": "Tag",
+                      "label": "Wash oil rate",
+                      "unit": "m³/h",
+                      "asset": "VDU-01",
+                      "tag": "wash"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "secondary",
+          "level": "Area",
+          "label": "Secondary units",
+          "children": [
+            {
+              "name": "conv",
+              "level": "Work center",
+              "label": "FCC, diesel hydrotreater and sulphur recovery",
+              "children": [
+                {
+                  "name": "fcc-01",
+                  "level": "Work unit",
+                  "label": "Fluid catalytic cracker",
+                  "asset": "FCC-01",
+                  "children": [
+                    {
+                      "name": "riser",
+                      "level": "Tag",
+                      "label": "Riser outlet temperature",
+                      "unit": "°C",
+                      "asset": "FCC-01",
+                      "tag": "riser"
+                    },
+                    {
+                      "name": "regen",
+                      "level": "Tag",
+                      "label": "Regenerator bed temperature",
+                      "unit": "°C",
+                      "asset": "FCC-01",
+                      "tag": "regen"
+                    },
+                    {
+                      "name": "conv",
+                      "level": "Tag",
+                      "label": "Conversion",
+                      "unit": "%",
+                      "asset": "FCC-01",
+                      "tag": "conv"
+                    },
+                    {
+                      "name": "after",
+                      "level": "Tag",
+                      "label": "Afterburn (dilute minus dense)",
+                      "unit": "°C",
+                      "asset": "FCC-01",
+                      "tag": "after"
+                    },
+                    {
+                      "name": "loss",
+                      "level": "Tag",
+                      "label": "Catalyst loss",
+                      "unit": "t/d",
+                      "asset": "FCC-01",
+                      "tag": "loss"
+                    }
+                  ]
+                },
+                {
+                  "name": "dhdt-01",
+                  "level": "Work unit",
+                  "label": "Diesel hydrotreater",
+                  "asset": "DHDT-01",
+                  "children": [
+                    {
+                      "name": "wabt",
+                      "level": "Tag",
+                      "label": "Weighted average bed temperature",
+                      "unit": "°C",
+                      "asset": "DHDT-01",
+                      "tag": "wabt"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Reactor pressure drop",
+                      "unit": "bar",
+                      "asset": "DHDT-01",
+                      "tag": "dp"
+                    },
+                    {
+                      "name": "s",
+                      "level": "Tag",
+                      "label": "Sulphur in product diesel",
+                      "unit": "ppm",
+                      "asset": "DHDT-01",
+                      "tag": "s"
+                    },
+                    {
+                      "name": "h2pp",
+                      "level": "Tag",
+                      "label": "Hydrogen partial pressure",
+                      "unit": "bar",
+                      "asset": "DHDT-01",
+                      "tag": "h2pp"
+                    }
+                  ]
+                },
+                {
+                  "name": "sru-01",
+                  "level": "Work unit",
+                  "label": "Sulphur recovery unit",
+                  "asset": "SRU-01",
+                  "children": [
+                    {
+                      "name": "rec",
+                      "level": "Tag",
+                      "label": "Sulphur recovery",
+                      "unit": "%",
+                      "asset": "SRU-01",
+                      "tag": "rec"
+                    },
+                    {
+                      "name": "so2",
+                      "level": "Tag",
+                      "label": "SO₂ at incinerator stack",
+                      "unit": "mg/Nm³",
+                      "asset": "SRU-01",
+                      "tag": "so2"
+                    },
+                    {
+                      "name": "feed",
+                      "level": "Tag",
+                      "label": "Acid gas feed",
+                      "unit": "t/d S",
+                      "asset": "SRU-01",
+                      "tag": "feed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "offsites",
+          "level": "Area",
+          "label": "Offsites and utilities",
+          "children": [
+            {
+              "name": "off",
+              "level": "Work center",
+              "label": "Flare, tank farm and power",
+              "children": [
+                {
+                  "name": "flr-01",
+                  "level": "Work unit",
+                  "label": "Elevated flare",
+                  "asset": "FLR-01",
+                  "children": [
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Flare gas flow",
+                      "unit": "t/h",
+                      "asset": "FLR-01",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "smoke",
+                      "level": "Tag",
+                      "label": "Smoke index (camera)",
+                      "unit": "",
+                      "asset": "FLR-01",
+                      "tag": "smoke"
+                    },
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Steam to flare tip",
+                      "unit": "t/h",
+                      "asset": "FLR-01",
+                      "tag": "steam"
+                    }
+                  ]
+                },
+                {
+                  "name": "tk-201",
+                  "level": "Work unit",
+                  "label": "Crude tank 201",
+                  "asset": "TK-201",
+                  "children": [
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Level",
+                      "unit": "%",
+                      "asset": "TK-201",
+                      "tag": "level"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Product temperature",
+                      "unit": "°C",
+                      "asset": "TK-201",
+                      "tag": "temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "tk-305",
+                  "level": "Work unit",
+                  "label": "Diesel tank 305",
+                  "asset": "TK-305",
+                  "children": [
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Level",
+                      "unit": "%",
+                      "asset": "TK-305",
+                      "tag": "level"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Product temperature",
+                      "unit": "°C",
+                      "asset": "TK-305",
+                      "tag": "temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "cpp-01",
+                  "level": "Work unit",
+                  "label": "Captive power plant",
+                  "asset": "CPP-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Power generated",
+                      "unit": "MW",
+                      "asset": "CPP-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "HP steam export",
+                      "unit": "t/h",
+                      "asset": "CPP-01",
+                      "tag": "steam"
+                    },
+                    {
+                      "name": "fg",
+                      "level": "Tag",
+                      "label": "Fuel gas balance (spare)",
+                      "unit": "t/h",
+                      "asset": "CPP-01",
+                      "tag": "fg"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "name": "vanasree-paper",
+  "level": "Enterprise",
+  "label": "Vanasree Paper & Board",
+  "children": [
+    {
+      "name": "hosapete",
+      "level": "Site",
+      "label": "Hosapete mill",
+      "children": [
+        {
+          "name": "fibre",
+          "level": "Area",
+          "label": "Fibre line",
+          "children": [
+            {
+              "name": "fibre",
+              "level": "Work center",
+              "label": "Chips to bleached pulp",
+              "children": [
+                {
+                  "name": "chip-01",
+                  "level": "Work unit",
+                  "label": "Chipper and chip screens",
+                  "asset": "CHIP-01",
+                  "children": [
+                    {
+                      "name": "moist",
+                      "level": "Tag",
+                      "label": "Chip moisture",
+                      "unit": "%",
+                      "asset": "CHIP-01",
+                      "tag": "moist"
+                    },
+                    {
+                      "name": "over",
+                      "level": "Tag",
+                      "label": "Oversize chips",
+                      "unit": "%",
+                      "asset": "CHIP-01",
+                      "tag": "over"
+                    },
+                    {
+                      "name": "fines",
+                      "level": "Tag",
+                      "label": "Pin chips and fines",
+                      "unit": "%",
+                      "asset": "CHIP-01",
+                      "tag": "fines"
+                    }
+                  ]
+                },
+                {
+                  "name": "dig-01",
+                  "level": "Work unit",
+                  "label": "Continuous digester",
+                  "asset": "DIG-01",
+                  "children": [
+                    {
+                      "name": "kappa",
+                      "level": "Tag",
+                      "label": "Kappa number",
+                      "unit": "",
+                      "asset": "DIG-01",
+                      "tag": "kappa"
+                    },
+                    {
+                      "name": "yield",
+                      "level": "Tag",
+                      "label": "Screened yield",
+                      "unit": "%",
+                      "asset": "DIG-01",
+                      "tag": "yield"
+                    },
+                    {
+                      "name": "hfactor",
+                      "level": "Tag",
+                      "label": "H-factor",
+                      "unit": "",
+                      "asset": "DIG-01",
+                      "tag": "hfactor"
+                    },
+                    {
+                      "name": "ea",
+                      "level": "Tag",
+                      "label": "Effective alkali charge",
+                      "unit": "%",
+                      "asset": "DIG-01",
+                      "tag": "ea"
+                    }
+                  ]
+                },
+                {
+                  "name": "bl-01",
+                  "level": "Work unit",
+                  "label": "ECF bleach plant",
+                  "asset": "BL-01",
+                  "children": [
+                    {
+                      "name": "bright",
+                      "level": "Tag",
+                      "label": "Pulp brightness",
+                      "unit": "% ISO",
+                      "asset": "BL-01",
+                      "tag": "bright"
+                    },
+                    {
+                      "name": "clo2",
+                      "level": "Tag",
+                      "label": "ClO₂ use",
+                      "unit": "kg/t",
+                      "asset": "BL-01",
+                      "tag": "clo2"
+                    },
+                    {
+                      "name": "aox",
+                      "level": "Tag",
+                      "label": "AOX in effluent",
+                      "unit": "kg/t",
+                      "asset": "BL-01",
+                      "tag": "aox"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pm3",
+          "level": "Area",
+          "label": "Paper machine 3",
+          "children": [
+            {
+              "name": "pm3",
+              "level": "Work center",
+              "label": "PM-3",
+              "children": [
+                {
+                  "name": "sp-01",
+                  "level": "Work unit",
+                  "label": "Stock preparation PM-3",
+                  "asset": "SP-01",
+                  "children": [
+                    {
+                      "name": "csf",
+                      "level": "Tag",
+                      "label": "Freeness (CSF)",
+                      "unit": "ml",
+                      "asset": "SP-01",
+                      "tag": "csf"
+                    },
+                    {
+                      "name": "cons",
+                      "level": "Tag",
+                      "label": "Headbox consistency",
+                      "unit": "%",
+                      "asset": "SP-01",
+                      "tag": "cons"
+                    },
+                    {
+                      "name": "ret",
+                      "level": "Tag",
+                      "label": "First pass retention",
+                      "unit": "%",
+                      "asset": "SP-01",
+                      "tag": "ret"
+                    }
+                  ]
+                },
+                {
+                  "name": "pm-3",
+                  "level": "Work unit",
+                  "label": "Paper machine 3",
+                  "asset": "PM-3",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Machine speed",
+                      "unit": "m/min",
+                      "asset": "PM-3",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "bw",
+                      "level": "Tag",
+                      "label": "Basis weight",
+                      "unit": "gsm",
+                      "asset": "PM-3",
+                      "tag": "bw"
+                    },
+                    {
+                      "name": "moist",
+                      "level": "Tag",
+                      "label": "Reel moisture",
+                      "unit": "%",
+                      "asset": "PM-3",
+                      "tag": "moist"
+                    },
+                    {
+                      "name": "cd2s",
+                      "level": "Tag",
+                      "label": "CD moisture variation (2σ)",
+                      "unit": "%",
+                      "asset": "PM-3",
+                      "tag": "cd2s"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Web breaks, last 24 h",
+                      "unit": "per day",
+                      "asset": "PM-3",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "eff",
+                      "level": "Tag",
+                      "label": "Time efficiency",
+                      "unit": "%",
+                      "asset": "PM-3",
+                      "tag": "eff"
+                    }
+                  ]
+                },
+                {
+                  "name": "pm3-dry",
+                  "level": "Work unit",
+                  "label": "PM-3 dryer section",
+                  "asset": "PM3-DRY",
+                  "children": [
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Steam per tonne paper",
+                      "unit": "t/t",
+                      "asset": "PM3-DRY",
+                      "tag": "steam"
+                    },
+                    {
+                      "name": "dew",
+                      "level": "Tag",
+                      "label": "Hood dew point",
+                      "unit": "°C",
+                      "asset": "PM3-DRY",
+                      "tag": "dew"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Cylinder differential pressure",
+                      "unit": "bar",
+                      "asset": "PM3-DRY",
+                      "tag": "dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "wnd-01",
+                  "level": "Work unit",
+                  "label": "PM-3 winder",
+                  "asset": "WND-01",
+                  "children": [
+                    {
+                      "name": "def",
+                      "level": "Tag",
+                      "label": "Web defects per km (camera)",
+                      "unit": "per km",
+                      "asset": "WND-01",
+                      "tag": "def"
+                    },
+                    {
+                      "name": "waste",
+                      "level": "Tag",
+                      "label": "Winder waste",
+                      "unit": "%",
+                      "asset": "WND-01",
+                      "tag": "waste"
+                    },
+                    {
+                      "name": "rolls",
+                      "level": "Tag",
+                      "label": "Rolls made",
+                      "unit": "per h",
+                      "asset": "WND-01",
+                      "tag": "rolls"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "recovery",
+          "level": "Area",
+          "label": "Recovery cycle",
+          "children": [
+            {
+              "name": "rec",
+              "level": "Work center",
+              "label": "Liquor and lime",
+              "children": [
+                {
+                  "name": "ev-01",
+                  "level": "Work unit",
+                  "label": "Evaporators",
+                  "asset": "EV-01",
+                  "children": [
+                    {
+                      "name": "solids",
+                      "level": "Tag",
+                      "label": "Strong liquor solids",
+                      "unit": "%",
+                      "asset": "EV-01",
+                      "tag": "solids"
+                    },
+                    {
+                      "name": "econ",
+                      "level": "Tag",
+                      "label": "Steam economy",
+                      "unit": "t water/t steam",
+                      "asset": "EV-01",
+                      "tag": "econ"
+                    },
+                    {
+                      "name": "cod",
+                      "level": "Tag",
+                      "label": "Foul condensate COD",
+                      "unit": "mg/l",
+                      "asset": "EV-01",
+                      "tag": "cod"
+                    }
+                  ]
+                },
+                {
+                  "name": "rb-01",
+                  "level": "Work unit",
+                  "label": "Recovery boiler",
+                  "asset": "RB-01",
+                  "children": [
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Steam generated",
+                      "unit": "t/h",
+                      "asset": "RB-01",
+                      "tag": "steam"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Boiler bank draft loss",
+                      "unit": "mmWC",
+                      "asset": "RB-01",
+                      "tag": "dp"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Flue gas O₂",
+                      "unit": "%",
+                      "asset": "RB-01",
+                      "tag": "o2"
+                    },
+                    {
+                      "name": "red",
+                      "level": "Tag",
+                      "label": "Smelt reduction",
+                      "unit": "%",
+                      "asset": "RB-01",
+                      "tag": "red"
+                    }
+                  ]
+                },
+                {
+                  "name": "ca-01",
+                  "level": "Work unit",
+                  "label": "Causticising",
+                  "asset": "CA-01",
+                  "children": [
+                    {
+                      "name": "ce",
+                      "level": "Tag",
+                      "label": "Causticising efficiency",
+                      "unit": "%",
+                      "asset": "CA-01",
+                      "tag": "ce"
+                    },
+                    {
+                      "name": "aa",
+                      "level": "Tag",
+                      "label": "White liquor active alkali",
+                      "unit": "g/l",
+                      "asset": "CA-01",
+                      "tag": "aa"
+                    }
+                  ]
+                },
+                {
+                  "name": "lk-01",
+                  "level": "Work unit",
+                  "label": "Lime kiln",
+                  "asset": "LK-01",
+                  "children": [
+                    {
+                      "name": "resid",
+                      "level": "Tag",
+                      "label": "Residual CaCO₃ in lime",
+                      "unit": "%",
+                      "asset": "LK-01",
+                      "tag": "resid"
+                    },
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "Fuel per tonne lime",
+                      "unit": "GJ/t",
+                      "asset": "LK-01",
+                      "tag": "fuel"
+                    },
+                    {
+                      "name": "fe",
+                      "level": "Tag",
+                      "label": "Front end temperature",
+                      "unit": "°C",
+                      "asset": "LK-01",
+                      "tag": "fe"
+                    },
+                    {
+                      "name": "shell",
+                      "level": "Tag",
+                      "label": "Shell temperature (lowest zone)",
+                      "unit": "°C",
+                      "asset": "LK-01",
+                      "tag": "shell"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "util",
+              "level": "Work center",
+              "label": "Power and effluent",
+              "children": [
+                {
+                  "name": "tg-01",
+                  "level": "Work unit",
+                  "label": "Cogeneration turbine",
+                  "asset": "TG-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Power generated",
+                      "unit": "MW",
+                      "asset": "TG-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "import",
+                      "level": "Tag",
+                      "label": "Grid import",
+                      "unit": "MW",
+                      "asset": "TG-01",
+                      "tag": "import"
+                    }
+                  ]
+                },
+                {
+                  "name": "etp-01",
+                  "level": "Work unit",
+                  "label": "Effluent treatment",
+                  "asset": "ETP-01",
+                  "children": [
+                    {
+                      "name": "cod",
+                      "level": "Tag",
+                      "label": "Treated effluent COD",
+                      "unit": "mg/l",
+                      "asset": "ETP-01",
+                      "tag": "cod"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Effluent per tonne",
+                      "unit": "m³/t",
+                      "asset": "ETP-01",
+                      "tag": "flow"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

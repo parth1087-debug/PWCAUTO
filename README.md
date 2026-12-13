@@ -109,15 +109,44 @@ Example client configuration:
 
 ## Live in Faclon (UNS and Bruce)
 
-These were created through the Bruce gateway MCP. IDs are in `web/src/shared/deployed.js`; the app shows them in Settings › Agents and Context › UNS ontology.
+These were created through the Bruce gateway MCP. Every demo has a UNS workspace and a Plant Copilot agent. IDs are in `web/src/shared/deployed.js`; the app shows them in Settings › Agents and Context › UNS ontology.
 
 | Demo | UNS workspace | Nodes / lineage edges | Bruce agents |
 |---|---|---|---|
-| Auto components | [ws_ZsvYBbez4H](https://uns.us.iosense.io/uns/ws_ZsvYBbez4H) | 94 / 27 | 6 |
-| Cement | [ws_MKjfM9LH3n](https://uns.us.iosense.io/uns/ws_MKjfM9LH3n) | 62 / 15 | 6 |
-| Steel | [ws_TGBJVxMdCC](https://uns.us.iosense.io/uns/ws_TGBJVxMdCC) | 45 / 10 | 6 |
+| Auto components | [ws_ZsvYBbez4H](https://uns.us.iosense.io/uns/ws_ZsvYBbez4H) | 98 / 61 | Plant Copilot + 6 specialists |
+| Cement | [ws_MKjfM9LH3n](https://uns.us.iosense.io/uns/ws_MKjfM9LH3n) | 73 / 40 | Plant Copilot + 6 specialists |
+| Steel | [ws_TGBJVxMdCC](https://uns.us.iosense.io/uns/ws_TGBJVxMdCC) | 80 / 49 | Plant Copilot + 6 specialists |
+| Pharma API | [ws_jFlvZaI-EE](https://uns.us.iosense.io/uns/ws_jFlvZaI-EE) | 40 / 51 | Plant Copilot |
+| Pharma formulation | [ws_fi6O5L0TkF](https://uns.us.iosense.io/uns/ws_fi6O5L0TkF) | 41 / 50 | Plant Copilot |
+| Solar portfolio | [ws_-EvBjF_s0W](https://uns.us.iosense.io/uns/ws_-EvBjF_s0W) | 51 / 32 | Plant Copilot |
+| Wind portfolio | [ws_1dFTBtqhgg](https://uns.us.iosense.io/uns/ws_1dFTBtqhgg) | 51 / 37 | Plant Copilot |
+| Pipes | [ws_HYMCw1nnKo](https://uns.us.iosense.io/uns/ws_HYMCw1nnKo) | 1240 / 160 | Plant Copilot |
+| LGB · power, utilities and vision | [ws_CsT97v46k0](https://uns.us.iosense.io/uns/ws_CsT97v46k0) | 46 / 36 | Plant Copilot |
+| Tyres · process, energy and quality | [ws_685rLyXStF](https://uns.us.iosense.io/uns/ws_685rLyXStF) | 46 / 47 | Plant Copilot |
+| Energy & utilities | [ws_qFAh35wBgB](https://uns.us.iosense.io/uns/ws_qFAh35wBgB) | 292 / 75 | Plant Copilot + 6 specialists |
+| Power plant | [ws_ZTPoBw-GdR](https://uns.us.iosense.io/uns/ws_ZTPoBw-GdR) | 72 / 96 | Plant Copilot |
+| Specialty chemicals | [ws_n6P46JMbAu](https://uns.us.iosense.io/uns/ws_n6P46JMbAu) | 31 / 43 | Plant Copilot |
+| Vision safety | [ws_BTm3cLNHhE](https://uns.us.iosense.io/uns/ws_BTm3cLNHhE) | 33 / 43 | Plant Copilot |
+| Sheet surface vision | [ws_sBELOxPM4v](https://uns.us.iosense.io/uns/ws_sBELOxPM4v) | 48 / 53 | Plant Copilot |
+| Conveyor health | [ws_QFY2mYj8Xl](https://uns.us.iosense.io/uns/ws_QFY2mYj8Xl) | 46 / 45 | Plant Copilot |
+| Digital logbook | [ws_36eNDvoQhN](https://uns.us.iosense.io/uns/ws_36eNDvoQhN) | 45 / 47 | Plant Copilot |
+| Textiles · yarn | [ws_89I0k4ocrN](https://uns.us.iosense.io/uns/ws_89I0k4ocrN) | 328 / 117 | Plant Copilot |
+| Conductors and cables | [ws_40MUKZkPo2](https://uns.us.iosense.io/uns/ws_40MUKZkPo2) | 61 / 83 | Plant Copilot |
+| FMCG · Biscuits | [ws_HwqzW63Y8I](https://uns.us.iosense.io/uns/ws_HwqzW63Y8I) | 48 / 58 | Plant Copilot |
+| Plant Maintenance · Smart CMMS | [ws_0ujXMGzdP8](https://uns.us.iosense.io/uns/ws_0ujXMGzdP8) | 46 / 56 | Plant Copilot |
+| Smart OEE · multi-line factory | [ws_7HkHFSc60k](https://uns.us.iosense.io/uns/ws_7HkHFSc60k) | 43 / 50 | Plant Copilot |
+| Smart Copper · smelter and refinery | [ws_bni6s5jtGe](https://uns.us.iosense.io/uns/ws_bni6s5jtGe) | 41 / 53 | Plant Copilot |
+| Smart Aluminium · potline and anode current | [ws_LFvrCuWngf](https://uns.us.iosense.io/uns/ws_LFvrCuWngf) | 32 / 48 | Plant Copilot |
+| Smart Refinery · crude to products | [ws_ymTdmBpqmJ](https://uns.us.iosense.io/uns/ws_ymTdmBpqmJ) | 25 / 30 | Plant Copilot |
+| Smart Car Plant · press to end of line | [ws_LRaFF_-RTk](https://uns.us.iosense.io/uns/ws_LRaFF_-RTk) | 27 / 29 | Plant Copilot |
+| Smart Pulp & Fibre · dissolving pulp to viscose fibre | [ws_cToiG6MMoR](https://uns.us.iosense.io/uns/ws_cToiG6MMoR) | 22 / 27 | Plant Copilot |
+| Smart Pulp & Paper · integrated kraft mill and paper machine | [ws_4lEDauCJ2u](https://uns.us.iosense.io/uns/ws_4lEDauCJ2u) | 23 / 30 | Plant Copilot |
+| Smart Fertilizers · ammonia, urea, NPK and bagging | [ws_4UaZeDPL6i](https://uns.us.iosense.io/uns/ws_4UaZeDPL6i) | 28 / 31 | Plant Copilot |
+| Smart Reliability · predictive maintenance | [ws_AJXB6Gn71P](https://uns.us.iosense.io/uns/ws_AJXB6Gn71P) | 71 / 71 | Plant Copilot |
+| FMCG · Potato chips | [ws_ikiYk5zP3q](https://uns.us.iosense.io/uns/ws_ikiYk5zP3q) | 43 / 59 | Plant Copilot |
+| Smart Airport · terminal O&M and control | [ws_-vZ0JmFc16](https://uns.us.iosense.io/uns/ws_-vZ0JmFc16) | 84 / 92 | Plant Copilot |
 
-- UNS: Enterprise › Site › Area › Line › Machine › Variable. Tags carry unit, nominal, limits and `unsTag`. Lineage uses `rel_feeds`, `rel_supplies` and `rel_causes`.
+- UNS: Enterprise › Site › Area › Line › Machine (› Variable in the older workspaces). In the newer workspaces machines carry `assetId`, `class`, `criticality` and `source`, and the tags stay in the app and the Plant Data connector. Lineage comes from the demo's ontology (`web/src/shared/ontology/<demo>.js`): `rel_feeds`, `rel_supplies`, `rel_flows`, `rel_drives`, `rel_backs_up`, `rel_compensates`, `rel_inspects`, `rel_tests` and `rel_causes`.
 - Bruce agents are named `Faclon <Demo> · <Agent>` (older specialist agents may still carry the PwC prefix), use model `sarvam-105b` and two connectors: **UNS Graph** (plant model) and **Plant Data** (the hosted plantdb MCP server, for KPIs, trends, health, energy, quality and documents). They are private to the owner. Share them in Bruce before the demo if others will chat.
 - Skills: 13 task skills (`pwc-<demo>-<skill>`) and 3 knowledge skills (`pwc-<demo>-plant-knowledge`) with the plant brief, documents and policies as reference files.
 - Smart Context was not used: the Bruce account has no embedding model connected yet.
@@ -128,7 +157,7 @@ These were created through the Bruce gateway MCP. IDs are in `web/src/shared/dep
 node bruce/export.mjs
 ```
 
-This writes `bruce/agents/<demo>.json` (agent definitions: model, skills, tools, triggers, autonomy, policies, data scope) and `bruce/uns/<demo>.json` (ISA-95 namespace: enterprise / site / area / work center / work unit / tag).
+This writes, for every demo, `bruce/agents/<demo>.json` (agent definitions: model, skills, tools, triggers, autonomy, policies, data scope, and the live Plant Copilot and UNS workspace ids), `bruce/uns/<demo>.json` (ISA-95 namespace: enterprise / site / area / work center / work unit / tag) and `bruce/ontology/<demo>.json` (the lineage loaded into the UNS workspace).
 
 To create the agents in your Bruce instance through the Bruce MCP gateway:
 
@@ -140,7 +169,7 @@ The script lists the gateway's tools and calls the one that creates agents. Set 
 
 ## Live agents in the app
 
-The Copilot talks to real Bruce agents through Bruce's **agent API** (Integrations › REST API). Each demo has a **Plant Copilot** agent on Bruce: `Faclon Auto · Plant Copilot`, `Faclon Cement · Plant Copilot`, `Faclon Steel · Plant Copilot` (ids in `web/src/shared/deployed.js`). It has the plant knowledge skill and the Plant Data, UNS Graph and Bruce connectors, and can delegate to the six specialist agents when its Team is set in Bruce.
+The Copilot talks to real Bruce agents through Bruce's **agent API** (Integrations › REST API). Each of the 32 demos has a **Plant Copilot** agent on Bruce, named `Faclon <Demo> · Plant Copilot` (ids in `mcp/bruce.mjs` and `web/src/shared/deployed.js`). It has the plant knowledge skill and the Plant Data, UNS Graph and Bruce connectors, and can delegate to the six specialist agents when its Team is set in Bruce.
 
 The app never holds a key. It calls `POST https://plant-copilot.us.iosense.io/api/chat`; the server (`mcp/bruce.mjs`) relays to `POST https://bruce.us.iosense.io/backend/api/agents/v1/agents/{id}/chat` with the agent's API key and streams the answer back (session, tool calls, text). Follow-up questions continue the same Bruce conversation. The app draws charts and tables from the real Plant Data tool results and offers actions (raise work order, open a dashboard).
 

@@ -1,0 +1,297 @@
+{
+  "demo": "pulp-fibre",
+  "live": {
+    "copilot": "6b16bbd988c0b2586e381623",
+    "uns": "ws_cToiG6MMoR"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "pulp-fibre"
+    }
+  },
+  "agents": [
+    {
+      "id": "pulp-fibre.spin",
+      "name": "Spinning Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Count breaks at every spinneret; find positions, filters and bath causes; plan filter and spinneret changes.",
+      "skills": [
+        "spin"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "vision.get_breaks",
+        "dcs.get_spinning"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "breaks > 8 per h"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "pulp-fibre",
+        "uns": "tapti-cellulose/ukai/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "pulp-fibre.visc",
+      "name": "Viscose Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Follow each pulp lot to the viscose; keep filterability and ripening in band; propose CS₂ and dissolving changes.",
+      "skills": [
+        "viscose"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "lims.get_viscose",
+        "lims.get_pulp"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "Kw > 400"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02"
+      ],
+      "data_scope": {
+        "demo": "pulp-fibre",
+        "uns": "tapti-cellulose/ukai/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "pulp-fibre.pulp",
+      "name": "Pulp Mill Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Keep kappa, R18 and viscosity steady; flag cooks that will make low reactivity pulp.",
+      "skills": [
+        "viscose"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "dcs.get_digester"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pulp-fibre",
+        "uns": "tapti-cellulose/ukai/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "pulp-fibre.emis",
+      "name": "Emissions Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch CS₂ and H₂S at the stacks and in the work area; find the bed or the leak; plan the repair and the report.",
+      "skills": [
+        "cs2"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "cems.get_values"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "CS₂ > 250 mg/Nm³"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02"
+      ],
+      "data_scope": {
+        "demo": "pulp-fibre",
+        "uns": "tapti-cellulose/ukai/#"
+      },
+      "domain": "environment"
+    },
+    {
+      "id": "pulp-fibre.energy",
+      "name": "Energy & Utilities Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track steam, power and water per tonne; find dryer, trap and evaporator losses.",
+      "skills": [
+        "cs2"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_kpis"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 8 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pulp-fibre",
+        "uns": "tapti-cellulose/ukai/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "pulp-fibre.reports",
+      "name": "Fibre Report Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write the shift spinning report and the daily fibre quality report.",
+      "skills": [
+        "spin"
+      ],
+      "tools": [
+        "plantdb.get_kpis",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 6,14,22 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pulp-fibre",
+        "uns": "tapti-cellulose/ukai/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

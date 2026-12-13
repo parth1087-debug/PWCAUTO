@@ -1,0 +1,1425 @@
+{
+  "name": "utkal-ispat",
+  "level": "Enterprise",
+  "label": "Utkal Ispat",
+  "children": [
+    {
+      "name": "kalinganagar",
+      "level": "Site",
+      "label": "Kalinganagar works · raw material handling and sinter plant",
+      "children": [
+        {
+          "name": "unloading",
+          "level": "Area",
+          "label": "Unloading and stockyard",
+          "children": [
+            {
+              "name": "bc-01",
+              "level": "Work center",
+              "label": "BC-01 · tippler discharge belt · 320 m",
+              "children": [
+                {
+                  "name": "wt-01",
+                  "level": "Work unit",
+                  "label": "Wagon tippler 1 (rotary, 25 tips/h)",
+                  "asset": "WT-01",
+                  "children": [
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Handling rate",
+                      "unit": "t/h",
+                      "asset": "WT-01",
+                      "tag": "rate"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "WT-01",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "bc-01",
+                  "level": "Work unit",
+                  "label": "BC-01 tippler discharge belt · 1,400 mm × 320 m",
+                  "asset": "BC-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Belt load (belt weigher)",
+                      "unit": "t/h",
+                      "asset": "BC-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Belt speed",
+                      "unit": "m/s",
+                      "asset": "BC-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "tension",
+                      "level": "Tag",
+                      "label": "Take-up tension",
+                      "unit": "kN",
+                      "asset": "BC-01",
+                      "tag": "tension"
+                    },
+                    {
+                      "name": "thickness",
+                      "level": "Tag",
+                      "label": "Minimum belt thickness (last survey)",
+                      "unit": "mm",
+                      "asset": "BC-01",
+                      "tag": "thickness"
+                    }
+                  ]
+                },
+                {
+                  "name": "vs-01",
+                  "level": "Work unit",
+                  "label": "BC-01 vision station (tail, 18 m)",
+                  "asset": "VS-01",
+                  "children": [
+                    {
+                      "name": "rip_len",
+                      "level": "Tag",
+                      "label": "Longest longitudinal cut",
+                      "unit": "mm",
+                      "asset": "VS-01",
+                      "tag": "rip_len"
+                    },
+                    {
+                      "name": "mistrack",
+                      "level": "Tag",
+                      "label": "Belt mistracking from centre line",
+                      "unit": "mm",
+                      "asset": "VS-01",
+                      "tag": "mistrack"
+                    },
+                    {
+                      "name": "edge_loss",
+                      "level": "Tag",
+                      "label": "Edge damage depth",
+                      "unit": "mm",
+                      "asset": "VS-01",
+                      "tag": "edge_loss"
+                    },
+                    {
+                      "name": "splice_gap",
+                      "level": "Tag",
+                      "label": "Widest splice opening",
+                      "unit": "mm",
+                      "asset": "VS-01",
+                      "tag": "splice_gap"
+                    },
+                    {
+                      "name": "surface_wear",
+                      "level": "Tag",
+                      "label": "Top cover worn area",
+                      "unit": "%",
+                      "asset": "VS-01",
+                      "tag": "surface_wear"
+                    },
+                    {
+                      "name": "spillage",
+                      "level": "Tag",
+                      "label": "Spillage at transfer point",
+                      "unit": "kg/h",
+                      "asset": "VS-01",
+                      "tag": "spillage"
+                    },
+                    {
+                      "name": "oversize",
+                      "level": "Tag",
+                      "label": "Foreign or oversize objects",
+                      "unit": "per h",
+                      "asset": "VS-01",
+                      "tag": "oversize"
+                    }
+                  ]
+                },
+                {
+                  "name": "idl-01",
+                  "level": "Work unit",
+                  "label": "BC-01 idler line",
+                  "asset": "IDL-01",
+                  "children": [
+                    {
+                      "name": "hot_idlers",
+                      "level": "Tag",
+                      "label": "Hot idlers above 80 °C",
+                      "unit": "nos",
+                      "asset": "IDL-01",
+                      "tag": "hot_idlers"
+                    },
+                    {
+                      "name": "max_temp",
+                      "level": "Tag",
+                      "label": "Hottest idler shell temperature",
+                      "unit": "°C",
+                      "asset": "IDL-01",
+                      "tag": "max_temp"
+                    },
+                    {
+                      "name": "acoustic",
+                      "level": "Tag",
+                      "label": "Idler line noise",
+                      "unit": "dB",
+                      "asset": "IDL-01",
+                      "tag": "acoustic"
+                    }
+                  ]
+                },
+                {
+                  "name": "drv-01",
+                  "level": "Work unit",
+                  "label": "BC-01 drive 2 × 250 kW",
+                  "asset": "DRV-01",
+                  "children": [
+                    {
+                      "name": "gbx_vib",
+                      "level": "Tag",
+                      "label": "Gearbox input velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "DRV-01",
+                      "tag": "gbx_vib"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Head pulley bearing temperature",
+                      "unit": "°C",
+                      "asset": "DRV-01",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Motor current",
+                      "unit": "A",
+                      "asset": "DRV-01",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Drive power",
+                      "unit": "kW",
+                      "asset": "DRV-01",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "bc-02",
+              "level": "Work center",
+              "label": "BC-02 · yard feed belt · 860 m",
+              "children": [
+                {
+                  "name": "bc-02",
+                  "level": "Work unit",
+                  "label": "BC-02 yard feed belt · 1,400 mm × 860 m",
+                  "asset": "BC-02",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Belt load (belt weigher)",
+                      "unit": "t/h",
+                      "asset": "BC-02",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Belt speed",
+                      "unit": "m/s",
+                      "asset": "BC-02",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "tension",
+                      "level": "Tag",
+                      "label": "Take-up tension",
+                      "unit": "kN",
+                      "asset": "BC-02",
+                      "tag": "tension"
+                    },
+                    {
+                      "name": "thickness",
+                      "level": "Tag",
+                      "label": "Minimum belt thickness (last survey)",
+                      "unit": "mm",
+                      "asset": "BC-02",
+                      "tag": "thickness"
+                    }
+                  ]
+                },
+                {
+                  "name": "vs-02",
+                  "level": "Work unit",
+                  "label": "BC-02 vision station (after JH-1, 24 m)",
+                  "asset": "VS-02",
+                  "children": [
+                    {
+                      "name": "rip_len",
+                      "level": "Tag",
+                      "label": "Longest longitudinal cut",
+                      "unit": "mm",
+                      "asset": "VS-02",
+                      "tag": "rip_len"
+                    },
+                    {
+                      "name": "mistrack",
+                      "level": "Tag",
+                      "label": "Belt mistracking from centre line",
+                      "unit": "mm",
+                      "asset": "VS-02",
+                      "tag": "mistrack"
+                    },
+                    {
+                      "name": "edge_loss",
+                      "level": "Tag",
+                      "label": "Edge damage depth",
+                      "unit": "mm",
+                      "asset": "VS-02",
+                      "tag": "edge_loss"
+                    },
+                    {
+                      "name": "splice_gap",
+                      "level": "Tag",
+                      "label": "Widest splice opening",
+                      "unit": "mm",
+                      "asset": "VS-02",
+                      "tag": "splice_gap"
+                    },
+                    {
+                      "name": "surface_wear",
+                      "level": "Tag",
+                      "label": "Top cover worn area",
+                      "unit": "%",
+                      "asset": "VS-02",
+                      "tag": "surface_wear"
+                    },
+                    {
+                      "name": "spillage",
+                      "level": "Tag",
+                      "label": "Spillage at transfer point",
+                      "unit": "kg/h",
+                      "asset": "VS-02",
+                      "tag": "spillage"
+                    },
+                    {
+                      "name": "oversize",
+                      "level": "Tag",
+                      "label": "Foreign or oversize objects",
+                      "unit": "per h",
+                      "asset": "VS-02",
+                      "tag": "oversize"
+                    }
+                  ]
+                },
+                {
+                  "name": "idl-02",
+                  "level": "Work unit",
+                  "label": "BC-02 idler line",
+                  "asset": "IDL-02",
+                  "children": [
+                    {
+                      "name": "hot_idlers",
+                      "level": "Tag",
+                      "label": "Hot idlers above 80 °C",
+                      "unit": "nos",
+                      "asset": "IDL-02",
+                      "tag": "hot_idlers"
+                    },
+                    {
+                      "name": "max_temp",
+                      "level": "Tag",
+                      "label": "Hottest idler shell temperature",
+                      "unit": "°C",
+                      "asset": "IDL-02",
+                      "tag": "max_temp"
+                    },
+                    {
+                      "name": "acoustic",
+                      "level": "Tag",
+                      "label": "Idler line noise",
+                      "unit": "dB",
+                      "asset": "IDL-02",
+                      "tag": "acoustic"
+                    }
+                  ]
+                },
+                {
+                  "name": "drv-02",
+                  "level": "Work unit",
+                  "label": "BC-02 drive 2 × 315 kW",
+                  "asset": "DRV-02",
+                  "children": [
+                    {
+                      "name": "gbx_vib",
+                      "level": "Tag",
+                      "label": "Gearbox input velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "DRV-02",
+                      "tag": "gbx_vib"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Head pulley bearing temperature",
+                      "unit": "°C",
+                      "asset": "DRV-02",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Motor current",
+                      "unit": "A",
+                      "asset": "DRV-02",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Drive power",
+                      "unit": "kW",
+                      "asset": "DRV-02",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "sr-01",
+                  "level": "Work unit",
+                  "label": "Stacker-reclaimer 1 (bucket wheel)",
+                  "asset": "SR-01",
+                  "children": [
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Handling rate",
+                      "unit": "t/h",
+                      "asset": "SR-01",
+                      "tag": "rate"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "SR-01",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "bc-05",
+              "level": "Work center",
+              "label": "BC-05 · reclaim belt · 780 m",
+              "children": [
+                {
+                  "name": "bc-05",
+                  "level": "Work unit",
+                  "label": "BC-05 reclaim belt · 1,200 mm × 780 m",
+                  "asset": "BC-05",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Belt load (belt weigher)",
+                      "unit": "t/h",
+                      "asset": "BC-05",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Belt speed",
+                      "unit": "m/s",
+                      "asset": "BC-05",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "tension",
+                      "level": "Tag",
+                      "label": "Take-up tension",
+                      "unit": "kN",
+                      "asset": "BC-05",
+                      "tag": "tension"
+                    },
+                    {
+                      "name": "thickness",
+                      "level": "Tag",
+                      "label": "Minimum belt thickness (last survey)",
+                      "unit": "mm",
+                      "asset": "BC-05",
+                      "tag": "thickness"
+                    }
+                  ]
+                },
+                {
+                  "name": "vs-05",
+                  "level": "Work unit",
+                  "label": "BC-05 vision station (22 m)",
+                  "asset": "VS-05",
+                  "children": [
+                    {
+                      "name": "rip_len",
+                      "level": "Tag",
+                      "label": "Longest longitudinal cut",
+                      "unit": "mm",
+                      "asset": "VS-05",
+                      "tag": "rip_len"
+                    },
+                    {
+                      "name": "mistrack",
+                      "level": "Tag",
+                      "label": "Belt mistracking from centre line",
+                      "unit": "mm",
+                      "asset": "VS-05",
+                      "tag": "mistrack"
+                    },
+                    {
+                      "name": "edge_loss",
+                      "level": "Tag",
+                      "label": "Edge damage depth",
+                      "unit": "mm",
+                      "asset": "VS-05",
+                      "tag": "edge_loss"
+                    },
+                    {
+                      "name": "splice_gap",
+                      "level": "Tag",
+                      "label": "Widest splice opening",
+                      "unit": "mm",
+                      "asset": "VS-05",
+                      "tag": "splice_gap"
+                    },
+                    {
+                      "name": "surface_wear",
+                      "level": "Tag",
+                      "label": "Top cover worn area",
+                      "unit": "%",
+                      "asset": "VS-05",
+                      "tag": "surface_wear"
+                    },
+                    {
+                      "name": "spillage",
+                      "level": "Tag",
+                      "label": "Spillage at transfer point",
+                      "unit": "kg/h",
+                      "asset": "VS-05",
+                      "tag": "spillage"
+                    },
+                    {
+                      "name": "oversize",
+                      "level": "Tag",
+                      "label": "Foreign or oversize objects",
+                      "unit": "per h",
+                      "asset": "VS-05",
+                      "tag": "oversize"
+                    }
+                  ]
+                },
+                {
+                  "name": "idl-05",
+                  "level": "Work unit",
+                  "label": "BC-05 idler line",
+                  "asset": "IDL-05",
+                  "children": [
+                    {
+                      "name": "hot_idlers",
+                      "level": "Tag",
+                      "label": "Hot idlers above 80 °C",
+                      "unit": "nos",
+                      "asset": "IDL-05",
+                      "tag": "hot_idlers"
+                    },
+                    {
+                      "name": "max_temp",
+                      "level": "Tag",
+                      "label": "Hottest idler shell temperature",
+                      "unit": "°C",
+                      "asset": "IDL-05",
+                      "tag": "max_temp"
+                    },
+                    {
+                      "name": "acoustic",
+                      "level": "Tag",
+                      "label": "Idler line noise",
+                      "unit": "dB",
+                      "asset": "IDL-05",
+                      "tag": "acoustic"
+                    }
+                  ]
+                },
+                {
+                  "name": "drv-05",
+                  "level": "Work unit",
+                  "label": "BC-05 drive 2 × 315 kW",
+                  "asset": "DRV-05",
+                  "children": [
+                    {
+                      "name": "gbx_vib",
+                      "level": "Tag",
+                      "label": "Gearbox input velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "DRV-05",
+                      "tag": "gbx_vib"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Head pulley bearing temperature",
+                      "unit": "°C",
+                      "asset": "DRV-05",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Motor current",
+                      "unit": "A",
+                      "asset": "DRV-05",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Drive power",
+                      "unit": "kW",
+                      "asset": "DRV-05",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "trunk",
+          "level": "Area",
+          "label": "Trunk conveyors",
+          "children": [
+            {
+              "name": "bc-07",
+              "level": "Work center",
+              "label": "BC-07 · trunk incline JH-3 to sinter plant · 1,240 m",
+              "children": [
+                {
+                  "name": "bc-07",
+                  "level": "Work unit",
+                  "label": "BC-07 trunk incline belt · 1,200 mm × 1,240 m, ST-1600",
+                  "asset": "BC-07",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Belt load (belt weigher)",
+                      "unit": "t/h",
+                      "asset": "BC-07",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Belt speed",
+                      "unit": "m/s",
+                      "asset": "BC-07",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "tension",
+                      "level": "Tag",
+                      "label": "Take-up tension",
+                      "unit": "kN",
+                      "asset": "BC-07",
+                      "tag": "tension"
+                    },
+                    {
+                      "name": "thickness",
+                      "level": "Tag",
+                      "label": "Minimum belt thickness (last survey)",
+                      "unit": "mm",
+                      "asset": "BC-07",
+                      "tag": "thickness"
+                    }
+                  ]
+                },
+                {
+                  "name": "vs-07",
+                  "level": "Work unit",
+                  "label": "BC-07 vision station (after JH-3 loading, 30 m)",
+                  "asset": "VS-07",
+                  "children": [
+                    {
+                      "name": "rip_len",
+                      "level": "Tag",
+                      "label": "Longest longitudinal cut",
+                      "unit": "mm",
+                      "asset": "VS-07",
+                      "tag": "rip_len"
+                    },
+                    {
+                      "name": "mistrack",
+                      "level": "Tag",
+                      "label": "Belt mistracking from centre line",
+                      "unit": "mm",
+                      "asset": "VS-07",
+                      "tag": "mistrack"
+                    },
+                    {
+                      "name": "edge_loss",
+                      "level": "Tag",
+                      "label": "Edge damage depth",
+                      "unit": "mm",
+                      "asset": "VS-07",
+                      "tag": "edge_loss"
+                    },
+                    {
+                      "name": "splice_gap",
+                      "level": "Tag",
+                      "label": "Widest splice opening",
+                      "unit": "mm",
+                      "asset": "VS-07",
+                      "tag": "splice_gap"
+                    },
+                    {
+                      "name": "surface_wear",
+                      "level": "Tag",
+                      "label": "Top cover worn area",
+                      "unit": "%",
+                      "asset": "VS-07",
+                      "tag": "surface_wear"
+                    },
+                    {
+                      "name": "spillage",
+                      "level": "Tag",
+                      "label": "Spillage at transfer point",
+                      "unit": "kg/h",
+                      "asset": "VS-07",
+                      "tag": "spillage"
+                    },
+                    {
+                      "name": "oversize",
+                      "level": "Tag",
+                      "label": "Foreign or oversize objects",
+                      "unit": "per h",
+                      "asset": "VS-07",
+                      "tag": "oversize"
+                    }
+                  ]
+                },
+                {
+                  "name": "idl-07",
+                  "level": "Work unit",
+                  "label": "BC-07 idler line",
+                  "asset": "IDL-07",
+                  "children": [
+                    {
+                      "name": "hot_idlers",
+                      "level": "Tag",
+                      "label": "Hot idlers above 80 °C",
+                      "unit": "nos",
+                      "asset": "IDL-07",
+                      "tag": "hot_idlers"
+                    },
+                    {
+                      "name": "max_temp",
+                      "level": "Tag",
+                      "label": "Hottest idler shell temperature",
+                      "unit": "°C",
+                      "asset": "IDL-07",
+                      "tag": "max_temp"
+                    },
+                    {
+                      "name": "acoustic",
+                      "level": "Tag",
+                      "label": "Idler line noise",
+                      "unit": "dB",
+                      "asset": "IDL-07",
+                      "tag": "acoustic"
+                    }
+                  ]
+                },
+                {
+                  "name": "drv-07",
+                  "level": "Work unit",
+                  "label": "BC-07 drive 3 × 450 kW",
+                  "asset": "DRV-07",
+                  "children": [
+                    {
+                      "name": "gbx_vib",
+                      "level": "Tag",
+                      "label": "Gearbox input velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "DRV-07",
+                      "tag": "gbx_vib"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Head pulley bearing temperature",
+                      "unit": "°C",
+                      "asset": "DRV-07",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Motor current",
+                      "unit": "A",
+                      "asset": "DRV-07",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Drive power",
+                      "unit": "kW",
+                      "asset": "DRV-07",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "bc-09",
+              "level": "Work center",
+              "label": "BC-09 · proportioning bin feed belt · 410 m",
+              "children": [
+                {
+                  "name": "bc-09",
+                  "level": "Work unit",
+                  "label": "BC-09 bin feed belt with shuttle head · 1,200 mm × 410 m",
+                  "asset": "BC-09",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Belt load (belt weigher)",
+                      "unit": "t/h",
+                      "asset": "BC-09",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Belt speed",
+                      "unit": "m/s",
+                      "asset": "BC-09",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "tension",
+                      "level": "Tag",
+                      "label": "Take-up tension",
+                      "unit": "kN",
+                      "asset": "BC-09",
+                      "tag": "tension"
+                    },
+                    {
+                      "name": "thickness",
+                      "level": "Tag",
+                      "label": "Minimum belt thickness (last survey)",
+                      "unit": "mm",
+                      "asset": "BC-09",
+                      "tag": "thickness"
+                    }
+                  ]
+                },
+                {
+                  "name": "vs-09",
+                  "level": "Work unit",
+                  "label": "BC-09 vision station (26 m)",
+                  "asset": "VS-09",
+                  "children": [
+                    {
+                      "name": "rip_len",
+                      "level": "Tag",
+                      "label": "Longest longitudinal cut",
+                      "unit": "mm",
+                      "asset": "VS-09",
+                      "tag": "rip_len"
+                    },
+                    {
+                      "name": "mistrack",
+                      "level": "Tag",
+                      "label": "Belt mistracking from centre line",
+                      "unit": "mm",
+                      "asset": "VS-09",
+                      "tag": "mistrack"
+                    },
+                    {
+                      "name": "edge_loss",
+                      "level": "Tag",
+                      "label": "Edge damage depth",
+                      "unit": "mm",
+                      "asset": "VS-09",
+                      "tag": "edge_loss"
+                    },
+                    {
+                      "name": "splice_gap",
+                      "level": "Tag",
+                      "label": "Widest splice opening",
+                      "unit": "mm",
+                      "asset": "VS-09",
+                      "tag": "splice_gap"
+                    },
+                    {
+                      "name": "surface_wear",
+                      "level": "Tag",
+                      "label": "Top cover worn area",
+                      "unit": "%",
+                      "asset": "VS-09",
+                      "tag": "surface_wear"
+                    },
+                    {
+                      "name": "spillage",
+                      "level": "Tag",
+                      "label": "Spillage at transfer point",
+                      "unit": "kg/h",
+                      "asset": "VS-09",
+                      "tag": "spillage"
+                    },
+                    {
+                      "name": "oversize",
+                      "level": "Tag",
+                      "label": "Foreign or oversize objects",
+                      "unit": "per h",
+                      "asset": "VS-09",
+                      "tag": "oversize"
+                    }
+                  ]
+                },
+                {
+                  "name": "idl-09",
+                  "level": "Work unit",
+                  "label": "BC-09 idler line",
+                  "asset": "IDL-09",
+                  "children": [
+                    {
+                      "name": "hot_idlers",
+                      "level": "Tag",
+                      "label": "Hot idlers above 80 °C",
+                      "unit": "nos",
+                      "asset": "IDL-09",
+                      "tag": "hot_idlers"
+                    },
+                    {
+                      "name": "max_temp",
+                      "level": "Tag",
+                      "label": "Hottest idler shell temperature",
+                      "unit": "°C",
+                      "asset": "IDL-09",
+                      "tag": "max_temp"
+                    },
+                    {
+                      "name": "acoustic",
+                      "level": "Tag",
+                      "label": "Idler line noise",
+                      "unit": "dB",
+                      "asset": "IDL-09",
+                      "tag": "acoustic"
+                    }
+                  ]
+                },
+                {
+                  "name": "drv-09",
+                  "level": "Work unit",
+                  "label": "BC-09 drive 250 kW",
+                  "asset": "DRV-09",
+                  "children": [
+                    {
+                      "name": "gbx_vib",
+                      "level": "Tag",
+                      "label": "Gearbox input velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "DRV-09",
+                      "tag": "gbx_vib"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Head pulley bearing temperature",
+                      "unit": "°C",
+                      "asset": "DRV-09",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Motor current",
+                      "unit": "A",
+                      "asset": "DRV-09",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Drive power",
+                      "unit": "kW",
+                      "asset": "DRV-09",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sinter",
+          "level": "Area",
+          "label": "Sinter plant conveyors",
+          "children": [
+            {
+              "name": "tc-01",
+              "level": "Work center",
+              "label": "TC-01 · hot sinter tray conveyor · 96 trays",
+              "children": [
+                {
+                  "name": "trv-01",
+                  "level": "Work unit",
+                  "label": "TC-01 tray vision station (overhead, after loading)",
+                  "asset": "TRV-01",
+                  "children": [
+                    {
+                      "name": "bent",
+                      "level": "Tag",
+                      "label": "Deformed trays",
+                      "unit": "nos",
+                      "asset": "TRV-01",
+                      "tag": "bent"
+                    },
+                    {
+                      "name": "cracked",
+                      "level": "Tag",
+                      "label": "Cracked trays",
+                      "unit": "nos",
+                      "asset": "TRV-01",
+                      "tag": "cracked"
+                    },
+                    {
+                      "name": "missing",
+                      "level": "Tag",
+                      "label": "Missing trays",
+                      "unit": "nos",
+                      "asset": "TRV-01",
+                      "tag": "missing"
+                    },
+                    {
+                      "name": "misaligned",
+                      "level": "Tag",
+                      "label": "Misaligned trays",
+                      "unit": "nos",
+                      "asset": "TRV-01",
+                      "tag": "misaligned"
+                    },
+                    {
+                      "name": "wheel_jam",
+                      "level": "Tag",
+                      "label": "Jammed wheels",
+                      "unit": "nos",
+                      "asset": "TRV-01",
+                      "tag": "wheel_jam"
+                    },
+                    {
+                      "name": "tray_temp",
+                      "level": "Tag",
+                      "label": "Tray temperature (thermal camera, max)",
+                      "unit": "°C",
+                      "asset": "TRV-01",
+                      "tag": "tray_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "chn-01",
+                  "level": "Work unit",
+                  "label": "TC-01 chain and drive 45 kW",
+                  "asset": "CHN-01",
+                  "children": [
+                    {
+                      "name": "elongation",
+                      "level": "Tag",
+                      "label": "Chain elongation",
+                      "unit": "%",
+                      "asset": "CHN-01",
+                      "tag": "elongation"
+                    },
+                    {
+                      "name": "drive_current",
+                      "level": "Tag",
+                      "label": "Drive motor current",
+                      "unit": "A",
+                      "asset": "CHN-01",
+                      "tag": "drive_current"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Tray speed",
+                      "unit": "m/min",
+                      "asset": "CHN-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Drive power",
+                      "unit": "kW",
+                      "asset": "CHN-01",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "tc-02",
+              "level": "Work center",
+              "label": "TC-02 · hot return fines tray conveyor · 64 trays",
+              "children": [
+                {
+                  "name": "trv-02",
+                  "level": "Work unit",
+                  "label": "TC-02 tray vision station",
+                  "asset": "TRV-02",
+                  "children": [
+                    {
+                      "name": "bent",
+                      "level": "Tag",
+                      "label": "Deformed trays",
+                      "unit": "nos",
+                      "asset": "TRV-02",
+                      "tag": "bent"
+                    },
+                    {
+                      "name": "cracked",
+                      "level": "Tag",
+                      "label": "Cracked trays",
+                      "unit": "nos",
+                      "asset": "TRV-02",
+                      "tag": "cracked"
+                    },
+                    {
+                      "name": "missing",
+                      "level": "Tag",
+                      "label": "Missing trays",
+                      "unit": "nos",
+                      "asset": "TRV-02",
+                      "tag": "missing"
+                    },
+                    {
+                      "name": "misaligned",
+                      "level": "Tag",
+                      "label": "Misaligned trays",
+                      "unit": "nos",
+                      "asset": "TRV-02",
+                      "tag": "misaligned"
+                    },
+                    {
+                      "name": "wheel_jam",
+                      "level": "Tag",
+                      "label": "Jammed wheels",
+                      "unit": "nos",
+                      "asset": "TRV-02",
+                      "tag": "wheel_jam"
+                    },
+                    {
+                      "name": "tray_temp",
+                      "level": "Tag",
+                      "label": "Tray temperature (thermal camera, max)",
+                      "unit": "°C",
+                      "asset": "TRV-02",
+                      "tag": "tray_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "chn-02",
+                  "level": "Work unit",
+                  "label": "TC-02 chain and drive 30 kW",
+                  "asset": "CHN-02",
+                  "children": [
+                    {
+                      "name": "elongation",
+                      "level": "Tag",
+                      "label": "Chain elongation",
+                      "unit": "%",
+                      "asset": "CHN-02",
+                      "tag": "elongation"
+                    },
+                    {
+                      "name": "drive_current",
+                      "level": "Tag",
+                      "label": "Drive motor current",
+                      "unit": "A",
+                      "asset": "CHN-02",
+                      "tag": "drive_current"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Tray speed",
+                      "unit": "m/min",
+                      "asset": "CHN-02",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Drive power",
+                      "unit": "kW",
+                      "asset": "CHN-02",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "bc-12",
+              "level": "Work center",
+              "label": "BC-12 · cooled sinter belt to blast furnace stock house · 640 m",
+              "children": [
+                {
+                  "name": "bc-12",
+                  "level": "Work unit",
+                  "label": "BC-12 sinter belt · 1,200 mm × 640 m, heat-resistant T2",
+                  "asset": "BC-12",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Belt load (belt weigher)",
+                      "unit": "t/h",
+                      "asset": "BC-12",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Belt speed",
+                      "unit": "m/s",
+                      "asset": "BC-12",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "tension",
+                      "level": "Tag",
+                      "label": "Take-up tension",
+                      "unit": "kN",
+                      "asset": "BC-12",
+                      "tag": "tension"
+                    },
+                    {
+                      "name": "thickness",
+                      "level": "Tag",
+                      "label": "Minimum belt thickness (last survey)",
+                      "unit": "mm",
+                      "asset": "BC-12",
+                      "tag": "thickness"
+                    }
+                  ]
+                },
+                {
+                  "name": "vs-12",
+                  "level": "Work unit",
+                  "label": "BC-12 vision station (20 m)",
+                  "asset": "VS-12",
+                  "children": [
+                    {
+                      "name": "rip_len",
+                      "level": "Tag",
+                      "label": "Longest longitudinal cut",
+                      "unit": "mm",
+                      "asset": "VS-12",
+                      "tag": "rip_len"
+                    },
+                    {
+                      "name": "mistrack",
+                      "level": "Tag",
+                      "label": "Belt mistracking from centre line",
+                      "unit": "mm",
+                      "asset": "VS-12",
+                      "tag": "mistrack"
+                    },
+                    {
+                      "name": "edge_loss",
+                      "level": "Tag",
+                      "label": "Edge damage depth",
+                      "unit": "mm",
+                      "asset": "VS-12",
+                      "tag": "edge_loss"
+                    },
+                    {
+                      "name": "splice_gap",
+                      "level": "Tag",
+                      "label": "Widest splice opening",
+                      "unit": "mm",
+                      "asset": "VS-12",
+                      "tag": "splice_gap"
+                    },
+                    {
+                      "name": "surface_wear",
+                      "level": "Tag",
+                      "label": "Top cover worn area",
+                      "unit": "%",
+                      "asset": "VS-12",
+                      "tag": "surface_wear"
+                    },
+                    {
+                      "name": "spillage",
+                      "level": "Tag",
+                      "label": "Spillage at transfer point",
+                      "unit": "kg/h",
+                      "asset": "VS-12",
+                      "tag": "spillage"
+                    },
+                    {
+                      "name": "oversize",
+                      "level": "Tag",
+                      "label": "Foreign or oversize objects",
+                      "unit": "per h",
+                      "asset": "VS-12",
+                      "tag": "oversize"
+                    }
+                  ]
+                },
+                {
+                  "name": "idl-12",
+                  "level": "Work unit",
+                  "label": "BC-12 idler line",
+                  "asset": "IDL-12",
+                  "children": [
+                    {
+                      "name": "hot_idlers",
+                      "level": "Tag",
+                      "label": "Hot idlers above 80 °C",
+                      "unit": "nos",
+                      "asset": "IDL-12",
+                      "tag": "hot_idlers"
+                    },
+                    {
+                      "name": "max_temp",
+                      "level": "Tag",
+                      "label": "Hottest idler shell temperature",
+                      "unit": "°C",
+                      "asset": "IDL-12",
+                      "tag": "max_temp"
+                    },
+                    {
+                      "name": "acoustic",
+                      "level": "Tag",
+                      "label": "Idler line noise",
+                      "unit": "dB",
+                      "asset": "IDL-12",
+                      "tag": "acoustic"
+                    }
+                  ]
+                },
+                {
+                  "name": "drv-12",
+                  "level": "Work unit",
+                  "label": "BC-12 drive 2 × 250 kW",
+                  "asset": "DRV-12",
+                  "children": [
+                    {
+                      "name": "gbx_vib",
+                      "level": "Tag",
+                      "label": "Gearbox input velocity RMS",
+                      "unit": "mm/s",
+                      "asset": "DRV-12",
+                      "tag": "gbx_vib"
+                    },
+                    {
+                      "name": "brg_temp",
+                      "level": "Tag",
+                      "label": "Head pulley bearing temperature",
+                      "unit": "°C",
+                      "asset": "DRV-12",
+                      "tag": "brg_temp"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Motor current",
+                      "unit": "A",
+                      "asset": "DRV-12",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Drive power",
+                      "unit": "kW",
+                      "asset": "DRV-12",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "power",
+          "level": "Area",
+          "label": "Power",
+          "children": [
+            {
+              "name": "mcc",
+              "level": "Work center",
+              "label": "RMHS power distribution",
+              "children": [
+                {
+                  "name": "mcc-rm",
+                  "level": "Work unit",
+                  "label": "RMHS main incomer 33 / 6.6 kV",
+                  "asset": "MCC-RM",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MCC-RM",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "MCC-RM",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

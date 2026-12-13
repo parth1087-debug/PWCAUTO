@@ -1,0 +1,2262 @@
+{
+  "name": "sanathan-textiles",
+  "level": "Enterprise",
+  "label": "Sanathan Textiles",
+  "children": [
+    {
+      "name": "silvassa",
+      "level": "Site",
+      "label": "Silvassa integrated yarn complex",
+      "children": [
+        {
+          "name": "cp",
+          "level": "Area",
+          "label": "Continuous polymerisation",
+          "children": [
+            {
+              "name": "cp-line",
+              "level": "Work center",
+              "label": "CP line · PTA and MEG to melt",
+              "children": [
+                {
+                  "name": "es-101",
+                  "level": "Work unit",
+                  "label": "Esterification reactor",
+                  "asset": "ES-101",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Reactor temperature",
+                      "unit": "°C",
+                      "asset": "ES-101",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Reactor pressure",
+                      "unit": "bar g",
+                      "asset": "ES-101",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Level",
+                      "unit": "%",
+                      "asset": "ES-101",
+                      "tag": "level"
+                    },
+                    {
+                      "name": "mole_ratio",
+                      "level": "Tag",
+                      "label": "MEG to PTA mole ratio in paste",
+                      "unit": "",
+                      "asset": "ES-101",
+                      "tag": "mole_ratio"
+                    }
+                  ]
+                },
+                {
+                  "name": "pp-102",
+                  "level": "Work unit",
+                  "label": "Prepolymerisation reactor",
+                  "asset": "PP-102",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Reactor temperature",
+                      "unit": "°C",
+                      "asset": "PP-102",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "vacuum",
+                      "level": "Tag",
+                      "label": "Reactor pressure (vacuum)",
+                      "unit": "mbar abs",
+                      "asset": "PP-102",
+                      "tag": "vacuum"
+                    },
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Level",
+                      "unit": "%",
+                      "asset": "PP-102",
+                      "tag": "level"
+                    }
+                  ]
+                },
+                {
+                  "name": "fn-103",
+                  "level": "Work unit",
+                  "label": "Finisher (disc ring reactor)",
+                  "asset": "FN-103",
+                  "children": [
+                    {
+                      "name": "vacuum",
+                      "level": "Tag",
+                      "label": "Finisher pressure (vacuum)",
+                      "unit": "mbar abs",
+                      "asset": "FN-103",
+                      "tag": "vacuum"
+                    },
+                    {
+                      "name": "melt_temp",
+                      "level": "Tag",
+                      "label": "Melt temperature at outlet",
+                      "unit": "°C",
+                      "asset": "FN-103",
+                      "tag": "melt_temp"
+                    },
+                    {
+                      "name": "torque",
+                      "level": "Tag",
+                      "label": "Agitator torque",
+                      "unit": "%",
+                      "asset": "FN-103",
+                      "tag": "torque"
+                    },
+                    {
+                      "name": "iv",
+                      "level": "Tag",
+                      "label": "Intrinsic viscosity (online viscometer)",
+                      "unit": "dl/g",
+                      "asset": "FN-103",
+                      "tag": "iv"
+                    },
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Level",
+                      "unit": "%",
+                      "asset": "FN-103",
+                      "tag": "level"
+                    }
+                  ]
+                },
+                {
+                  "name": "vj-104",
+                  "level": "Work unit",
+                  "label": "Vacuum system for the finisher",
+                  "asset": "VJ-104",
+                  "children": [
+                    {
+                      "name": "suction",
+                      "level": "Tag",
+                      "label": "Suction pressure at the finisher line",
+                      "unit": "mbar abs",
+                      "asset": "VJ-104",
+                      "tag": "suction"
+                    },
+                    {
+                      "name": "motive_temp",
+                      "level": "Tag",
+                      "label": "Motive glycol vapour temperature",
+                      "unit": "°C",
+                      "asset": "VJ-104",
+                      "tag": "motive_temp"
+                    },
+                    {
+                      "name": "seal_temp",
+                      "level": "Tag",
+                      "label": "Seal liquid temperature",
+                      "unit": "°C",
+                      "asset": "VJ-104",
+                      "tag": "seal_temp"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Vacuum pump power",
+                      "unit": "kW",
+                      "asset": "VJ-104",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "htm-105",
+                  "level": "Work unit",
+                  "label": "HTM (thermic fluid) heaters",
+                  "asset": "HTM-105",
+                  "children": [
+                    {
+                      "name": "supply_temp",
+                      "level": "Tag",
+                      "label": "HTM supply temperature",
+                      "unit": "°C",
+                      "asset": "HTM-105",
+                      "tag": "supply_temp"
+                    },
+                    {
+                      "name": "return_temp",
+                      "level": "Tag",
+                      "label": "HTM return temperature",
+                      "unit": "°C",
+                      "asset": "HTM-105",
+                      "tag": "return_temp"
+                    },
+                    {
+                      "name": "gas_flow",
+                      "level": "Tag",
+                      "label": "Natural gas flow",
+                      "unit": "Nm³/h",
+                      "asset": "HTM-105",
+                      "tag": "gas_flow"
+                    },
+                    {
+                      "name": "stack_temp",
+                      "level": "Tag",
+                      "label": "Stack temperature",
+                      "unit": "°C",
+                      "asset": "HTM-105",
+                      "tag": "stack_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "mp-106",
+                  "level": "Work unit",
+                  "label": "Melt booster pumps and polymer filter",
+                  "asset": "MP-106",
+                  "children": [
+                    {
+                      "name": "discharge_pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "MP-106",
+                      "tag": "discharge_pressure"
+                    },
+                    {
+                      "name": "filter_dp",
+                      "level": "Tag",
+                      "label": "Polymer filter differential pressure",
+                      "unit": "bar",
+                      "asset": "MP-106",
+                      "tag": "filter_dp"
+                    },
+                    {
+                      "name": "melt_temp",
+                      "level": "Tag",
+                      "label": "Melt temperature in the manifold",
+                      "unit": "°C",
+                      "asset": "MP-106",
+                      "tag": "melt_temp"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Pump bearing vibration",
+                      "unit": "mm/s",
+                      "asset": "MP-106",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "ch-107",
+                  "level": "Work unit",
+                  "label": "Chip line for technical yarn and sale",
+                  "asset": "CH-107",
+                  "children": [
+                    {
+                      "name": "throughput",
+                      "level": "Tag",
+                      "label": "Chip output",
+                      "unit": "t/h",
+                      "asset": "CH-107",
+                      "tag": "throughput"
+                    },
+                    {
+                      "name": "chip_moisture",
+                      "level": "Tag",
+                      "label": "Chip moisture after the dryer",
+                      "unit": "ppm",
+                      "asset": "CH-107",
+                      "tag": "chip_moisture"
+                    },
+                    {
+                      "name": "cutter_current",
+                      "level": "Tag",
+                      "label": "Cutter motor current",
+                      "unit": "A",
+                      "asset": "CH-107",
+                      "tag": "cutter_current"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spinning",
+          "level": "Area",
+          "label": "Melt spinning · POY and FDY",
+          "children": [
+            {
+              "name": "poy-1",
+              "level": "Work center",
+              "label": "POY line 1 · direct spinning",
+              "children": [
+                {
+                  "name": "sb-201",
+                  "level": "Work unit",
+                  "label": "Spin beam POY line 1 · 48 positions",
+                  "asset": "SB-201",
+                  "children": [
+                    {
+                      "name": "beam_temp",
+                      "level": "Tag",
+                      "label": "Spin beam temperature",
+                      "unit": "°C",
+                      "asset": "SB-201",
+                      "tag": "beam_temp"
+                    },
+                    {
+                      "name": "pack_pressure",
+                      "level": "Tag",
+                      "label": "Spin pack pressure, average of the positions",
+                      "unit": "bar",
+                      "asset": "SB-201",
+                      "tag": "pack_pressure"
+                    },
+                    {
+                      "name": "pack_life",
+                      "level": "Tag",
+                      "label": "Spin pack age, oldest pack on the beam",
+                      "unit": "days",
+                      "asset": "SB-201",
+                      "tag": "pack_life"
+                    },
+                    {
+                      "name": "break_rate",
+                      "level": "Tag",
+                      "label": "Line break rate",
+                      "unit": "breaks/t",
+                      "asset": "SB-201",
+                      "tag": "break_rate"
+                    },
+                    {
+                      "name": "throughput",
+                      "level": "Tag",
+                      "label": "Line throughput",
+                      "unit": "t/day",
+                      "asset": "SB-201",
+                      "tag": "throughput"
+                    }
+                  ]
+                },
+                {
+                  "name": "qa-201",
+                  "level": "Work unit",
+                  "label": "Quench air unit POY line 1",
+                  "asset": "QA-201",
+                  "children": [
+                    {
+                      "name": "velocity",
+                      "level": "Tag",
+                      "label": "Quench air velocity at the screen",
+                      "unit": "m/s",
+                      "asset": "QA-201",
+                      "tag": "velocity"
+                    },
+                    {
+                      "name": "air_temp",
+                      "level": "Tag",
+                      "label": "Quench air temperature",
+                      "unit": "°C",
+                      "asset": "QA-201",
+                      "tag": "air_temp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Quench air humidity",
+                      "unit": "%",
+                      "asset": "QA-201",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "filter_dp",
+                      "level": "Tag",
+                      "label": "Quench filter differential pressure",
+                      "unit": "Pa",
+                      "asset": "QA-201",
+                      "tag": "filter_dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "wb-201a",
+                  "level": "Work unit",
+                  "label": "Take-up winder bank 1A · positions 1–24",
+                  "asset": "WB-201A",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Winding speed",
+                      "unit": "m/min",
+                      "asset": "WB-201A",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "break_rate",
+                      "level": "Tag",
+                      "label": "Break rate on this bank",
+                      "unit": "breaks/t",
+                      "asset": "WB-201A",
+                      "tag": "break_rate"
+                    },
+                    {
+                      "name": "full_doff",
+                      "level": "Tag",
+                      "label": "Full packages (full doff)",
+                      "unit": "%",
+                      "asset": "WB-201A",
+                      "tag": "full_doff"
+                    },
+                    {
+                      "name": "spindle_vibration",
+                      "level": "Tag",
+                      "label": "Chuck bearing vibration, worst position",
+                      "unit": "mm/s",
+                      "asset": "WB-201A",
+                      "tag": "spindle_vibration"
+                    },
+                    {
+                      "name": "bearing_temp",
+                      "level": "Tag",
+                      "label": "Chuck bearing temperature, worst position",
+                      "unit": "°C",
+                      "asset": "WB-201A",
+                      "tag": "bearing_temp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "poy-2",
+              "level": "Work center",
+              "label": "POY line 2 · direct spinning",
+              "children": [
+                {
+                  "name": "sb-202",
+                  "level": "Work unit",
+                  "label": "Spin beam POY line 2 · 48 positions",
+                  "asset": "SB-202",
+                  "children": [
+                    {
+                      "name": "beam_temp",
+                      "level": "Tag",
+                      "label": "Spin beam temperature",
+                      "unit": "°C",
+                      "asset": "SB-202",
+                      "tag": "beam_temp"
+                    },
+                    {
+                      "name": "pack_pressure",
+                      "level": "Tag",
+                      "label": "Spin pack pressure, average of the positions",
+                      "unit": "bar",
+                      "asset": "SB-202",
+                      "tag": "pack_pressure"
+                    },
+                    {
+                      "name": "pack_life",
+                      "level": "Tag",
+                      "label": "Spin pack age, oldest pack on the beam",
+                      "unit": "days",
+                      "asset": "SB-202",
+                      "tag": "pack_life"
+                    },
+                    {
+                      "name": "break_rate",
+                      "level": "Tag",
+                      "label": "Line break rate",
+                      "unit": "breaks/t",
+                      "asset": "SB-202",
+                      "tag": "break_rate"
+                    },
+                    {
+                      "name": "throughput",
+                      "level": "Tag",
+                      "label": "Line throughput",
+                      "unit": "t/day",
+                      "asset": "SB-202",
+                      "tag": "throughput"
+                    }
+                  ]
+                },
+                {
+                  "name": "wb-202a",
+                  "level": "Work unit",
+                  "label": "Take-up winder bank 2A · positions 1–24",
+                  "asset": "WB-202A",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Winding speed",
+                      "unit": "m/min",
+                      "asset": "WB-202A",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "break_rate",
+                      "level": "Tag",
+                      "label": "Break rate on this bank",
+                      "unit": "breaks/t",
+                      "asset": "WB-202A",
+                      "tag": "break_rate"
+                    },
+                    {
+                      "name": "full_doff",
+                      "level": "Tag",
+                      "label": "Full packages (full doff)",
+                      "unit": "%",
+                      "asset": "WB-202A",
+                      "tag": "full_doff"
+                    },
+                    {
+                      "name": "spindle_vibration",
+                      "level": "Tag",
+                      "label": "Chuck bearing vibration, worst position",
+                      "unit": "mm/s",
+                      "asset": "WB-202A",
+                      "tag": "spindle_vibration"
+                    },
+                    {
+                      "name": "bearing_temp",
+                      "level": "Tag",
+                      "label": "Chuck bearing temperature, worst position",
+                      "unit": "°C",
+                      "asset": "WB-202A",
+                      "tag": "bearing_temp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "fdy-1",
+              "level": "Work center",
+              "label": "FDY line 1 · spin-draw",
+              "children": [
+                {
+                  "name": "sb-211",
+                  "level": "Work unit",
+                  "label": "Spin beam FDY line 1 · 32 positions",
+                  "asset": "SB-211",
+                  "children": [
+                    {
+                      "name": "beam_temp",
+                      "level": "Tag",
+                      "label": "Spin beam temperature",
+                      "unit": "°C",
+                      "asset": "SB-211",
+                      "tag": "beam_temp"
+                    },
+                    {
+                      "name": "pack_pressure",
+                      "level": "Tag",
+                      "label": "Spin pack pressure, average of the positions",
+                      "unit": "bar",
+                      "asset": "SB-211",
+                      "tag": "pack_pressure"
+                    },
+                    {
+                      "name": "pack_life",
+                      "level": "Tag",
+                      "label": "Spin pack age, oldest pack on the beam",
+                      "unit": "days",
+                      "asset": "SB-211",
+                      "tag": "pack_life"
+                    },
+                    {
+                      "name": "break_rate",
+                      "level": "Tag",
+                      "label": "Line break rate",
+                      "unit": "breaks/t",
+                      "asset": "SB-211",
+                      "tag": "break_rate"
+                    },
+                    {
+                      "name": "throughput",
+                      "level": "Tag",
+                      "label": "Line throughput",
+                      "unit": "t/day",
+                      "asset": "SB-211",
+                      "tag": "throughput"
+                    }
+                  ]
+                },
+                {
+                  "name": "gd-211",
+                  "level": "Work unit",
+                  "label": "Godets and draw rolls FDY line 1",
+                  "asset": "GD-211",
+                  "children": [
+                    {
+                      "name": "gr1_temp",
+                      "level": "Tag",
+                      "label": "Godet 1 (draw roll) temperature",
+                      "unit": "°C",
+                      "asset": "GD-211",
+                      "tag": "gr1_temp"
+                    },
+                    {
+                      "name": "gr2_temp",
+                      "level": "Tag",
+                      "label": "Godet 2 (heat-set roll) temperature",
+                      "unit": "°C",
+                      "asset": "GD-211",
+                      "tag": "gr2_temp"
+                    },
+                    {
+                      "name": "draw_ratio",
+                      "level": "Tag",
+                      "label": "Draw ratio",
+                      "unit": "",
+                      "asset": "GD-211",
+                      "tag": "draw_ratio"
+                    },
+                    {
+                      "name": "opu",
+                      "level": "Tag",
+                      "label": "Spin finish oil pick-up",
+                      "unit": "%",
+                      "asset": "GD-211",
+                      "tag": "opu"
+                    },
+                    {
+                      "name": "roll_vibration",
+                      "level": "Tag",
+                      "label": "Godet bearing vibration, worst roll",
+                      "unit": "mm/s",
+                      "asset": "GD-211",
+                      "tag": "roll_vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "wb-211a",
+                  "level": "Work unit",
+                  "label": "Take-up winder bank FDY 1A",
+                  "asset": "WB-211A",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Winding speed",
+                      "unit": "m/min",
+                      "asset": "WB-211A",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "break_rate",
+                      "level": "Tag",
+                      "label": "Break rate on this bank",
+                      "unit": "breaks/t",
+                      "asset": "WB-211A",
+                      "tag": "break_rate"
+                    },
+                    {
+                      "name": "full_doff",
+                      "level": "Tag",
+                      "label": "Full packages (full doff)",
+                      "unit": "%",
+                      "asset": "WB-211A",
+                      "tag": "full_doff"
+                    },
+                    {
+                      "name": "spindle_vibration",
+                      "level": "Tag",
+                      "label": "Chuck bearing vibration, worst position",
+                      "unit": "mm/s",
+                      "asset": "WB-211A",
+                      "tag": "spindle_vibration"
+                    },
+                    {
+                      "name": "bearing_temp",
+                      "level": "Tag",
+                      "label": "Chuck bearing temperature, worst position",
+                      "unit": "°C",
+                      "asset": "WB-211A",
+                      "tag": "bearing_temp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "texturising",
+          "level": "Area",
+          "label": "Draw texturising · DTY and ATY",
+          "children": [
+            {
+              "name": "dty-hall",
+              "level": "Work center",
+              "label": "DTY hall 1",
+              "children": [
+                {
+                  "name": "dty-01",
+                  "level": "Work unit",
+                  "label": "DTY machine 1 · 150/48 SD",
+                  "asset": "DTY-01",
+                  "children": [
+                    {
+                      "name": "heater_temp",
+                      "level": "Tag",
+                      "label": "Primary heater temperature, worst zone",
+                      "unit": "°C",
+                      "asset": "DTY-01",
+                      "tag": "heater_temp"
+                    },
+                    {
+                      "name": "dy_ratio",
+                      "level": "Tag",
+                      "label": "D/Y ratio (disc to yarn speed)",
+                      "unit": "",
+                      "asset": "DTY-01",
+                      "tag": "dy_ratio"
+                    },
+                    {
+                      "name": "t1",
+                      "level": "Tag",
+                      "label": "Tension before the friction unit (T1)",
+                      "unit": "cN",
+                      "asset": "DTY-01",
+                      "tag": "t1"
+                    },
+                    {
+                      "name": "t2",
+                      "level": "Tag",
+                      "label": "Tension after the friction unit (T2)",
+                      "unit": "cN",
+                      "asset": "DTY-01",
+                      "tag": "t2"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Breaks per tonne",
+                      "unit": "breaks/t",
+                      "asset": "DTY-01",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Machine efficiency",
+                      "unit": "%",
+                      "asset": "DTY-01",
+                      "tag": "efficiency"
+                    },
+                    {
+                      "name": "olt_faults",
+                      "level": "Tag",
+                      "label": "Packages with an online tension (OLT) fault",
+                      "unit": "%",
+                      "asset": "DTY-01",
+                      "tag": "olt_faults"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Texturising speed",
+                      "unit": "m/min",
+                      "asset": "DTY-01",
+                      "tag": "speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "dty-02",
+                  "level": "Work unit",
+                  "label": "DTY machine 2 · 150/48 SD",
+                  "asset": "DTY-02",
+                  "children": [
+                    {
+                      "name": "heater_temp",
+                      "level": "Tag",
+                      "label": "Primary heater temperature, worst zone",
+                      "unit": "°C",
+                      "asset": "DTY-02",
+                      "tag": "heater_temp"
+                    },
+                    {
+                      "name": "dy_ratio",
+                      "level": "Tag",
+                      "label": "D/Y ratio (disc to yarn speed)",
+                      "unit": "",
+                      "asset": "DTY-02",
+                      "tag": "dy_ratio"
+                    },
+                    {
+                      "name": "t1",
+                      "level": "Tag",
+                      "label": "Tension before the friction unit (T1)",
+                      "unit": "cN",
+                      "asset": "DTY-02",
+                      "tag": "t1"
+                    },
+                    {
+                      "name": "t2",
+                      "level": "Tag",
+                      "label": "Tension after the friction unit (T2)",
+                      "unit": "cN",
+                      "asset": "DTY-02",
+                      "tag": "t2"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Breaks per tonne",
+                      "unit": "breaks/t",
+                      "asset": "DTY-02",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Machine efficiency",
+                      "unit": "%",
+                      "asset": "DTY-02",
+                      "tag": "efficiency"
+                    },
+                    {
+                      "name": "olt_faults",
+                      "level": "Tag",
+                      "label": "Packages with an online tension (OLT) fault",
+                      "unit": "%",
+                      "asset": "DTY-02",
+                      "tag": "olt_faults"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Texturising speed",
+                      "unit": "m/min",
+                      "asset": "DTY-02",
+                      "tag": "speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "dty-03",
+                  "level": "Work unit",
+                  "label": "DTY machine 3 · 75/36 SD",
+                  "asset": "DTY-03",
+                  "children": [
+                    {
+                      "name": "heater_temp",
+                      "level": "Tag",
+                      "label": "Primary heater temperature, worst zone",
+                      "unit": "°C",
+                      "asset": "DTY-03",
+                      "tag": "heater_temp"
+                    },
+                    {
+                      "name": "dy_ratio",
+                      "level": "Tag",
+                      "label": "D/Y ratio (disc to yarn speed)",
+                      "unit": "",
+                      "asset": "DTY-03",
+                      "tag": "dy_ratio"
+                    },
+                    {
+                      "name": "t1",
+                      "level": "Tag",
+                      "label": "Tension before the friction unit (T1)",
+                      "unit": "cN",
+                      "asset": "DTY-03",
+                      "tag": "t1"
+                    },
+                    {
+                      "name": "t2",
+                      "level": "Tag",
+                      "label": "Tension after the friction unit (T2)",
+                      "unit": "cN",
+                      "asset": "DTY-03",
+                      "tag": "t2"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Breaks per tonne",
+                      "unit": "breaks/t",
+                      "asset": "DTY-03",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Machine efficiency",
+                      "unit": "%",
+                      "asset": "DTY-03",
+                      "tag": "efficiency"
+                    },
+                    {
+                      "name": "olt_faults",
+                      "level": "Tag",
+                      "label": "Packages with an online tension (OLT) fault",
+                      "unit": "%",
+                      "asset": "DTY-03",
+                      "tag": "olt_faults"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Texturising speed",
+                      "unit": "m/min",
+                      "asset": "DTY-03",
+                      "tag": "speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "dty-04",
+                  "level": "Work unit",
+                  "label": "DTY machine 4 · 150/48 SD",
+                  "asset": "DTY-04",
+                  "children": [
+                    {
+                      "name": "heater_temp",
+                      "level": "Tag",
+                      "label": "Primary heater temperature, worst zone",
+                      "unit": "°C",
+                      "asset": "DTY-04",
+                      "tag": "heater_temp"
+                    },
+                    {
+                      "name": "dy_ratio",
+                      "level": "Tag",
+                      "label": "D/Y ratio (disc to yarn speed)",
+                      "unit": "",
+                      "asset": "DTY-04",
+                      "tag": "dy_ratio"
+                    },
+                    {
+                      "name": "t1",
+                      "level": "Tag",
+                      "label": "Tension before the friction unit (T1)",
+                      "unit": "cN",
+                      "asset": "DTY-04",
+                      "tag": "t1"
+                    },
+                    {
+                      "name": "t2",
+                      "level": "Tag",
+                      "label": "Tension after the friction unit (T2)",
+                      "unit": "cN",
+                      "asset": "DTY-04",
+                      "tag": "t2"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Breaks per tonne",
+                      "unit": "breaks/t",
+                      "asset": "DTY-04",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Machine efficiency",
+                      "unit": "%",
+                      "asset": "DTY-04",
+                      "tag": "efficiency"
+                    },
+                    {
+                      "name": "olt_faults",
+                      "level": "Tag",
+                      "label": "Packages with an online tension (OLT) fault",
+                      "unit": "%",
+                      "asset": "DTY-04",
+                      "tag": "olt_faults"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Texturising speed",
+                      "unit": "m/min",
+                      "asset": "DTY-04",
+                      "tag": "speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "dty-05",
+                  "level": "Work unit",
+                  "label": "DTY machine 5 · 300/96 dope-dyed black",
+                  "asset": "DTY-05",
+                  "children": [
+                    {
+                      "name": "heater_temp",
+                      "level": "Tag",
+                      "label": "Primary heater temperature, worst zone",
+                      "unit": "°C",
+                      "asset": "DTY-05",
+                      "tag": "heater_temp"
+                    },
+                    {
+                      "name": "dy_ratio",
+                      "level": "Tag",
+                      "label": "D/Y ratio (disc to yarn speed)",
+                      "unit": "",
+                      "asset": "DTY-05",
+                      "tag": "dy_ratio"
+                    },
+                    {
+                      "name": "t1",
+                      "level": "Tag",
+                      "label": "Tension before the friction unit (T1)",
+                      "unit": "cN",
+                      "asset": "DTY-05",
+                      "tag": "t1"
+                    },
+                    {
+                      "name": "t2",
+                      "level": "Tag",
+                      "label": "Tension after the friction unit (T2)",
+                      "unit": "cN",
+                      "asset": "DTY-05",
+                      "tag": "t2"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Breaks per tonne",
+                      "unit": "breaks/t",
+                      "asset": "DTY-05",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Machine efficiency",
+                      "unit": "%",
+                      "asset": "DTY-05",
+                      "tag": "efficiency"
+                    },
+                    {
+                      "name": "olt_faults",
+                      "level": "Tag",
+                      "label": "Packages with an online tension (OLT) fault",
+                      "unit": "%",
+                      "asset": "DTY-05",
+                      "tag": "olt_faults"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Texturising speed",
+                      "unit": "m/min",
+                      "asset": "DTY-05",
+                      "tag": "speed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aty-hall",
+              "level": "Work center",
+              "label": "ATY hall",
+              "children": [
+                {
+                  "name": "aty-01",
+                  "level": "Work unit",
+                  "label": "Air-jet texturising machine 1",
+                  "asset": "ATY-01",
+                  "children": [
+                    {
+                      "name": "air_pressure",
+                      "level": "Tag",
+                      "label": "Jet air pressure",
+                      "unit": "bar",
+                      "asset": "ATY-01",
+                      "tag": "air_pressure"
+                    },
+                    {
+                      "name": "air_flow",
+                      "level": "Tag",
+                      "label": "Compressed air flow to the machine",
+                      "unit": "Nm³/h",
+                      "asset": "ATY-01",
+                      "tag": "air_flow"
+                    },
+                    {
+                      "name": "overfeed",
+                      "level": "Tag",
+                      "label": "Effect yarn overfeed",
+                      "unit": "%",
+                      "asset": "ATY-01",
+                      "tag": "overfeed"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Breaks per tonne",
+                      "unit": "breaks/t",
+                      "asset": "ATY-01",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Machine efficiency",
+                      "unit": "%",
+                      "asset": "ATY-01",
+                      "tag": "efficiency"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cotton",
+          "level": "Area",
+          "label": "Cotton spinning",
+          "children": [
+            {
+              "name": "preparation",
+              "level": "Work center",
+              "label": "Preparation · blow room to simplex",
+              "children": [
+                {
+                  "name": "br-01",
+                  "level": "Work unit",
+                  "label": "Blow room line 1",
+                  "asset": "BR-01",
+                  "children": [
+                    {
+                      "name": "production",
+                      "level": "Tag",
+                      "label": "Blow room production",
+                      "unit": "kg/h",
+                      "asset": "BR-01",
+                      "tag": "production"
+                    },
+                    {
+                      "name": "waste",
+                      "level": "Tag",
+                      "label": "Blow room waste",
+                      "unit": "%",
+                      "asset": "BR-01",
+                      "tag": "waste"
+                    },
+                    {
+                      "name": "chute_pressure",
+                      "level": "Tag",
+                      "label": "Chute feed pressure",
+                      "unit": "Pa",
+                      "asset": "BR-01",
+                      "tag": "chute_pressure"
+                    }
+                  ]
+                },
+                {
+                  "name": "cd-01",
+                  "level": "Work unit",
+                  "label": "Carding · cards 1–12",
+                  "asset": "CD-01",
+                  "children": [
+                    {
+                      "name": "production",
+                      "level": "Tag",
+                      "label": "Card production, group total",
+                      "unit": "kg/h",
+                      "asset": "CD-01",
+                      "tag": "production"
+                    },
+                    {
+                      "name": "sliver_cv",
+                      "level": "Tag",
+                      "label": "Card sliver CV (1 m)",
+                      "unit": "%",
+                      "asset": "CD-01",
+                      "tag": "sliver_cv"
+                    },
+                    {
+                      "name": "neps",
+                      "level": "Tag",
+                      "label": "Neps in card sliver",
+                      "unit": "per g",
+                      "asset": "CD-01",
+                      "tag": "neps"
+                    }
+                  ]
+                },
+                {
+                  "name": "df-01",
+                  "level": "Work unit",
+                  "label": "Draw frames · breaker and finisher",
+                  "asset": "DF-01",
+                  "children": [
+                    {
+                      "name": "sliver_u",
+                      "level": "Tag",
+                      "label": "Finisher sliver U%",
+                      "unit": "%",
+                      "asset": "DF-01",
+                      "tag": "sliver_u"
+                    },
+                    {
+                      "name": "delivery_speed",
+                      "level": "Tag",
+                      "label": "Delivery speed",
+                      "unit": "m/min",
+                      "asset": "DF-01",
+                      "tag": "delivery_speed"
+                    },
+                    {
+                      "name": "autoleveller",
+                      "level": "Tag",
+                      "label": "Autoleveller correction in use",
+                      "unit": "%",
+                      "asset": "DF-01",
+                      "tag": "autoleveller"
+                    }
+                  ]
+                },
+                {
+                  "name": "cb-01",
+                  "level": "Work unit",
+                  "label": "Combers 1–8",
+                  "asset": "CB-01",
+                  "children": [
+                    {
+                      "name": "noil",
+                      "level": "Tag",
+                      "label": "Comber noil",
+                      "unit": "%",
+                      "asset": "CB-01",
+                      "tag": "noil"
+                    },
+                    {
+                      "name": "production",
+                      "level": "Tag",
+                      "label": "Comber production, group total",
+                      "unit": "kg/h",
+                      "asset": "CB-01",
+                      "tag": "production"
+                    },
+                    {
+                      "name": "lap_breaks",
+                      "level": "Tag",
+                      "label": "Lap and sliver breaks",
+                      "unit": "per h",
+                      "asset": "CB-01",
+                      "tag": "lap_breaks"
+                    }
+                  ]
+                },
+                {
+                  "name": "sx-01",
+                  "level": "Work unit",
+                  "label": "Simplex frames 1–4",
+                  "asset": "SX-01",
+                  "children": [
+                    {
+                      "name": "roving_breaks",
+                      "level": "Tag",
+                      "label": "Roving breaks per 100 spindle hours",
+                      "unit": "",
+                      "asset": "SX-01",
+                      "tag": "roving_breaks"
+                    },
+                    {
+                      "name": "spindle_speed",
+                      "level": "Tag",
+                      "label": "Flyer speed",
+                      "unit": "rpm",
+                      "asset": "SX-01",
+                      "tag": "spindle_speed"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Frame efficiency",
+                      "unit": "%",
+                      "asset": "SX-01",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "hp-02",
+                  "level": "Work unit",
+                  "label": "Humidification plant · blow room and carding",
+                  "asset": "HP-02",
+                  "children": [
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Department relative humidity",
+                      "unit": "%",
+                      "asset": "HP-02",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Department temperature",
+                      "unit": "°C",
+                      "asset": "HP-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "fan_power",
+                      "level": "Tag",
+                      "label": "Supply and return fan power",
+                      "unit": "kW",
+                      "asset": "HP-02",
+                      "tag": "fan_power"
+                    },
+                    {
+                      "name": "pump_pressure",
+                      "level": "Tag",
+                      "label": "Spray pump pressure",
+                      "unit": "bar",
+                      "asset": "HP-02",
+                      "tag": "pump_pressure"
+                    }
+                  ]
+                },
+                {
+                  "name": "hp-03",
+                  "level": "Work unit",
+                  "label": "Humidification plant · draw frame, comber and simplex",
+                  "asset": "HP-03",
+                  "children": [
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Department relative humidity",
+                      "unit": "%",
+                      "asset": "HP-03",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Department temperature",
+                      "unit": "°C",
+                      "asset": "HP-03",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "fan_power",
+                      "level": "Tag",
+                      "label": "Supply and return fan power",
+                      "unit": "kW",
+                      "asset": "HP-03",
+                      "tag": "fan_power"
+                    },
+                    {
+                      "name": "pump_pressure",
+                      "level": "Tag",
+                      "label": "Spray pump pressure",
+                      "unit": "bar",
+                      "asset": "HP-03",
+                      "tag": "pump_pressure"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ring",
+              "level": "Work center",
+              "label": "Ring spinning and winding",
+              "children": [
+                {
+                  "name": "rf-01",
+                  "level": "Work unit",
+                  "label": "Ring frames 1–12 · Ne 40 combed",
+                  "asset": "RF-01",
+                  "children": [
+                    {
+                      "name": "end_breaks",
+                      "level": "Tag",
+                      "label": "End breaks per 100 spindle hours",
+                      "unit": "",
+                      "asset": "RF-01",
+                      "tag": "end_breaks"
+                    },
+                    {
+                      "name": "spindle_speed",
+                      "level": "Tag",
+                      "label": "Spindle speed",
+                      "unit": "rpm",
+                      "asset": "RF-01",
+                      "tag": "spindle_speed"
+                    },
+                    {
+                      "name": "ukg",
+                      "level": "Tag",
+                      "label": "Units per kg of yarn (UKG)",
+                      "unit": "kWh/kg",
+                      "asset": "RF-01",
+                      "tag": "ukg"
+                    },
+                    {
+                      "name": "idle_spindles",
+                      "level": "Tag",
+                      "label": "Idle spindles",
+                      "unit": "%",
+                      "asset": "RF-01",
+                      "tag": "idle_spindles"
+                    },
+                    {
+                      "name": "production",
+                      "level": "Tag",
+                      "label": "Yarn production, group total",
+                      "unit": "kg/h",
+                      "asset": "RF-01",
+                      "tag": "production"
+                    }
+                  ]
+                },
+                {
+                  "name": "rf-02",
+                  "level": "Work unit",
+                  "label": "Ring frames 13–24 · Ne 40 combed",
+                  "asset": "RF-02",
+                  "children": [
+                    {
+                      "name": "end_breaks",
+                      "level": "Tag",
+                      "label": "End breaks per 100 spindle hours",
+                      "unit": "",
+                      "asset": "RF-02",
+                      "tag": "end_breaks"
+                    },
+                    {
+                      "name": "spindle_speed",
+                      "level": "Tag",
+                      "label": "Spindle speed",
+                      "unit": "rpm",
+                      "asset": "RF-02",
+                      "tag": "spindle_speed"
+                    },
+                    {
+                      "name": "ukg",
+                      "level": "Tag",
+                      "label": "Units per kg of yarn (UKG)",
+                      "unit": "kWh/kg",
+                      "asset": "RF-02",
+                      "tag": "ukg"
+                    },
+                    {
+                      "name": "idle_spindles",
+                      "level": "Tag",
+                      "label": "Idle spindles",
+                      "unit": "%",
+                      "asset": "RF-02",
+                      "tag": "idle_spindles"
+                    },
+                    {
+                      "name": "production",
+                      "level": "Tag",
+                      "label": "Yarn production, group total",
+                      "unit": "kg/h",
+                      "asset": "RF-02",
+                      "tag": "production"
+                    }
+                  ]
+                },
+                {
+                  "name": "aw-01",
+                  "level": "Work unit",
+                  "label": "Automatic cone winders 1–6",
+                  "asset": "AW-01",
+                  "children": [
+                    {
+                      "name": "clearer_cuts",
+                      "level": "Tag",
+                      "label": "Yarn clearer cuts per 100 km",
+                      "unit": "",
+                      "asset": "AW-01",
+                      "tag": "clearer_cuts"
+                    },
+                    {
+                      "name": "splice_eff",
+                      "level": "Tag",
+                      "label": "Splice efficiency",
+                      "unit": "%",
+                      "asset": "AW-01",
+                      "tag": "splice_eff"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Winding efficiency",
+                      "unit": "%",
+                      "asset": "AW-01",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "hp-01",
+                  "level": "Work unit",
+                  "label": "Humidification plant · ring frame shed",
+                  "asset": "HP-01",
+                  "children": [
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Department relative humidity",
+                      "unit": "%",
+                      "asset": "HP-01",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Department temperature",
+                      "unit": "°C",
+                      "asset": "HP-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "fan_power",
+                      "level": "Tag",
+                      "label": "Supply and return fan power",
+                      "unit": "kW",
+                      "asset": "HP-01",
+                      "tag": "fan_power"
+                    },
+                    {
+                      "name": "pump_pressure",
+                      "level": "Tag",
+                      "label": "Spray pump pressure",
+                      "unit": "bar",
+                      "asset": "HP-01",
+                      "tag": "pump_pressure"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "technical",
+          "level": "Area",
+          "label": "Technical textiles",
+          "children": [
+            {
+              "name": "industrial-yarn",
+              "level": "Work center",
+              "label": "Industrial yarn",
+              "children": [
+                {
+                  "name": "iy-01",
+                  "level": "Work unit",
+                  "label": "Industrial yarn spin-draw line 1 · high tenacity",
+                  "asset": "IY-01",
+                  "children": [
+                    {
+                      "name": "tenacity",
+                      "level": "Tag",
+                      "label": "Tenacity, last lab test",
+                      "unit": "g/d",
+                      "asset": "IY-01",
+                      "tag": "tenacity"
+                    },
+                    {
+                      "name": "draw_ratio",
+                      "level": "Tag",
+                      "label": "Total draw ratio",
+                      "unit": "",
+                      "asset": "IY-01",
+                      "tag": "draw_ratio"
+                    },
+                    {
+                      "name": "hot_roll_temp",
+                      "level": "Tag",
+                      "label": "Heat-set roll temperature",
+                      "unit": "°C",
+                      "asset": "IY-01",
+                      "tag": "hot_roll_temp"
+                    },
+                    {
+                      "name": "chip_iv",
+                      "level": "Tag",
+                      "label": "Chip IV after solid-state polymerisation",
+                      "unit": "dl/g",
+                      "asset": "IY-01",
+                      "tag": "chip_iv"
+                    },
+                    {
+                      "name": "break_rate",
+                      "level": "Tag",
+                      "label": "Break rate",
+                      "unit": "breaks/t",
+                      "asset": "IY-01",
+                      "tag": "break_rate"
+                    }
+                  ]
+                },
+                {
+                  "name": "tw-01",
+                  "level": "Work unit",
+                  "label": "Twisting and cabling machines",
+                  "asset": "TW-01",
+                  "children": [
+                    {
+                      "name": "twist",
+                      "level": "Tag",
+                      "label": "Twist",
+                      "unit": "tpm",
+                      "asset": "TW-01",
+                      "tag": "twist"
+                    },
+                    {
+                      "name": "spindle_speed",
+                      "level": "Tag",
+                      "label": "Spindle speed",
+                      "unit": "rpm",
+                      "asset": "TW-01",
+                      "tag": "spindle_speed"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Machine efficiency",
+                      "unit": "%",
+                      "asset": "TW-01",
+                      "tag": "efficiency"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "air",
+              "level": "Work center",
+              "label": "Compressed air",
+              "children": [
+                {
+                  "name": "cmp-01",
+                  "level": "Work unit",
+                  "label": "Centrifugal compressor 1 · 14,500 Nm³/h",
+                  "asset": "CMP-01",
+                  "children": [
+                    {
+                      "name": "specific_energy",
+                      "level": "Tag",
+                      "label": "Specific energy",
+                      "unit": "kWh/Nm³",
+                      "asset": "CMP-01",
+                      "tag": "specific_energy"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar g",
+                      "asset": "CMP-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Air delivered",
+                      "unit": "Nm³/h",
+                      "asset": "CMP-01",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CMP-01",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Bull gear bearing vibration",
+                      "unit": "mm/s",
+                      "asset": "CMP-01",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "cmp-02",
+                  "level": "Work unit",
+                  "label": "Centrifugal compressor 2 · 14,500 Nm³/h",
+                  "asset": "CMP-02",
+                  "children": [
+                    {
+                      "name": "specific_energy",
+                      "level": "Tag",
+                      "label": "Specific energy",
+                      "unit": "kWh/Nm³",
+                      "asset": "CMP-02",
+                      "tag": "specific_energy"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar g",
+                      "asset": "CMP-02",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Air delivered",
+                      "unit": "Nm³/h",
+                      "asset": "CMP-02",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CMP-02",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Bull gear bearing vibration",
+                      "unit": "mm/s",
+                      "asset": "CMP-02",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "dry-01",
+                  "level": "Work unit",
+                  "label": "Air dryers and plant air header",
+                  "asset": "DRY-01",
+                  "children": [
+                    {
+                      "name": "dew_point",
+                      "level": "Tag",
+                      "label": "Pressure dew point at the header",
+                      "unit": "°C",
+                      "asset": "DRY-01",
+                      "tag": "dew_point"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Dryer and filter pressure drop",
+                      "unit": "bar",
+                      "asset": "DRY-01",
+                      "tag": "dp"
+                    },
+                    {
+                      "name": "header_pressure",
+                      "level": "Tag",
+                      "label": "Plant air header pressure",
+                      "unit": "bar g",
+                      "asset": "DRY-01",
+                      "tag": "header_pressure"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cooling",
+              "level": "Work center",
+              "label": "Chilled water and cooling",
+              "children": [
+                {
+                  "name": "chl-01",
+                  "level": "Work unit",
+                  "label": "Chiller plant 3 × 1,200 TR with cooling towers",
+                  "asset": "CHL-01",
+                  "children": [
+                    {
+                      "name": "kw_tr",
+                      "level": "Tag",
+                      "label": "Chiller plant specific power",
+                      "unit": "kW/TR",
+                      "asset": "CHL-01",
+                      "tag": "kw_tr"
+                    },
+                    {
+                      "name": "chw_supply",
+                      "level": "Tag",
+                      "label": "Chilled water supply temperature",
+                      "unit": "°C",
+                      "asset": "CHL-01",
+                      "tag": "chw_supply"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Cooling load",
+                      "unit": "TR",
+                      "asset": "CHL-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Chiller plant power",
+                      "unit": "kW",
+                      "asset": "CHL-01",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "ct_approach",
+                      "level": "Tag",
+                      "label": "Cooling tower approach",
+                      "unit": "°C",
+                      "asset": "CHL-01",
+                      "tag": "ct_approach"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "power",
+              "level": "Work center",
+              "label": "Power",
+              "children": [
+                {
+                  "name": "tr-01",
+                  "level": "Work unit",
+                  "label": "66 kV main incomer and transformers",
+                  "asset": "TR-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "TR-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "TR-01",
+                      "tag": "pf"
+                    },
+                    {
+                      "name": "md",
+                      "level": "Tag",
+                      "label": "Maximum demand, this month",
+                      "unit": "kVA",
+                      "asset": "TR-01",
+                      "tag": "md"
+                    },
+                    {
+                      "name": "thd",
+                      "level": "Tag",
+                      "label": "Voltage THD",
+                      "unit": "%",
+                      "asset": "TR-01",
+                      "tag": "thd"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "water",
+              "level": "Work center",
+              "label": "Water",
+              "children": [
+                {
+                  "name": "zld-01",
+                  "level": "Work unit",
+                  "label": "ETP and ZLD · RO and evaporator",
+                  "asset": "ZLD-01",
+                  "children": [
+                    {
+                      "name": "ro_recovery",
+                      "level": "Tag",
+                      "label": "RO recovery",
+                      "unit": "%",
+                      "asset": "ZLD-01",
+                      "tag": "ro_recovery"
+                    },
+                    {
+                      "name": "mee_feed",
+                      "level": "Tag",
+                      "label": "Reject fed to the evaporator (MEE)",
+                      "unit": "m³/h",
+                      "asset": "ZLD-01",
+                      "tag": "mee_feed"
+                    },
+                    {
+                      "name": "permeate_tds",
+                      "level": "Tag",
+                      "label": "Permeate TDS",
+                      "unit": "mg/L",
+                      "asset": "ZLD-01",
+                      "tag": "permeate_tds"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "ETP and ZLD power",
+                      "unit": "kW",
+                      "asset": "ZLD-01",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "quality",
+          "level": "Area",
+          "label": "Quality lab and vision",
+          "children": [
+            {
+              "name": "vision",
+              "level": "Work center",
+              "label": "Vision inspection",
+              "children": [
+                {
+                  "name": "pis-01",
+                  "level": "Work unit",
+                  "label": "Package inspection station 1 · conveyor to packing",
+                  "asset": "PIS-01",
+                  "children": [
+                    {
+                      "name": "inspected",
+                      "level": "Tag",
+                      "label": "Packages inspected",
+                      "unit": "per h",
+                      "asset": "PIS-01",
+                      "tag": "inspected"
+                    },
+                    {
+                      "name": "a_grade",
+                      "level": "Tag",
+                      "label": "A-grade packages, this shift",
+                      "unit": "%",
+                      "asset": "PIS-01",
+                      "tag": "a_grade"
+                    },
+                    {
+                      "name": "reject_rate",
+                      "level": "Tag",
+                      "label": "Packages rejected (C grade)",
+                      "unit": "%",
+                      "asset": "PIS-01",
+                      "tag": "reject_rate"
+                    },
+                    {
+                      "name": "broken_fil",
+                      "level": "Tag",
+                      "label": "Broken filament and fluff defects per 100 packages",
+                      "unit": "",
+                      "asset": "PIS-01",
+                      "tag": "broken_fil"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Model confidence, average",
+                      "unit": "%",
+                      "asset": "PIS-01",
+                      "tag": "conf"
+                    }
+                  ]
+                },
+                {
+                  "name": "spv-01",
+                  "level": "Work unit",
+                  "label": "Spinneret face check cameras · POY lines",
+                  "asset": "SPV-01",
+                  "children": [
+                    {
+                      "name": "drips",
+                      "level": "Tag",
+                      "label": "Spinneret faces with drips or bent filaments, this shift",
+                      "unit": "",
+                      "asset": "SPV-01",
+                      "tag": "drips"
+                    },
+                    {
+                      "name": "wipes_done",
+                      "level": "Tag",
+                      "label": "Wipe checks passed, this shift",
+                      "unit": "%",
+                      "asset": "SPV-01",
+                      "tag": "wipes_done"
+                    },
+                    {
+                      "name": "line_breaks",
+                      "level": "Tag",
+                      "label": "Filament line breaks seen, last hour",
+                      "unit": "",
+                      "asset": "SPV-01",
+                      "tag": "line_breaks"
+                    }
+                  ]
+                },
+                {
+                  "name": "brv-01",
+                  "level": "Work unit",
+                  "label": "Blow room contamination sorter",
+                  "asset": "BRV-01",
+                  "children": [
+                    {
+                      "name": "contaminants",
+                      "level": "Tag",
+                      "label": "Contaminants ejected",
+                      "unit": "per h",
+                      "asset": "BRV-01",
+                      "tag": "contaminants"
+                    },
+                    {
+                      "name": "pp_share",
+                      "level": "Tag",
+                      "label": "Polypropylene share of the ejections",
+                      "unit": "%",
+                      "asset": "BRV-01",
+                      "tag": "pp_share"
+                    },
+                    {
+                      "name": "eject_eff",
+                      "level": "Tag",
+                      "label": "Ejection efficiency (audit)",
+                      "unit": "%",
+                      "asset": "BRV-01",
+                      "tag": "eject_eff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "lab",
+              "level": "Work center",
+              "label": "Textile laboratory",
+              "children": [
+                {
+                  "name": "lab-01",
+                  "level": "Work unit",
+                  "label": "Textile lab · results from LIMS",
+                  "asset": "LAB-01",
+                  "children": [
+                    {
+                      "name": "denier",
+                      "level": "Tag",
+                      "label": "Denier, DTY 150/48 SD",
+                      "unit": "den",
+                      "asset": "LAB-01",
+                      "tag": "denier"
+                    },
+                    {
+                      "name": "tenacity",
+                      "level": "Tag",
+                      "label": "Tenacity, DTY 150/48 SD",
+                      "unit": "g/d",
+                      "asset": "LAB-01",
+                      "tag": "tenacity"
+                    },
+                    {
+                      "name": "elongation",
+                      "level": "Tag",
+                      "label": "Elongation at break",
+                      "unit": "%",
+                      "asset": "LAB-01",
+                      "tag": "elongation"
+                    },
+                    {
+                      "name": "uster",
+                      "level": "Tag",
+                      "label": "Uster U%",
+                      "unit": "%",
+                      "asset": "LAB-01",
+                      "tag": "uster"
+                    },
+                    {
+                      "name": "opu",
+                      "level": "Tag",
+                      "label": "Oil pick-up (OPU)",
+                      "unit": "%",
+                      "asset": "LAB-01",
+                      "tag": "opu"
+                    },
+                    {
+                      "name": "dye_uptake",
+                      "level": "Tag",
+                      "label": "Dye uptake against the merge standard",
+                      "unit": "%",
+                      "asset": "LAB-01",
+                      "tag": "dye_uptake"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "warehouse",
+          "level": "Area",
+          "label": "Warehouse and dispatch",
+          "children": [
+            {
+              "name": "dispatch",
+              "level": "Work center",
+              "label": "Packing, godown and loading",
+              "children": [
+                {
+                  "name": "pk-01",
+                  "level": "Work unit",
+                  "label": "Auto packing and palletising line 1",
+                  "asset": "PK-01",
+                  "children": [
+                    {
+                      "name": "cartons",
+                      "level": "Tag",
+                      "label": "Cartons packed",
+                      "unit": "per h",
+                      "asset": "PK-01",
+                      "tag": "cartons"
+                    },
+                    {
+                      "name": "label_mismatch",
+                      "level": "Tag",
+                      "label": "Label, lot or merge mismatches caught, this shift",
+                      "unit": "",
+                      "asset": "PK-01",
+                      "tag": "label_mismatch"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Line efficiency",
+                      "unit": "%",
+                      "asset": "PK-01",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "whc-01",
+                  "level": "Work unit",
+                  "label": "Godown and blow room safety cameras",
+                  "asset": "WHC-01",
+                  "children": [
+                    {
+                      "name": "smoke_score",
+                      "level": "Tag",
+                      "label": "Smoke and fire score, highest camera",
+                      "unit": "",
+                      "asset": "WHC-01",
+                      "tag": "smoke_score"
+                    },
+                    {
+                      "name": "fork_prox",
+                      "level": "Tag",
+                      "label": "Forklift–pedestrian near misses, this shift",
+                      "unit": "",
+                      "asset": "WHC-01",
+                      "tag": "fork_prox"
+                    },
+                    {
+                      "name": "ppe_viol",
+                      "level": "Tag",
+                      "label": "PPE violations, last hour",
+                      "unit": "",
+                      "asset": "WHC-01",
+                      "tag": "ppe_viol"
+                    },
+                    {
+                      "name": "fallen_cone",
+                      "level": "Tag",
+                      "label": "Fallen cones and spillage seen, this shift",
+                      "unit": "",
+                      "asset": "WHC-01",
+                      "tag": "fallen_cone"
+                    }
+                  ]
+                },
+                {
+                  "name": "dsp-01",
+                  "level": "Work unit",
+                  "label": "Loading bays 1–6",
+                  "asset": "DSP-01",
+                  "children": [
+                    {
+                      "name": "trucks",
+                      "level": "Tag",
+                      "label": "Trucks loaded today",
+                      "unit": "",
+                      "asset": "DSP-01",
+                      "tag": "trucks"
+                    },
+                    {
+                      "name": "turnaround",
+                      "level": "Tag",
+                      "label": "Truck turnaround time",
+                      "unit": "min",
+                      "asset": "DSP-01",
+                      "tag": "turnaround"
+                    },
+                    {
+                      "name": "count_var",
+                      "level": "Tag",
+                      "label": "Carton count differences caught at the bay, today",
+                      "unit": "",
+                      "asset": "DSP-01",
+                      "tag": "count_var"
+                    },
+                    {
+                      "name": "otif",
+                      "level": "Tag",
+                      "label": "On time in full, this month",
+                      "unit": "%",
+                      "asset": "DSP-01",
+                      "tag": "otif"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

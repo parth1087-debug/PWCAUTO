@@ -1,5 +1,9 @@
 {
   "demo": "auto",
+  "live": {
+    "copilot": "6b093960bee99942f628db17",
+    "uns": "ws_ZsvYBbez4H"
+  },
   "connector": {
     "name": "plantdb",
     "transport": "stdio",

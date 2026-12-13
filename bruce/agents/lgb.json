@@ -1,0 +1,278 @@
+{
+  "demo": "lgb",
+  "live": {
+    "copilot": "6b1a9b3824238907674115a4",
+    "uns": "ws_CsT97v46k0"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "lgb"
+    }
+  },
+  "agents": [
+    {
+      "id": "lgb.energy",
+      "name": "Energy Agent",
+      "version": "2.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track energy per kg, demand and renewables for all 13 plants. Forecast demand and plan loads against the tariff.",
+      "skills": [
+        "md-forecast"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "ems.get_demand",
+        "ems.get_tod"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 6 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "lgb",
+        "uns": "lgb/group/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "lgb.furnace",
+      "name": "Furnace Energy Agent",
+      "version": "1.4.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch furnaces and induction heaters. Find idle burn, door losses and over-heat. Link energy to case depth and hardness.",
+      "skills": [
+        "idle-burn"
+      ],
+      "tools": [
+        "plantdb.get_tag_history",
+        "plantdb.get_energy",
+        "lims.get_results"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "door_open and no_load"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "lgb",
+        "uns": "lgb/group/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "lgb.utilities",
+      "name": "Utilities Agent",
+      "version": "1.9.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Run compressors, chillers and cooling towers at the best specific power. Find leaks and fouling.",
+      "skills": [
+        "air-leak-estimation"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpi_trend"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 2 * * 0"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "lgb",
+        "uns": "lgb/group/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "lgb.power-quality",
+      "name": "Power Quality Agent",
+      "version": "1.3.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch transformers, PF, harmonics and DG sets. Warn before an overload or a penalty.",
+      "skills": [
+        "pq-watch"
+      ],
+      "tools": [
+        "plantdb.get_asset_health",
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "thd > 8"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "lgb",
+        "uns": "lgb/group/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "lgb.vision",
+      "name": "Vision Quality Agent",
+      "version": "2.2.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch the vision stations of all plants. Find the cause of a reject change and hold suspect lots.",
+      "skills": [
+        "vision-rca"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "sap_qm.create_quality_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "reject_ppm > 3 sigma"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "lgb",
+        "uns": "lgb/group/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "lgb.esg",
+      "name": "ESG Agent",
+      "version": "1.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Compile energy, renewables and Scope 2 data for BRSR and the board.",
+      "skills": [
+        "brsr-energy"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_kpis",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 10 3 * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "lgb",
+        "uns": "lgb/group/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

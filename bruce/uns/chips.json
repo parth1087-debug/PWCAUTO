@@ -1,0 +1,1040 @@
+{
+  "name": "himgiri-snacks",
+  "level": "Enterprise",
+  "label": "Himgiri Snack Foods",
+  "children": [
+    {
+      "name": "kapurthala",
+      "level": "Site",
+      "label": "Kapurthala plant",
+      "children": [
+        {
+          "name": "raw",
+          "level": "Area",
+          "label": "Potato store and intake",
+          "children": [
+            {
+              "name": "store",
+              "level": "Work center",
+              "label": "Cold stores",
+              "children": [
+                {
+                  "name": "str-01",
+                  "level": "Work unit",
+                  "label": "Potato cold store 1 · 4,000 t",
+                  "asset": "STR-01",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Store temperature",
+                      "unit": "°C",
+                      "asset": "STR-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Relative humidity",
+                      "unit": "%",
+                      "asset": "STR-01",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "co2",
+                      "level": "Tag",
+                      "label": "CO₂ in the store",
+                      "unit": "ppm",
+                      "asset": "STR-01",
+                      "tag": "co2"
+                    }
+                  ]
+                },
+                {
+                  "name": "str-02",
+                  "level": "Work unit",
+                  "label": "Potato cold store 2 · 4,000 t",
+                  "asset": "STR-02",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Store temperature",
+                      "unit": "°C",
+                      "asset": "STR-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Relative humidity",
+                      "unit": "%",
+                      "asset": "STR-02",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "co2",
+                      "level": "Tag",
+                      "label": "CO₂ in the store",
+                      "unit": "ppm",
+                      "asset": "STR-02",
+                      "tag": "co2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "intake",
+              "level": "Work center",
+              "label": "Intake and sorting",
+              "children": [
+                {
+                  "name": "pin-01",
+                  "level": "Work unit",
+                  "label": "Potato intake, destoner, washer and optical sorter",
+                  "asset": "PIN-01",
+                  "children": [
+                    {
+                      "name": "tph",
+                      "level": "Tag",
+                      "label": "Potato feed",
+                      "unit": "t/h",
+                      "asset": "PIN-01",
+                      "tag": "tph"
+                    },
+                    {
+                      "name": "solids",
+                      "level": "Tag",
+                      "label": "Dry matter (solids)",
+                      "unit": "%",
+                      "asset": "PIN-01",
+                      "tag": "solids"
+                    },
+                    {
+                      "name": "sugar",
+                      "level": "Tag",
+                      "label": "Reducing sugars",
+                      "unit": "%",
+                      "asset": "PIN-01",
+                      "tag": "sugar"
+                    },
+                    {
+                      "name": "defects",
+                      "level": "Tag",
+                      "label": "Defective tubers (green, rot, bruise)",
+                      "unit": "%",
+                      "asset": "PIN-01",
+                      "tag": "defects"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "line1",
+          "level": "Area",
+          "label": "Chips line 1 · classic salted",
+          "children": [
+            {
+              "name": "l1-prep",
+              "level": "Work center",
+              "label": "Peel and slice",
+              "children": [
+                {
+                  "name": "pl-1",
+                  "level": "Work unit",
+                  "label": "Line 1 abrasive peeler",
+                  "asset": "PL-1",
+                  "children": [
+                    {
+                      "name": "loss",
+                      "level": "Tag",
+                      "label": "Peel loss",
+                      "unit": "%",
+                      "asset": "PL-1",
+                      "tag": "loss"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Peeler power",
+                      "unit": "kW",
+                      "asset": "PL-1",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "sl-1",
+                  "level": "Work unit",
+                  "label": "Line 1 centrifugal slicer",
+                  "asset": "SL-1",
+                  "children": [
+                    {
+                      "name": "thick",
+                      "level": "Tag",
+                      "label": "Slice thickness",
+                      "unit": "mm",
+                      "asset": "SL-1",
+                      "tag": "thick"
+                    },
+                    {
+                      "name": "sd",
+                      "level": "Tag",
+                      "label": "Thickness spread (SD)",
+                      "unit": "mm",
+                      "asset": "SL-1",
+                      "tag": "sd"
+                    },
+                    {
+                      "name": "knife",
+                      "level": "Tag",
+                      "label": "Hours since knife change",
+                      "unit": "h",
+                      "asset": "SL-1",
+                      "tag": "knife"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "l1-fry",
+              "level": "Work center",
+              "label": "Fry and check",
+              "children": [
+                {
+                  "name": "fr-1",
+                  "level": "Work unit",
+                  "label": "Line 1 continuous fryer · 1.3 t/h",
+                  "asset": "FR-1",
+                  "children": [
+                    {
+                      "name": "oil_in",
+                      "level": "Tag",
+                      "label": "Oil temperature at the inlet",
+                      "unit": "°C",
+                      "asset": "FR-1",
+                      "tag": "oil_in"
+                    },
+                    {
+                      "name": "oil_out",
+                      "level": "Tag",
+                      "label": "Oil temperature at the outlet",
+                      "unit": "°C",
+                      "asset": "FR-1",
+                      "tag": "oil_out"
+                    },
+                    {
+                      "name": "ffa",
+                      "level": "Tag",
+                      "label": "Oil free fatty acids (FFA)",
+                      "unit": "%",
+                      "asset": "FR-1",
+                      "tag": "ffa"
+                    },
+                    {
+                      "name": "tpc",
+                      "level": "Tag",
+                      "label": "Total polar compounds",
+                      "unit": "%",
+                      "asset": "FR-1",
+                      "tag": "tpc"
+                    },
+                    {
+                      "name": "turnover",
+                      "level": "Tag",
+                      "label": "Oil turnover time",
+                      "unit": "h",
+                      "asset": "FR-1",
+                      "tag": "turnover"
+                    }
+                  ]
+                },
+                {
+                  "name": "nir-1",
+                  "level": "Work unit",
+                  "label": "Line 1 inline NIR",
+                  "asset": "NIR-1",
+                  "children": [
+                    {
+                      "name": "moist",
+                      "level": "Tag",
+                      "label": "Chip moisture",
+                      "unit": "%",
+                      "asset": "NIR-1",
+                      "tag": "moist"
+                    },
+                    {
+                      "name": "oil",
+                      "level": "Tag",
+                      "label": "Chip oil content",
+                      "unit": "%",
+                      "asset": "NIR-1",
+                      "tag": "oil"
+                    },
+                    {
+                      "name": "acryl",
+                      "level": "Tag",
+                      "label": "Predicted acrylamide",
+                      "unit": "ppb",
+                      "asset": "NIR-1",
+                      "tag": "acryl"
+                    },
+                    {
+                      "name": "colour",
+                      "level": "Tag",
+                      "label": "Chip colour (Agtron-type L)",
+                      "unit": "L",
+                      "asset": "NIR-1",
+                      "tag": "colour"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-1",
+                  "level": "Work unit",
+                  "label": "Line 1 chip colour camera and air-jet sorter",
+                  "asset": "VIS-1",
+                  "children": [
+                    {
+                      "name": "dark",
+                      "level": "Tag",
+                      "label": "Dark and burnt chips",
+                      "unit": "%",
+                      "asset": "VIS-1",
+                      "tag": "dark"
+                    },
+                    {
+                      "name": "reject",
+                      "level": "Tag",
+                      "label": "Air-jet rejects",
+                      "unit": "kg/h",
+                      "asset": "VIS-1",
+                      "tag": "reject"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "l1-pack",
+              "level": "Work center",
+              "label": "Season and pack",
+              "children": [
+                {
+                  "name": "sea-1",
+                  "level": "Work unit",
+                  "label": "Line 1 tumble seasoner",
+                  "asset": "SEA-1",
+                  "children": [
+                    {
+                      "name": "dose",
+                      "level": "Tag",
+                      "label": "Seasoning dose",
+                      "unit": "%",
+                      "asset": "SEA-1",
+                      "tag": "dose"
+                    },
+                    {
+                      "name": "cover",
+                      "level": "Tag",
+                      "label": "Seasoning coverage (camera)",
+                      "unit": "%",
+                      "asset": "SEA-1",
+                      "tag": "cover"
+                    },
+                    {
+                      "name": "salt",
+                      "level": "Tag",
+                      "label": "Salt in chips",
+                      "unit": "%",
+                      "asset": "SEA-1",
+                      "tag": "salt"
+                    }
+                  ]
+                },
+                {
+                  "name": "pk-11",
+                  "level": "Work unit",
+                  "label": "Packer 11 · 52 g",
+                  "asset": "PK-11",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "Packer OEE",
+                      "unit": "%",
+                      "asset": "PK-11",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "bpm",
+                      "level": "Tag",
+                      "label": "Speed",
+                      "unit": "packs/min",
+                      "asset": "PK-11",
+                      "tag": "bpm"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Residual O₂ in the pack",
+                      "unit": "%",
+                      "asset": "PK-11",
+                      "tag": "o2"
+                    },
+                    {
+                      "name": "seal",
+                      "level": "Tag",
+                      "label": "Seal rejects",
+                      "unit": "%",
+                      "asset": "PK-11",
+                      "tag": "seal"
+                    }
+                  ]
+                },
+                {
+                  "name": "pk-12",
+                  "level": "Work unit",
+                  "label": "Packer 12 · 52 g",
+                  "asset": "PK-12",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "Packer OEE",
+                      "unit": "%",
+                      "asset": "PK-12",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "bpm",
+                      "level": "Tag",
+                      "label": "Speed",
+                      "unit": "packs/min",
+                      "asset": "PK-12",
+                      "tag": "bpm"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Residual O₂ in the pack",
+                      "unit": "%",
+                      "asset": "PK-12",
+                      "tag": "o2"
+                    },
+                    {
+                      "name": "seal",
+                      "level": "Tag",
+                      "label": "Seal rejects",
+                      "unit": "%",
+                      "asset": "PK-12",
+                      "tag": "seal"
+                    }
+                  ]
+                },
+                {
+                  "name": "pk-13",
+                  "level": "Work unit",
+                  "label": "Packer 13 · 115 g",
+                  "asset": "PK-13",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "Packer OEE",
+                      "unit": "%",
+                      "asset": "PK-13",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "bpm",
+                      "level": "Tag",
+                      "label": "Speed",
+                      "unit": "packs/min",
+                      "asset": "PK-13",
+                      "tag": "bpm"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Residual O₂ in the pack",
+                      "unit": "%",
+                      "asset": "PK-13",
+                      "tag": "o2"
+                    },
+                    {
+                      "name": "seal",
+                      "level": "Tag",
+                      "label": "Seal rejects",
+                      "unit": "%",
+                      "asset": "PK-13",
+                      "tag": "seal"
+                    }
+                  ]
+                },
+                {
+                  "name": "cw-1",
+                  "level": "Work unit",
+                  "label": "Line 1 checkweigher and metal detector",
+                  "asset": "CW-1",
+                  "children": [
+                    {
+                      "name": "give",
+                      "level": "Tag",
+                      "label": "Give-away per pack (52 g)",
+                      "unit": "g",
+                      "asset": "CW-1",
+                      "tag": "give"
+                    },
+                    {
+                      "name": "rej",
+                      "level": "Tag",
+                      "label": "Checkweigher rejects",
+                      "unit": "%",
+                      "asset": "CW-1",
+                      "tag": "rej"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "line2",
+          "level": "Area",
+          "label": "Chips line 2 · flavoured",
+          "children": [
+            {
+              "name": "l2-prep",
+              "level": "Work center",
+              "label": "Peel and slice",
+              "children": [
+                {
+                  "name": "pl-2",
+                  "level": "Work unit",
+                  "label": "Line 2 abrasive peeler",
+                  "asset": "PL-2",
+                  "children": [
+                    {
+                      "name": "loss",
+                      "level": "Tag",
+                      "label": "Peel loss",
+                      "unit": "%",
+                      "asset": "PL-2",
+                      "tag": "loss"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Peeler power",
+                      "unit": "kW",
+                      "asset": "PL-2",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "sl-2",
+                  "level": "Work unit",
+                  "label": "Line 2 centrifugal slicer",
+                  "asset": "SL-2",
+                  "children": [
+                    {
+                      "name": "thick",
+                      "level": "Tag",
+                      "label": "Slice thickness",
+                      "unit": "mm",
+                      "asset": "SL-2",
+                      "tag": "thick"
+                    },
+                    {
+                      "name": "sd",
+                      "level": "Tag",
+                      "label": "Thickness spread (SD)",
+                      "unit": "mm",
+                      "asset": "SL-2",
+                      "tag": "sd"
+                    },
+                    {
+                      "name": "knife",
+                      "level": "Tag",
+                      "label": "Hours since knife change",
+                      "unit": "h",
+                      "asset": "SL-2",
+                      "tag": "knife"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "l2-fry",
+              "level": "Work center",
+              "label": "Fry and check",
+              "children": [
+                {
+                  "name": "fr-2",
+                  "level": "Work unit",
+                  "label": "Line 2 continuous fryer · 1.3 t/h",
+                  "asset": "FR-2",
+                  "children": [
+                    {
+                      "name": "oil_in",
+                      "level": "Tag",
+                      "label": "Oil temperature at the inlet",
+                      "unit": "°C",
+                      "asset": "FR-2",
+                      "tag": "oil_in"
+                    },
+                    {
+                      "name": "oil_out",
+                      "level": "Tag",
+                      "label": "Oil temperature at the outlet",
+                      "unit": "°C",
+                      "asset": "FR-2",
+                      "tag": "oil_out"
+                    },
+                    {
+                      "name": "ffa",
+                      "level": "Tag",
+                      "label": "Oil free fatty acids (FFA)",
+                      "unit": "%",
+                      "asset": "FR-2",
+                      "tag": "ffa"
+                    },
+                    {
+                      "name": "tpc",
+                      "level": "Tag",
+                      "label": "Total polar compounds",
+                      "unit": "%",
+                      "asset": "FR-2",
+                      "tag": "tpc"
+                    },
+                    {
+                      "name": "turnover",
+                      "level": "Tag",
+                      "label": "Oil turnover time",
+                      "unit": "h",
+                      "asset": "FR-2",
+                      "tag": "turnover"
+                    }
+                  ]
+                },
+                {
+                  "name": "nir-2",
+                  "level": "Work unit",
+                  "label": "Line 2 inline NIR",
+                  "asset": "NIR-2",
+                  "children": [
+                    {
+                      "name": "moist",
+                      "level": "Tag",
+                      "label": "Chip moisture",
+                      "unit": "%",
+                      "asset": "NIR-2",
+                      "tag": "moist"
+                    },
+                    {
+                      "name": "oil",
+                      "level": "Tag",
+                      "label": "Chip oil content",
+                      "unit": "%",
+                      "asset": "NIR-2",
+                      "tag": "oil"
+                    },
+                    {
+                      "name": "acryl",
+                      "level": "Tag",
+                      "label": "Predicted acrylamide",
+                      "unit": "ppb",
+                      "asset": "NIR-2",
+                      "tag": "acryl"
+                    },
+                    {
+                      "name": "colour",
+                      "level": "Tag",
+                      "label": "Chip colour (Agtron-type L)",
+                      "unit": "L",
+                      "asset": "NIR-2",
+                      "tag": "colour"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-2",
+                  "level": "Work unit",
+                  "label": "Line 2 chip colour camera and air-jet sorter",
+                  "asset": "VIS-2",
+                  "children": [
+                    {
+                      "name": "dark",
+                      "level": "Tag",
+                      "label": "Dark and burnt chips",
+                      "unit": "%",
+                      "asset": "VIS-2",
+                      "tag": "dark"
+                    },
+                    {
+                      "name": "reject",
+                      "level": "Tag",
+                      "label": "Air-jet rejects",
+                      "unit": "kg/h",
+                      "asset": "VIS-2",
+                      "tag": "reject"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "l2-pack",
+              "level": "Work center",
+              "label": "Season and pack",
+              "children": [
+                {
+                  "name": "sea-2",
+                  "level": "Work unit",
+                  "label": "Line 2 tumble seasoner · masala and cream-onion",
+                  "asset": "SEA-2",
+                  "children": [
+                    {
+                      "name": "dose",
+                      "level": "Tag",
+                      "label": "Seasoning dose",
+                      "unit": "%",
+                      "asset": "SEA-2",
+                      "tag": "dose"
+                    },
+                    {
+                      "name": "cover",
+                      "level": "Tag",
+                      "label": "Seasoning coverage (camera)",
+                      "unit": "%",
+                      "asset": "SEA-2",
+                      "tag": "cover"
+                    },
+                    {
+                      "name": "salt",
+                      "level": "Tag",
+                      "label": "Salt in chips",
+                      "unit": "%",
+                      "asset": "SEA-2",
+                      "tag": "salt"
+                    }
+                  ]
+                },
+                {
+                  "name": "pk-21",
+                  "level": "Work unit",
+                  "label": "Packer 21 · 52 g",
+                  "asset": "PK-21",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "Packer OEE",
+                      "unit": "%",
+                      "asset": "PK-21",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "bpm",
+                      "level": "Tag",
+                      "label": "Speed",
+                      "unit": "packs/min",
+                      "asset": "PK-21",
+                      "tag": "bpm"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Residual O₂ in the pack",
+                      "unit": "%",
+                      "asset": "PK-21",
+                      "tag": "o2"
+                    },
+                    {
+                      "name": "seal",
+                      "level": "Tag",
+                      "label": "Seal rejects",
+                      "unit": "%",
+                      "asset": "PK-21",
+                      "tag": "seal"
+                    }
+                  ]
+                },
+                {
+                  "name": "pk-22",
+                  "level": "Work unit",
+                  "label": "Packer 22 · 52 g",
+                  "asset": "PK-22",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "Packer OEE",
+                      "unit": "%",
+                      "asset": "PK-22",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "bpm",
+                      "level": "Tag",
+                      "label": "Speed",
+                      "unit": "packs/min",
+                      "asset": "PK-22",
+                      "tag": "bpm"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Residual O₂ in the pack",
+                      "unit": "%",
+                      "asset": "PK-22",
+                      "tag": "o2"
+                    },
+                    {
+                      "name": "seal",
+                      "level": "Tag",
+                      "label": "Seal rejects",
+                      "unit": "%",
+                      "asset": "PK-22",
+                      "tag": "seal"
+                    }
+                  ]
+                },
+                {
+                  "name": "pk-23",
+                  "level": "Work unit",
+                  "label": "Packer 23 · 115 g",
+                  "asset": "PK-23",
+                  "children": [
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "Packer OEE",
+                      "unit": "%",
+                      "asset": "PK-23",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "bpm",
+                      "level": "Tag",
+                      "label": "Speed",
+                      "unit": "packs/min",
+                      "asset": "PK-23",
+                      "tag": "bpm"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Residual O₂ in the pack",
+                      "unit": "%",
+                      "asset": "PK-23",
+                      "tag": "o2"
+                    },
+                    {
+                      "name": "seal",
+                      "level": "Tag",
+                      "label": "Seal rejects",
+                      "unit": "%",
+                      "asset": "PK-23",
+                      "tag": "seal"
+                    }
+                  ]
+                },
+                {
+                  "name": "cw-2",
+                  "level": "Work unit",
+                  "label": "Line 2 checkweigher and metal detector",
+                  "asset": "CW-2",
+                  "children": [
+                    {
+                      "name": "give",
+                      "level": "Tag",
+                      "label": "Give-away per pack (52 g)",
+                      "unit": "g",
+                      "asset": "CW-2",
+                      "tag": "give"
+                    },
+                    {
+                      "name": "rej",
+                      "level": "Tag",
+                      "label": "Checkweigher rejects",
+                      "unit": "%",
+                      "asset": "CW-2",
+                      "tag": "rej"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "heat",
+              "level": "Work center",
+              "label": "Thermic fluid",
+              "children": [
+                {
+                  "name": "tfh-1",
+                  "level": "Work unit",
+                  "label": "Thermic fluid heater 1 · 4 Mkcal/h (line 1)",
+                  "asset": "TFH-1",
+                  "children": [
+                    {
+                      "name": "out",
+                      "level": "Tag",
+                      "label": "Fluid outlet temperature",
+                      "unit": "°C",
+                      "asset": "TFH-1",
+                      "tag": "out"
+                    },
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "PNG flow",
+                      "unit": "Sm³/h",
+                      "asset": "TFH-1",
+                      "tag": "fuel"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Stack O₂",
+                      "unit": "%",
+                      "asset": "TFH-1",
+                      "tag": "o2"
+                    },
+                    {
+                      "name": "eff",
+                      "level": "Tag",
+                      "label": "Heater efficiency",
+                      "unit": "%",
+                      "asset": "TFH-1",
+                      "tag": "eff"
+                    }
+                  ]
+                },
+                {
+                  "name": "tfh-2",
+                  "level": "Work unit",
+                  "label": "Thermic fluid heater 2 · 4 Mkcal/h (line 2)",
+                  "asset": "TFH-2",
+                  "children": [
+                    {
+                      "name": "out",
+                      "level": "Tag",
+                      "label": "Fluid outlet temperature",
+                      "unit": "°C",
+                      "asset": "TFH-2",
+                      "tag": "out"
+                    },
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "PNG flow",
+                      "unit": "Sm³/h",
+                      "asset": "TFH-2",
+                      "tag": "fuel"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Stack O₂",
+                      "unit": "%",
+                      "asset": "TFH-2",
+                      "tag": "o2"
+                    },
+                    {
+                      "name": "eff",
+                      "level": "Tag",
+                      "label": "Heater efficiency",
+                      "unit": "%",
+                      "asset": "TFH-2",
+                      "tag": "eff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "gas-power",
+              "level": "Work center",
+              "label": "Nitrogen and power",
+              "children": [
+                {
+                  "name": "n2-01",
+                  "level": "Work unit",
+                  "label": "PSA nitrogen generator · 150 Nm³/h",
+                  "asset": "N2-01",
+                  "children": [
+                    {
+                      "name": "purity",
+                      "level": "Tag",
+                      "label": "Nitrogen purity",
+                      "unit": "%",
+                      "asset": "N2-01",
+                      "tag": "purity"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Nitrogen flow",
+                      "unit": "Nm³/h",
+                      "asset": "N2-01",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Compressor power",
+                      "unit": "kW",
+                      "asset": "N2-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "pcc-01",
+                  "level": "Work unit",
+                  "label": "Main 11 kV incomer",
+                  "asset": "PCC-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "MW",
+                      "asset": "PCC-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "PCC-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

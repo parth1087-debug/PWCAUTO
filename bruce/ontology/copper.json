@@ -1,0 +1,322 @@
+{
+  "demo": "copper",
+  "workspace": "ws_bni6s5jtGe",
+  "relations": [
+    {
+      "from": "OXY-01",
+      "relation": "supplies",
+      "to": "FSF-01",
+      "note": "oxygen-enriched process air"
+    },
+    {
+      "from": "OXY-01",
+      "relation": "supplies",
+      "to": "PSC-01",
+      "note": "oxygen enrichment"
+    },
+    {
+      "from": "OXY-01",
+      "relation": "supplies",
+      "to": "PSC-02",
+      "note": "oxygen enrichment"
+    },
+    {
+      "from": "FSF-01",
+      "relation": "flows",
+      "to": "WHB-01",
+      "note": "SO₂ off-gas"
+    },
+    {
+      "from": "WHB-01",
+      "relation": "flows",
+      "to": "ACP-01",
+      "note": "cooled SO₂ gas"
+    },
+    {
+      "from": "PSC-01",
+      "relation": "flows",
+      "to": "ACP-01",
+      "note": "converter off-gas"
+    },
+    {
+      "from": "PSC-02",
+      "relation": "flows",
+      "to": "ACP-01",
+      "note": "converter off-gas"
+    },
+    {
+      "from": "FSF-01",
+      "relation": "flows",
+      "to": "PSC-01",
+      "note": "matte"
+    },
+    {
+      "from": "FSF-01",
+      "relation": "flows",
+      "to": "PSC-02",
+      "note": "matte"
+    },
+    {
+      "from": "PSC-03",
+      "relation": "backs_up",
+      "to": "PSC-02",
+      "note": "standby converter"
+    },
+    {
+      "from": "PSC-01",
+      "relation": "flows",
+      "to": "AF-01",
+      "note": "blister copper"
+    },
+    {
+      "from": "PSC-02",
+      "relation": "flows",
+      "to": "AF-02",
+      "note": "blister copper"
+    },
+    {
+      "from": "AF-01",
+      "relation": "flows",
+      "to": "CW-01",
+      "note": "anode copper"
+    },
+    {
+      "from": "AF-02",
+      "relation": "flows",
+      "to": "CW-01",
+      "note": "anode copper"
+    },
+    {
+      "from": "CW-01",
+      "relation": "flows",
+      "to": "SEC-A",
+      "note": "anodes"
+    },
+    {
+      "from": "CW-01",
+      "relation": "flows",
+      "to": "SEC-B",
+      "note": "anodes"
+    },
+    {
+      "from": "CW-01",
+      "relation": "flows",
+      "to": "SEC-C",
+      "note": "anodes"
+    },
+    {
+      "from": "CW-01",
+      "relation": "flows",
+      "to": "SEC-D",
+      "note": "anodes"
+    },
+    {
+      "from": "CW-01",
+      "relation": "flows",
+      "to": "SEC-E",
+      "note": "anodes"
+    },
+    {
+      "from": "CW-01",
+      "relation": "flows",
+      "to": "SEC-F",
+      "note": "anodes"
+    },
+    {
+      "from": "ELC-01",
+      "relation": "supplies",
+      "to": "SEC-A",
+      "note": "electrolyte and additives"
+    },
+    {
+      "from": "ELC-01",
+      "relation": "supplies",
+      "to": "SEC-B",
+      "note": "electrolyte and additives"
+    },
+    {
+      "from": "ELC-01",
+      "relation": "supplies",
+      "to": "SEC-C",
+      "note": "electrolyte and additives"
+    },
+    {
+      "from": "ELC-01",
+      "relation": "supplies",
+      "to": "SEC-D",
+      "note": "electrolyte and additives"
+    },
+    {
+      "from": "ELC-01",
+      "relation": "supplies",
+      "to": "SEC-E",
+      "note": "electrolyte and additives"
+    },
+    {
+      "from": "ELC-01",
+      "relation": "supplies",
+      "to": "SEC-F",
+      "note": "electrolyte and additives"
+    },
+    {
+      "from": "SEC-A",
+      "relation": "flows",
+      "to": "CSM-01",
+      "note": "cathodes for stripping"
+    },
+    {
+      "from": "SEC-B",
+      "relation": "flows",
+      "to": "CSM-01",
+      "note": "cathodes for stripping"
+    },
+    {
+      "from": "SEC-C",
+      "relation": "flows",
+      "to": "CSM-01",
+      "note": "cathodes for stripping"
+    },
+    {
+      "from": "SEC-D",
+      "relation": "flows",
+      "to": "CSM-01",
+      "note": "cathodes for stripping"
+    },
+    {
+      "from": "SEC-E",
+      "relation": "flows",
+      "to": "CSM-01",
+      "note": "cathodes for stripping"
+    },
+    {
+      "from": "SEC-F",
+      "relation": "flows",
+      "to": "CSM-01",
+      "note": "cathodes for stripping"
+    },
+    {
+      "from": "RECT-01",
+      "relation": "feeds",
+      "to": "SEC-A",
+      "note": "DC"
+    },
+    {
+      "from": "RECT-01",
+      "relation": "feeds",
+      "to": "SEC-B",
+      "note": "DC"
+    },
+    {
+      "from": "RECT-01",
+      "relation": "feeds",
+      "to": "SEC-C",
+      "note": "DC"
+    },
+    {
+      "from": "RECT-02",
+      "relation": "feeds",
+      "to": "SEC-D",
+      "note": "DC"
+    },
+    {
+      "from": "RECT-02",
+      "relation": "feeds",
+      "to": "SEC-E",
+      "note": "DC"
+    },
+    {
+      "from": "RECT-02",
+      "relation": "feeds",
+      "to": "SEC-F",
+      "note": "DC"
+    },
+    {
+      "from": "THC-01",
+      "relation": "inspects",
+      "to": "SEC-A",
+      "note": "contact hot spots"
+    },
+    {
+      "from": "THC-01",
+      "relation": "inspects",
+      "to": "SEC-B",
+      "note": "contact hot spots"
+    },
+    {
+      "from": "THC-02",
+      "relation": "inspects",
+      "to": "SEC-C",
+      "note": "contact hot spots"
+    },
+    {
+      "from": "THC-02",
+      "relation": "inspects",
+      "to": "SEC-D",
+      "note": "contact hot spots"
+    },
+    {
+      "from": "THC-03",
+      "relation": "inspects",
+      "to": "SEC-E",
+      "note": "contact hot spots"
+    },
+    {
+      "from": "THC-03",
+      "relation": "inspects",
+      "to": "SEC-F",
+      "note": "contact hot spots"
+    },
+    {
+      "from": "CSM-01",
+      "relation": "flows",
+      "to": "ROD-01",
+      "note": "cathodes"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "RECT-01",
+      "note": "220 kV"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "RECT-02",
+      "note": "220 kV"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "OXY-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "ROD-01"
+    },
+    {
+      "from": "CW-01",
+      "relation": "causes",
+      "to": "SEC-C",
+      "note": "anode weight spread 6.8 kg: thick anodes short in section C"
+    },
+    {
+      "from": "PSC-02",
+      "relation": "causes",
+      "to": "ACP-01",
+      "note": "converter hot spot: blowing cut, uneven SO₂ to the acid plant"
+    },
+    {
+      "from": "ACP-01",
+      "relation": "causes",
+      "to": "FSF-01",
+      "note": "conversion 99.74 %: stack SO₂ near the limit can force a smelter cut"
+    },
+    {
+      "from": "AF-01",
+      "relation": "causes",
+      "to": "ROD-01",
+      "note": "anode refining short: oxygen in rod 382 ppm"
+    }
+  ]
+}

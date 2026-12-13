@@ -1,0 +1,485 @@
+{
+  "name": "tapti-cellulose",
+  "level": "Enterprise",
+  "label": "Tapti Cellulose",
+  "children": [
+    {
+      "name": "ukai",
+      "level": "Site",
+      "label": "Ukai fibre complex",
+      "children": [
+        {
+          "name": "pulp",
+          "level": "Area",
+          "label": "Dissolving pulp mill",
+          "children": [
+            {
+              "name": "pulp",
+              "level": "Work center",
+              "label": "Digester, bleaching and pulp machine",
+              "children": [
+                {
+                  "name": "dig-01",
+                  "level": "Work unit",
+                  "label": "Prehydrolysis kraft digester",
+                  "asset": "DIG-01",
+                  "children": [
+                    {
+                      "name": "kappa",
+                      "level": "Tag",
+                      "label": "Kappa number",
+                      "unit": "",
+                      "asset": "DIG-01",
+                      "tag": "kappa"
+                    },
+                    {
+                      "name": "r18",
+                      "level": "Tag",
+                      "label": "Alpha cellulose (R18)",
+                      "unit": "%",
+                      "asset": "DIG-01",
+                      "tag": "r18"
+                    },
+                    {
+                      "name": "hfactor",
+                      "level": "Tag",
+                      "label": "H-factor",
+                      "unit": "",
+                      "asset": "DIG-01",
+                      "tag": "hfactor"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Cooking temperature",
+                      "unit": "°C",
+                      "asset": "DIG-01",
+                      "tag": "temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "bl-01",
+                  "level": "Work unit",
+                  "label": "Bleach plant",
+                  "asset": "BL-01",
+                  "children": [
+                    {
+                      "name": "bright",
+                      "level": "Tag",
+                      "label": "Pulp brightness",
+                      "unit": "% ISO",
+                      "asset": "BL-01",
+                      "tag": "bright"
+                    },
+                    {
+                      "name": "clo2",
+                      "level": "Tag",
+                      "label": "ClO₂ use",
+                      "unit": "kg/t",
+                      "asset": "BL-01",
+                      "tag": "clo2"
+                    },
+                    {
+                      "name": "visc",
+                      "level": "Tag",
+                      "label": "Pulp viscosity",
+                      "unit": "cP",
+                      "asset": "BL-01",
+                      "tag": "visc"
+                    }
+                  ]
+                },
+                {
+                  "name": "pm-01",
+                  "level": "Work unit",
+                  "label": "Pulp drying machine",
+                  "asset": "PM-01",
+                  "children": [
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Pulp produced",
+                      "unit": "t/d",
+                      "asset": "PM-01",
+                      "tag": "rate"
+                    },
+                    {
+                      "name": "moist",
+                      "level": "Tag",
+                      "label": "Sheet moisture",
+                      "unit": "%",
+                      "asset": "PM-01",
+                      "tag": "moist"
+                    },
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Steam per tonne",
+                      "unit": "t/t",
+                      "asset": "PM-01",
+                      "tag": "steam"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "vsf",
+          "level": "Area",
+          "label": "Viscose fibre plant",
+          "children": [
+            {
+              "name": "visc",
+              "level": "Work center",
+              "label": "Viscose preparation",
+              "children": [
+                {
+                  "name": "vp-01",
+                  "level": "Work unit",
+                  "label": "Viscose preparation line 1",
+                  "asset": "VP-01",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Viscose filterability (Kw)",
+                      "unit": "",
+                      "asset": "VP-01",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "ripe",
+                      "level": "Tag",
+                      "label": "Ripening index (Hottenroth)",
+                      "unit": "",
+                      "asset": "VP-01",
+                      "tag": "ripe"
+                    },
+                    {
+                      "name": "cell",
+                      "level": "Tag",
+                      "label": "Cellulose in viscose",
+                      "unit": "%",
+                      "asset": "VP-01",
+                      "tag": "cell"
+                    },
+                    {
+                      "name": "cs2",
+                      "level": "Tag",
+                      "label": "CS₂ dose on cellulose",
+                      "unit": "%",
+                      "asset": "VP-01",
+                      "tag": "cs2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "spin",
+              "level": "Work center",
+              "label": "Spinning and after-treatment",
+              "children": [
+                {
+                  "name": "sp-01",
+                  "level": "Work unit",
+                  "label": "Spinning machine 1",
+                  "asset": "SP-01",
+                  "children": [
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Filament breaks per hour (camera)",
+                      "unit": "per h",
+                      "asset": "SP-01",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "press",
+                      "level": "Tag",
+                      "label": "Spinneret pressure (average)",
+                      "unit": "bar",
+                      "asset": "SP-01",
+                      "tag": "press"
+                    },
+                    {
+                      "name": "acid",
+                      "level": "Tag",
+                      "label": "Spin bath H₂SO₄",
+                      "unit": "g/l",
+                      "asset": "SP-01",
+                      "tag": "acid"
+                    },
+                    {
+                      "name": "zn",
+                      "level": "Tag",
+                      "label": "Spin bath zinc",
+                      "unit": "g/l",
+                      "asset": "SP-01",
+                      "tag": "zn"
+                    },
+                    {
+                      "name": "btemp",
+                      "level": "Tag",
+                      "label": "Spin bath temperature",
+                      "unit": "°C",
+                      "asset": "SP-01",
+                      "tag": "btemp"
+                    }
+                  ]
+                },
+                {
+                  "name": "sp-02",
+                  "level": "Work unit",
+                  "label": "Spinning machine 2",
+                  "asset": "SP-02",
+                  "children": [
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Filament breaks per hour (camera)",
+                      "unit": "per h",
+                      "asset": "SP-02",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "press",
+                      "level": "Tag",
+                      "label": "Spinneret pressure (average)",
+                      "unit": "bar",
+                      "asset": "SP-02",
+                      "tag": "press"
+                    },
+                    {
+                      "name": "acid",
+                      "level": "Tag",
+                      "label": "Spin bath H₂SO₄",
+                      "unit": "g/l",
+                      "asset": "SP-02",
+                      "tag": "acid"
+                    },
+                    {
+                      "name": "zn",
+                      "level": "Tag",
+                      "label": "Spin bath zinc",
+                      "unit": "g/l",
+                      "asset": "SP-02",
+                      "tag": "zn"
+                    },
+                    {
+                      "name": "btemp",
+                      "level": "Tag",
+                      "label": "Spin bath temperature",
+                      "unit": "°C",
+                      "asset": "SP-02",
+                      "tag": "btemp"
+                    }
+                  ]
+                },
+                {
+                  "name": "at-01",
+                  "level": "Work unit",
+                  "label": "After-treatment and cutter",
+                  "asset": "AT-01",
+                  "children": [
+                    {
+                      "name": "tenacity",
+                      "level": "Tag",
+                      "label": "Fibre tenacity (dry)",
+                      "unit": "cN/tex",
+                      "asset": "AT-01",
+                      "tag": "tenacity"
+                    },
+                    {
+                      "name": "denier",
+                      "level": "Tag",
+                      "label": "Linear density CV",
+                      "unit": "%",
+                      "asset": "AT-01",
+                      "tag": "denier"
+                    },
+                    {
+                      "name": "white",
+                      "level": "Tag",
+                      "label": "Fibre whiteness",
+                      "unit": "%",
+                      "asset": "AT-01",
+                      "tag": "white"
+                    },
+                    {
+                      "name": "finish",
+                      "level": "Tag",
+                      "label": "Finish oil on fibre",
+                      "unit": "%",
+                      "asset": "AT-01",
+                      "tag": "finish"
+                    }
+                  ]
+                },
+                {
+                  "name": "dry-01",
+                  "level": "Work unit",
+                  "label": "Fibre dryer",
+                  "asset": "DRY-01",
+                  "children": [
+                    {
+                      "name": "moist",
+                      "level": "Tag",
+                      "label": "Fibre moisture at exit",
+                      "unit": "%",
+                      "asset": "DRY-01",
+                      "tag": "moist"
+                    },
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Steam per tonne fibre",
+                      "unit": "t/t",
+                      "asset": "DRY-01",
+                      "tag": "steam"
+                    },
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Fibre output",
+                      "unit": "t/d",
+                      "asset": "DRY-01",
+                      "tag": "rate"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "recovery",
+          "level": "Area",
+          "label": "Chemical recovery",
+          "children": [
+            {
+              "name": "rec",
+              "level": "Work center",
+              "label": "CS₂ recovery and acid station",
+              "children": [
+                {
+                  "name": "cs2-01",
+                  "level": "Work unit",
+                  "label": "CS₂ recovery plant",
+                  "asset": "CS2-01",
+                  "children": [
+                    {
+                      "name": "rec",
+                      "level": "Tag",
+                      "label": "CS₂ recovery",
+                      "unit": "%",
+                      "asset": "CS2-01",
+                      "tag": "rec"
+                    },
+                    {
+                      "name": "stack",
+                      "level": "Tag",
+                      "label": "CS₂ at the stack",
+                      "unit": "mg/Nm³",
+                      "asset": "CS2-01",
+                      "tag": "stack"
+                    },
+                    {
+                      "name": "h2s",
+                      "level": "Tag",
+                      "label": "H₂S at the stack",
+                      "unit": "mg/Nm³",
+                      "asset": "CS2-01",
+                      "tag": "h2s"
+                    },
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Bed regeneration steam",
+                      "unit": "t/h",
+                      "asset": "CS2-01",
+                      "tag": "steam"
+                    }
+                  ]
+                },
+                {
+                  "name": "acid-01",
+                  "level": "Work unit",
+                  "label": "Acid bath evaporation",
+                  "asset": "ACID-01",
+                  "children": [
+                    {
+                      "name": "evap",
+                      "level": "Tag",
+                      "label": "Evaporation rate",
+                      "unit": "t/h",
+                      "asset": "ACID-01",
+                      "tag": "evap"
+                    },
+                    {
+                      "name": "ss",
+                      "level": "Tag",
+                      "label": "Sodium sulphate made",
+                      "unit": "t/d",
+                      "asset": "ACID-01",
+                      "tag": "ss"
+                    },
+                    {
+                      "name": "dt",
+                      "level": "Tag",
+                      "label": "Evaporator ΔT (fouling)",
+                      "unit": "°C",
+                      "asset": "ACID-01",
+                      "tag": "dt"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "power",
+              "level": "Work center",
+              "label": "Power",
+              "children": [
+                {
+                  "name": "grid-01",
+                  "level": "Work unit",
+                  "label": "Main incomer",
+                  "asset": "GRID-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "MW",
+                      "asset": "GRID-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "water",
+                      "level": "Tag",
+                      "label": "Water per tonne fibre",
+                      "unit": "m³/t",
+                      "asset": "GRID-01",
+                      "tag": "water"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

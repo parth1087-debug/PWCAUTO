@@ -1,0 +1,222 @@
+{
+  "demo": "cement",
+  "workspace": "ws_MKjfM9LH3n",
+  "relations": [
+    {
+      "from": "CR-01",
+      "relation": "flows",
+      "to": "BC-03",
+      "note": "crushed limestone"
+    },
+    {
+      "from": "BC-03",
+      "relation": "flows",
+      "to": "RM-01",
+      "note": "limestone from the stacker and reclaimer"
+    },
+    {
+      "from": "RM-01",
+      "relation": "flows",
+      "to": "PH-01",
+      "note": "raw meal through the blending silo"
+    },
+    {
+      "from": "PH-01",
+      "relation": "flows",
+      "to": "KL-01",
+      "note": "calcined meal at the kiln inlet"
+    },
+    {
+      "from": "KL-01",
+      "relation": "flows",
+      "to": "CL-01",
+      "note": "hot clinker"
+    },
+    {
+      "from": "CL-01",
+      "relation": "flows",
+      "to": "CM-01",
+      "note": "clinker from the silo"
+    },
+    {
+      "from": "CL-01",
+      "relation": "flows",
+      "to": "CM-02",
+      "note": "clinker from the silo"
+    },
+    {
+      "from": "CM-01",
+      "relation": "flows",
+      "to": "PK-01",
+      "note": "cement from silo 1"
+    },
+    {
+      "from": "CM-02",
+      "relation": "flows",
+      "to": "PK-02",
+      "note": "cement from silo 2"
+    },
+    {
+      "from": "CML-01",
+      "relation": "flows",
+      "to": "KL-01",
+      "note": "fine coal to the main burner"
+    },
+    {
+      "from": "CML-01",
+      "relation": "flows",
+      "to": "PH-01",
+      "note": "fine coal to the calciner"
+    },
+    {
+      "from": "AFR-01",
+      "relation": "flows",
+      "to": "PH-01",
+      "note": "RDF and alternative fuel to the calciner"
+    },
+    {
+      "from": "ID-01",
+      "relation": "supplies",
+      "to": "PH-01",
+      "note": "draft through the preheater"
+    },
+    {
+      "from": "RMF-01",
+      "relation": "supplies",
+      "to": "RM-01",
+      "note": "hot gas and draft for drying"
+    },
+    {
+      "from": "PH-01",
+      "relation": "supplies",
+      "to": "RM-01",
+      "note": "preheater exit gas for raw meal drying"
+    },
+    {
+      "from": "CL-01",
+      "relation": "supplies",
+      "to": "KL-01",
+      "note": "secondary air"
+    },
+    {
+      "from": "CL-01",
+      "relation": "supplies",
+      "to": "CML-01",
+      "note": "hot air for coal drying"
+    },
+    {
+      "from": "PH-01",
+      "relation": "supplies",
+      "to": "WHR-01",
+      "note": "PH exhaust gas"
+    },
+    {
+      "from": "CL-01",
+      "relation": "supplies",
+      "to": "WHR-01",
+      "note": "cooler mid-tap air"
+    },
+    {
+      "from": "AC-11",
+      "relation": "supplies",
+      "to": "PK-01",
+      "note": "packer air"
+    },
+    {
+      "from": "AC-11",
+      "relation": "supplies",
+      "to": "PK-02",
+      "note": "packer air"
+    },
+    {
+      "from": "AC-11",
+      "relation": "supplies",
+      "to": "CML-01",
+      "note": "bag filter pulse air"
+    },
+    {
+      "from": "MCH-01",
+      "relation": "drives",
+      "to": "CM-01",
+      "note": "grinding media charge sets mill output"
+    },
+    {
+      "from": "MCH-02",
+      "relation": "drives",
+      "to": "CM-02",
+      "note": "grinding media charge sets mill output"
+    },
+    {
+      "from": "HB-01",
+      "relation": "inspects",
+      "to": "KL-01",
+      "note": "heat consumption per kg clinker"
+    },
+    {
+      "from": "KCAM-01",
+      "relation": "inspects",
+      "to": "KL-01",
+      "note": "burning zone image and shell temperatures"
+    },
+    {
+      "from": "CCAM-01",
+      "relation": "inspects",
+      "to": "CL-01",
+      "note": "cooler inlet and red river"
+    },
+    {
+      "from": "CEMS-01",
+      "relation": "inspects",
+      "to": "ID-01",
+      "note": "NOx, SO2 and dust at the stack"
+    },
+    {
+      "from": "BCAM-01",
+      "relation": "inspects",
+      "to": "PK-02",
+      "note": "burst bags and truck loading"
+    },
+    {
+      "from": "BCAM-01",
+      "relation": "inspects",
+      "to": "PK-01",
+      "note": "burst bags and truck loading"
+    },
+    {
+      "from": "PH-01",
+      "relation": "causes",
+      "to": "KL-01",
+      "note": "cyclone C4 jamming risk would stop kiln feed"
+    },
+    {
+      "from": "KL-01",
+      "relation": "causes",
+      "to": "CM-01",
+      "note": "free lime 1.45 % lowers cement strength"
+    },
+    {
+      "from": "CL-01",
+      "relation": "causes",
+      "to": "KL-01",
+      "note": "red river: poor heat recuperation raises heat consumption"
+    },
+    {
+      "from": "PH-01",
+      "relation": "causes",
+      "to": "HB-01",
+      "note": "false air at the kiln inlet seal: largest heat loss"
+    },
+    {
+      "from": "MCH-01",
+      "relation": "causes",
+      "to": "CM-01",
+      "note": "worn media: filling 28.1 % against 30.5 % design, lower output"
+    },
+    {
+      "from": "CML-01",
+      "relation": "causes",
+      "to": "KL-01",
+      "note": "CO 420 ppm at the bag filter: fire risk can trip coal firing"
+    }
+  ]
+}

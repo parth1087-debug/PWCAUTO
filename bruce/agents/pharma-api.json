@@ -1,0 +1,287 @@
+{
+  "demo": "pharma-api",
+  "live": {
+    "copilot": "6b0d7969bee99942f628dfe8",
+    "uns": "ws_jFlvZaI-EE"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "pharma-api"
+    }
+  },
+  "agents": [
+    {
+      "id": "pharma-api.process",
+      "name": "Process Agent",
+      "version": "1.6.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Keep reactions inside BPR ranges. Watch exotherms, dosing and temperature, explain excursions and draft dosing changes for approval.",
+      "skills": [
+        "exotherm-watch",
+        "drying-endpoint"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.forecast"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "mass_temp > 55"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pharma-api",
+        "uns": "vardhan/api-unit-3/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "pharma-api.asset-health",
+      "name": "Asset Health Agent",
+      "version": "2.2.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Detect developing faults on centrifuges, reactors, dryers and utilities, and estimate remaining life.",
+      "skills": [
+        "bearing-diagnosis"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.rul_predict",
+        "sap_pm.create_notification",
+        "sap_pm.create_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "health < 50"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "pharma-api",
+        "uns": "vardhan/api-unit-3/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "pharma-api.quality",
+      "name": "Quality & Compliance Agent",
+      "version": "1.9.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Link LIMS results to process data, draft deviations with impact assessment and CAPA, and track batch release.",
+      "skills": [
+        "deviation-drafting",
+        "drying-endpoint"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "sap_qm.create_quality_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "BPR range excursion"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-05",
+        "P-07"
+      ],
+      "data_scope": {
+        "demo": "pharma-api",
+        "uns": "vardhan/api-unit-3/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "pharma-api.yield-cost",
+      "name": "Yield & Cost Agent",
+      "version": "1.4.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track batch yield, solvent recovery and conversion cost per kg, and rank the losses.",
+      "skills": [
+        "solvent-balance"
+      ],
+      "tools": [
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_oee_losses",
+        "plantdb.get_production"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pharma-api",
+        "uns": "vardhan/api-unit-3/#"
+      },
+      "domain": "cost"
+    },
+    {
+      "id": "pharma-api.energy",
+      "name": "Energy & Utilities Agent",
+      "version": "1.7.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track steam, power and brine per kg API, watch chiller COP and column performance, and advise utility setpoints.",
+      "skills": [
+        "utility-optimiser",
+        "solvent-balance"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_tag_history"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "cop < 4.2"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pharma-api",
+        "uns": "vardhan/api-unit-3/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "pharma-api.batch-report",
+      "name": "Batch Report Agent",
+      "version": "3.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write daily batch status, shift handover summaries and review-by-exception notes for the eBR.",
+      "skills": [
+        "deviation-drafting"
+      ],
+      "tools": [
+        "plantdb.get_production",
+        "plantdb.get_kpis",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "30 7 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pharma-api",
+        "uns": "vardhan/api-unit-3/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

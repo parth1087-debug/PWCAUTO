@@ -1,0 +1,218 @@
+{
+  "demo": "lgb",
+  "workspace": "ws_CsT97v46k0",
+  "relations": [
+    {
+      "from": "INC-01",
+      "relation": "feeds",
+      "to": "TR-01",
+      "note": "22 kV grid"
+    },
+    {
+      "from": "PV-01",
+      "relation": "feeds",
+      "to": "TR-01",
+      "note": "rooftop solar on the LT bus"
+    },
+    {
+      "from": "DG-01",
+      "relation": "backs_up",
+      "to": "INC-01",
+      "note": "grid outage"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "HTF-01",
+      "note": "heaters, fans and quench"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "HTF-02",
+      "note": "heaters and belt drive"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CA-03"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "AC-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "AC-02"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CH-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CT-01",
+      "note": "fans and pumps"
+    },
+    {
+      "from": "HTF-01",
+      "relation": "flows",
+      "to": "CA-03",
+      "note": "carburised pins and bushes"
+    },
+    {
+      "from": "HTF-02",
+      "relation": "flows",
+      "to": "CA-03",
+      "note": "hardened plates and rollers"
+    },
+    {
+      "from": "CA-03",
+      "relation": "flows",
+      "to": "PG-01",
+      "note": "assembled chain"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "CA-03",
+      "note": "pressing and riveting air"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "CA-03",
+      "note": "pressing and riveting air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "HTF-01",
+      "note": "door and handler air"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "HTF-01",
+      "note": "quench oil cooler"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "CH-01",
+      "note": "condenser water"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "HTF-02",
+      "note": "quench tank cooling"
+    },
+    {
+      "from": "VIS-ASM-01",
+      "relation": "inspects",
+      "to": "CA-03",
+      "note": "missing pins and link defects"
+    },
+    {
+      "from": "VIS-SEA-01",
+      "relation": "inspects",
+      "to": "CA-03",
+      "note": "O-ring seals on sealed chain"
+    },
+    {
+      "from": "PG-01",
+      "relation": "tests",
+      "to": "CA-03",
+      "note": "chain length and pitch"
+    },
+    {
+      "from": "VIS-BLA-01",
+      "relation": "inspects",
+      "to": "FB-07",
+      "note": "burr, shear zone and flatness of blanked plates"
+    },
+    {
+      "from": "FB-07",
+      "relation": "flows",
+      "to": "CA-03",
+      "note": "fine blanked plates to Annur assembly"
+    },
+    {
+      "from": "HB-11",
+      "relation": "flows",
+      "to": "IH-04",
+      "note": "hobbed sprockets"
+    },
+    {
+      "from": "VIS-SPR-01",
+      "relation": "inspects",
+      "to": "IH-04",
+      "note": "surface cracks and hardening pattern"
+    },
+    {
+      "from": "INC-B1",
+      "relation": "feeds",
+      "to": "TR-B2",
+      "note": "11 kV grid"
+    },
+    {
+      "from": "TR-B2",
+      "relation": "feeds",
+      "to": "VIS-KIT-01",
+      "note": "kit packing line"
+    },
+    {
+      "from": "VIS-KIT-01",
+      "relation": "inspects",
+      "to": "TR-B2",
+      "note": "kit content against the BOM"
+    },
+    {
+      "from": "BH-03",
+      "relation": "flows",
+      "to": "VIS-FOR-01",
+      "note": "hot billets to the forging press"
+    },
+    {
+      "from": "VIS-FOR-01",
+      "relation": "inspects",
+      "to": "BH-03",
+      "note": "scale, laps and folds after forging"
+    },
+    {
+      "from": "HTF-01",
+      "relation": "causes",
+      "to": "TR-01",
+      "note": "idle burn with the door open: wasted kWh on high fire"
+    },
+    {
+      "from": "AC-02",
+      "relation": "causes",
+      "to": "TR-01",
+      "note": "leak load 78 kW with assembly stopped"
+    },
+    {
+      "from": "VIS-SEA-01",
+      "relation": "causes",
+      "to": "CA-03",
+      "note": "missing O-rings up to 640 ppm on line 3"
+    },
+    {
+      "from": "TR-B2",
+      "relation": "causes",
+      "to": "INC-B1",
+      "note": "91 % load and THD 9.4 %: oil 82 °C"
+    },
+    {
+      "from": "BH-03",
+      "relation": "causes",
+      "to": "VIS-FOR-01",
+      "note": "billet exit 1,248 °C against 1,180 °C: scale and grain growth"
+    }
+  ]
+}

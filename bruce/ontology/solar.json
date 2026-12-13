@@ -1,0 +1,198 @@
+{
+  "demo": "solar",
+  "workspace": "ws_-EvBjF_s0W",
+  "relations": [
+    {
+      "from": "BH-INV-01",
+      "relation": "feeds",
+      "to": "BH-IDT-03",
+      "note": "LV AC, ICR-03"
+    },
+    {
+      "from": "BH-INV-02",
+      "relation": "feeds",
+      "to": "BH-IDT-03",
+      "note": "LV AC, ICR-03"
+    },
+    {
+      "from": "BH-INV-03",
+      "relation": "feeds",
+      "to": "BH-IDT-03",
+      "note": "LV AC, ICR-03"
+    },
+    {
+      "from": "BH-IDT-03",
+      "relation": "feeds",
+      "to": "BH-PTR-01",
+      "note": "33 kV collector feeder"
+    },
+    {
+      "from": "BH-INV-04",
+      "relation": "feeds",
+      "to": "BH-PTR-01",
+      "note": "33 kV collector feeder, Block B"
+    },
+    {
+      "from": "BH-TRK-07",
+      "relation": "drives",
+      "to": "BH-INV-04",
+      "note": "tracker row angle sets the DC input of Block B"
+    },
+    {
+      "from": "BH-WMS-01",
+      "relation": "inspects",
+      "to": "BH-INV-01",
+      "note": "irradiance for expected yield and PR"
+    },
+    {
+      "from": "BH-WMS-01",
+      "relation": "inspects",
+      "to": "BH-INV-04",
+      "note": "irradiance for expected yield and PR"
+    },
+    {
+      "from": "BH-SMS-01",
+      "relation": "inspects",
+      "to": "BH-INV-02",
+      "note": "soiling ratio for the cleaning plan"
+    },
+    {
+      "from": "PV-INV-01",
+      "relation": "feeds",
+      "to": "PV-PTR-01",
+      "note": "33 kV collector feeder, Block A"
+    },
+    {
+      "from": "PV-INV-02",
+      "relation": "feeds",
+      "to": "PV-PTR-01",
+      "note": "33 kV collector feeder, Block A"
+    },
+    {
+      "from": "PV-INV-05",
+      "relation": "feeds",
+      "to": "PV-IDT-02",
+      "note": "LV AC, Block B"
+    },
+    {
+      "from": "PV-INV-06",
+      "relation": "feeds",
+      "to": "PV-IDT-02",
+      "note": "LV AC, Block B"
+    },
+    {
+      "from": "PV-IDT-02",
+      "relation": "feeds",
+      "to": "PV-PTR-01",
+      "note": "33 kV collector feeder"
+    },
+    {
+      "from": "PV-WMS-01",
+      "relation": "inspects",
+      "to": "PV-INV-01",
+      "note": "irradiance for expected yield and PR"
+    },
+    {
+      "from": "PV-WMS-01",
+      "relation": "inspects",
+      "to": "PV-INV-05",
+      "note": "irradiance for expected yield and PR"
+    },
+    {
+      "from": "PV-SMS-01",
+      "relation": "inspects",
+      "to": "PV-INV-05",
+      "note": "soiling ratio Block B"
+    },
+    {
+      "from": "PV-SMS-01",
+      "relation": "inspects",
+      "to": "PV-INV-06",
+      "note": "soiling ratio Block B"
+    },
+    {
+      "from": "KN-INV-01",
+      "relation": "feeds",
+      "to": "KN-PTR-01",
+      "note": "33 kV collector feeder, Block A"
+    },
+    {
+      "from": "KN-INV-02",
+      "relation": "feeds",
+      "to": "KN-PTR-01",
+      "note": "33 kV collector feeder, Block A"
+    },
+    {
+      "from": "KN-INV-03",
+      "relation": "feeds",
+      "to": "KN-IDT-02",
+      "note": "LV AC, ICR-02"
+    },
+    {
+      "from": "KN-IDT-02",
+      "relation": "feeds",
+      "to": "KN-PTR-01",
+      "note": "33 kV collector feeder"
+    },
+    {
+      "from": "KN-TRK-11",
+      "relation": "drives",
+      "to": "KN-INV-01",
+      "note": "tracker row angle sets the DC input"
+    },
+    {
+      "from": "KN-TRK-12",
+      "relation": "drives",
+      "to": "KN-INV-02",
+      "note": "tracker row angle sets the DC input"
+    },
+    {
+      "from": "KN-WMS-01",
+      "relation": "inspects",
+      "to": "KN-INV-01",
+      "note": "irradiance for expected yield and PR"
+    },
+    {
+      "from": "KN-WMS-01",
+      "relation": "inspects",
+      "to": "KN-INV-03",
+      "note": "irradiance for expected yield and PR"
+    },
+    {
+      "from": "KN-SMS-01",
+      "relation": "inspects",
+      "to": "KN-WMS-01",
+      "note": "reference cell checks the pyranometer"
+    },
+    {
+      "from": "BH-INV-03",
+      "relation": "causes",
+      "to": "BH-IDT-03",
+      "note": "IGBT derating at 90 °C cuts ICR-03 output"
+    },
+    {
+      "from": "PV-SMS-01",
+      "relation": "causes",
+      "to": "PV-INV-05",
+      "note": "soiling ratio 0.93: string current down 6 %"
+    },
+    {
+      "from": "KN-TRK-12",
+      "relation": "causes",
+      "to": "KN-INV-02",
+      "note": "tracker stuck at stow: 38° tracking error, yield loss"
+    },
+    {
+      "from": "BH-PTR-01",
+      "relation": "causes",
+      "to": "BH-INV-01",
+      "note": "transformer oil 91 °C: curtailment risk for the whole Bhadla block"
+    },
+    {
+      "from": "KN-SMS-01",
+      "relation": "causes",
+      "to": "KN-WMS-01",
+      "note": "pyranometer 4.2 % high: PR under-reported"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "demo": "safety",
+  "workspace": "ws_BTm3cLNHhE",
+  "relations": [
+    {
+      "from": "CAM-PS-01",
+      "relation": "inspects",
+      "to": "ZN-PRESS",
+      "note": "watches the zone"
+    },
+    {
+      "from": "CAM-PS-02",
+      "relation": "inspects",
+      "to": "ZN-PRESS",
+      "note": "watches the zone"
+    },
+    {
+      "from": "CAM-PS-03",
+      "relation": "inspects",
+      "to": "ZN-PRESS",
+      "note": "watches the zone"
+    },
+    {
+      "from": "CAM-FB-01",
+      "relation": "inspects",
+      "to": "ZN-FAB",
+      "note": "watches the zone"
+    },
+    {
+      "from": "CAM-FB-02",
+      "relation": "inspects",
+      "to": "ZN-FAB",
+      "note": "watches the zone"
+    },
+    {
+      "from": "CAM-FB-03",
+      "relation": "inspects",
+      "to": "ZN-FAB",
+      "note": "watches the zone"
+    },
+    {
+      "from": "CAM-ST-01",
+      "relation": "inspects",
+      "to": "ZN-STORES",
+      "note": "watches the zone"
+    },
+    {
+      "from": "CAM-ST-02",
+      "relation": "inspects",
+      "to": "ZN-STORES",
+      "note": "watches the zone"
+    },
+    {
+      "from": "CAM-GT-01",
+      "relation": "inspects",
+      "to": "ZN-GATE",
+      "note": "watches the zone"
+    },
+    {
+      "from": "CAM-GT-02",
+      "relation": "inspects",
+      "to": "ZN-GATE",
+      "note": "watches the zone"
+    },
+    {
+      "from": "CAM-PM-01",
+      "relation": "inspects",
+      "to": "ZN-YARD",
+      "note": "watches the zone"
+    },
+    {
+      "from": "CAM-PM-02",
+      "relation": "inspects",
+      "to": "ZN-YARD",
+      "note": "watches the zone"
+    },
+    {
+      "from": "CAM-PS-01",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "RTSP video stream"
+    },
+    {
+      "from": "CAM-PS-02",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "RTSP video stream"
+    },
+    {
+      "from": "CAM-PS-03",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "RTSP video stream"
+    },
+    {
+      "from": "CAM-FB-01",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "RTSP video stream"
+    },
+    {
+      "from": "CAM-FB-02",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "RTSP video stream"
+    },
+    {
+      "from": "CAM-FB-03",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "RTSP video stream"
+    },
+    {
+      "from": "CAM-ST-01",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "RTSP video stream"
+    },
+    {
+      "from": "CAM-ST-02",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "RTSP video stream"
+    },
+    {
+      "from": "CAM-GT-01",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "RTSP video stream"
+    },
+    {
+      "from": "CAM-GT-02",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "RTSP video stream"
+    },
+    {
+      "from": "CAM-PM-01",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "RTSP video stream"
+    },
+    {
+      "from": "CAM-PM-02",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "RTSP video stream"
+    },
+    {
+      "from": "CAM-PS-01",
+      "relation": "supplies",
+      "to": "EDGE-01",
+      "note": "frames for AI detection"
+    },
+    {
+      "from": "CAM-PS-02",
+      "relation": "supplies",
+      "to": "EDGE-01",
+      "note": "frames for AI detection"
+    },
+    {
+      "from": "CAM-PS-03",
+      "relation": "supplies",
+      "to": "EDGE-01",
+      "note": "frames for AI detection"
+    },
+    {
+      "from": "CAM-FB-01",
+      "relation": "supplies",
+      "to": "EDGE-01",
+      "note": "frames for AI detection"
+    },
+    {
+      "from": "CAM-FB-02",
+      "relation": "supplies",
+      "to": "EDGE-01",
+      "note": "frames for AI detection"
+    },
+    {
+      "from": "CAM-FB-03",
+      "relation": "supplies",
+      "to": "EDGE-01",
+      "note": "frames for AI detection"
+    },
+    {
+      "from": "CAM-ST-01",
+      "relation": "supplies",
+      "to": "EDGE-01",
+      "note": "frames for AI detection"
+    },
+    {
+      "from": "CAM-ST-02",
+      "relation": "supplies",
+      "to": "EDGE-01",
+      "note": "frames for AI detection"
+    },
+    {
+      "from": "CAM-GT-01",
+      "relation": "supplies",
+      "to": "EDGE-01",
+      "note": "frames for AI detection"
+    },
+    {
+      "from": "CAM-GT-02",
+      "relation": "supplies",
+      "to": "EDGE-01",
+      "note": "frames for AI detection"
+    },
+    {
+      "from": "CAM-PM-01",
+      "relation": "supplies",
+      "to": "EDGE-01",
+      "note": "frames for AI detection"
+    },
+    {
+      "from": "CAM-PM-02",
+      "relation": "supplies",
+      "to": "EDGE-01",
+      "note": "frames for AI detection"
+    },
+    {
+      "from": "EDGE-01",
+      "relation": "supplies",
+      "to": "NVR-01",
+      "note": "events and clips to the VMS"
+    },
+    {
+      "from": "CAM-FB-02",
+      "relation": "causes",
+      "to": "EDGE-01",
+      "note": "dirty lens: detection confidence 0.69"
+    },
+    {
+      "from": "CAM-FB-01",
+      "relation": "causes",
+      "to": "ZN-FAB",
+      "note": "helmet compliance 81 % on night shift, contractor group CG-07"
+    },
+    {
+      "from": "CAM-PS-02",
+      "relation": "causes",
+      "to": "ZN-PRESS",
+      "note": "2.4 intrusions per hour into the robot cell in auto"
+    },
+    {
+      "from": "CAM-GT-01",
+      "relation": "causes",
+      "to": "ZN-GATE",
+      "note": "86 people against 60 at shift change"
+    },
+    {
+      "from": "CAM-PM-02",
+      "relation": "causes",
+      "to": "ZN-YARD",
+      "note": "boundary breach with material passed over the fence"
+    },
+    {
+      "from": "CAM-ST-01",
+      "relation": "causes",
+      "to": "ZN-STORES",
+      "note": "phone use near forklifts: proximity alerts rising"
+    }
+  ]
+}

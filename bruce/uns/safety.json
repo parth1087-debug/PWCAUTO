@@ -1,0 +1,1258 @@
+{
+  "name": "trinetra",
+  "level": "Enterprise",
+  "label": "Trinetra Metalforms Ltd",
+  "children": [
+    {
+      "name": "hosur-works",
+      "level": "Site",
+      "label": "Hosur Works",
+      "children": [
+        {
+          "name": "press-shop",
+          "level": "Area",
+          "label": "Press shop",
+          "children": [
+            {
+              "name": "press-line-a",
+              "level": "Work center",
+              "label": "Press line A and robot cell",
+              "children": [
+                {
+                  "name": "cam-ps-01",
+                  "level": "Work unit",
+                  "label": "PPE camera · Press line A operator side",
+                  "asset": "CAM-PS-01",
+                  "children": [
+                    {
+                      "name": "helmet_viol",
+                      "level": "Tag",
+                      "label": "Helmet not worn",
+                      "unit": "/h",
+                      "asset": "CAM-PS-01",
+                      "tag": "helmet_viol"
+                    },
+                    {
+                      "name": "ppe_viol",
+                      "level": "Tag",
+                      "label": "Other PPE missing (vest, gloves, goggles, shoes)",
+                      "unit": "/h",
+                      "asset": "CAM-PS-01",
+                      "tag": "ppe_viol"
+                    },
+                    {
+                      "name": "people",
+                      "level": "Tag",
+                      "label": "People in view",
+                      "unit": "people",
+                      "asset": "CAM-PS-01",
+                      "tag": "people"
+                    },
+                    {
+                      "name": "compliance",
+                      "level": "Tag",
+                      "label": "PPE compliance",
+                      "unit": "%",
+                      "asset": "CAM-PS-01",
+                      "tag": "compliance"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Detection confidence (mean)",
+                      "unit": "%",
+                      "asset": "CAM-PS-01",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "fps",
+                      "level": "Tag",
+                      "label": "Frame rate",
+                      "unit": "fps",
+                      "asset": "CAM-PS-01",
+                      "tag": "fps"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency",
+                      "unit": "ms",
+                      "asset": "CAM-PS-01",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "uptime",
+                      "level": "Tag",
+                      "label": "Camera uptime (24 h)",
+                      "unit": "%",
+                      "asset": "CAM-PS-01",
+                      "tag": "uptime"
+                    }
+                  ]
+                },
+                {
+                  "name": "cam-ps-02",
+                  "level": "Work unit",
+                  "label": "Restricted-zone camera · Press 4 robot cell",
+                  "asset": "CAM-PS-02",
+                  "children": [
+                    {
+                      "name": "intrusions",
+                      "level": "Tag",
+                      "label": "Intrusions into danger zone",
+                      "unit": "/h",
+                      "asset": "CAM-PS-02",
+                      "tag": "intrusions"
+                    },
+                    {
+                      "name": "dwell_s",
+                      "level": "Tag",
+                      "label": "Longest dwell inside zone",
+                      "unit": "s",
+                      "asset": "CAM-PS-02",
+                      "tag": "dwell_s"
+                    },
+                    {
+                      "name": "people",
+                      "level": "Tag",
+                      "label": "People in view",
+                      "unit": "people",
+                      "asset": "CAM-PS-02",
+                      "tag": "people"
+                    },
+                    {
+                      "name": "helmet_viol",
+                      "level": "Tag",
+                      "label": "Helmet not worn",
+                      "unit": "/h",
+                      "asset": "CAM-PS-02",
+                      "tag": "helmet_viol"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Detection confidence (mean)",
+                      "unit": "%",
+                      "asset": "CAM-PS-02",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "fps",
+                      "level": "Tag",
+                      "label": "Frame rate",
+                      "unit": "fps",
+                      "asset": "CAM-PS-02",
+                      "tag": "fps"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency",
+                      "unit": "ms",
+                      "asset": "CAM-PS-02",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "uptime",
+                      "level": "Tag",
+                      "label": "Camera uptime (24 h)",
+                      "unit": "%",
+                      "asset": "CAM-PS-02",
+                      "tag": "uptime"
+                    }
+                  ]
+                },
+                {
+                  "name": "cam-ps-03",
+                  "level": "Work unit",
+                  "label": "Walkway camera · Press shop main aisle",
+                  "asset": "CAM-PS-03",
+                  "children": [
+                    {
+                      "name": "walkway_viol",
+                      "level": "Tag",
+                      "label": "Walking outside marked walkway",
+                      "unit": "/h",
+                      "asset": "CAM-PS-03",
+                      "tag": "walkway_viol"
+                    },
+                    {
+                      "name": "phone_viol",
+                      "level": "Tag",
+                      "label": "Mobile phone use while walking or operating",
+                      "unit": "/h",
+                      "asset": "CAM-PS-03",
+                      "tag": "phone_viol"
+                    },
+                    {
+                      "name": "fork_prox",
+                      "level": "Tag",
+                      "label": "Forklift–pedestrian proximity below limit",
+                      "unit": "/h",
+                      "asset": "CAM-PS-03",
+                      "tag": "fork_prox"
+                    },
+                    {
+                      "name": "people",
+                      "level": "Tag",
+                      "label": "People in view",
+                      "unit": "people",
+                      "asset": "CAM-PS-03",
+                      "tag": "people"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Detection confidence (mean)",
+                      "unit": "%",
+                      "asset": "CAM-PS-03",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "fps",
+                      "level": "Tag",
+                      "label": "Frame rate",
+                      "unit": "fps",
+                      "asset": "CAM-PS-03",
+                      "tag": "fps"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency",
+                      "unit": "ms",
+                      "asset": "CAM-PS-03",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "uptime",
+                      "level": "Tag",
+                      "label": "Camera uptime (24 h)",
+                      "unit": "%",
+                      "asset": "CAM-PS-03",
+                      "tag": "uptime"
+                    }
+                  ]
+                },
+                {
+                  "name": "zn-press",
+                  "level": "Work unit",
+                  "label": "Zone · Press shop",
+                  "asset": "ZN-PRESS",
+                  "children": [
+                    {
+                      "name": "occupancy",
+                      "level": "Tag",
+                      "label": "Head count in zone",
+                      "unit": "people",
+                      "asset": "ZN-PRESS",
+                      "tag": "occupancy"
+                    },
+                    {
+                      "name": "occ_pct",
+                      "level": "Tag",
+                      "label": "Occupancy against zone limit",
+                      "unit": "%",
+                      "asset": "ZN-PRESS",
+                      "tag": "occ_pct"
+                    },
+                    {
+                      "name": "viol_hr",
+                      "level": "Tag",
+                      "label": "Violations per hour, all rules",
+                      "unit": "/h",
+                      "asset": "ZN-PRESS",
+                      "tag": "viol_hr"
+                    },
+                    {
+                      "name": "near_miss",
+                      "level": "Tag",
+                      "label": "Near misses (rolling 24 h)",
+                      "unit": "events",
+                      "asset": "ZN-PRESS",
+                      "tag": "near_miss"
+                    },
+                    {
+                      "name": "compliance",
+                      "level": "Tag",
+                      "label": "Zone PPE compliance",
+                      "unit": "%",
+                      "asset": "ZN-PRESS",
+                      "tag": "compliance"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fabrication",
+          "level": "Area",
+          "label": "Fabrication bay",
+          "children": [
+            {
+              "name": "fab-bays",
+              "level": "Work center",
+              "label": "Welding, grinding and crane bay",
+              "children": [
+                {
+                  "name": "cam-fb-01",
+                  "level": "Work unit",
+                  "label": "PPE camera · Fabrication bay 2 welding",
+                  "asset": "CAM-FB-01",
+                  "children": [
+                    {
+                      "name": "helmet_viol",
+                      "level": "Tag",
+                      "label": "Helmet not worn",
+                      "unit": "/h",
+                      "asset": "CAM-FB-01",
+                      "tag": "helmet_viol"
+                    },
+                    {
+                      "name": "ppe_viol",
+                      "level": "Tag",
+                      "label": "Other PPE missing (vest, gloves, goggles, shoes)",
+                      "unit": "/h",
+                      "asset": "CAM-FB-01",
+                      "tag": "ppe_viol"
+                    },
+                    {
+                      "name": "people",
+                      "level": "Tag",
+                      "label": "People in view",
+                      "unit": "people",
+                      "asset": "CAM-FB-01",
+                      "tag": "people"
+                    },
+                    {
+                      "name": "compliance",
+                      "level": "Tag",
+                      "label": "PPE compliance",
+                      "unit": "%",
+                      "asset": "CAM-FB-01",
+                      "tag": "compliance"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Detection confidence (mean)",
+                      "unit": "%",
+                      "asset": "CAM-FB-01",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "fps",
+                      "level": "Tag",
+                      "label": "Frame rate",
+                      "unit": "fps",
+                      "asset": "CAM-FB-01",
+                      "tag": "fps"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency",
+                      "unit": "ms",
+                      "asset": "CAM-FB-01",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "uptime",
+                      "level": "Tag",
+                      "label": "Camera uptime (24 h)",
+                      "unit": "%",
+                      "asset": "CAM-FB-01",
+                      "tag": "uptime"
+                    }
+                  ]
+                },
+                {
+                  "name": "cam-fb-02",
+                  "level": "Work unit",
+                  "label": "PPE camera · Grinding and fettling bay",
+                  "asset": "CAM-FB-02",
+                  "children": [
+                    {
+                      "name": "helmet_viol",
+                      "level": "Tag",
+                      "label": "Helmet not worn",
+                      "unit": "/h",
+                      "asset": "CAM-FB-02",
+                      "tag": "helmet_viol"
+                    },
+                    {
+                      "name": "ppe_viol",
+                      "level": "Tag",
+                      "label": "Other PPE missing (vest, gloves, goggles, shoes)",
+                      "unit": "/h",
+                      "asset": "CAM-FB-02",
+                      "tag": "ppe_viol"
+                    },
+                    {
+                      "name": "people",
+                      "level": "Tag",
+                      "label": "People in view",
+                      "unit": "people",
+                      "asset": "CAM-FB-02",
+                      "tag": "people"
+                    },
+                    {
+                      "name": "compliance",
+                      "level": "Tag",
+                      "label": "PPE compliance",
+                      "unit": "%",
+                      "asset": "CAM-FB-02",
+                      "tag": "compliance"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Detection confidence (mean)",
+                      "unit": "%",
+                      "asset": "CAM-FB-02",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "fps",
+                      "level": "Tag",
+                      "label": "Frame rate",
+                      "unit": "fps",
+                      "asset": "CAM-FB-02",
+                      "tag": "fps"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency",
+                      "unit": "ms",
+                      "asset": "CAM-FB-02",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "uptime",
+                      "level": "Tag",
+                      "label": "Camera uptime (24 h)",
+                      "unit": "%",
+                      "asset": "CAM-FB-02",
+                      "tag": "uptime"
+                    }
+                  ]
+                },
+                {
+                  "name": "cam-fb-03",
+                  "level": "Work unit",
+                  "label": "Work-at-height camera · EOT crane gantry",
+                  "asset": "CAM-FB-03",
+                  "children": [
+                    {
+                      "name": "harness_viol",
+                      "level": "Tag",
+                      "label": "Harness not worn or not anchored at height",
+                      "unit": "/h",
+                      "asset": "CAM-FB-03",
+                      "tag": "harness_viol"
+                    },
+                    {
+                      "name": "at_height",
+                      "level": "Tag",
+                      "label": "People working at height",
+                      "unit": "people",
+                      "asset": "CAM-FB-03",
+                      "tag": "at_height"
+                    },
+                    {
+                      "name": "compliance",
+                      "level": "Tag",
+                      "label": "Harness compliance",
+                      "unit": "%",
+                      "asset": "CAM-FB-03",
+                      "tag": "compliance"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Detection confidence (mean)",
+                      "unit": "%",
+                      "asset": "CAM-FB-03",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "fps",
+                      "level": "Tag",
+                      "label": "Frame rate",
+                      "unit": "fps",
+                      "asset": "CAM-FB-03",
+                      "tag": "fps"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency",
+                      "unit": "ms",
+                      "asset": "CAM-FB-03",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "uptime",
+                      "level": "Tag",
+                      "label": "Camera uptime (24 h)",
+                      "unit": "%",
+                      "asset": "CAM-FB-03",
+                      "tag": "uptime"
+                    }
+                  ]
+                },
+                {
+                  "name": "zn-fab",
+                  "level": "Work unit",
+                  "label": "Zone · Fabrication bay",
+                  "asset": "ZN-FAB",
+                  "children": [
+                    {
+                      "name": "occupancy",
+                      "level": "Tag",
+                      "label": "Head count in zone",
+                      "unit": "people",
+                      "asset": "ZN-FAB",
+                      "tag": "occupancy"
+                    },
+                    {
+                      "name": "occ_pct",
+                      "level": "Tag",
+                      "label": "Occupancy against zone limit",
+                      "unit": "%",
+                      "asset": "ZN-FAB",
+                      "tag": "occ_pct"
+                    },
+                    {
+                      "name": "viol_hr",
+                      "level": "Tag",
+                      "label": "Violations per hour, all rules",
+                      "unit": "/h",
+                      "asset": "ZN-FAB",
+                      "tag": "viol_hr"
+                    },
+                    {
+                      "name": "near_miss",
+                      "level": "Tag",
+                      "label": "Near misses (rolling 24 h)",
+                      "unit": "events",
+                      "asset": "ZN-FAB",
+                      "tag": "near_miss"
+                    },
+                    {
+                      "name": "compliance",
+                      "level": "Tag",
+                      "label": "Zone PPE compliance",
+                      "unit": "%",
+                      "asset": "ZN-FAB",
+                      "tag": "compliance"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "stores",
+          "level": "Area",
+          "label": "Stores and dispatch",
+          "children": [
+            {
+              "name": "stores-aisles",
+              "level": "Work center",
+              "label": "Stores aisles and paint store",
+              "children": [
+                {
+                  "name": "cam-st-01",
+                  "level": "Work unit",
+                  "label": "Walkway camera · Stores forklift aisle C",
+                  "asset": "CAM-ST-01",
+                  "children": [
+                    {
+                      "name": "walkway_viol",
+                      "level": "Tag",
+                      "label": "Walking outside marked walkway",
+                      "unit": "/h",
+                      "asset": "CAM-ST-01",
+                      "tag": "walkway_viol"
+                    },
+                    {
+                      "name": "phone_viol",
+                      "level": "Tag",
+                      "label": "Mobile phone use while walking or operating",
+                      "unit": "/h",
+                      "asset": "CAM-ST-01",
+                      "tag": "phone_viol"
+                    },
+                    {
+                      "name": "fork_prox",
+                      "level": "Tag",
+                      "label": "Forklift–pedestrian proximity below limit",
+                      "unit": "/h",
+                      "asset": "CAM-ST-01",
+                      "tag": "fork_prox"
+                    },
+                    {
+                      "name": "people",
+                      "level": "Tag",
+                      "label": "People in view",
+                      "unit": "people",
+                      "asset": "CAM-ST-01",
+                      "tag": "people"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Detection confidence (mean)",
+                      "unit": "%",
+                      "asset": "CAM-ST-01",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "fps",
+                      "level": "Tag",
+                      "label": "Frame rate",
+                      "unit": "fps",
+                      "asset": "CAM-ST-01",
+                      "tag": "fps"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency",
+                      "unit": "ms",
+                      "asset": "CAM-ST-01",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "uptime",
+                      "level": "Tag",
+                      "label": "Camera uptime (24 h)",
+                      "unit": "%",
+                      "asset": "CAM-ST-01",
+                      "tag": "uptime"
+                    }
+                  ]
+                },
+                {
+                  "name": "cam-st-02",
+                  "level": "Work unit",
+                  "label": "Fire and smoke camera · Paint and thinner store",
+                  "asset": "CAM-ST-02",
+                  "children": [
+                    {
+                      "name": "smoke_score",
+                      "level": "Tag",
+                      "label": "Smoke / flame score",
+                      "unit": "%",
+                      "asset": "CAM-ST-02",
+                      "tag": "smoke_score"
+                    },
+                    {
+                      "name": "people",
+                      "level": "Tag",
+                      "label": "People in view",
+                      "unit": "people",
+                      "asset": "CAM-ST-02",
+                      "tag": "people"
+                    },
+                    {
+                      "name": "ppe_viol",
+                      "level": "Tag",
+                      "label": "PPE missing (vest, gloves, goggles, shoes)",
+                      "unit": "/h",
+                      "asset": "CAM-ST-02",
+                      "tag": "ppe_viol"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Detection confidence (mean)",
+                      "unit": "%",
+                      "asset": "CAM-ST-02",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "fps",
+                      "level": "Tag",
+                      "label": "Frame rate",
+                      "unit": "fps",
+                      "asset": "CAM-ST-02",
+                      "tag": "fps"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency",
+                      "unit": "ms",
+                      "asset": "CAM-ST-02",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "uptime",
+                      "level": "Tag",
+                      "label": "Camera uptime (24 h)",
+                      "unit": "%",
+                      "asset": "CAM-ST-02",
+                      "tag": "uptime"
+                    }
+                  ]
+                },
+                {
+                  "name": "zn-stores",
+                  "level": "Work unit",
+                  "label": "Zone · Stores and dispatch",
+                  "asset": "ZN-STORES",
+                  "children": [
+                    {
+                      "name": "occupancy",
+                      "level": "Tag",
+                      "label": "Head count in zone",
+                      "unit": "people",
+                      "asset": "ZN-STORES",
+                      "tag": "occupancy"
+                    },
+                    {
+                      "name": "occ_pct",
+                      "level": "Tag",
+                      "label": "Occupancy against zone limit",
+                      "unit": "%",
+                      "asset": "ZN-STORES",
+                      "tag": "occ_pct"
+                    },
+                    {
+                      "name": "viol_hr",
+                      "level": "Tag",
+                      "label": "Violations per hour, all rules",
+                      "unit": "/h",
+                      "asset": "ZN-STORES",
+                      "tag": "viol_hr"
+                    },
+                    {
+                      "name": "near_miss",
+                      "level": "Tag",
+                      "label": "Near misses (rolling 24 h)",
+                      "unit": "events",
+                      "asset": "ZN-STORES",
+                      "tag": "near_miss"
+                    },
+                    {
+                      "name": "compliance",
+                      "level": "Tag",
+                      "label": "Zone PPE compliance",
+                      "unit": "%",
+                      "asset": "ZN-STORES",
+                      "tag": "compliance"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gates",
+          "level": "Area",
+          "label": "Gates",
+          "children": [
+            {
+              "name": "gate-complex",
+              "level": "Work center",
+              "label": "Gate 2 time office and Gate 3 material gate",
+              "children": [
+                {
+                  "name": "cam-gt-01",
+                  "level": "Work unit",
+                  "label": "Crowd camera · Gate 2 time office turnstiles",
+                  "asset": "CAM-GT-01",
+                  "children": [
+                    {
+                      "name": "headcount",
+                      "level": "Tag",
+                      "label": "Head count in area",
+                      "unit": "people",
+                      "asset": "CAM-GT-01",
+                      "tag": "headcount"
+                    },
+                    {
+                      "name": "overcrowd_min",
+                      "level": "Tag",
+                      "label": "Minutes above limit (last hour)",
+                      "unit": "min",
+                      "asset": "CAM-GT-01",
+                      "tag": "overcrowd_min"
+                    },
+                    {
+                      "name": "helmet_viol",
+                      "level": "Tag",
+                      "label": "Helmet not worn (inside plant side)",
+                      "unit": "/h",
+                      "asset": "CAM-GT-01",
+                      "tag": "helmet_viol"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Detection confidence (mean)",
+                      "unit": "%",
+                      "asset": "CAM-GT-01",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "fps",
+                      "level": "Tag",
+                      "label": "Frame rate",
+                      "unit": "fps",
+                      "asset": "CAM-GT-01",
+                      "tag": "fps"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency",
+                      "unit": "ms",
+                      "asset": "CAM-GT-01",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "uptime",
+                      "level": "Tag",
+                      "label": "Camera uptime (24 h)",
+                      "unit": "%",
+                      "asset": "CAM-GT-01",
+                      "tag": "uptime"
+                    }
+                  ]
+                },
+                {
+                  "name": "cam-gt-02",
+                  "level": "Work unit",
+                  "label": "Gate camera · Gate 3 material gate",
+                  "asset": "CAM-GT-02",
+                  "children": [
+                    {
+                      "name": "veh_count",
+                      "level": "Tag",
+                      "label": "Vehicles through gate",
+                      "unit": "/h",
+                      "asset": "CAM-GT-02",
+                      "tag": "veh_count"
+                    },
+                    {
+                      "name": "unauth_exit",
+                      "level": "Tag",
+                      "label": "Material exit without matching gate pass",
+                      "unit": "/h",
+                      "asset": "CAM-GT-02",
+                      "tag": "unauth_exit"
+                    },
+                    {
+                      "name": "anpr_conf",
+                      "level": "Tag",
+                      "label": "Number-plate read rate",
+                      "unit": "%",
+                      "asset": "CAM-GT-02",
+                      "tag": "anpr_conf"
+                    },
+                    {
+                      "name": "people",
+                      "level": "Tag",
+                      "label": "People in view",
+                      "unit": "people",
+                      "asset": "CAM-GT-02",
+                      "tag": "people"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Detection confidence (mean)",
+                      "unit": "%",
+                      "asset": "CAM-GT-02",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "fps",
+                      "level": "Tag",
+                      "label": "Frame rate",
+                      "unit": "fps",
+                      "asset": "CAM-GT-02",
+                      "tag": "fps"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency",
+                      "unit": "ms",
+                      "asset": "CAM-GT-02",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "uptime",
+                      "level": "Tag",
+                      "label": "Camera uptime (24 h)",
+                      "unit": "%",
+                      "asset": "CAM-GT-02",
+                      "tag": "uptime"
+                    }
+                  ]
+                },
+                {
+                  "name": "zn-gate",
+                  "level": "Work unit",
+                  "label": "Zone · Gate complex",
+                  "asset": "ZN-GATE",
+                  "children": [
+                    {
+                      "name": "occupancy",
+                      "level": "Tag",
+                      "label": "Head count in zone",
+                      "unit": "people",
+                      "asset": "ZN-GATE",
+                      "tag": "occupancy"
+                    },
+                    {
+                      "name": "occ_pct",
+                      "level": "Tag",
+                      "label": "Occupancy against zone limit",
+                      "unit": "%",
+                      "asset": "ZN-GATE",
+                      "tag": "occ_pct"
+                    },
+                    {
+                      "name": "viol_hr",
+                      "level": "Tag",
+                      "label": "Violations per hour, all rules",
+                      "unit": "/h",
+                      "asset": "ZN-GATE",
+                      "tag": "viol_hr"
+                    },
+                    {
+                      "name": "near_miss",
+                      "level": "Tag",
+                      "label": "Near misses (rolling 24 h)",
+                      "unit": "events",
+                      "asset": "ZN-GATE",
+                      "tag": "near_miss"
+                    },
+                    {
+                      "name": "compliance",
+                      "level": "Tag",
+                      "label": "Zone PPE compliance",
+                      "unit": "%",
+                      "asset": "ZN-GATE",
+                      "tag": "compliance"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "perimeter",
+          "level": "Area",
+          "label": "Perimeter and yard",
+          "children": [
+            {
+              "name": "boundary",
+              "level": "Work center",
+              "label": "Boundary fence and scrap yard",
+              "children": [
+                {
+                  "name": "cam-pm-01",
+                  "level": "Work unit",
+                  "label": "Perimeter camera · North fence, transformer yard",
+                  "asset": "CAM-PM-01",
+                  "children": [
+                    {
+                      "name": "breaches",
+                      "level": "Tag",
+                      "label": "Boundary line crossings",
+                      "unit": "/h",
+                      "asset": "CAM-PM-01",
+                      "tag": "breaches"
+                    },
+                    {
+                      "name": "loiter",
+                      "level": "Tag",
+                      "label": "Loitering at fence above 60 s",
+                      "unit": "/h",
+                      "asset": "CAM-PM-01",
+                      "tag": "loiter"
+                    },
+                    {
+                      "name": "material_move",
+                      "level": "Tag",
+                      "label": "Object passed across fence line",
+                      "unit": "/h",
+                      "asset": "CAM-PM-01",
+                      "tag": "material_move"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Detection confidence (mean)",
+                      "unit": "%",
+                      "asset": "CAM-PM-01",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "fps",
+                      "level": "Tag",
+                      "label": "Frame rate",
+                      "unit": "fps",
+                      "asset": "CAM-PM-01",
+                      "tag": "fps"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency",
+                      "unit": "ms",
+                      "asset": "CAM-PM-01",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "uptime",
+                      "level": "Tag",
+                      "label": "Camera uptime (24 h)",
+                      "unit": "%",
+                      "asset": "CAM-PM-01",
+                      "tag": "uptime"
+                    }
+                  ]
+                },
+                {
+                  "name": "cam-pm-02",
+                  "level": "Work unit",
+                  "label": "Perimeter camera · East fence, scrap yard",
+                  "asset": "CAM-PM-02",
+                  "children": [
+                    {
+                      "name": "breaches",
+                      "level": "Tag",
+                      "label": "Boundary line crossings",
+                      "unit": "/h",
+                      "asset": "CAM-PM-02",
+                      "tag": "breaches"
+                    },
+                    {
+                      "name": "loiter",
+                      "level": "Tag",
+                      "label": "Loitering at fence above 60 s",
+                      "unit": "/h",
+                      "asset": "CAM-PM-02",
+                      "tag": "loiter"
+                    },
+                    {
+                      "name": "material_move",
+                      "level": "Tag",
+                      "label": "Object passed across fence line",
+                      "unit": "/h",
+                      "asset": "CAM-PM-02",
+                      "tag": "material_move"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Detection confidence (mean)",
+                      "unit": "%",
+                      "asset": "CAM-PM-02",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "fps",
+                      "level": "Tag",
+                      "label": "Frame rate",
+                      "unit": "fps",
+                      "asset": "CAM-PM-02",
+                      "tag": "fps"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Inference latency",
+                      "unit": "ms",
+                      "asset": "CAM-PM-02",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "uptime",
+                      "level": "Tag",
+                      "label": "Camera uptime (24 h)",
+                      "unit": "%",
+                      "asset": "CAM-PM-02",
+                      "tag": "uptime"
+                    }
+                  ]
+                },
+                {
+                  "name": "zn-yard",
+                  "level": "Work unit",
+                  "label": "Zone · Scrap and finished-goods yard",
+                  "asset": "ZN-YARD",
+                  "children": [
+                    {
+                      "name": "occupancy",
+                      "level": "Tag",
+                      "label": "Head count in zone",
+                      "unit": "people",
+                      "asset": "ZN-YARD",
+                      "tag": "occupancy"
+                    },
+                    {
+                      "name": "occ_pct",
+                      "level": "Tag",
+                      "label": "Occupancy against zone limit",
+                      "unit": "%",
+                      "asset": "ZN-YARD",
+                      "tag": "occ_pct"
+                    },
+                    {
+                      "name": "viol_hr",
+                      "level": "Tag",
+                      "label": "Violations per hour, all rules",
+                      "unit": "/h",
+                      "asset": "ZN-YARD",
+                      "tag": "viol_hr"
+                    },
+                    {
+                      "name": "near_miss",
+                      "level": "Tag",
+                      "label": "Near misses (rolling 24 h)",
+                      "unit": "events",
+                      "asset": "ZN-YARD",
+                      "tag": "near_miss"
+                    },
+                    {
+                      "name": "compliance",
+                      "level": "Tag",
+                      "label": "Zone PPE compliance",
+                      "unit": "%",
+                      "asset": "ZN-YARD",
+                      "tag": "compliance"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "vision-system",
+          "level": "Area",
+          "label": "Vision system",
+          "children": [
+            {
+              "name": "server-room",
+              "level": "Work center",
+              "label": "Security control room",
+              "children": [
+                {
+                  "name": "edge-01",
+                  "level": "Work unit",
+                  "label": "Edge AI server · I/O Vision analytics",
+                  "asset": "EDGE-01",
+                  "children": [
+                    {
+                      "name": "gpu_util",
+                      "level": "Tag",
+                      "label": "GPU utilisation",
+                      "unit": "%",
+                      "asset": "EDGE-01",
+                      "tag": "gpu_util"
+                    },
+                    {
+                      "name": "gpu_temp",
+                      "level": "Tag",
+                      "label": "GPU temperature",
+                      "unit": "°C",
+                      "asset": "EDGE-01",
+                      "tag": "gpu_temp"
+                    },
+                    {
+                      "name": "streams",
+                      "level": "Tag",
+                      "label": "RTSP streams analysed",
+                      "unit": "streams",
+                      "asset": "EDGE-01",
+                      "tag": "streams"
+                    },
+                    {
+                      "name": "latency",
+                      "level": "Tag",
+                      "label": "Mean inference latency",
+                      "unit": "ms",
+                      "asset": "EDGE-01",
+                      "tag": "latency"
+                    },
+                    {
+                      "name": "drop_pct",
+                      "level": "Tag",
+                      "label": "Frames dropped",
+                      "unit": "%",
+                      "asset": "EDGE-01",
+                      "tag": "drop_pct"
+                    },
+                    {
+                      "name": "power_kw",
+                      "level": "Tag",
+                      "label": "Server room power (UPS output)",
+                      "unit": "kW",
+                      "asset": "EDGE-01",
+                      "tag": "power_kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "nvr-01",
+                  "level": "Work unit",
+                  "label": "VMS and NVR cluster",
+                  "asset": "NVR-01",
+                  "children": [
+                    {
+                      "name": "cams_online",
+                      "level": "Tag",
+                      "label": "Cameras online",
+                      "unit": "cameras",
+                      "asset": "NVR-01",
+                      "tag": "cams_online"
+                    },
+                    {
+                      "name": "storage_pct",
+                      "level": "Tag",
+                      "label": "Storage used",
+                      "unit": "%",
+                      "asset": "NVR-01",
+                      "tag": "storage_pct"
+                    },
+                    {
+                      "name": "retention",
+                      "level": "Tag",
+                      "label": "Recording retention",
+                      "unit": "days",
+                      "asset": "NVR-01",
+                      "tag": "retention"
+                    },
+                    {
+                      "name": "bitrate",
+                      "level": "Tag",
+                      "label": "Total stream bitrate",
+                      "unit": "Mbps",
+                      "asset": "NVR-01",
+                      "tag": "bitrate"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "demo": "pipes",
+  "workspace": "ws_HYMCw1nnKo",
+  "relations": [
+    {
+      "from": "CPD-03",
+      "relation": "flows",
+      "to": "EXT-L03",
+      "note": "PVC-U dry blend"
+    },
+    {
+      "from": "CPD-03",
+      "relation": "flows",
+      "to": "EXT-L05",
+      "note": "PVC-U dry blend"
+    },
+    {
+      "from": "CPD-04",
+      "relation": "flows",
+      "to": "EXT-L07",
+      "note": "CPVC compound"
+    },
+    {
+      "from": "CPD-03",
+      "relation": "flows",
+      "to": "IMM-14",
+      "note": "PVC fitting compound"
+    },
+    {
+      "from": "CPD-03",
+      "relation": "flows",
+      "to": "IMM-31",
+      "note": "PVC fitting compound"
+    },
+    {
+      "from": "CPD-04",
+      "relation": "flows",
+      "to": "IMM-22",
+      "note": "CPVC fitting compound"
+    },
+    {
+      "from": "EXT-L03",
+      "relation": "flows",
+      "to": "VAC-L03",
+      "note": "hot pipe from the die"
+    },
+    {
+      "from": "VAC-L03",
+      "relation": "flows",
+      "to": "HO-L03",
+      "note": "sized and cooled pipe"
+    },
+    {
+      "from": "EXT-L05",
+      "relation": "flows",
+      "to": "VAC-L05",
+      "note": "hot pipe from the die"
+    },
+    {
+      "from": "VAC-L05",
+      "relation": "flows",
+      "to": "HO-L05",
+      "note": "sized and cooled pipe"
+    },
+    {
+      "from": "EXT-L07",
+      "relation": "flows",
+      "to": "VAC-L07",
+      "note": "hot CPVC pipe, two strands"
+    },
+    {
+      "from": "VAC-L07",
+      "relation": "flows",
+      "to": "HO-L07",
+      "note": "sized and cooled pipe"
+    },
+    {
+      "from": "DRV-L03",
+      "relation": "drives",
+      "to": "EXT-L03",
+      "note": "160 kW motor and gearbox"
+    },
+    {
+      "from": "DRV-L05",
+      "relation": "drives",
+      "to": "EXT-L05",
+      "note": "160 kW motor and gearbox"
+    },
+    {
+      "from": "UTG-L03",
+      "relation": "inspects",
+      "to": "HO-L03",
+      "note": "wall, OD, ovality and weight per metre"
+    },
+    {
+      "from": "UTG-L05",
+      "relation": "inspects",
+      "to": "HO-L05",
+      "note": "wall, OD, ovality and weight per metre"
+    },
+    {
+      "from": "CH-02",
+      "relation": "supplies",
+      "to": "VAC-L03",
+      "note": "chilled water, extrusion header"
+    },
+    {
+      "from": "CH-02",
+      "relation": "supplies",
+      "to": "VAC-L05",
+      "note": "chilled water, extrusion header"
+    },
+    {
+      "from": "CH-02",
+      "relation": "supplies",
+      "to": "VAC-L07",
+      "note": "chilled water, extrusion header"
+    },
+    {
+      "from": "CH-02",
+      "relation": "supplies",
+      "to": "CPD-03",
+      "note": "cooler jacket water"
+    },
+    {
+      "from": "CH-02",
+      "relation": "supplies",
+      "to": "CPD-04",
+      "note": "cooler jacket water"
+    },
+    {
+      "from": "CH-05",
+      "relation": "supplies",
+      "to": "IMM-14",
+      "note": "mould cooling water"
+    },
+    {
+      "from": "CH-05",
+      "relation": "supplies",
+      "to": "IMM-22",
+      "note": "mould cooling water"
+    },
+    {
+      "from": "CH-05",
+      "relation": "supplies",
+      "to": "IMM-31",
+      "note": "mould cooling water"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "HO-L03",
+      "note": "cutter and clamp air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "HO-L05",
+      "note": "cutter and clamp air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "HO-L07",
+      "note": "cutter and clamp air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "CPD-03",
+      "note": "valve and conveying air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "CPD-04",
+      "note": "valve and conveying air"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "IMM-14",
+      "note": "ejector and core-pull air"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "IMM-22",
+      "note": "ejector and core-pull air"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "IMM-31",
+      "note": "ejector and core-pull air"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CPD-03",
+      "note": "CPD feeder"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CPD-04",
+      "note": "CPD feeder"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "DRV-L03",
+      "note": "extruder feeder L03"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "DRV-L05",
+      "note": "extruder feeder L05"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "EXT-L07",
+      "note": "extruder feeder L07"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "IMM-14",
+      "note": "IMM feeder"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "IMM-22",
+      "note": "IMM feeder"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "IMM-31",
+      "note": "IMM feeder"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CH-02",
+      "note": "chiller feeder"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CH-05",
+      "note": "chiller feeder"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "AC-01",
+      "note": "compressor feeder"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "AC-02",
+      "note": "compressor feeder"
+    },
+    {
+      "from": "VAC-L05",
+      "relation": "causes",
+      "to": "UTG-L05",
+      "note": "low calibration vacuum: ovality and wall variation on L05"
+    },
+    {
+      "from": "EXT-L05",
+      "relation": "causes",
+      "to": "UTG-L05",
+      "note": "weight per metre 5.6 % above nominal: material give-away"
+    },
+    {
+      "from": "EXT-L03",
+      "relation": "causes",
+      "to": "HO-L03",
+      "note": "screen pack choking: lower output and line speed"
+    },
+    {
+      "from": "CH-05",
+      "relation": "causes",
+      "to": "IMM-14",
+      "note": "warmer mould water: cooling time creep on the 110 mm tee"
+    }
+  ]
+}

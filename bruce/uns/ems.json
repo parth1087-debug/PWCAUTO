@@ -1,0 +1,2312 @@
+{
+  "name": "meridian",
+  "level": "Enterprise",
+  "label": "Meridian Industrial Park",
+  "children": [
+    {
+      "name": "campus-1",
+      "level": "Site",
+      "label": "Campus 1",
+      "children": [
+        {
+          "name": "power",
+          "level": "Area",
+          "label": "Power network",
+          "children": [
+            {
+              "name": "ht-substation",
+              "level": "Work center",
+              "label": "HT substation · 33 kV",
+              "children": [
+                {
+                  "name": "grid-01",
+                  "level": "Work unit",
+                  "label": "33 kV grid incomer · ABT main meter",
+                  "asset": "GRID-01",
+                  "children": [
+                    {
+                      "name": "kva",
+                      "level": "Tag",
+                      "label": "Apparent power (15-min demand)",
+                      "unit": "kVA",
+                      "asset": "GRID-01",
+                      "tag": "kva"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "GRID-01",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "GRID-01",
+                      "tag": "pf"
+                    },
+                    {
+                      "name": "voltage",
+                      "level": "Tag",
+                      "label": "Bus voltage (L-L)",
+                      "unit": "kV",
+                      "asset": "GRID-01",
+                      "tag": "voltage"
+                    },
+                    {
+                      "name": "freq",
+                      "level": "Tag",
+                      "label": "Grid frequency",
+                      "unit": "Hz",
+                      "asset": "GRID-01",
+                      "tag": "freq"
+                    },
+                    {
+                      "name": "thd_v",
+                      "level": "Tag",
+                      "label": "Voltage THD",
+                      "unit": "%",
+                      "asset": "GRID-01",
+                      "tag": "thd_v"
+                    },
+                    {
+                      "name": "thd_i",
+                      "level": "Tag",
+                      "label": "Current TDD",
+                      "unit": "%",
+                      "asset": "GRID-01",
+                      "tag": "thd_i"
+                    },
+                    {
+                      "name": "v_unbal",
+                      "level": "Tag",
+                      "label": "Voltage unbalance",
+                      "unit": "%",
+                      "asset": "GRID-01",
+                      "tag": "v_unbal"
+                    }
+                  ]
+                },
+                {
+                  "name": "tr-01",
+                  "level": "Work unit",
+                  "label": "Power transformer TR-01 · 3.15 MVA",
+                  "asset": "TR-01",
+                  "children": [
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Loading",
+                      "unit": "%",
+                      "asset": "TR-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "LV active power",
+                      "unit": "kW",
+                      "asset": "TR-01",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Top-oil temperature (OTI)",
+                      "unit": "°C",
+                      "asset": "TR-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "wind_temp",
+                      "level": "Tag",
+                      "label": "Winding temperature (WTI)",
+                      "unit": "°C",
+                      "asset": "TR-01",
+                      "tag": "wind_temp"
+                    },
+                    {
+                      "name": "tap",
+                      "level": "Tag",
+                      "label": "OLTC tap position",
+                      "unit": "",
+                      "asset": "TR-01",
+                      "tag": "tap"
+                    },
+                    {
+                      "name": "thd_i",
+                      "level": "Tag",
+                      "label": "LV current THD",
+                      "unit": "%",
+                      "asset": "TR-01",
+                      "tag": "thd_i"
+                    }
+                  ]
+                },
+                {
+                  "name": "tr-02",
+                  "level": "Work unit",
+                  "label": "Power transformer TR-02 · 3.15 MVA",
+                  "asset": "TR-02",
+                  "children": [
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Loading",
+                      "unit": "%",
+                      "asset": "TR-02",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "LV active power",
+                      "unit": "kW",
+                      "asset": "TR-02",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Top-oil temperature (OTI)",
+                      "unit": "°C",
+                      "asset": "TR-02",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "wind_temp",
+                      "level": "Tag",
+                      "label": "Winding temperature (WTI)",
+                      "unit": "°C",
+                      "asset": "TR-02",
+                      "tag": "wind_temp"
+                    },
+                    {
+                      "name": "tap",
+                      "level": "Tag",
+                      "label": "OLTC tap position",
+                      "unit": "",
+                      "asset": "TR-02",
+                      "tag": "tap"
+                    },
+                    {
+                      "name": "thd_i",
+                      "level": "Tag",
+                      "label": "LV current THD",
+                      "unit": "%",
+                      "asset": "TR-02",
+                      "tag": "thd_i"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "main-pcc",
+              "level": "Work center",
+              "label": "Main LT PCC",
+              "children": [
+                {
+                  "name": "bb-01",
+                  "level": "Work unit",
+                  "label": "PCC busbar section 1 (TR-01)",
+                  "asset": "BB-01",
+                  "children": [
+                    {
+                      "name": "joint_r",
+                      "level": "Tag",
+                      "label": "Joint temperature R phase",
+                      "unit": "°C",
+                      "asset": "BB-01",
+                      "tag": "joint_r"
+                    },
+                    {
+                      "name": "joint_y",
+                      "level": "Tag",
+                      "label": "Joint temperature Y phase",
+                      "unit": "°C",
+                      "asset": "BB-01",
+                      "tag": "joint_y"
+                    },
+                    {
+                      "name": "joint_b",
+                      "level": "Tag",
+                      "label": "Joint temperature B phase",
+                      "unit": "°C",
+                      "asset": "BB-01",
+                      "tag": "joint_b"
+                    },
+                    {
+                      "name": "panel_amb",
+                      "level": "Tag",
+                      "label": "Panel ambient temperature",
+                      "unit": "°C",
+                      "asset": "BB-01",
+                      "tag": "panel_amb"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Bus current (avg)",
+                      "unit": "A",
+                      "asset": "BB-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "v_ll",
+                      "level": "Tag",
+                      "label": "Bus voltage (L-L)",
+                      "unit": "V",
+                      "asset": "BB-01",
+                      "tag": "v_ll"
+                    }
+                  ]
+                },
+                {
+                  "name": "bb-02",
+                  "level": "Work unit",
+                  "label": "PCC busbar section 2 (TR-02)",
+                  "asset": "BB-02",
+                  "children": [
+                    {
+                      "name": "joint_r",
+                      "level": "Tag",
+                      "label": "Joint temperature R phase",
+                      "unit": "°C",
+                      "asset": "BB-02",
+                      "tag": "joint_r"
+                    },
+                    {
+                      "name": "joint_y",
+                      "level": "Tag",
+                      "label": "Joint temperature Y phase",
+                      "unit": "°C",
+                      "asset": "BB-02",
+                      "tag": "joint_y"
+                    },
+                    {
+                      "name": "joint_b",
+                      "level": "Tag",
+                      "label": "Joint temperature B phase",
+                      "unit": "°C",
+                      "asset": "BB-02",
+                      "tag": "joint_b"
+                    },
+                    {
+                      "name": "panel_amb",
+                      "level": "Tag",
+                      "label": "Panel ambient temperature",
+                      "unit": "°C",
+                      "asset": "BB-02",
+                      "tag": "panel_amb"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Bus current (avg)",
+                      "unit": "A",
+                      "asset": "BB-02",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "v_ll",
+                      "level": "Tag",
+                      "label": "Bus voltage (L-L)",
+                      "unit": "V",
+                      "asset": "BB-02",
+                      "tag": "v_ll"
+                    }
+                  ]
+                },
+                {
+                  "name": "bc-01",
+                  "level": "Work unit",
+                  "label": "Bus coupler BB-01 / BB-02",
+                  "asset": "BC-01",
+                  "children": [
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Coupler current",
+                      "unit": "A",
+                      "asset": "BC-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "contact_temp",
+                      "level": "Tag",
+                      "label": "Contact temperature",
+                      "unit": "°C",
+                      "asset": "BC-01",
+                      "tag": "contact_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "apfc-01",
+                  "level": "Work unit",
+                  "label": "APFC panel 1500 kVAr",
+                  "asset": "APFC-01",
+                  "children": [
+                    {
+                      "name": "kvar",
+                      "level": "Tag",
+                      "label": "Reactive power supplied",
+                      "unit": "kVAr",
+                      "asset": "APFC-01",
+                      "tag": "kvar"
+                    },
+                    {
+                      "name": "steps_on",
+                      "level": "Tag",
+                      "label": "Steps in service (of 12)",
+                      "unit": "steps",
+                      "asset": "APFC-01",
+                      "tag": "steps_on"
+                    },
+                    {
+                      "name": "pf_bus",
+                      "level": "Tag",
+                      "label": "PCC power factor",
+                      "unit": "",
+                      "asset": "APFC-01",
+                      "tag": "pf_bus"
+                    },
+                    {
+                      "name": "cap_temp",
+                      "level": "Tag",
+                      "label": "Panel temperature",
+                      "unit": "°C",
+                      "asset": "APFC-01",
+                      "tag": "cap_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "hf-01",
+                  "level": "Work unit",
+                  "label": "Active harmonic filter on BB-02",
+                  "asset": "HF-01",
+                  "children": [
+                    {
+                      "name": "comp_current",
+                      "level": "Tag",
+                      "label": "Compensating current",
+                      "unit": "A",
+                      "asset": "HF-01",
+                      "tag": "comp_current"
+                    },
+                    {
+                      "name": "thd_i_out",
+                      "level": "Tag",
+                      "label": "Bus current THD after filter",
+                      "unit": "%",
+                      "asset": "HF-01",
+                      "tag": "thd_i_out"
+                    },
+                    {
+                      "name": "filter_temp",
+                      "level": "Tag",
+                      "label": "Filter heatsink temperature",
+                      "unit": "°C",
+                      "asset": "HF-01",
+                      "tag": "filter_temp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mcc-feeders",
+              "level": "Work center",
+              "label": "MCC feeders",
+              "children": [
+                {
+                  "name": "mcc-01",
+                  "level": "Work unit",
+                  "label": "Process block MCC",
+                  "asset": "MCC-01",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MCC-01",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Current (avg)",
+                      "unit": "A",
+                      "asset": "MCC-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "MCC-01",
+                      "tag": "pf"
+                    },
+                    {
+                      "name": "thd_i",
+                      "level": "Tag",
+                      "label": "Current THD",
+                      "unit": "%",
+                      "asset": "MCC-01",
+                      "tag": "thd_i"
+                    },
+                    {
+                      "name": "v_unbal",
+                      "level": "Tag",
+                      "label": "Voltage unbalance",
+                      "unit": "%",
+                      "asset": "MCC-01",
+                      "tag": "v_unbal"
+                    }
+                  ]
+                },
+                {
+                  "name": "mcc-02",
+                  "level": "Work unit",
+                  "label": "Utility MCC (air, water, boiler aux.)",
+                  "asset": "MCC-02",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MCC-02",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Current (avg)",
+                      "unit": "A",
+                      "asset": "MCC-02",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "MCC-02",
+                      "tag": "pf"
+                    },
+                    {
+                      "name": "thd_i",
+                      "level": "Tag",
+                      "label": "Current THD",
+                      "unit": "%",
+                      "asset": "MCC-02",
+                      "tag": "thd_i"
+                    },
+                    {
+                      "name": "v_unbal",
+                      "level": "Tag",
+                      "label": "Voltage unbalance",
+                      "unit": "%",
+                      "asset": "MCC-02",
+                      "tag": "v_unbal"
+                    }
+                  ]
+                },
+                {
+                  "name": "mcc-03",
+                  "level": "Work unit",
+                  "label": "HVAC MCC (chillers, AHUs)",
+                  "asset": "MCC-03",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MCC-03",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Current (avg)",
+                      "unit": "A",
+                      "asset": "MCC-03",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "MCC-03",
+                      "tag": "pf"
+                    },
+                    {
+                      "name": "thd_i",
+                      "level": "Tag",
+                      "label": "Current THD",
+                      "unit": "%",
+                      "asset": "MCC-03",
+                      "tag": "thd_i"
+                    },
+                    {
+                      "name": "v_unbal",
+                      "level": "Tag",
+                      "label": "Voltage unbalance",
+                      "unit": "%",
+                      "asset": "MCC-03",
+                      "tag": "v_unbal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "renewables-backup",
+              "level": "Work center",
+              "label": "Solar & UPS",
+              "children": [
+                {
+                  "name": "sol-01",
+                  "level": "Work unit",
+                  "label": "Rooftop solar 1 MWp",
+                  "asset": "SOL-01",
+                  "children": [
+                    {
+                      "name": "ac_kw",
+                      "level": "Tag",
+                      "label": "AC output",
+                      "unit": "kW",
+                      "asset": "SOL-01",
+                      "tag": "ac_kw"
+                    },
+                    {
+                      "name": "irradiance",
+                      "level": "Tag",
+                      "label": "Plane-of-array irradiance",
+                      "unit": "W/m²",
+                      "asset": "SOL-01",
+                      "tag": "irradiance"
+                    },
+                    {
+                      "name": "pr",
+                      "level": "Tag",
+                      "label": "Performance ratio",
+                      "unit": "%",
+                      "asset": "SOL-01",
+                      "tag": "pr"
+                    },
+                    {
+                      "name": "inv_temp",
+                      "level": "Tag",
+                      "label": "Inverter temperature",
+                      "unit": "°C",
+                      "asset": "SOL-01",
+                      "tag": "inv_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "ups-01",
+                  "level": "Work unit",
+                  "label": "UPS 2 × 200 kVA · control room & IT",
+                  "asset": "UPS-01",
+                  "children": [
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Output load",
+                      "unit": "%",
+                      "asset": "UPS-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "backup_min",
+                      "level": "Tag",
+                      "label": "Backup time remaining",
+                      "unit": "min",
+                      "asset": "UPS-01",
+                      "tag": "backup_min"
+                    },
+                    {
+                      "name": "batt_temp",
+                      "level": "Tag",
+                      "label": "Battery temperature",
+                      "unit": "°C",
+                      "asset": "UPS-01",
+                      "tag": "batt_temp"
+                    },
+                    {
+                      "name": "room_temp",
+                      "level": "Tag",
+                      "label": "UPS room temperature",
+                      "unit": "°C",
+                      "asset": "UPS-01",
+                      "tag": "room_temp"
+                    },
+                    {
+                      "name": "input_v",
+                      "level": "Tag",
+                      "label": "Input voltage (L-L)",
+                      "unit": "V",
+                      "asset": "UPS-01",
+                      "tag": "input_v"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "dg-sets",
+          "level": "Area",
+          "label": "DG sets",
+          "children": [
+            {
+              "name": "dg-house",
+              "level": "Work center",
+              "label": "DG house",
+              "children": [
+                {
+                  "name": "dg-01",
+                  "level": "Work unit",
+                  "label": "DG set 1 · 1500 kVA",
+                  "asset": "DG-01",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Output power",
+                      "unit": "kW",
+                      "asset": "DG-01",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "fuel_lph",
+                      "level": "Tag",
+                      "label": "Fuel rate",
+                      "unit": "L/h",
+                      "asset": "DG-01",
+                      "tag": "fuel_lph"
+                    },
+                    {
+                      "name": "sfc",
+                      "level": "Tag",
+                      "label": "Specific fuel consumption",
+                      "unit": "kWh/L",
+                      "asset": "DG-01",
+                      "tag": "sfc"
+                    },
+                    {
+                      "name": "coolant_temp",
+                      "level": "Tag",
+                      "label": "Coolant temperature",
+                      "unit": "°C",
+                      "asset": "DG-01",
+                      "tag": "coolant_temp"
+                    },
+                    {
+                      "name": "batt_v",
+                      "level": "Tag",
+                      "label": "Starter battery voltage",
+                      "unit": "V",
+                      "asset": "DG-01",
+                      "tag": "batt_v"
+                    },
+                    {
+                      "name": "run_hours",
+                      "level": "Tag",
+                      "label": "Run hours",
+                      "unit": "h",
+                      "asset": "DG-01",
+                      "tag": "run_hours"
+                    }
+                  ]
+                },
+                {
+                  "name": "dg-02",
+                  "level": "Work unit",
+                  "label": "DG set 2 · 1500 kVA",
+                  "asset": "DG-02",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Output power",
+                      "unit": "kW",
+                      "asset": "DG-02",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "fuel_lph",
+                      "level": "Tag",
+                      "label": "Fuel rate",
+                      "unit": "L/h",
+                      "asset": "DG-02",
+                      "tag": "fuel_lph"
+                    },
+                    {
+                      "name": "sfc",
+                      "level": "Tag",
+                      "label": "Specific fuel consumption",
+                      "unit": "kWh/L",
+                      "asset": "DG-02",
+                      "tag": "sfc"
+                    },
+                    {
+                      "name": "coolant_temp",
+                      "level": "Tag",
+                      "label": "Coolant temperature",
+                      "unit": "°C",
+                      "asset": "DG-02",
+                      "tag": "coolant_temp"
+                    },
+                    {
+                      "name": "batt_v",
+                      "level": "Tag",
+                      "label": "Starter battery voltage",
+                      "unit": "V",
+                      "asset": "DG-02",
+                      "tag": "batt_v"
+                    },
+                    {
+                      "name": "run_hours",
+                      "level": "Tag",
+                      "label": "Run hours",
+                      "unit": "h",
+                      "asset": "DG-02",
+                      "tag": "run_hours"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drives",
+          "level": "Area",
+          "label": "Drives (VFD)",
+          "children": [
+            {
+              "name": "vfd-loads",
+              "level": "Work center",
+              "label": "VFD-driven loads",
+              "children": [
+                {
+                  "name": "vfd-01",
+                  "level": "Work unit",
+                  "label": "AHU-1 supply fan VFD",
+                  "asset": "VFD-01",
+                  "children": [
+                    {
+                      "name": "freq",
+                      "level": "Tag",
+                      "label": "Output frequency",
+                      "unit": "Hz",
+                      "asset": "VFD-01",
+                      "tag": "freq"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Drive input power",
+                      "unit": "kW",
+                      "asset": "VFD-01",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current",
+                      "unit": "A",
+                      "asset": "VFD-01",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "thd_i",
+                      "level": "Tag",
+                      "label": "Input current THD",
+                      "unit": "%",
+                      "asset": "VFD-01",
+                      "tag": "thd_i"
+                    },
+                    {
+                      "name": "hs_temp",
+                      "level": "Tag",
+                      "label": "Heatsink temperature",
+                      "unit": "°C",
+                      "asset": "VFD-01",
+                      "tag": "hs_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "vfd-02",
+                  "level": "Work unit",
+                  "label": "AHU-2 supply fan VFD",
+                  "asset": "VFD-02",
+                  "children": [
+                    {
+                      "name": "freq",
+                      "level": "Tag",
+                      "label": "Output frequency",
+                      "unit": "Hz",
+                      "asset": "VFD-02",
+                      "tag": "freq"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Drive input power",
+                      "unit": "kW",
+                      "asset": "VFD-02",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current",
+                      "unit": "A",
+                      "asset": "VFD-02",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "thd_i",
+                      "level": "Tag",
+                      "label": "Input current THD",
+                      "unit": "%",
+                      "asset": "VFD-02",
+                      "tag": "thd_i"
+                    },
+                    {
+                      "name": "hs_temp",
+                      "level": "Tag",
+                      "label": "Heatsink temperature",
+                      "unit": "°C",
+                      "asset": "VFD-02",
+                      "tag": "hs_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "vfd-03",
+                  "level": "Work unit",
+                  "label": "Secondary CHW pump VFD",
+                  "asset": "VFD-03",
+                  "children": [
+                    {
+                      "name": "freq",
+                      "level": "Tag",
+                      "label": "Output frequency",
+                      "unit": "Hz",
+                      "asset": "VFD-03",
+                      "tag": "freq"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Drive input power",
+                      "unit": "kW",
+                      "asset": "VFD-03",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current",
+                      "unit": "A",
+                      "asset": "VFD-03",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "thd_i",
+                      "level": "Tag",
+                      "label": "Input current THD",
+                      "unit": "%",
+                      "asset": "VFD-03",
+                      "tag": "thd_i"
+                    },
+                    {
+                      "name": "hs_temp",
+                      "level": "Tag",
+                      "label": "Heatsink temperature",
+                      "unit": "°C",
+                      "asset": "VFD-03",
+                      "tag": "hs_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "vfd-04",
+                  "level": "Work unit",
+                  "label": "Cooling tower CT-01 fan VFD",
+                  "asset": "VFD-04",
+                  "children": [
+                    {
+                      "name": "freq",
+                      "level": "Tag",
+                      "label": "Output frequency",
+                      "unit": "Hz",
+                      "asset": "VFD-04",
+                      "tag": "freq"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Drive input power",
+                      "unit": "kW",
+                      "asset": "VFD-04",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current",
+                      "unit": "A",
+                      "asset": "VFD-04",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "thd_i",
+                      "level": "Tag",
+                      "label": "Input current THD",
+                      "unit": "%",
+                      "asset": "VFD-04",
+                      "tag": "thd_i"
+                    },
+                    {
+                      "name": "hs_temp",
+                      "level": "Tag",
+                      "label": "Heatsink temperature",
+                      "unit": "°C",
+                      "asset": "VFD-04",
+                      "tag": "hs_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "vfd-05",
+                  "level": "Work unit",
+                  "label": "Cooling tower CT-02 fan VFD",
+                  "asset": "VFD-05",
+                  "children": [
+                    {
+                      "name": "freq",
+                      "level": "Tag",
+                      "label": "Output frequency",
+                      "unit": "Hz",
+                      "asset": "VFD-05",
+                      "tag": "freq"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Drive input power",
+                      "unit": "kW",
+                      "asset": "VFD-05",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Motor current",
+                      "unit": "A",
+                      "asset": "VFD-05",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "thd_i",
+                      "level": "Tag",
+                      "label": "Input current THD",
+                      "unit": "%",
+                      "asset": "VFD-05",
+                      "tag": "thd_i"
+                    },
+                    {
+                      "name": "hs_temp",
+                      "level": "Tag",
+                      "label": "Heatsink temperature",
+                      "unit": "°C",
+                      "asset": "VFD-05",
+                      "tag": "hs_temp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "compressed-air",
+          "level": "Area",
+          "label": "Compressed air",
+          "children": [
+            {
+              "name": "compressor-house",
+              "level": "Work center",
+              "label": "Compressor house",
+              "children": [
+                {
+                  "name": "ac-01",
+                  "level": "Work unit",
+                  "label": "Compressor AC-01 · 160 kW",
+                  "asset": "AC-01",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Input power",
+                      "unit": "kW",
+                      "asset": "AC-01",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "fad",
+                      "level": "Tag",
+                      "label": "Free air delivery",
+                      "unit": "m³/min",
+                      "asset": "AC-01",
+                      "tag": "fad"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "AC-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Loaded time",
+                      "unit": "%",
+                      "asset": "AC-01",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Oil / airend temperature",
+                      "unit": "°C",
+                      "asset": "AC-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "spec_power",
+                      "level": "Tag",
+                      "label": "Specific power",
+                      "unit": "kW/(m³/min)",
+                      "asset": "AC-01",
+                      "tag": "spec_power"
+                    }
+                  ]
+                },
+                {
+                  "name": "ac-02",
+                  "level": "Work unit",
+                  "label": "Compressor AC-02 · 160 kW",
+                  "asset": "AC-02",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Input power",
+                      "unit": "kW",
+                      "asset": "AC-02",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "fad",
+                      "level": "Tag",
+                      "label": "Free air delivery",
+                      "unit": "m³/min",
+                      "asset": "AC-02",
+                      "tag": "fad"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "AC-02",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Loaded time",
+                      "unit": "%",
+                      "asset": "AC-02",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Oil / airend temperature",
+                      "unit": "°C",
+                      "asset": "AC-02",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "spec_power",
+                      "level": "Tag",
+                      "label": "Specific power",
+                      "unit": "kW/(m³/min)",
+                      "asset": "AC-02",
+                      "tag": "spec_power"
+                    }
+                  ]
+                },
+                {
+                  "name": "ac-03",
+                  "level": "Work unit",
+                  "label": "Compressor AC-03 · 132 kW VSD (trim)",
+                  "asset": "AC-03",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Input power",
+                      "unit": "kW",
+                      "asset": "AC-03",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "fad",
+                      "level": "Tag",
+                      "label": "Free air delivery",
+                      "unit": "m³/min",
+                      "asset": "AC-03",
+                      "tag": "fad"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "AC-03",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Motor speed",
+                      "unit": "rpm",
+                      "asset": "AC-03",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Oil / airend temperature",
+                      "unit": "°C",
+                      "asset": "AC-03",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "spec_power",
+                      "level": "Tag",
+                      "label": "Specific power",
+                      "unit": "kW/(m³/min)",
+                      "asset": "AC-03",
+                      "tag": "spec_power"
+                    }
+                  ]
+                },
+                {
+                  "name": "ac-04",
+                  "level": "Work unit",
+                  "label": "Compressor AC-04 · 160 kW (standby)",
+                  "asset": "AC-04",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Input power",
+                      "unit": "kW",
+                      "asset": "AC-04",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "fad",
+                      "level": "Tag",
+                      "label": "Free air delivery",
+                      "unit": "m³/min",
+                      "asset": "AC-04",
+                      "tag": "fad"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "AC-04",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "load_pct",
+                      "level": "Tag",
+                      "label": "Loaded time",
+                      "unit": "%",
+                      "asset": "AC-04",
+                      "tag": "load_pct"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Oil / airend temperature",
+                      "unit": "°C",
+                      "asset": "AC-04",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "spec_power",
+                      "level": "Tag",
+                      "label": "Specific power",
+                      "unit": "kW/(m³/min)",
+                      "asset": "AC-04",
+                      "tag": "spec_power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "air-treatment",
+              "level": "Work center",
+              "label": "Air treatment & distribution",
+              "children": [
+                {
+                  "name": "adr-01",
+                  "level": "Work unit",
+                  "label": "Refrigerated dryer ADR-01",
+                  "asset": "ADR-01",
+                  "children": [
+                    {
+                      "name": "dew_point",
+                      "level": "Tag",
+                      "label": "Pressure dew point",
+                      "unit": "°C",
+                      "asset": "ADR-01",
+                      "tag": "dew_point"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Dryer power",
+                      "unit": "kW",
+                      "asset": "ADR-01",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Filter differential pressure",
+                      "unit": "bar",
+                      "asset": "ADR-01",
+                      "tag": "dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "ar-01",
+                  "level": "Work unit",
+                  "label": "Air receiver 10 m³ & main header",
+                  "asset": "AR-01",
+                  "children": [
+                    {
+                      "name": "header_pressure",
+                      "level": "Tag",
+                      "label": "Header pressure (point of use)",
+                      "unit": "bar",
+                      "asset": "AR-01",
+                      "tag": "header_pressure"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Total air flow",
+                      "unit": "m³/min",
+                      "asset": "AR-01",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "leak_pct",
+                      "level": "Tag",
+                      "label": "Leak load (no-production flow / avg flow)",
+                      "unit": "%",
+                      "asset": "AR-01",
+                      "tag": "leak_pct"
+                    },
+                    {
+                      "name": "plant_sp",
+                      "level": "Tag",
+                      "label": "Air plant specific power",
+                      "unit": "kW/(m³/min)",
+                      "asset": "AR-01",
+                      "tag": "plant_sp"
+                    },
+                    {
+                      "name": "recv_pressure",
+                      "level": "Tag",
+                      "label": "Receiver pressure",
+                      "unit": "bar",
+                      "asset": "AR-01",
+                      "tag": "recv_pressure"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "chilled-water",
+          "level": "Area",
+          "label": "Chilled water",
+          "children": [
+            {
+              "name": "chiller-plant",
+              "level": "Work center",
+              "label": "Chiller plant",
+              "children": [
+                {
+                  "name": "ch-01",
+                  "level": "Work unit",
+                  "label": "Chiller CH-01 · 400 TR screw",
+                  "asset": "CH-01",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Compressor power",
+                      "unit": "kW",
+                      "asset": "CH-01",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "tr",
+                      "level": "Tag",
+                      "label": "Cooling load",
+                      "unit": "TR",
+                      "asset": "CH-01",
+                      "tag": "tr"
+                    },
+                    {
+                      "name": "kw_tr",
+                      "level": "Tag",
+                      "label": "Chiller efficiency",
+                      "unit": "kW/TR",
+                      "asset": "CH-01",
+                      "tag": "kw_tr"
+                    },
+                    {
+                      "name": "chws",
+                      "level": "Tag",
+                      "label": "CHW supply temperature",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "chws"
+                    },
+                    {
+                      "name": "chwr",
+                      "level": "Tag",
+                      "label": "CHW return temperature",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "chwr"
+                    },
+                    {
+                      "name": "delta_t",
+                      "level": "Tag",
+                      "label": "CHW ΔT",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "delta_t"
+                    },
+                    {
+                      "name": "cond_approach",
+                      "level": "Tag",
+                      "label": "Condenser approach",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "cond_approach"
+                    },
+                    {
+                      "name": "cw_in",
+                      "level": "Tag",
+                      "label": "Condenser water inlet",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "cw_in"
+                    }
+                  ]
+                },
+                {
+                  "name": "ch-02",
+                  "level": "Work unit",
+                  "label": "Chiller CH-02 · 600 TR centrifugal",
+                  "asset": "CH-02",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Compressor power",
+                      "unit": "kW",
+                      "asset": "CH-02",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "tr",
+                      "level": "Tag",
+                      "label": "Cooling load",
+                      "unit": "TR",
+                      "asset": "CH-02",
+                      "tag": "tr"
+                    },
+                    {
+                      "name": "kw_tr",
+                      "level": "Tag",
+                      "label": "Chiller efficiency",
+                      "unit": "kW/TR",
+                      "asset": "CH-02",
+                      "tag": "kw_tr"
+                    },
+                    {
+                      "name": "chws",
+                      "level": "Tag",
+                      "label": "CHW supply temperature",
+                      "unit": "°C",
+                      "asset": "CH-02",
+                      "tag": "chws"
+                    },
+                    {
+                      "name": "chwr",
+                      "level": "Tag",
+                      "label": "CHW return temperature",
+                      "unit": "°C",
+                      "asset": "CH-02",
+                      "tag": "chwr"
+                    },
+                    {
+                      "name": "delta_t",
+                      "level": "Tag",
+                      "label": "CHW ΔT",
+                      "unit": "°C",
+                      "asset": "CH-02",
+                      "tag": "delta_t"
+                    },
+                    {
+                      "name": "cond_approach",
+                      "level": "Tag",
+                      "label": "Condenser approach",
+                      "unit": "°C",
+                      "asset": "CH-02",
+                      "tag": "cond_approach"
+                    },
+                    {
+                      "name": "cw_in",
+                      "level": "Tag",
+                      "label": "Condenser water inlet",
+                      "unit": "°C",
+                      "asset": "CH-02",
+                      "tag": "cw_in"
+                    }
+                  ]
+                },
+                {
+                  "name": "ch-03",
+                  "level": "Work unit",
+                  "label": "Chiller CH-03 · 400 TR screw (standby)",
+                  "asset": "CH-03",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Compressor power",
+                      "unit": "kW",
+                      "asset": "CH-03",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "tr",
+                      "level": "Tag",
+                      "label": "Cooling load",
+                      "unit": "TR",
+                      "asset": "CH-03",
+                      "tag": "tr"
+                    },
+                    {
+                      "name": "kw_tr",
+                      "level": "Tag",
+                      "label": "Chiller efficiency",
+                      "unit": "kW/TR",
+                      "asset": "CH-03",
+                      "tag": "kw_tr"
+                    },
+                    {
+                      "name": "chws",
+                      "level": "Tag",
+                      "label": "CHW supply temperature",
+                      "unit": "°C",
+                      "asset": "CH-03",
+                      "tag": "chws"
+                    },
+                    {
+                      "name": "chwr",
+                      "level": "Tag",
+                      "label": "CHW return temperature",
+                      "unit": "°C",
+                      "asset": "CH-03",
+                      "tag": "chwr"
+                    },
+                    {
+                      "name": "delta_t",
+                      "level": "Tag",
+                      "label": "CHW ΔT",
+                      "unit": "°C",
+                      "asset": "CH-03",
+                      "tag": "delta_t"
+                    },
+                    {
+                      "name": "cond_approach",
+                      "level": "Tag",
+                      "label": "Condenser approach",
+                      "unit": "°C",
+                      "asset": "CH-03",
+                      "tag": "cond_approach"
+                    },
+                    {
+                      "name": "cw_in",
+                      "level": "Tag",
+                      "label": "Condenser water inlet",
+                      "unit": "°C",
+                      "asset": "CH-03",
+                      "tag": "cw_in"
+                    }
+                  ]
+                },
+                {
+                  "name": "pchp-01",
+                  "level": "Work unit",
+                  "label": "Primary CHW pump 1",
+                  "asset": "PCHP-01",
+                  "children": [
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "CHW flow",
+                      "unit": "m³/h",
+                      "asset": "PCHP-01",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Pump differential head",
+                      "unit": "m",
+                      "asset": "PCHP-01",
+                      "tag": "dp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "PCHP-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "pchp-02",
+                  "level": "Work unit",
+                  "label": "Primary CHW pump 2",
+                  "asset": "PCHP-02",
+                  "children": [
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "CHW flow",
+                      "unit": "m³/h",
+                      "asset": "PCHP-02",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Pump differential head",
+                      "unit": "m",
+                      "asset": "PCHP-02",
+                      "tag": "dp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "PCHP-02",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "condenser-water",
+              "level": "Work center",
+              "label": "Condenser water",
+              "children": [
+                {
+                  "name": "ct-01",
+                  "level": "Work unit",
+                  "label": "Cooling tower CT-01",
+                  "asset": "CT-01",
+                  "children": [
+                    {
+                      "name": "approach",
+                      "level": "Tag",
+                      "label": "Approach (CW out − wet bulb)",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "approach"
+                    },
+                    {
+                      "name": "cw_out",
+                      "level": "Tag",
+                      "label": "Cold water out",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "cw_out"
+                    },
+                    {
+                      "name": "range",
+                      "level": "Tag",
+                      "label": "Range (CW in − out)",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "range"
+                    },
+                    {
+                      "name": "wet_bulb",
+                      "level": "Tag",
+                      "label": "Ambient wet bulb",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "wet_bulb"
+                    },
+                    {
+                      "name": "fan_speed",
+                      "level": "Tag",
+                      "label": "Fan speed",
+                      "unit": "%",
+                      "asset": "CT-01",
+                      "tag": "fan_speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "ct-02",
+                  "level": "Work unit",
+                  "label": "Cooling tower CT-02",
+                  "asset": "CT-02",
+                  "children": [
+                    {
+                      "name": "approach",
+                      "level": "Tag",
+                      "label": "Approach (CW out − wet bulb)",
+                      "unit": "°C",
+                      "asset": "CT-02",
+                      "tag": "approach"
+                    },
+                    {
+                      "name": "cw_out",
+                      "level": "Tag",
+                      "label": "Cold water out",
+                      "unit": "°C",
+                      "asset": "CT-02",
+                      "tag": "cw_out"
+                    },
+                    {
+                      "name": "range",
+                      "level": "Tag",
+                      "label": "Range (CW in − out)",
+                      "unit": "°C",
+                      "asset": "CT-02",
+                      "tag": "range"
+                    },
+                    {
+                      "name": "wet_bulb",
+                      "level": "Tag",
+                      "label": "Ambient wet bulb",
+                      "unit": "°C",
+                      "asset": "CT-02",
+                      "tag": "wet_bulb"
+                    },
+                    {
+                      "name": "fan_speed",
+                      "level": "Tag",
+                      "label": "Fan speed",
+                      "unit": "%",
+                      "asset": "CT-02",
+                      "tag": "fan_speed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "steam",
+          "level": "Area",
+          "label": "Steam & condensate",
+          "children": [
+            {
+              "name": "boiler-house",
+              "level": "Work center",
+              "label": "Boiler house",
+              "children": [
+                {
+                  "name": "blr-01",
+                  "level": "Work unit",
+                  "label": "Boiler BLR-01 · 8 TPH gas-fired",
+                  "asset": "BLR-01",
+                  "children": [
+                    {
+                      "name": "steam_flow",
+                      "level": "Tag",
+                      "label": "Steam flow",
+                      "unit": "t/h",
+                      "asset": "BLR-01",
+                      "tag": "steam_flow"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Drum pressure",
+                      "unit": "bar",
+                      "asset": "BLR-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Boiler efficiency (indirect)",
+                      "unit": "%",
+                      "asset": "BLR-01",
+                      "tag": "efficiency"
+                    },
+                    {
+                      "name": "stack_o2",
+                      "level": "Tag",
+                      "label": "Stack O₂",
+                      "unit": "%",
+                      "asset": "BLR-01",
+                      "tag": "stack_o2"
+                    },
+                    {
+                      "name": "stack_temp",
+                      "level": "Tag",
+                      "label": "Stack temperature",
+                      "unit": "°C",
+                      "asset": "BLR-01",
+                      "tag": "stack_temp"
+                    },
+                    {
+                      "name": "gas_flow",
+                      "level": "Tag",
+                      "label": "Natural gas flow",
+                      "unit": "Sm³/h",
+                      "asset": "BLR-01",
+                      "tag": "gas_flow"
+                    }
+                  ]
+                },
+                {
+                  "name": "blr-02",
+                  "level": "Work unit",
+                  "label": "Boiler BLR-02 · 10 TPH biomass",
+                  "asset": "BLR-02",
+                  "children": [
+                    {
+                      "name": "steam_flow",
+                      "level": "Tag",
+                      "label": "Steam flow",
+                      "unit": "t/h",
+                      "asset": "BLR-02",
+                      "tag": "steam_flow"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Drum pressure",
+                      "unit": "bar",
+                      "asset": "BLR-02",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Boiler efficiency (indirect)",
+                      "unit": "%",
+                      "asset": "BLR-02",
+                      "tag": "efficiency"
+                    },
+                    {
+                      "name": "stack_o2",
+                      "level": "Tag",
+                      "label": "Stack O₂",
+                      "unit": "%",
+                      "asset": "BLR-02",
+                      "tag": "stack_o2"
+                    },
+                    {
+                      "name": "stack_temp",
+                      "level": "Tag",
+                      "label": "Stack temperature",
+                      "unit": "°C",
+                      "asset": "BLR-02",
+                      "tag": "stack_temp"
+                    },
+                    {
+                      "name": "fuel_feed",
+                      "level": "Tag",
+                      "label": "Biomass briquette feed",
+                      "unit": "t/h",
+                      "asset": "BLR-02",
+                      "tag": "fuel_feed"
+                    }
+                  ]
+                },
+                {
+                  "name": "sh-01",
+                  "level": "Work unit",
+                  "label": "Main steam header",
+                  "asset": "SH-01",
+                  "children": [
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Header pressure",
+                      "unit": "bar",
+                      "asset": "SH-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "total_flow",
+                      "level": "Tag",
+                      "label": "Total steam generation",
+                      "unit": "t/h",
+                      "asset": "SH-01",
+                      "tag": "total_flow"
+                    },
+                    {
+                      "name": "steam_per_unit",
+                      "level": "Tag",
+                      "label": "Steam per unit of output",
+                      "unit": "kg/unit",
+                      "asset": "SH-01",
+                      "tag": "steam_per_unit"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Header temperature",
+                      "unit": "°C",
+                      "asset": "SH-01",
+                      "tag": "temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "prds-01",
+                  "level": "Work unit",
+                  "label": "PRDS 10.5 → 4 bar",
+                  "asset": "PRDS-01",
+                  "children": [
+                    {
+                      "name": "p_out",
+                      "level": "Tag",
+                      "label": "Outlet pressure",
+                      "unit": "bar",
+                      "asset": "PRDS-01",
+                      "tag": "p_out"
+                    },
+                    {
+                      "name": "t_out",
+                      "level": "Tag",
+                      "label": "Outlet temperature",
+                      "unit": "°C",
+                      "asset": "PRDS-01",
+                      "tag": "t_out"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "LP steam flow",
+                      "unit": "t/h",
+                      "asset": "PRDS-01",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "valve_pos",
+                      "level": "Tag",
+                      "label": "PRV position",
+                      "unit": "%",
+                      "asset": "PRDS-01",
+                      "tag": "valve_pos"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "steam-distribution",
+              "level": "Work center",
+              "label": "Distribution & condensate",
+              "children": [
+                {
+                  "name": "stz-01",
+                  "level": "Work unit",
+                  "label": "Steam traps · process block (64)",
+                  "asset": "STZ-01",
+                  "children": [
+                    {
+                      "name": "steam_loss",
+                      "level": "Tag",
+                      "label": "Estimated steam loss (failed-open traps)",
+                      "unit": "kg/h",
+                      "asset": "STZ-01",
+                      "tag": "steam_loss"
+                    },
+                    {
+                      "name": "failed_traps",
+                      "level": "Tag",
+                      "label": "Traps leaking or choked",
+                      "unit": "traps",
+                      "asset": "STZ-01",
+                      "tag": "failed_traps"
+                    },
+                    {
+                      "name": "normal_pct",
+                      "level": "Tag",
+                      "label": "Traps normal",
+                      "unit": "%",
+                      "asset": "STZ-01",
+                      "tag": "normal_pct"
+                    },
+                    {
+                      "name": "traps_online",
+                      "level": "Tag",
+                      "label": "Trap nodes online",
+                      "unit": "nodes",
+                      "asset": "STZ-01",
+                      "tag": "traps_online"
+                    }
+                  ]
+                },
+                {
+                  "name": "stz-02",
+                  "level": "Work unit",
+                  "label": "Steam traps · utility & tracing (48)",
+                  "asset": "STZ-02",
+                  "children": [
+                    {
+                      "name": "steam_loss",
+                      "level": "Tag",
+                      "label": "Estimated steam loss (failed-open traps)",
+                      "unit": "kg/h",
+                      "asset": "STZ-02",
+                      "tag": "steam_loss"
+                    },
+                    {
+                      "name": "failed_traps",
+                      "level": "Tag",
+                      "label": "Traps leaking or choked",
+                      "unit": "traps",
+                      "asset": "STZ-02",
+                      "tag": "failed_traps"
+                    },
+                    {
+                      "name": "normal_pct",
+                      "level": "Tag",
+                      "label": "Traps normal",
+                      "unit": "%",
+                      "asset": "STZ-02",
+                      "tag": "normal_pct"
+                    },
+                    {
+                      "name": "traps_online",
+                      "level": "Tag",
+                      "label": "Trap nodes online",
+                      "unit": "nodes",
+                      "asset": "STZ-02",
+                      "tag": "traps_online"
+                    }
+                  ]
+                },
+                {
+                  "name": "crs-01",
+                  "level": "Work unit",
+                  "label": "Condensate recovery station",
+                  "asset": "CRS-01",
+                  "children": [
+                    {
+                      "name": "recovery",
+                      "level": "Tag",
+                      "label": "Condensate recovery",
+                      "unit": "%",
+                      "asset": "CRS-01",
+                      "tag": "recovery"
+                    },
+                    {
+                      "name": "return_temp",
+                      "level": "Tag",
+                      "label": "Return temperature",
+                      "unit": "°C",
+                      "asset": "CRS-01",
+                      "tag": "return_temp"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Condensate return flow",
+                      "unit": "t/h",
+                      "asset": "CRS-01",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "tank_level",
+                      "level": "Tag",
+                      "label": "Collection tank level",
+                      "unit": "%",
+                      "asset": "CRS-01",
+                      "tag": "tank_level"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gas",
+          "level": "Area",
+          "label": "Natural gas",
+          "children": [
+            {
+              "name": "png",
+              "level": "Work center",
+              "label": "PNG supply",
+              "children": [
+                {
+                  "name": "gms-01",
+                  "level": "Work unit",
+                  "label": "PNG metering skid",
+                  "asset": "GMS-01",
+                  "children": [
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Corrected gas flow",
+                      "unit": "Sm³/h",
+                      "asset": "GMS-01",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "p_in",
+                      "level": "Tag",
+                      "label": "Inlet pressure",
+                      "unit": "bar",
+                      "asset": "GMS-01",
+                      "tag": "p_in"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Gas temperature",
+                      "unit": "°C",
+                      "asset": "GMS-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "daily_scm",
+                      "level": "Tag",
+                      "label": "Day-to-date volume",
+                      "unit": "Sm³",
+                      "asset": "GMS-01",
+                      "tag": "daily_scm"
+                    }
+                  ]
+                },
+                {
+                  "name": "prs-01",
+                  "level": "Work unit",
+                  "label": "Pressure regulating station",
+                  "asset": "PRS-01",
+                  "children": [
+                    {
+                      "name": "p_out",
+                      "level": "Tag",
+                      "label": "Outlet pressure",
+                      "unit": "bar",
+                      "asset": "PRS-01",
+                      "tag": "p_out"
+                    },
+                    {
+                      "name": "filter_dp",
+                      "level": "Tag",
+                      "label": "Filter differential pressure",
+                      "unit": "mbar",
+                      "asset": "PRS-01",
+                      "tag": "filter_dp"
+                    },
+                    {
+                      "name": "slam_shut",
+                      "level": "Tag",
+                      "label": "Slam-shut status (1 = open)",
+                      "unit": "",
+                      "asset": "PRS-01",
+                      "tag": "slam_shut"
+                    }
+                  ]
+                },
+                {
+                  "name": "tfh-01",
+                  "level": "Work unit",
+                  "label": "Thermic fluid heater (gas)",
+                  "asset": "TFH-01",
+                  "children": [
+                    {
+                      "name": "gas_flow",
+                      "level": "Tag",
+                      "label": "Gas flow",
+                      "unit": "Sm³/h",
+                      "asset": "TFH-01",
+                      "tag": "gas_flow"
+                    },
+                    {
+                      "name": "tf_out",
+                      "level": "Tag",
+                      "label": "Thermic fluid outlet",
+                      "unit": "°C",
+                      "asset": "TFH-01",
+                      "tag": "tf_out"
+                    },
+                    {
+                      "name": "stack_o2",
+                      "level": "Tag",
+                      "label": "Stack O₂",
+                      "unit": "%",
+                      "asset": "TFH-01",
+                      "tag": "stack_o2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "water",
+          "level": "Area",
+          "label": "Water & effluent",
+          "children": [
+            {
+              "name": "water-plant",
+              "level": "Work center",
+              "label": "RO & ETP",
+              "children": [
+                {
+                  "name": "ro-01",
+                  "level": "Work unit",
+                  "label": "RO plant 40 m³/h",
+                  "asset": "RO-01",
+                  "children": [
+                    {
+                      "name": "permeate",
+                      "level": "Tag",
+                      "label": "Permeate flow",
+                      "unit": "m³/h",
+                      "asset": "RO-01",
+                      "tag": "permeate"
+                    },
+                    {
+                      "name": "feed_p",
+                      "level": "Tag",
+                      "label": "HP pump discharge",
+                      "unit": "bar",
+                      "asset": "RO-01",
+                      "tag": "feed_p"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "HP pump power",
+                      "unit": "kW",
+                      "asset": "RO-01",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "sec",
+                      "level": "Tag",
+                      "label": "Specific energy",
+                      "unit": "kWh/m³",
+                      "asset": "RO-01",
+                      "tag": "sec"
+                    }
+                  ]
+                },
+                {
+                  "name": "etp-01",
+                  "level": "Work unit",
+                  "label": "ETP 300 KLD",
+                  "asset": "ETP-01",
+                  "children": [
+                    {
+                      "name": "inflow",
+                      "level": "Tag",
+                      "label": "Effluent inflow",
+                      "unit": "m³/h",
+                      "asset": "ETP-01",
+                      "tag": "inflow"
+                    },
+                    {
+                      "name": "do",
+                      "level": "Tag",
+                      "label": "Aeration tank DO",
+                      "unit": "mg/L",
+                      "asset": "ETP-01",
+                      "tag": "do"
+                    },
+                    {
+                      "name": "blower_kw",
+                      "level": "Tag",
+                      "label": "Blower power",
+                      "unit": "kW",
+                      "asset": "ETP-01",
+                      "tag": "blower_kw"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

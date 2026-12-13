@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState, useCallback, lazy, Suspense } from 'react';
-import { MessageSquare, Inbox, Folder, Zap, Layers, Settings as Cog, Plus, Search, Bell, Sparkles, Menu, Sun, Moon, LogOut, ShieldCheck, Check, ChevronDown, LayoutDashboard, Target, Wrench, IndianRupee, Eye, Gauge, Calendar, X, Database, Box, Activity, SlidersHorizontal, ClipboardList, FileSpreadsheet, Presentation, FileText, Palette as PaletteIc, Workflow, SearchCheck, Code2, PanelLeftClose, PanelLeft, PanelLeftOpen, Lightbulb, MonitorDot, BookOpen, Bot, Network, ExternalLink } from 'lucide-react';
+import { MessageSquare, Inbox, Folder, Zap, Layers, Settings as Cog, Plus, Search, Bell, Sparkles, Menu, Sun, Moon, LogOut, ShieldCheck, Check, ChevronDown, LayoutDashboard, Target, Wrench, IndianRupee, Eye, Gauge, Calendar, X, Database, Box, Activity, SlidersHorizontal, ClipboardList, FileSpreadsheet, Presentation, FileText, Palette as PaletteIc, Workflow, SearchCheck, Code2, PanelLeftClose, PanelLeft, PanelLeftOpen, Lightbulb, MonitorDot, BookOpen, Bot, Network, ExternalLink, Maximize2, Minimize2 } from 'lucide-react';
 import { DEFAULT_USERS } from './config.js';
 import { usePersist, uid as newId } from './lib/store.js';
 import { getDB, DEMO_LIST, RANGES, resolveRange, fmtTime, fmtDate } from './lib/data.js';
@@ -183,7 +183,7 @@ export default function App() {
   if (section === 'view') return (
     <AppCtx.Provider value={app}>
       <StandaloneView id={sub} />
-      {panel && <aside className="panel" role="dialog" aria-label="Copilot"><div className="panel-h"><Sparkles size={16} color="var(--brand)" /><b>Copilot</b><button className="ibtn right" onClick={() => setPanel(null)} aria-label="Close"><X /></button></div><div style={{ flex: 1, minHeight: 0 }}><Chat key={panel.title} context={panel} compact /></div></aside>}
+      {panel && <CopilotPanel panel={panel} close={() => setPanel(null)} />}
       <div className="toasts">{toasts.map(t => <div key={t.id} className="toast">{t.text}</div>)}</div>
     </AppCtx.Provider>
   );
@@ -210,13 +210,7 @@ export default function App() {
           <main className="content"><Suspense fallback={<PageLoading />}>{page}</Suspense></main>
         </div>
       </div>
-      {panel && (
-        <aside className="panel" role="dialog" aria-label="Copilot">
-          <div className="panel-h"><Sparkles size={16} color="var(--brand)" /><b>Copilot</b><span className="muted" style={{ fontSize: 12 }}>on Bruce</span><button className="ibtn right" onClick={() => setPanel(null)} aria-label="Close"><X /></button></div>
-          <div className="ctx"><Layers size={13} />Asking about: <b className="ellipsis" style={{ color: 'var(--text)' }}>{panel.title}</b></div>
-          <div style={{ flex: 1, minHeight: 0 }}><Chat key={panel.title} context={panel} compact /></div>
-        </aside>
-      )}
+      {panel && <CopilotPanel panel={panel} close={() => setPanel(null)} />}
       {palette && !user.master && <Palette close={() => setPalette(false)} />}
       <div className="toasts">{toasts.map(t => <div key={t.id} className="toast">{t.text}</div>)}</div>
     </AppCtx.Provider>
@@ -224,6 +218,23 @@ export default function App() {
 }
 
 const SEC_ICON = { twins: Box, decision: Lightbulb, monitoring: MonitorDot, overview: LayoutDashboard, production: Activity, quality: Target, maintenance: Wrench, utility: Zap };
+
+/** The in-place Copilot panel. Expand widens it over the page for long answers, tables and charts; the choice is remembered. */
+function CopilotPanel({ panel, close }) {
+  const [wide, setWide] = usePersist('panelWide', false);
+  return (
+    <>
+      {wide && <div className="panel-scrim" onClick={() => setWide(false)} />}
+      <aside className={`panel ${wide ? 'wide' : ''}`} role="dialog" aria-label="Copilot">
+        <div className="panel-h"><Sparkles size={16} color="var(--brand)" /><b>Copilot</b><span className="muted" style={{ fontSize: 12 }}>on Bruce</span>
+          <span className="right" /><button className="ibtn panel-expand" onClick={() => setWide(w => !w)} aria-label={wide ? 'Collapse panel' : 'Expand panel'} title={wide ? 'Collapse' : 'Expand'}>{wide ? <Minimize2 size={15} /> : <Maximize2 size={15} />}</button>
+          <button className="ibtn" onClick={close} aria-label="Close"><X /></button></div>
+        <div className="ctx"><Layers size={13} />Asking about: <b className="ellipsis" style={{ color: 'var(--text)' }}>{panel.title}</b></div>
+        <div style={{ flex: 1, minHeight: 0 }}><Chat key={panel.title} context={panel} compact /></div>
+      </aside>
+    </>
+  );
+}
 
 function Sidebar({ section, sub, sub2, signOut }) {
   const { user, users, setUserId, isAdmin, account, unread, pins, arts, nav, actions, theme, setTheme, ctx, dbState } = useApp();

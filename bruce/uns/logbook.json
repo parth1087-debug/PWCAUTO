@@ -1,0 +1,1286 @@
+{
+  "name": "kaveri-forge",
+  "level": "Enterprise",
+  "label": "Kaveri Forge & Engineering",
+  "children": [
+    {
+      "name": "hosur",
+      "level": "Site",
+      "label": "Hosur plant",
+      "children": [
+        {
+          "name": "billet",
+          "level": "Area",
+          "label": "Billet preparation",
+          "children": [
+            {
+              "name": "billet-yard",
+              "level": "Work center",
+              "label": "Shear and heaters",
+              "children": [
+                {
+                  "name": "bs-01",
+                  "level": "Work unit",
+                  "label": "Billet shear BS-01",
+                  "asset": "BS-01",
+                  "children": [
+                    {
+                      "name": "cut_rate",
+                      "level": "Tag",
+                      "label": "Cut rate",
+                      "unit": "cuts/h",
+                      "asset": "BS-01",
+                      "tag": "cut_rate"
+                    },
+                    {
+                      "name": "weight_dev",
+                      "level": "Tag",
+                      "label": "Billet weight deviation",
+                      "unit": "g",
+                      "asset": "BS-01",
+                      "tag": "weight_dev"
+                    },
+                    {
+                      "name": "hyd_pressure",
+                      "level": "Tag",
+                      "label": "Hydraulic pressure",
+                      "unit": "bar",
+                      "asset": "BS-01",
+                      "tag": "hyd_pressure"
+                    }
+                  ]
+                },
+                {
+                  "name": "ih-01",
+                  "level": "Work unit",
+                  "label": "Induction heater IH-01 (press line 1)",
+                  "asset": "IH-01",
+                  "children": [
+                    {
+                      "name": "billet_temp",
+                      "level": "Tag",
+                      "label": "Billet exit temperature (pyrometer)",
+                      "unit": "°C",
+                      "asset": "IH-01",
+                      "tag": "billet_temp"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Converter power",
+                      "unit": "kW",
+                      "asset": "IH-01",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "coil_water_out",
+                      "level": "Tag",
+                      "label": "Coil cooling water outlet",
+                      "unit": "°C",
+                      "asset": "IH-01",
+                      "tag": "coil_water_out"
+                    },
+                    {
+                      "name": "water_flow",
+                      "level": "Tag",
+                      "label": "Coil cooling water flow",
+                      "unit": "L/min",
+                      "asset": "IH-01",
+                      "tag": "water_flow"
+                    }
+                  ]
+                },
+                {
+                  "name": "ih-02",
+                  "level": "Work unit",
+                  "label": "Induction heater IH-02 (press line 2)",
+                  "asset": "IH-02",
+                  "children": [
+                    {
+                      "name": "billet_temp",
+                      "level": "Tag",
+                      "label": "Billet exit temperature (pyrometer)",
+                      "unit": "°C",
+                      "asset": "IH-02",
+                      "tag": "billet_temp"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Converter power",
+                      "unit": "kW",
+                      "asset": "IH-02",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "coil_water_out",
+                      "level": "Tag",
+                      "label": "Coil cooling water outlet",
+                      "unit": "°C",
+                      "asset": "IH-02",
+                      "tag": "coil_water_out"
+                    },
+                    {
+                      "name": "water_flow",
+                      "level": "Tag",
+                      "label": "Coil cooling water flow",
+                      "unit": "L/min",
+                      "asset": "IH-02",
+                      "tag": "water_flow"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "forge",
+          "level": "Area",
+          "label": "Forge shop",
+          "children": [
+            {
+              "name": "press-line-1",
+              "level": "Work center",
+              "label": "Press line 1 · connecting rods and hubs",
+              "children": [
+                {
+                  "name": "fp-01",
+                  "level": "Work unit",
+                  "label": "Forging press FP-01 · 1,600 T",
+                  "asset": "FP-01",
+                  "children": [
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Hydraulic oil temperature",
+                      "unit": "°C",
+                      "asset": "FP-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "hyd_pressure",
+                      "level": "Tag",
+                      "label": "Main ram pressure",
+                      "unit": "bar",
+                      "asset": "FP-01",
+                      "tag": "hyd_pressure"
+                    },
+                    {
+                      "name": "die_temp",
+                      "level": "Tag",
+                      "label": "Lower die temperature",
+                      "unit": "°C",
+                      "asset": "FP-01",
+                      "tag": "die_temp"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Main pump motor current",
+                      "unit": "A",
+                      "asset": "FP-01",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "stroke_rate",
+                      "level": "Tag",
+                      "label": "Stroke rate",
+                      "unit": "strokes/h",
+                      "asset": "FP-01",
+                      "tag": "stroke_rate"
+                    }
+                  ]
+                },
+                {
+                  "name": "tp-01",
+                  "level": "Work unit",
+                  "label": "Trimming press TP-01 · 250 T",
+                  "asset": "TP-01",
+                  "children": [
+                    {
+                      "name": "clutch_air",
+                      "level": "Tag",
+                      "label": "Clutch air pressure",
+                      "unit": "bar",
+                      "asset": "TP-01",
+                      "tag": "clutch_air"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Flywheel motor current",
+                      "unit": "A",
+                      "asset": "TP-01",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "stroke_rate",
+                      "level": "Tag",
+                      "label": "Stroke rate",
+                      "unit": "strokes/h",
+                      "asset": "TP-01",
+                      "tag": "stroke_rate"
+                    },
+                    {
+                      "name": "brake_angle",
+                      "level": "Tag",
+                      "label": "Brake stopping angle",
+                      "unit": "°",
+                      "asset": "TP-01",
+                      "tag": "brake_angle"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "press-line-2",
+              "level": "Work center",
+              "label": "Press line 2 · crankshafts",
+              "children": [
+                {
+                  "name": "fp-02",
+                  "level": "Work unit",
+                  "label": "Forging press FP-02 · 2,500 T",
+                  "asset": "FP-02",
+                  "children": [
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Hydraulic oil temperature",
+                      "unit": "°C",
+                      "asset": "FP-02",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "hyd_pressure",
+                      "level": "Tag",
+                      "label": "Main ram pressure",
+                      "unit": "bar",
+                      "asset": "FP-02",
+                      "tag": "hyd_pressure"
+                    },
+                    {
+                      "name": "die_temp",
+                      "level": "Tag",
+                      "label": "Lower die temperature",
+                      "unit": "°C",
+                      "asset": "FP-02",
+                      "tag": "die_temp"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Main pump motor current",
+                      "unit": "A",
+                      "asset": "FP-02",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "stroke_rate",
+                      "level": "Tag",
+                      "label": "Stroke rate",
+                      "unit": "strokes/h",
+                      "asset": "FP-02",
+                      "tag": "stroke_rate"
+                    }
+                  ]
+                },
+                {
+                  "name": "tp-02",
+                  "level": "Work unit",
+                  "label": "Trimming press TP-02 · 250 T",
+                  "asset": "TP-02",
+                  "children": [
+                    {
+                      "name": "clutch_air",
+                      "level": "Tag",
+                      "label": "Clutch air pressure",
+                      "unit": "bar",
+                      "asset": "TP-02",
+                      "tag": "clutch_air"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Flywheel motor current",
+                      "unit": "A",
+                      "asset": "TP-02",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "stroke_rate",
+                      "level": "Tag",
+                      "label": "Stroke rate",
+                      "unit": "strokes/h",
+                      "asset": "TP-02",
+                      "tag": "stroke_rate"
+                    },
+                    {
+                      "name": "brake_angle",
+                      "level": "Tag",
+                      "label": "Brake stopping angle",
+                      "unit": "°",
+                      "asset": "TP-02",
+                      "tag": "brake_angle"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "heat-treatment",
+          "level": "Area",
+          "label": "Heat treatment",
+          "children": [
+            {
+              "name": "ht-line",
+              "level": "Work center",
+              "label": "Harden, quench and temper line",
+              "children": [
+                {
+                  "name": "hf-01",
+                  "level": "Work unit",
+                  "label": "Hardening furnace HF-01",
+                  "asset": "HF-01",
+                  "children": [
+                    {
+                      "name": "zone2_temp",
+                      "level": "Tag",
+                      "label": "Zone 2 (soak) temperature",
+                      "unit": "°C",
+                      "asset": "HF-01",
+                      "tag": "zone2_temp"
+                    },
+                    {
+                      "name": "zone1_temp",
+                      "level": "Tag",
+                      "label": "Zone 1 temperature",
+                      "unit": "°C",
+                      "asset": "HF-01",
+                      "tag": "zone1_temp"
+                    },
+                    {
+                      "name": "belt_speed",
+                      "level": "Tag",
+                      "label": "Belt speed",
+                      "unit": "mm/min",
+                      "asset": "HF-01",
+                      "tag": "belt_speed"
+                    },
+                    {
+                      "name": "carbon_pot",
+                      "level": "Tag",
+                      "label": "Carbon potential",
+                      "unit": "%C",
+                      "asset": "HF-01",
+                      "tag": "carbon_pot"
+                    },
+                    {
+                      "name": "gas_flow",
+                      "level": "Tag",
+                      "label": "Natural gas flow",
+                      "unit": "Sm³/h",
+                      "asset": "HF-01",
+                      "tag": "gas_flow"
+                    }
+                  ]
+                },
+                {
+                  "name": "qt-01",
+                  "level": "Work unit",
+                  "label": "Quench oil tank QT-01",
+                  "asset": "QT-01",
+                  "children": [
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Quench oil temperature",
+                      "unit": "°C",
+                      "asset": "QT-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "oil_level",
+                      "level": "Tag",
+                      "label": "Oil level",
+                      "unit": "%",
+                      "asset": "QT-01",
+                      "tag": "oil_level"
+                    },
+                    {
+                      "name": "agitator_current",
+                      "level": "Tag",
+                      "label": "Agitator motor current",
+                      "unit": "A",
+                      "asset": "QT-01",
+                      "tag": "agitator_current"
+                    }
+                  ]
+                },
+                {
+                  "name": "tf-01",
+                  "level": "Work unit",
+                  "label": "Tempering furnace TF-01",
+                  "asset": "TF-01",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Tempering temperature",
+                      "unit": "°C",
+                      "asset": "TF-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "soak_time",
+                      "level": "Tag",
+                      "label": "Soak time",
+                      "unit": "min",
+                      "asset": "TF-01",
+                      "tag": "soak_time"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Heater power",
+                      "unit": "kW",
+                      "asset": "TF-01",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "machining",
+          "level": "Area",
+          "label": "Machining and finishing",
+          "children": [
+            {
+              "name": "machining-cell",
+              "level": "Work center",
+              "label": "Machining cell",
+              "children": [
+                {
+                  "name": "cnc-01",
+                  "level": "Work unit",
+                  "label": "CNC turning centre CNC-01",
+                  "asset": "CNC-01",
+                  "children": [
+                    {
+                      "name": "spindle_load",
+                      "level": "Tag",
+                      "label": "Spindle load",
+                      "unit": "%",
+                      "asset": "CNC-01",
+                      "tag": "spindle_load"
+                    },
+                    {
+                      "name": "coolant_conc",
+                      "level": "Tag",
+                      "label": "Coolant concentration (refractometer, logged)",
+                      "unit": "%",
+                      "asset": "CNC-01",
+                      "tag": "coolant_conc"
+                    },
+                    {
+                      "name": "cycle_time",
+                      "level": "Tag",
+                      "label": "Cycle time",
+                      "unit": "s",
+                      "asset": "CNC-01",
+                      "tag": "cycle_time"
+                    },
+                    {
+                      "name": "parts_count",
+                      "level": "Tag",
+                      "label": "Parts per hour",
+                      "unit": "pcs/h",
+                      "asset": "CNC-01",
+                      "tag": "parts_count"
+                    }
+                  ]
+                },
+                {
+                  "name": "cnc-02",
+                  "level": "Work unit",
+                  "label": "CNC turning centre CNC-02",
+                  "asset": "CNC-02",
+                  "children": [
+                    {
+                      "name": "spindle_load",
+                      "level": "Tag",
+                      "label": "Spindle load",
+                      "unit": "%",
+                      "asset": "CNC-02",
+                      "tag": "spindle_load"
+                    },
+                    {
+                      "name": "coolant_conc",
+                      "level": "Tag",
+                      "label": "Coolant concentration (refractometer, logged)",
+                      "unit": "%",
+                      "asset": "CNC-02",
+                      "tag": "coolant_conc"
+                    },
+                    {
+                      "name": "cycle_time",
+                      "level": "Tag",
+                      "label": "Cycle time",
+                      "unit": "s",
+                      "asset": "CNC-02",
+                      "tag": "cycle_time"
+                    },
+                    {
+                      "name": "parts_count",
+                      "level": "Tag",
+                      "label": "Parts per hour",
+                      "unit": "pcs/h",
+                      "asset": "CNC-02",
+                      "tag": "parts_count"
+                    }
+                  ]
+                },
+                {
+                  "name": "vmc-01",
+                  "level": "Work unit",
+                  "label": "Vertical machining centre VMC-01",
+                  "asset": "VMC-01",
+                  "children": [
+                    {
+                      "name": "spindle_load",
+                      "level": "Tag",
+                      "label": "Spindle load",
+                      "unit": "%",
+                      "asset": "VMC-01",
+                      "tag": "spindle_load"
+                    },
+                    {
+                      "name": "coolant_conc",
+                      "level": "Tag",
+                      "label": "Coolant concentration (refractometer, logged)",
+                      "unit": "%",
+                      "asset": "VMC-01",
+                      "tag": "coolant_conc"
+                    },
+                    {
+                      "name": "cycle_time",
+                      "level": "Tag",
+                      "label": "Cycle time",
+                      "unit": "s",
+                      "asset": "VMC-01",
+                      "tag": "cycle_time"
+                    },
+                    {
+                      "name": "parts_count",
+                      "level": "Tag",
+                      "label": "Parts per hour",
+                      "unit": "pcs/h",
+                      "asset": "VMC-01",
+                      "tag": "parts_count"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "finishing",
+              "level": "Work center",
+              "label": "Shot blast and crack detection",
+              "children": [
+                {
+                  "name": "sb-01",
+                  "level": "Work unit",
+                  "label": "Shot blasting machine SB-01",
+                  "asset": "SB-01",
+                  "children": [
+                    {
+                      "name": "ammeter",
+                      "level": "Tag",
+                      "label": "Blast wheel motor current",
+                      "unit": "A",
+                      "asset": "SB-01",
+                      "tag": "ammeter"
+                    },
+                    {
+                      "name": "almen",
+                      "level": "Tag",
+                      "label": "Almen intensity (strip, logged each shift)",
+                      "unit": "mmA",
+                      "asset": "SB-01",
+                      "tag": "almen"
+                    },
+                    {
+                      "name": "dust_dp",
+                      "level": "Tag",
+                      "label": "Dust collector differential pressure",
+                      "unit": "mmWC",
+                      "asset": "SB-01",
+                      "tag": "dust_dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "mpi-01",
+                  "level": "Work unit",
+                  "label": "Magnetic particle crack detector MPI-01",
+                  "asset": "MPI-01",
+                  "children": [
+                    {
+                      "name": "uv_intensity",
+                      "level": "Tag",
+                      "label": "UV-A intensity at the part (logged)",
+                      "unit": "µW/cm²",
+                      "asset": "MPI-01",
+                      "tag": "uv_intensity"
+                    },
+                    {
+                      "name": "bath_conc",
+                      "level": "Tag",
+                      "label": "Bath concentration (settling test, logged)",
+                      "unit": "mL/100 mL",
+                      "asset": "MPI-01",
+                      "tag": "bath_conc"
+                    },
+                    {
+                      "name": "amp_turns",
+                      "level": "Tag",
+                      "label": "Magnetising current",
+                      "unit": "A",
+                      "asset": "MPI-01",
+                      "tag": "amp_turns"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "utility-block",
+              "level": "Work center",
+              "label": "Utility block",
+              "children": [
+                {
+                  "name": "ac-01",
+                  "level": "Work unit",
+                  "label": "Air compressor AC-01",
+                  "asset": "AC-01",
+                  "children": [
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "AC-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Airend oil temperature",
+                      "unit": "°C",
+                      "asset": "AC-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Input power",
+                      "unit": "kW",
+                      "asset": "AC-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ct-01",
+                  "level": "Work unit",
+                  "label": "Cooling tower CT-01 (press hydraulics and heaters)",
+                  "asset": "CT-01",
+                  "children": [
+                    {
+                      "name": "supply_temp",
+                      "level": "Tag",
+                      "label": "Cooling water supply temperature",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "supply_temp"
+                    },
+                    {
+                      "name": "return_temp",
+                      "level": "Tag",
+                      "label": "Cooling water return temperature",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "return_temp"
+                    },
+                    {
+                      "name": "fan_current",
+                      "level": "Tag",
+                      "label": "Fan motor current",
+                      "unit": "A",
+                      "asset": "CT-01",
+                      "tag": "fan_current"
+                    }
+                  ]
+                },
+                {
+                  "name": "em-01",
+                  "level": "Work unit",
+                  "label": "11 kV incomer · main meter",
+                  "asset": "EM-01",
+                  "children": [
+                    {
+                      "name": "kva",
+                      "level": "Tag",
+                      "label": "Apparent power",
+                      "unit": "kVA",
+                      "asset": "EM-01",
+                      "tag": "kva"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "EM-01",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "EM-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "qc-lab",
+          "level": "Area",
+          "label": "QC laboratory",
+          "children": [
+            {
+              "name": "lab",
+              "level": "Work center",
+              "label": "Metallurgy and metrology lab",
+              "children": [
+                {
+                  "name": "spm-01",
+                  "level": "Work unit",
+                  "label": "Spectrometer SPM-01",
+                  "asset": "SPM-01",
+                  "children": [
+                    {
+                      "name": "carbon",
+                      "level": "Tag",
+                      "label": "Carbon (heat check, 42CrMo4)",
+                      "unit": "%",
+                      "asset": "SPM-01",
+                      "tag": "carbon"
+                    },
+                    {
+                      "name": "mn",
+                      "level": "Tag",
+                      "label": "Manganese",
+                      "unit": "%",
+                      "asset": "SPM-01",
+                      "tag": "mn"
+                    },
+                    {
+                      "name": "cr",
+                      "level": "Tag",
+                      "label": "Chromium",
+                      "unit": "%",
+                      "asset": "SPM-01",
+                      "tag": "cr"
+                    },
+                    {
+                      "name": "mo",
+                      "level": "Tag",
+                      "label": "Molybdenum",
+                      "unit": "%",
+                      "asset": "SPM-01",
+                      "tag": "mo"
+                    }
+                  ]
+                },
+                {
+                  "name": "hbt-01",
+                  "level": "Work unit",
+                  "label": "Brinell hardness tester HBT-01",
+                  "asset": "HBT-01",
+                  "children": [
+                    {
+                      "name": "hardness",
+                      "level": "Tag",
+                      "label": "Hardness after tempering, lot mean",
+                      "unit": "HBW",
+                      "asset": "HBT-01",
+                      "tag": "hardness"
+                    },
+                    {
+                      "name": "tests_h",
+                      "level": "Tag",
+                      "label": "Tests recorded per hour",
+                      "unit": "tests/h",
+                      "asset": "HBT-01",
+                      "tag": "tests_h"
+                    },
+                    {
+                      "name": "tat",
+                      "level": "Tag",
+                      "label": "Result turnaround (sample to reviewed result)",
+                      "unit": "h",
+                      "asset": "HBT-01",
+                      "tag": "tat"
+                    }
+                  ]
+                },
+                {
+                  "name": "cmm-01",
+                  "level": "Work unit",
+                  "label": "CMM-01",
+                  "asset": "CMM-01",
+                  "children": [
+                    {
+                      "name": "cpk",
+                      "level": "Tag",
+                      "label": "Cpk on journal diameter",
+                      "unit": "",
+                      "asset": "CMM-01",
+                      "tag": "cpk"
+                    },
+                    {
+                      "name": "queue",
+                      "level": "Tag",
+                      "label": "Parts waiting for measurement",
+                      "unit": "pcs",
+                      "asset": "CMM-01",
+                      "tag": "queue"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "registers",
+          "level": "Area",
+          "label": "Digital registers",
+          "children": [
+            {
+              "name": "logbook",
+              "level": "Work center",
+              "label": "Logbook (former paper registers)",
+              "children": [
+                {
+                  "name": "reg-log",
+                  "level": "Work unit",
+                  "label": "Machine hourly logsheets",
+                  "asset": "REG-LOG",
+                  "children": [
+                    {
+                      "name": "due",
+                      "level": "Tag",
+                      "label": "Entries due per hour",
+                      "unit": "entries/h",
+                      "asset": "REG-LOG",
+                      "tag": "due"
+                    },
+                    {
+                      "name": "ontime_pct",
+                      "level": "Tag",
+                      "label": "Entries done on time",
+                      "unit": "%",
+                      "asset": "REG-LOG",
+                      "tag": "ontime_pct"
+                    },
+                    {
+                      "name": "late",
+                      "level": "Tag",
+                      "label": "Late entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-LOG",
+                      "tag": "late"
+                    },
+                    {
+                      "name": "missed",
+                      "level": "Tag",
+                      "label": "Missed entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-LOG",
+                      "tag": "missed"
+                    },
+                    {
+                      "name": "ool",
+                      "level": "Tag",
+                      "label": "Out-of-limit or Not OK entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-LOG",
+                      "tag": "ool"
+                    },
+                    {
+                      "name": "open_wf",
+                      "level": "Tag",
+                      "label": "Open workflows",
+                      "unit": "workflows",
+                      "asset": "REG-LOG",
+                      "tag": "open_wf"
+                    },
+                    {
+                      "name": "approval_h",
+                      "level": "Tag",
+                      "label": "Average approval time",
+                      "unit": "h",
+                      "asset": "REG-LOG",
+                      "tag": "approval_h"
+                    }
+                  ]
+                },
+                {
+                  "name": "reg-pm",
+                  "level": "Work unit",
+                  "label": "Preventive maintenance checklists",
+                  "asset": "REG-PM",
+                  "children": [
+                    {
+                      "name": "due",
+                      "level": "Tag",
+                      "label": "Entries due per hour",
+                      "unit": "entries/h",
+                      "asset": "REG-PM",
+                      "tag": "due"
+                    },
+                    {
+                      "name": "ontime_pct",
+                      "level": "Tag",
+                      "label": "Entries done on time",
+                      "unit": "%",
+                      "asset": "REG-PM",
+                      "tag": "ontime_pct"
+                    },
+                    {
+                      "name": "late",
+                      "level": "Tag",
+                      "label": "Late entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-PM",
+                      "tag": "late"
+                    },
+                    {
+                      "name": "missed",
+                      "level": "Tag",
+                      "label": "Missed entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-PM",
+                      "tag": "missed"
+                    },
+                    {
+                      "name": "ool",
+                      "level": "Tag",
+                      "label": "Out-of-limit or Not OK entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-PM",
+                      "tag": "ool"
+                    },
+                    {
+                      "name": "open_wf",
+                      "level": "Tag",
+                      "label": "Open workflows",
+                      "unit": "workflows",
+                      "asset": "REG-PM",
+                      "tag": "open_wf"
+                    },
+                    {
+                      "name": "approval_h",
+                      "level": "Tag",
+                      "label": "Average approval time",
+                      "unit": "h",
+                      "asset": "REG-PM",
+                      "tag": "approval_h"
+                    }
+                  ]
+                },
+                {
+                  "name": "reg-lab",
+                  "level": "Work unit",
+                  "label": "Laboratory test records",
+                  "asset": "REG-LAB",
+                  "children": [
+                    {
+                      "name": "due",
+                      "level": "Tag",
+                      "label": "Entries due per hour",
+                      "unit": "entries/h",
+                      "asset": "REG-LAB",
+                      "tag": "due"
+                    },
+                    {
+                      "name": "ontime_pct",
+                      "level": "Tag",
+                      "label": "Entries done on time",
+                      "unit": "%",
+                      "asset": "REG-LAB",
+                      "tag": "ontime_pct"
+                    },
+                    {
+                      "name": "late",
+                      "level": "Tag",
+                      "label": "Late entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-LAB",
+                      "tag": "late"
+                    },
+                    {
+                      "name": "missed",
+                      "level": "Tag",
+                      "label": "Missed entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-LAB",
+                      "tag": "missed"
+                    },
+                    {
+                      "name": "ool",
+                      "level": "Tag",
+                      "label": "Out-of-limit or Not OK entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-LAB",
+                      "tag": "ool"
+                    },
+                    {
+                      "name": "open_wf",
+                      "level": "Tag",
+                      "label": "Open workflows",
+                      "unit": "workflows",
+                      "asset": "REG-LAB",
+                      "tag": "open_wf"
+                    },
+                    {
+                      "name": "approval_h",
+                      "level": "Tag",
+                      "label": "Average approval time",
+                      "unit": "h",
+                      "asset": "REG-LAB",
+                      "tag": "approval_h"
+                    }
+                  ]
+                },
+                {
+                  "name": "reg-bd",
+                  "level": "Work unit",
+                  "label": "Breakdown and RCA register",
+                  "asset": "REG-BD",
+                  "children": [
+                    {
+                      "name": "due",
+                      "level": "Tag",
+                      "label": "Entries due per hour",
+                      "unit": "entries/h",
+                      "asset": "REG-BD",
+                      "tag": "due"
+                    },
+                    {
+                      "name": "ontime_pct",
+                      "level": "Tag",
+                      "label": "Entries done on time",
+                      "unit": "%",
+                      "asset": "REG-BD",
+                      "tag": "ontime_pct"
+                    },
+                    {
+                      "name": "late",
+                      "level": "Tag",
+                      "label": "Late entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-BD",
+                      "tag": "late"
+                    },
+                    {
+                      "name": "missed",
+                      "level": "Tag",
+                      "label": "Missed entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-BD",
+                      "tag": "missed"
+                    },
+                    {
+                      "name": "ool",
+                      "level": "Tag",
+                      "label": "Out-of-limit or Not OK entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-BD",
+                      "tag": "ool"
+                    },
+                    {
+                      "name": "open_wf",
+                      "level": "Tag",
+                      "label": "Open workflows",
+                      "unit": "workflows",
+                      "asset": "REG-BD",
+                      "tag": "open_wf"
+                    },
+                    {
+                      "name": "approval_h",
+                      "level": "Tag",
+                      "label": "Average approval time",
+                      "unit": "h",
+                      "asset": "REG-BD",
+                      "tag": "approval_h"
+                    }
+                  ]
+                },
+                {
+                  "name": "reg-prod",
+                  "level": "Work unit",
+                  "label": "Production entries",
+                  "asset": "REG-PROD",
+                  "children": [
+                    {
+                      "name": "due",
+                      "level": "Tag",
+                      "label": "Entries due per hour",
+                      "unit": "entries/h",
+                      "asset": "REG-PROD",
+                      "tag": "due"
+                    },
+                    {
+                      "name": "ontime_pct",
+                      "level": "Tag",
+                      "label": "Entries done on time",
+                      "unit": "%",
+                      "asset": "REG-PROD",
+                      "tag": "ontime_pct"
+                    },
+                    {
+                      "name": "late",
+                      "level": "Tag",
+                      "label": "Late entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-PROD",
+                      "tag": "late"
+                    },
+                    {
+                      "name": "missed",
+                      "level": "Tag",
+                      "label": "Missed entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-PROD",
+                      "tag": "missed"
+                    },
+                    {
+                      "name": "ool",
+                      "level": "Tag",
+                      "label": "Out-of-limit or Not OK entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-PROD",
+                      "tag": "ool"
+                    },
+                    {
+                      "name": "open_wf",
+                      "level": "Tag",
+                      "label": "Open workflows",
+                      "unit": "workflows",
+                      "asset": "REG-PROD",
+                      "tag": "open_wf"
+                    },
+                    {
+                      "name": "approval_h",
+                      "level": "Tag",
+                      "label": "Average approval time",
+                      "unit": "h",
+                      "asset": "REG-PROD",
+                      "tag": "approval_h"
+                    }
+                  ]
+                },
+                {
+                  "name": "reg-sho",
+                  "level": "Work unit",
+                  "label": "Shift handover and safety observations",
+                  "asset": "REG-SHO",
+                  "children": [
+                    {
+                      "name": "due",
+                      "level": "Tag",
+                      "label": "Entries due per hour",
+                      "unit": "entries/h",
+                      "asset": "REG-SHO",
+                      "tag": "due"
+                    },
+                    {
+                      "name": "ontime_pct",
+                      "level": "Tag",
+                      "label": "Entries done on time",
+                      "unit": "%",
+                      "asset": "REG-SHO",
+                      "tag": "ontime_pct"
+                    },
+                    {
+                      "name": "late",
+                      "level": "Tag",
+                      "label": "Late entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-SHO",
+                      "tag": "late"
+                    },
+                    {
+                      "name": "missed",
+                      "level": "Tag",
+                      "label": "Missed entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-SHO",
+                      "tag": "missed"
+                    },
+                    {
+                      "name": "ool",
+                      "level": "Tag",
+                      "label": "Out-of-limit or Not OK entries (last 24 h)",
+                      "unit": "entries",
+                      "asset": "REG-SHO",
+                      "tag": "ool"
+                    },
+                    {
+                      "name": "open_wf",
+                      "level": "Tag",
+                      "label": "Open workflows",
+                      "unit": "workflows",
+                      "asset": "REG-SHO",
+                      "tag": "open_wf"
+                    },
+                    {
+                      "name": "approval_h",
+                      "level": "Tag",
+                      "label": "Average approval time",
+                      "unit": "h",
+                      "asset": "REG-SHO",
+                      "tag": "approval_h"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

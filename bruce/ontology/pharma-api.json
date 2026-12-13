@@ -1,0 +1,305 @@
+{
+  "demo": "pharma-api",
+  "workspace": "ws_jFlvZaI-EE",
+  "relations": [
+    {
+      "from": "R-101",
+      "relation": "flows",
+      "to": "CF-201",
+      "note": "reaction mass slurry"
+    },
+    {
+      "from": "R-102",
+      "relation": "flows",
+      "to": "CF-201",
+      "note": "reaction mass slurry"
+    },
+    {
+      "from": "R-103",
+      "relation": "flows",
+      "to": "CF-202",
+      "note": "reaction mass slurry"
+    },
+    {
+      "from": "R-104",
+      "relation": "flows",
+      "to": "ANFD-201",
+      "note": "crystallised slurry"
+    },
+    {
+      "from": "CF-201",
+      "relation": "flows",
+      "to": "VTD-301",
+      "note": "wet cake"
+    },
+    {
+      "from": "CF-202",
+      "relation": "flows",
+      "to": "RCVD-301",
+      "note": "wet cake"
+    },
+    {
+      "from": "ANFD-201",
+      "relation": "flows",
+      "to": "MM-301",
+      "note": "dried cake"
+    },
+    {
+      "from": "VTD-301",
+      "relation": "flows",
+      "to": "MM-301",
+      "note": "dry API"
+    },
+    {
+      "from": "RCVD-301",
+      "relation": "flows",
+      "to": "MM-301",
+      "note": "dry API"
+    },
+    {
+      "from": "MM-301",
+      "relation": "flows",
+      "to": "DRM-501",
+      "note": "milled API to drum filling"
+    },
+    {
+      "from": "CF-201",
+      "relation": "flows",
+      "to": "DC-401",
+      "note": "mother liquor (methanol)"
+    },
+    {
+      "from": "CF-202",
+      "relation": "flows",
+      "to": "DC-401",
+      "note": "mother liquor (methanol)"
+    },
+    {
+      "from": "DC-401",
+      "relation": "flows",
+      "to": "CN-401",
+      "note": "methanol vapour"
+    },
+    {
+      "from": "CN-401",
+      "relation": "flows",
+      "to": "R-101",
+      "note": "recovered methanol"
+    },
+    {
+      "from": "CN-401",
+      "relation": "flows",
+      "to": "R-103",
+      "note": "recovered methanol"
+    },
+    {
+      "from": "R-102",
+      "relation": "flows",
+      "to": "SCR-401",
+      "note": "HCl vent"
+    },
+    {
+      "from": "R-104",
+      "relation": "flows",
+      "to": "SCR-401",
+      "note": "HCl vent"
+    },
+    {
+      "from": "DC-401",
+      "relation": "flows",
+      "to": "ETP-701",
+      "note": "column bottoms"
+    },
+    {
+      "from": "CH-601",
+      "relation": "supplies",
+      "to": "R-101",
+      "note": "chilled water to the jacket"
+    },
+    {
+      "from": "CH-601",
+      "relation": "supplies",
+      "to": "R-102",
+      "note": "chilled water to the jacket"
+    },
+    {
+      "from": "BR-601",
+      "relation": "supplies",
+      "to": "R-102",
+      "note": "brine for the stage-3 exotherm"
+    },
+    {
+      "from": "BR-601",
+      "relation": "supplies",
+      "to": "R-104",
+      "note": "brine for crystallisation"
+    },
+    {
+      "from": "BR-601",
+      "relation": "supplies",
+      "to": "CN-401",
+      "note": "brine to the vent condenser"
+    },
+    {
+      "from": "BL-601",
+      "relation": "supplies",
+      "to": "R-103",
+      "note": "steam to the jacket"
+    },
+    {
+      "from": "BL-601",
+      "relation": "supplies",
+      "to": "DC-401",
+      "note": "reboiler steam"
+    },
+    {
+      "from": "BL-601",
+      "relation": "supplies",
+      "to": "VTD-301",
+      "note": "hot water and steam"
+    },
+    {
+      "from": "BL-601",
+      "relation": "supplies",
+      "to": "RCVD-301",
+      "note": "hot water to the jacket"
+    },
+    {
+      "from": "NG-601",
+      "relation": "supplies",
+      "to": "R-101",
+      "note": "nitrogen blanket"
+    },
+    {
+      "from": "NG-601",
+      "relation": "supplies",
+      "to": "R-102",
+      "note": "nitrogen blanket"
+    },
+    {
+      "from": "NG-601",
+      "relation": "supplies",
+      "to": "CF-201",
+      "note": "nitrogen inerting"
+    },
+    {
+      "from": "NG-601",
+      "relation": "supplies",
+      "to": "CF-202",
+      "note": "nitrogen inerting"
+    },
+    {
+      "from": "NG-601",
+      "relation": "supplies",
+      "to": "ANFD-201",
+      "note": "nitrogen inerting"
+    },
+    {
+      "from": "CT-601",
+      "relation": "supplies",
+      "to": "CH-601",
+      "note": "condenser water"
+    },
+    {
+      "from": "CT-601",
+      "relation": "supplies",
+      "to": "CN-401",
+      "note": "cooling water"
+    },
+    {
+      "from": "AHU-501",
+      "relation": "supplies",
+      "to": "MM-301",
+      "note": "Grade D room air"
+    },
+    {
+      "from": "AHU-502",
+      "relation": "supplies",
+      "to": "DRM-501",
+      "note": "Grade D room air"
+    },
+    {
+      "from": "TR-601",
+      "relation": "feeds",
+      "to": "CH-601"
+    },
+    {
+      "from": "TR-601",
+      "relation": "feeds",
+      "to": "BR-601"
+    },
+    {
+      "from": "TR-601",
+      "relation": "feeds",
+      "to": "NG-601"
+    },
+    {
+      "from": "TR-601",
+      "relation": "feeds",
+      "to": "AHU-501"
+    },
+    {
+      "from": "TR-601",
+      "relation": "feeds",
+      "to": "AHU-502"
+    },
+    {
+      "from": "TR-601",
+      "relation": "feeds",
+      "to": "CF-201"
+    },
+    {
+      "from": "TR-601",
+      "relation": "feeds",
+      "to": "CF-202"
+    },
+    {
+      "from": "PAT-101",
+      "relation": "tests",
+      "to": "R-101",
+      "note": "in-line Raman: conversion and des-ethyl impurity"
+    },
+    {
+      "from": "GD-401",
+      "relation": "inspects",
+      "to": "DC-401",
+      "note": "solvent vapour at the SRP"
+    },
+    {
+      "from": "DRM-501",
+      "relation": "inspects",
+      "to": "MM-301",
+      "note": "drum label and fill weight"
+    },
+    {
+      "from": "GWN-501",
+      "relation": "inspects",
+      "to": "AHU-501",
+      "note": "gowning and PPE at room entry"
+    },
+    {
+      "from": "BR-601",
+      "relation": "causes",
+      "to": "R-102",
+      "note": "brine flow short of demand: stage-3 temperature overshoot"
+    },
+    {
+      "from": "CT-601",
+      "relation": "causes",
+      "to": "CH-601",
+      "note": "high condenser water temperature: COP down to 3.9"
+    },
+    {
+      "from": "DC-401",
+      "relation": "causes",
+      "to": "GD-401",
+      "note": "flooded column and pump seal leak: methanol 20 % LEL"
+    },
+    {
+      "from": "CF-202",
+      "relation": "causes",
+      "to": "RCVD-301",
+      "note": "wetter cake from the unbalanced centrifuge: longer drying to LOD"
+    }
+  ]
+}

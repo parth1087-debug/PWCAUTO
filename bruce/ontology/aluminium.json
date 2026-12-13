@@ -1,0 +1,294 @@
+{
+  "demo": "aluminium",
+  "workspace": "ws_LFvrCuWngf",
+  "relations": [
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "RECT-01",
+      "note": "400 kV"
+    },
+    {
+      "from": "RECT-01",
+      "relation": "feeds",
+      "to": "POT-112",
+      "note": "400 kA line current"
+    },
+    {
+      "from": "RECT-01",
+      "relation": "feeds",
+      "to": "POT-127",
+      "note": "400 kA line current"
+    },
+    {
+      "from": "RECT-01",
+      "relation": "feeds",
+      "to": "POT-134",
+      "note": "400 kA line current"
+    },
+    {
+      "from": "RECT-01",
+      "relation": "feeds",
+      "to": "POT-148",
+      "note": "400 kA line current"
+    },
+    {
+      "from": "RECT-01",
+      "relation": "feeds",
+      "to": "POT-263",
+      "note": "400 kA line current"
+    },
+    {
+      "from": "RECT-01",
+      "relation": "feeds",
+      "to": "POT-279",
+      "note": "400 kA line current"
+    },
+    {
+      "from": "RECT-01",
+      "relation": "feeds",
+      "to": "POT-291",
+      "note": "400 kA line current"
+    },
+    {
+      "from": "RECT-01",
+      "relation": "feeds",
+      "to": "POT-305",
+      "note": "400 kA line current"
+    },
+    {
+      "from": "ACD-A",
+      "relation": "inspects",
+      "to": "POT-112",
+      "note": "anode current distribution"
+    },
+    {
+      "from": "ACD-A",
+      "relation": "inspects",
+      "to": "POT-127",
+      "note": "anode current distribution"
+    },
+    {
+      "from": "ACD-A",
+      "relation": "inspects",
+      "to": "POT-134",
+      "note": "anode current distribution"
+    },
+    {
+      "from": "ACD-A",
+      "relation": "inspects",
+      "to": "POT-148",
+      "note": "anode current distribution"
+    },
+    {
+      "from": "ACD-B",
+      "relation": "inspects",
+      "to": "POT-263",
+      "note": "anode current distribution"
+    },
+    {
+      "from": "ACD-B",
+      "relation": "inspects",
+      "to": "POT-279",
+      "note": "anode current distribution"
+    },
+    {
+      "from": "ACD-B",
+      "relation": "inspects",
+      "to": "POT-291",
+      "note": "anode current distribution"
+    },
+    {
+      "from": "ACD-B",
+      "relation": "inspects",
+      "to": "POT-305",
+      "note": "anode current distribution"
+    },
+    {
+      "from": "FTP-01",
+      "relation": "supplies",
+      "to": "POT-112",
+      "note": "pot suction and fluoride recovery"
+    },
+    {
+      "from": "FTP-01",
+      "relation": "supplies",
+      "to": "POT-127",
+      "note": "pot suction and fluoride recovery"
+    },
+    {
+      "from": "FTP-01",
+      "relation": "supplies",
+      "to": "POT-134",
+      "note": "pot suction and fluoride recovery"
+    },
+    {
+      "from": "FTP-01",
+      "relation": "supplies",
+      "to": "POT-148",
+      "note": "pot suction and fluoride recovery"
+    },
+    {
+      "from": "FTP-01",
+      "relation": "supplies",
+      "to": "POT-263",
+      "note": "pot suction and fluoride recovery"
+    },
+    {
+      "from": "FTP-01",
+      "relation": "supplies",
+      "to": "POT-279",
+      "note": "pot suction and fluoride recovery"
+    },
+    {
+      "from": "FTP-01",
+      "relation": "supplies",
+      "to": "POT-291",
+      "note": "pot suction and fluoride recovery"
+    },
+    {
+      "from": "FTP-01",
+      "relation": "supplies",
+      "to": "POT-305",
+      "note": "pot suction and fluoride recovery"
+    },
+    {
+      "from": "GAP-01",
+      "relation": "flows",
+      "to": "ABF-01",
+      "note": "green anodes"
+    },
+    {
+      "from": "ABF-01",
+      "relation": "flows",
+      "to": "RSH-01",
+      "note": "baked anodes"
+    },
+    {
+      "from": "RSH-01",
+      "relation": "flows",
+      "to": "POT-112",
+      "note": "rodded anodes"
+    },
+    {
+      "from": "RSH-01",
+      "relation": "flows",
+      "to": "POT-127",
+      "note": "rodded anodes"
+    },
+    {
+      "from": "RSH-01",
+      "relation": "flows",
+      "to": "POT-134",
+      "note": "rodded anodes"
+    },
+    {
+      "from": "RSH-01",
+      "relation": "flows",
+      "to": "POT-148",
+      "note": "rodded anodes"
+    },
+    {
+      "from": "RSH-01",
+      "relation": "flows",
+      "to": "POT-263",
+      "note": "rodded anodes"
+    },
+    {
+      "from": "RSH-01",
+      "relation": "flows",
+      "to": "POT-279",
+      "note": "rodded anodes"
+    },
+    {
+      "from": "RSH-01",
+      "relation": "flows",
+      "to": "POT-291",
+      "note": "rodded anodes"
+    },
+    {
+      "from": "RSH-01",
+      "relation": "flows",
+      "to": "POT-305",
+      "note": "rodded anodes"
+    },
+    {
+      "from": "POT-112",
+      "relation": "flows",
+      "to": "HF-01",
+      "note": "tapped metal"
+    },
+    {
+      "from": "POT-127",
+      "relation": "flows",
+      "to": "HF-01",
+      "note": "tapped metal"
+    },
+    {
+      "from": "POT-134",
+      "relation": "flows",
+      "to": "HF-01",
+      "note": "tapped metal"
+    },
+    {
+      "from": "POT-148",
+      "relation": "flows",
+      "to": "HF-01",
+      "note": "tapped metal"
+    },
+    {
+      "from": "POT-263",
+      "relation": "flows",
+      "to": "HF-02",
+      "note": "tapped metal"
+    },
+    {
+      "from": "POT-279",
+      "relation": "flows",
+      "to": "HF-02",
+      "note": "tapped metal"
+    },
+    {
+      "from": "POT-291",
+      "relation": "flows",
+      "to": "HF-02",
+      "note": "tapped metal"
+    },
+    {
+      "from": "POT-305",
+      "relation": "flows",
+      "to": "HF-02",
+      "note": "tapped metal"
+    },
+    {
+      "from": "HF-01",
+      "relation": "flows",
+      "to": "BC-01",
+      "note": "metal for billets"
+    },
+    {
+      "from": "HF-02",
+      "relation": "flows",
+      "to": "ING-01",
+      "note": "metal for ingots"
+    },
+    {
+      "from": "RSH-01",
+      "relation": "causes",
+      "to": "POT-134",
+      "note": "stub-to-carbon drop 152 mV: poor contact, anode current imbalance 19 %"
+    },
+    {
+      "from": "FTP-01",
+      "relation": "causes",
+      "to": "POT-279",
+      "note": "falling suction: localised anode effects"
+    },
+    {
+      "from": "POT-148",
+      "relation": "causes",
+      "to": "HF-01",
+      "note": "superheat 12.6 °C: ledge melting, metal purity risk"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "demo": "pharma-formulation",
+  "workspace": "ws_fi6O5L0TkF",
+  "relations": [
+    {
+      "from": "RMG-01",
+      "relation": "flows",
+      "to": "FBD-01",
+      "note": "wet granules"
+    },
+    {
+      "from": "FBD-01",
+      "relation": "flows",
+      "to": "BB-01",
+      "note": "dried and sized granules"
+    },
+    {
+      "from": "BB-01",
+      "relation": "flows",
+      "to": "TP-01",
+      "note": "lubricated blend"
+    },
+    {
+      "from": "BB-01",
+      "relation": "flows",
+      "to": "TP-02",
+      "note": "lubricated blend"
+    },
+    {
+      "from": "BB-01",
+      "relation": "flows",
+      "to": "TP-03",
+      "note": "lubricated blend"
+    },
+    {
+      "from": "TP-01",
+      "relation": "flows",
+      "to": "COT-01",
+      "note": "core tablets"
+    },
+    {
+      "from": "TP-02",
+      "relation": "flows",
+      "to": "COT-01",
+      "note": "core tablets"
+    },
+    {
+      "from": "TP-03",
+      "relation": "flows",
+      "to": "BL-02",
+      "note": "uncoated tablets"
+    },
+    {
+      "from": "COT-01",
+      "relation": "flows",
+      "to": "BL-01",
+      "note": "coated tablets"
+    },
+    {
+      "from": "BL-01",
+      "relation": "flows",
+      "to": "CT-01",
+      "note": "blisters"
+    },
+    {
+      "from": "CT-01",
+      "relation": "flows",
+      "to": "SER-01",
+      "note": "cartons"
+    },
+    {
+      "from": "SER-01",
+      "relation": "flows",
+      "to": "CP-01",
+      "note": "serialised cartons"
+    },
+    {
+      "from": "BL-02",
+      "relation": "flows",
+      "to": "CT-02",
+      "note": "blisters"
+    },
+    {
+      "from": "CT-02",
+      "relation": "flows",
+      "to": "SER-02",
+      "note": "cartons"
+    },
+    {
+      "from": "SER-02",
+      "relation": "flows",
+      "to": "CP-01",
+      "note": "serialised cartons"
+    },
+    {
+      "from": "VIS-01",
+      "relation": "inspects",
+      "to": "BL-01",
+      "note": "empty pockets, broken tablets, foreign colour"
+    },
+    {
+      "from": "VIS-02",
+      "relation": "inspects",
+      "to": "BL-02",
+      "note": "empty pockets, broken tablets, foreign colour"
+    },
+    {
+      "from": "AHU-03",
+      "relation": "supplies",
+      "to": "TP-01",
+      "note": "compression suite air and DP"
+    },
+    {
+      "from": "AHU-03",
+      "relation": "supplies",
+      "to": "TP-02",
+      "note": "compression suite air and DP"
+    },
+    {
+      "from": "AHU-03",
+      "relation": "supplies",
+      "to": "TP-03",
+      "note": "compression suite air and DP"
+    },
+    {
+      "from": "AHU-05",
+      "relation": "supplies",
+      "to": "COT-01",
+      "note": "coating suite air"
+    },
+    {
+      "from": "AHU-07",
+      "relation": "supplies",
+      "to": "BL-01",
+      "note": "primary packing air"
+    },
+    {
+      "from": "AHU-07",
+      "relation": "supplies",
+      "to": "BL-02",
+      "note": "primary packing air"
+    },
+    {
+      "from": "PW-01",
+      "relation": "supplies",
+      "to": "RMG-01",
+      "note": "binder solution water"
+    },
+    {
+      "from": "PW-01",
+      "relation": "supplies",
+      "to": "COT-01",
+      "note": "coating suspension water"
+    },
+    {
+      "from": "ACP-01",
+      "relation": "supplies",
+      "to": "FBD-01",
+      "note": "filter shaking air"
+    },
+    {
+      "from": "ACP-01",
+      "relation": "supplies",
+      "to": "COT-01",
+      "note": "atomising air"
+    },
+    {
+      "from": "ACP-02",
+      "relation": "supplies",
+      "to": "BL-01",
+      "note": "forming and reject air"
+    },
+    {
+      "from": "ACP-02",
+      "relation": "supplies",
+      "to": "BL-02",
+      "note": "forming and reject air"
+    },
+    {
+      "from": "ACP-02",
+      "relation": "supplies",
+      "to": "CT-01",
+      "note": "carton erecting air"
+    },
+    {
+      "from": "ACP-02",
+      "relation": "supplies",
+      "to": "CT-02",
+      "note": "carton erecting air"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "RMG-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "FBD-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "TP-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "TP-02"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "TP-03"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "COT-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "BL-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "BL-02"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "AHU-03"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "AHU-05"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "AHU-07"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "ACP-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "ACP-02"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "PW-01"
+    },
+    {
+      "from": "AHU-03",
+      "relation": "causes",
+      "to": "TP-02",
+      "note": "room DP 8.6 Pa: cross-contamination risk in the suite running TP-02"
+    },
+    {
+      "from": "FBD-01",
+      "relation": "causes",
+      "to": "TP-02",
+      "note": "granule moisture spread feeds tablet weight RSD 2.4 %"
+    },
+    {
+      "from": "AHU-05",
+      "relation": "causes",
+      "to": "COT-01",
+      "note": "inlet air conditions: exhaust 36.6 °C, sticking risk"
+    },
+    {
+      "from": "BL-01",
+      "relation": "causes",
+      "to": "VIS-01",
+      "note": "low sealing temperature: leak test failures"
+    },
+    {
+      "from": "CT-02",
+      "relation": "causes",
+      "to": "SER-02",
+      "note": "cartonator micro-stops: pack line 2 OEE down to 58 %"
+    }
+  ]
+}

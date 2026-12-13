@@ -1,0 +1,317 @@
+{
+  "demo": "chemicals",
+  "live": {
+    "copilot": "6b0d73e7bee99942f628dfc4",
+    "uns": "ws_n6P46JMbAu"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "chemicals"
+    }
+  },
+  "agents": [
+    {
+      "id": "chemicals.golden-batch",
+      "name": "Golden Batch Agent",
+      "version": "2.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Compare every running batch with the golden family, phase by phase. When a batch leaves the envelope, find what moved first, test the likely causes across the DCS, LIMS, raw material lots and utilities, and compare corrections inside the approved recipe window with predicted results and ranges. The shift in-charge decides.",
+      "skills": [
+        "golden-compare"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.predict_endpoint",
+        "deepsense.golden_envelope",
+        "batch.get_phase_log",
+        "lims.get_results",
+        "sap.get_lot"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "conformance < 85 for 15m"
+        }
+      ],
+      "can_call": [
+        "chemicals.utilities",
+        "chemicals.quality"
+      ],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "chemicals",
+        "uns": "tapti-crop/dahej-u2/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "chemicals.cycle-time",
+      "name": "Cycle Time Agent",
+      "version": "1.6.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Explain where each batch lost time against the golden batch: phase overruns, waiting for equipment, waiting for lab results. Rank the losses in reactor hours and ₹, and propose sequencing, maintenance and recipe changes.",
+      "skills": [
+        "cycle-loss"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "batch.get_phase_log",
+        "sap_pm.create_notification",
+        "sap_pm.create_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "phase_time > golden + 20 %"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "chemicals",
+        "uns": "tapti-crop/dahej-u2/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "chemicals.yield",
+      "name": "Yield Agent",
+      "version": "1.4.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track yield against theoretical for every batch and explain the gap: conversion, impurities, mother liquor and wash losses, fines. Model the drivers and draft recipe changes as process change notices.",
+      "skills": [
+        "yield-drivers"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.driver_model",
+        "lims.get_results",
+        "sap.get_process_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "cooling_rate > 15"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02"
+      ],
+      "data_scope": {
+        "demo": "chemicals",
+        "uns": "tapti-crop/dahej-u2/#"
+      },
+      "domain": "cost"
+    },
+    {
+      "id": "chemicals.quality",
+      "name": "Quality (IPQC) Agent",
+      "version": "1.8.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch in-process and final results against specification and against the soft sensors. Scope holds, draft deviations with evidence and assemble release packs. Never release a batch.",
+      "skills": [
+        "ipqc-release"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "plantdb.search_docs",
+        "lims.get_results",
+        "sap_qm.create_hold",
+        "ebmr.draft_deviation"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "lod > 0.5"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-05"
+      ],
+      "data_scope": {
+        "demo": "chemicals",
+        "uns": "tapti-crop/dahej-u2/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "chemicals.utilities",
+      "name": "Utilities Agent",
+      "version": "1.3.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Keep brine, cooling water, steam, nitrogen and vacuum ahead of batch demand at the lowest steam and power per kg. Warn before a phase becomes utility-limited and recommend sequencing and maintenance.",
+      "skills": [
+        "utility-limit"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "sap_pm.create_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "supply_temp > -8"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "chemicals",
+        "uns": "tapti-crop/dahej-u2/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "chemicals.reports",
+      "name": "Batch Report Agent",
+      "version": "2.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write the batch report at the end of every batch and the shift handover at shift change: phase times against golden, yield, in-process results, deviations and open holds.",
+      "skills": [
+        "batch-report"
+      ],
+      "tools": [
+        "plantdb.get_production",
+        "plantdb.get_kpis",
+        "plantdb.list_messages",
+        "batch.get_phase_log",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 6,14,22 * * *"
+        },
+        {
+          "type": "event",
+          "on": "batch_end"
+        },
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "chemicals",
+        "uns": "tapti-crop/dahej-u2/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

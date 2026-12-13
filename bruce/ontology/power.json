@@ -1,0 +1,574 @@
+{
+  "demo": "power",
+  "workspace": "ws_ZTPoBw-GdR",
+  "relations": [
+    {
+      "from": "CHP-01",
+      "relation": "flows",
+      "to": "MILL-A",
+      "note": "raw coal from the bunker"
+    },
+    {
+      "from": "CHP-01",
+      "relation": "flows",
+      "to": "MILL-B",
+      "note": "raw coal from the bunker"
+    },
+    {
+      "from": "CHP-01",
+      "relation": "flows",
+      "to": "MILL-C",
+      "note": "raw coal from the bunker"
+    },
+    {
+      "from": "CHP-01",
+      "relation": "flows",
+      "to": "MILL-D",
+      "note": "raw coal from the bunker"
+    },
+    {
+      "from": "CHP-01",
+      "relation": "flows",
+      "to": "MILL-E",
+      "note": "raw coal from the bunker"
+    },
+    {
+      "from": "MILL-A",
+      "relation": "flows",
+      "to": "FUR-01",
+      "note": "pulverised coal, elevation A"
+    },
+    {
+      "from": "MILL-B",
+      "relation": "flows",
+      "to": "FUR-01",
+      "note": "pulverised coal, elevation B"
+    },
+    {
+      "from": "MILL-C",
+      "relation": "flows",
+      "to": "FUR-01",
+      "note": "pulverised coal, elevation C"
+    },
+    {
+      "from": "MILL-D",
+      "relation": "flows",
+      "to": "FUR-01",
+      "note": "pulverised coal, elevation D"
+    },
+    {
+      "from": "MILL-E",
+      "relation": "backs_up",
+      "to": "MILL-A",
+      "note": "standby mill"
+    },
+    {
+      "from": "PA-A",
+      "relation": "supplies",
+      "to": "MILL-A",
+      "note": "primary air"
+    },
+    {
+      "from": "PA-A",
+      "relation": "supplies",
+      "to": "MILL-B",
+      "note": "primary air"
+    },
+    {
+      "from": "PA-B",
+      "relation": "supplies",
+      "to": "MILL-C",
+      "note": "primary air"
+    },
+    {
+      "from": "PA-B",
+      "relation": "supplies",
+      "to": "MILL-D",
+      "note": "primary air"
+    },
+    {
+      "from": "FD-A",
+      "relation": "supplies",
+      "to": "APH-01",
+      "note": "secondary air"
+    },
+    {
+      "from": "FD-B",
+      "relation": "supplies",
+      "to": "APH-01",
+      "note": "secondary air"
+    },
+    {
+      "from": "APH-01",
+      "relation": "supplies",
+      "to": "FUR-01",
+      "note": "hot secondary air"
+    },
+    {
+      "from": "FUR-01",
+      "relation": "flows",
+      "to": "WW-01",
+      "note": "flue gas"
+    },
+    {
+      "from": "WW-01",
+      "relation": "flows",
+      "to": "SH-01",
+      "note": "flue gas"
+    },
+    {
+      "from": "SH-01",
+      "relation": "flows",
+      "to": "RH-01",
+      "note": "flue gas"
+    },
+    {
+      "from": "RH-01",
+      "relation": "flows",
+      "to": "ECO-01",
+      "note": "flue gas"
+    },
+    {
+      "from": "ECO-01",
+      "relation": "flows",
+      "to": "APH-01",
+      "note": "flue gas"
+    },
+    {
+      "from": "APH-01",
+      "relation": "flows",
+      "to": "ESP-01",
+      "note": "flue gas"
+    },
+    {
+      "from": "ESP-01",
+      "relation": "flows",
+      "to": "ID-A",
+      "note": "clean gas"
+    },
+    {
+      "from": "ESP-01",
+      "relation": "flows",
+      "to": "ID-B",
+      "note": "clean gas"
+    },
+    {
+      "from": "ID-A",
+      "relation": "flows",
+      "to": "STK-01"
+    },
+    {
+      "from": "ID-B",
+      "relation": "flows",
+      "to": "STK-01"
+    },
+    {
+      "from": "FUR-01",
+      "relation": "flows",
+      "to": "ASH-01",
+      "note": "bottom ash"
+    },
+    {
+      "from": "ESP-01",
+      "relation": "flows",
+      "to": "ASH-01",
+      "note": "fly ash"
+    },
+    {
+      "from": "ECO-01",
+      "relation": "flows",
+      "to": "WW-01",
+      "note": "feed water"
+    },
+    {
+      "from": "WW-01",
+      "relation": "flows",
+      "to": "BLR-01",
+      "note": "steam from the drum"
+    },
+    {
+      "from": "BLR-01",
+      "relation": "flows",
+      "to": "SH-01",
+      "note": "saturated steam"
+    },
+    {
+      "from": "ATT-01",
+      "relation": "supplies",
+      "to": "SH-01",
+      "note": "SH spray"
+    },
+    {
+      "from": "ATT-01",
+      "relation": "supplies",
+      "to": "RH-01",
+      "note": "RH spray"
+    },
+    {
+      "from": "SH-01",
+      "relation": "flows",
+      "to": "TG-01",
+      "note": "main steam"
+    },
+    {
+      "from": "TG-01",
+      "relation": "flows",
+      "to": "RH-01",
+      "note": "cold reheat"
+    },
+    {
+      "from": "RH-01",
+      "relation": "flows",
+      "to": "TG-01",
+      "note": "hot reheat"
+    },
+    {
+      "from": "TG-01",
+      "relation": "flows",
+      "to": "COND-01",
+      "note": "LP exhaust"
+    },
+    {
+      "from": "COND-01",
+      "relation": "flows",
+      "to": "CEP-A",
+      "note": "condensate"
+    },
+    {
+      "from": "COND-01",
+      "relation": "flows",
+      "to": "CEP-B",
+      "note": "condensate"
+    },
+    {
+      "from": "CEP-A",
+      "relation": "flows",
+      "to": "LPH-1",
+      "note": "condensate"
+    },
+    {
+      "from": "LPH-1",
+      "relation": "flows",
+      "to": "LPH-2"
+    },
+    {
+      "from": "LPH-2",
+      "relation": "flows",
+      "to": "LPH-3"
+    },
+    {
+      "from": "LPH-3",
+      "relation": "flows",
+      "to": "DEA-01"
+    },
+    {
+      "from": "DEA-01",
+      "relation": "flows",
+      "to": "BFP-A",
+      "note": "feed water"
+    },
+    {
+      "from": "DEA-01",
+      "relation": "flows",
+      "to": "BFP-B",
+      "note": "feed water"
+    },
+    {
+      "from": "DEA-01",
+      "relation": "flows",
+      "to": "BFP-C",
+      "note": "feed water"
+    },
+    {
+      "from": "BFP-A",
+      "relation": "flows",
+      "to": "HPH-5"
+    },
+    {
+      "from": "BFP-B",
+      "relation": "flows",
+      "to": "HPH-5"
+    },
+    {
+      "from": "HPH-5",
+      "relation": "flows",
+      "to": "HPH-6"
+    },
+    {
+      "from": "HPH-6",
+      "relation": "flows",
+      "to": "ECO-01",
+      "note": "final feed water"
+    },
+    {
+      "from": "TG-01",
+      "relation": "supplies",
+      "to": "HPH-6",
+      "note": "extraction steam"
+    },
+    {
+      "from": "TG-01",
+      "relation": "supplies",
+      "to": "HPH-5",
+      "note": "extraction steam"
+    },
+    {
+      "from": "TG-01",
+      "relation": "supplies",
+      "to": "DEA-01",
+      "note": "extraction steam"
+    },
+    {
+      "from": "TG-01",
+      "relation": "supplies",
+      "to": "LPH-3",
+      "note": "extraction steam"
+    },
+    {
+      "from": "BFP-C",
+      "relation": "backs_up",
+      "to": "BFP-A",
+      "note": "standby feed pump"
+    },
+    {
+      "from": "CEP-B",
+      "relation": "backs_up",
+      "to": "CEP-A",
+      "note": "standby condensate pump"
+    },
+    {
+      "from": "CWP-A",
+      "relation": "supplies",
+      "to": "COND-01",
+      "note": "circulating water"
+    },
+    {
+      "from": "CWP-B",
+      "relation": "supplies",
+      "to": "COND-01",
+      "note": "circulating water"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "CWP-A",
+      "note": "cold water basin"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "CWP-B",
+      "note": "cold water basin"
+    },
+    {
+      "from": "CTF-1",
+      "relation": "supplies",
+      "to": "CT-01",
+      "note": "cell draft"
+    },
+    {
+      "from": "CTF-2",
+      "relation": "supplies",
+      "to": "CT-01",
+      "note": "cell draft"
+    },
+    {
+      "from": "CTF-3",
+      "relation": "supplies",
+      "to": "CT-01",
+      "note": "cell draft"
+    },
+    {
+      "from": "CTF-4",
+      "relation": "supplies",
+      "to": "CT-01",
+      "note": "cell draft"
+    },
+    {
+      "from": "CTF-5",
+      "relation": "supplies",
+      "to": "CT-01",
+      "note": "cell draft"
+    },
+    {
+      "from": "CTF-6",
+      "relation": "supplies",
+      "to": "CT-01",
+      "note": "cell draft"
+    },
+    {
+      "from": "TG-01",
+      "relation": "drives",
+      "to": "GEN-01",
+      "note": "turbine shaft"
+    },
+    {
+      "from": "GEN-01",
+      "relation": "feeds",
+      "to": "GT-01",
+      "note": "generator output to the grid"
+    },
+    {
+      "from": "GEN-01",
+      "relation": "feeds",
+      "to": "UAT-01",
+      "note": "unit auxiliaries"
+    },
+    {
+      "from": "UAT-01",
+      "relation": "feeds",
+      "to": "BUS-01",
+      "note": "6.6 kV"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "BFP-A",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "BFP-B",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "CEP-A",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "CWP-A",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "CWP-B",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "ID-A",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "ID-B",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "FD-A",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "FD-B",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "PA-A",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "PA-B",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "MILL-A",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "MILL-B",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "MILL-C",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "BUS-01",
+      "relation": "feeds",
+      "to": "MILL-D",
+      "note": "6.6 kV drive"
+    },
+    {
+      "from": "DM-01",
+      "relation": "flows",
+      "to": "MKU-01",
+      "note": "DM water"
+    },
+    {
+      "from": "MKU-01",
+      "relation": "flows",
+      "to": "COND-01",
+      "note": "cycle make-up"
+    },
+    {
+      "from": "CHEM-01",
+      "relation": "tests",
+      "to": "DEA-01",
+      "note": "feed water chemistry"
+    },
+    {
+      "from": "CHEM-01",
+      "relation": "tests",
+      "to": "BLR-01",
+      "note": "drum water and steam purity"
+    },
+    {
+      "from": "STK-01",
+      "relation": "inspects",
+      "to": "ESP-01",
+      "note": "CEMS dust, SOx and NOx"
+    },
+    {
+      "from": "ECO-01",
+      "relation": "causes",
+      "to": "APH-01",
+      "note": "economiser and APH fouling: exit gas 158 °C"
+    },
+    {
+      "from": "SH-01",
+      "relation": "causes",
+      "to": "ATT-01",
+      "note": "fouled platen SH and raised burner tilt: SH spray 17 t/h"
+    },
+    {
+      "from": "COND-01",
+      "relation": "causes",
+      "to": "TG-01",
+      "note": "air ingress: back pressure 11.7 kPa, heat rate up"
+    },
+    {
+      "from": "ID-B",
+      "relation": "causes",
+      "to": "FUR-01",
+      "note": "NDE vibration 7.8 mm/s: trip would force a load cut"
+    },
+    {
+      "from": "BFP-A",
+      "relation": "causes",
+      "to": "DEA-01",
+      "note": "recirculation valve passing 14 t/h: extra pump power"
+    }
+  ]
+}

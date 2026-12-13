@@ -1,0 +1,1281 @@
+{
+  "name": "kesar-valley-foods",
+  "level": "Enterprise",
+  "label": "Kesar Valley Foods",
+  "children": [
+    {
+      "name": "ranjangaon",
+      "level": "Site",
+      "label": "Ranjangaon biscuit plant (RBP)",
+      "children": [
+        {
+          "name": "dough",
+          "level": "Area",
+          "label": "Mixing and dough room",
+          "children": [
+            {
+              "name": "flour",
+              "level": "Work center",
+              "label": "Flour intake and sifting",
+              "children": [
+                {
+                  "name": "sil-01",
+                  "level": "Work unit",
+                  "label": "Flour silo 1 · 60 t (maida)",
+                  "asset": "SIL-01",
+                  "children": [
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Silo level",
+                      "unit": "%",
+                      "asset": "SIL-01",
+                      "tag": "level"
+                    },
+                    {
+                      "name": "flour_temp",
+                      "level": "Tag",
+                      "label": "Flour temperature",
+                      "unit": "°C",
+                      "asset": "SIL-01",
+                      "tag": "flour_temp"
+                    },
+                    {
+                      "name": "sifter_dp",
+                      "level": "Tag",
+                      "label": "Sifter screen pressure drop",
+                      "unit": "mbar",
+                      "asset": "SIL-01",
+                      "tag": "sifter_dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "sil-02",
+                  "level": "Work unit",
+                  "label": "Flour silo 2 · 60 t (atta blend)",
+                  "asset": "SIL-02",
+                  "children": [
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Silo level",
+                      "unit": "%",
+                      "asset": "SIL-02",
+                      "tag": "level"
+                    },
+                    {
+                      "name": "flour_temp",
+                      "level": "Tag",
+                      "label": "Flour temperature",
+                      "unit": "°C",
+                      "asset": "SIL-02",
+                      "tag": "flour_temp"
+                    },
+                    {
+                      "name": "sifter_dp",
+                      "level": "Tag",
+                      "label": "Sifter screen pressure drop",
+                      "unit": "mbar",
+                      "asset": "SIL-02",
+                      "tag": "sifter_dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "siv-01",
+                  "level": "Work unit",
+                  "label": "Flour sieve camera after the sifter",
+                  "asset": "SIV-01",
+                  "children": [
+                    {
+                      "name": "finds",
+                      "level": "Tag",
+                      "label": "Foreign matter found on the sieve",
+                      "unit": "per shift",
+                      "asset": "SIV-01",
+                      "tag": "finds"
+                    },
+                    {
+                      "name": "screen_ok",
+                      "level": "Tag",
+                      "label": "Sieve screen intact",
+                      "unit": "%",
+                      "asset": "SIV-01",
+                      "tag": "screen_ok"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mixing",
+              "level": "Work center",
+              "label": "Dough mixing",
+              "children": [
+                {
+                  "name": "mix-01",
+                  "level": "Work unit",
+                  "label": "Horizontal mixer 1 · 600 kg (glucose line)",
+                  "asset": "MIX-01",
+                  "children": [
+                    {
+                      "name": "dough_temp",
+                      "level": "Tag",
+                      "label": "Dough discharge temperature",
+                      "unit": "°C",
+                      "asset": "MIX-01",
+                      "tag": "dough_temp"
+                    },
+                    {
+                      "name": "batch_cycle",
+                      "level": "Tag",
+                      "label": "Batch cycle time",
+                      "unit": "min",
+                      "asset": "MIX-01",
+                      "tag": "batch_cycle"
+                    },
+                    {
+                      "name": "mix_energy",
+                      "level": "Tag",
+                      "label": "Mixing energy per batch",
+                      "unit": "kWh",
+                      "asset": "MIX-01",
+                      "tag": "mix_energy"
+                    },
+                    {
+                      "name": "jacket_temp",
+                      "level": "Tag",
+                      "label": "Jacket chilled water inlet temperature",
+                      "unit": "°C",
+                      "asset": "MIX-01",
+                      "tag": "jacket_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "mix-02",
+                  "level": "Work unit",
+                  "label": "Horizontal mixer 2 · 600 kg (cream line)",
+                  "asset": "MIX-02",
+                  "children": [
+                    {
+                      "name": "dough_temp",
+                      "level": "Tag",
+                      "label": "Dough discharge temperature",
+                      "unit": "°C",
+                      "asset": "MIX-02",
+                      "tag": "dough_temp"
+                    },
+                    {
+                      "name": "batch_cycle",
+                      "level": "Tag",
+                      "label": "Batch cycle time",
+                      "unit": "min",
+                      "asset": "MIX-02",
+                      "tag": "batch_cycle"
+                    },
+                    {
+                      "name": "mix_energy",
+                      "level": "Tag",
+                      "label": "Mixing energy per batch",
+                      "unit": "kWh",
+                      "asset": "MIX-02",
+                      "tag": "mix_energy"
+                    },
+                    {
+                      "name": "jacket_temp",
+                      "level": "Tag",
+                      "label": "Jacket chilled water inlet temperature",
+                      "unit": "°C",
+                      "asset": "MIX-02",
+                      "tag": "jacket_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "mix-03",
+                  "level": "Work unit",
+                  "label": "Horizontal mixer 3 · 500 kg (cracker line)",
+                  "asset": "MIX-03",
+                  "children": [
+                    {
+                      "name": "dough_temp",
+                      "level": "Tag",
+                      "label": "Dough discharge temperature",
+                      "unit": "°C",
+                      "asset": "MIX-03",
+                      "tag": "dough_temp"
+                    },
+                    {
+                      "name": "batch_cycle",
+                      "level": "Tag",
+                      "label": "Batch cycle time",
+                      "unit": "min",
+                      "asset": "MIX-03",
+                      "tag": "batch_cycle"
+                    },
+                    {
+                      "name": "mix_energy",
+                      "level": "Tag",
+                      "label": "Mixing energy per batch",
+                      "unit": "kWh",
+                      "asset": "MIX-03",
+                      "tag": "mix_energy"
+                    },
+                    {
+                      "name": "jacket_temp",
+                      "level": "Tag",
+                      "label": "Jacket chilled water inlet temperature",
+                      "unit": "°C",
+                      "asset": "MIX-03",
+                      "tag": "jacket_temp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "baking",
+          "level": "Area",
+          "label": "Forming and baking",
+          "children": [
+            {
+              "name": "line-1",
+              "level": "Work center",
+              "label": "Line 1 · glucose biscuit (rotary moulded)",
+              "children": [
+                {
+                  "name": "mld-l1",
+                  "level": "Work unit",
+                  "label": "L1 rotary moulder 1,200 mm",
+                  "asset": "MLD-L1",
+                  "children": [
+                    {
+                      "name": "piece_wt",
+                      "level": "Tag",
+                      "label": "Dough piece weight",
+                      "unit": "g",
+                      "asset": "MLD-L1",
+                      "tag": "piece_wt"
+                    },
+                    {
+                      "name": "roll_rpm",
+                      "level": "Tag",
+                      "label": "Moulding roll speed",
+                      "unit": "rpm",
+                      "asset": "MLD-L1",
+                      "tag": "roll_rpm"
+                    },
+                    {
+                      "name": "hopper_lvl",
+                      "level": "Tag",
+                      "label": "Dough hopper level",
+                      "unit": "%",
+                      "asset": "MLD-L1",
+                      "tag": "hopper_lvl"
+                    }
+                  ]
+                },
+                {
+                  "name": "ovn-l1",
+                  "level": "Work unit",
+                  "label": "L1 tunnel oven 80 m, 5 zones, gas-fired",
+                  "asset": "OVN-L1",
+                  "children": [
+                    {
+                      "name": "z2_temp",
+                      "level": "Tag",
+                      "label": "Zone 2 temperature",
+                      "unit": "°C",
+                      "asset": "OVN-L1",
+                      "tag": "z2_temp"
+                    },
+                    {
+                      "name": "z4_temp",
+                      "level": "Tag",
+                      "label": "Zone 4 temperature",
+                      "unit": "°C",
+                      "asset": "OVN-L1",
+                      "tag": "z4_temp"
+                    },
+                    {
+                      "name": "band_speed",
+                      "level": "Tag",
+                      "label": "Oven band speed",
+                      "unit": "m/min",
+                      "asset": "OVN-L1",
+                      "tag": "band_speed"
+                    },
+                    {
+                      "name": "gas_flow",
+                      "level": "Tag",
+                      "label": "Burner gas flow",
+                      "unit": "Nm³/h",
+                      "asset": "OVN-L1",
+                      "tag": "gas_flow"
+                    },
+                    {
+                      "name": "fan_kw",
+                      "level": "Tag",
+                      "label": "Circulation and extraction fan power",
+                      "unit": "kW",
+                      "asset": "OVN-L1",
+                      "tag": "fan_kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-l1",
+                  "level": "Work unit",
+                  "label": "L1 oven-exit vision and NIR",
+                  "asset": "VIS-L1",
+                  "children": [
+                    {
+                      "name": "colour_l",
+                      "level": "Tag",
+                      "label": "Bake colour (L*)",
+                      "unit": "L*",
+                      "asset": "VIS-L1",
+                      "tag": "colour_l"
+                    },
+                    {
+                      "name": "moisture",
+                      "level": "Tag",
+                      "label": "Biscuit moisture",
+                      "unit": "%",
+                      "asset": "VIS-L1",
+                      "tag": "moisture"
+                    },
+                    {
+                      "name": "diameter",
+                      "level": "Tag",
+                      "label": "Mean biscuit diameter",
+                      "unit": "mm",
+                      "asset": "VIS-L1",
+                      "tag": "diameter"
+                    },
+                    {
+                      "name": "broken",
+                      "level": "Tag",
+                      "label": "Broken and misshapen pieces",
+                      "unit": "%",
+                      "asset": "VIS-L1",
+                      "tag": "broken"
+                    }
+                  ]
+                },
+                {
+                  "name": "cool-l1",
+                  "level": "Work unit",
+                  "label": "L1 cooling conveyor",
+                  "asset": "COOL-L1",
+                  "children": [
+                    {
+                      "name": "product_temp",
+                      "level": "Tag",
+                      "label": "Biscuit temperature at stacker",
+                      "unit": "°C",
+                      "asset": "COOL-L1",
+                      "tag": "product_temp"
+                    },
+                    {
+                      "name": "belt_speed",
+                      "level": "Tag",
+                      "label": "Cooling belt speed",
+                      "unit": "m/min",
+                      "asset": "COOL-L1",
+                      "tag": "belt_speed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "line-2",
+              "level": "Work center",
+              "label": "Line 2 · cream sandwich (sheeted and cut)",
+              "children": [
+                {
+                  "name": "sht-l2",
+                  "level": "Work unit",
+                  "label": "L2 sheeter, 3 gauge rolls and rotary cutter",
+                  "asset": "SHT-L2",
+                  "children": [
+                    {
+                      "name": "sheet_mm",
+                      "level": "Tag",
+                      "label": "Dough sheet thickness at last gauge roll",
+                      "unit": "mm",
+                      "asset": "SHT-L2",
+                      "tag": "sheet_mm"
+                    },
+                    {
+                      "name": "roll_load",
+                      "level": "Tag",
+                      "label": "Gauge roll 3 load",
+                      "unit": "kN",
+                      "asset": "SHT-L2",
+                      "tag": "roll_load"
+                    },
+                    {
+                      "name": "cutter_rpm",
+                      "level": "Tag",
+                      "label": "Rotary cutter speed",
+                      "unit": "rpm",
+                      "asset": "SHT-L2",
+                      "tag": "cutter_rpm"
+                    }
+                  ]
+                },
+                {
+                  "name": "ovn-l2",
+                  "level": "Work unit",
+                  "label": "L2 tunnel oven 70 m, 5 zones, gas-fired",
+                  "asset": "OVN-L2",
+                  "children": [
+                    {
+                      "name": "z2_temp",
+                      "level": "Tag",
+                      "label": "Zone 2 temperature",
+                      "unit": "°C",
+                      "asset": "OVN-L2",
+                      "tag": "z2_temp"
+                    },
+                    {
+                      "name": "z4_temp",
+                      "level": "Tag",
+                      "label": "Zone 4 temperature",
+                      "unit": "°C",
+                      "asset": "OVN-L2",
+                      "tag": "z4_temp"
+                    },
+                    {
+                      "name": "band_speed",
+                      "level": "Tag",
+                      "label": "Oven band speed",
+                      "unit": "m/min",
+                      "asset": "OVN-L2",
+                      "tag": "band_speed"
+                    },
+                    {
+                      "name": "gas_flow",
+                      "level": "Tag",
+                      "label": "Burner gas flow",
+                      "unit": "Nm³/h",
+                      "asset": "OVN-L2",
+                      "tag": "gas_flow"
+                    },
+                    {
+                      "name": "fan_kw",
+                      "level": "Tag",
+                      "label": "Circulation and extraction fan power",
+                      "unit": "kW",
+                      "asset": "OVN-L2",
+                      "tag": "fan_kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-l2",
+                  "level": "Work unit",
+                  "label": "L2 oven-exit vision and NIR",
+                  "asset": "VIS-L2",
+                  "children": [
+                    {
+                      "name": "colour_l",
+                      "level": "Tag",
+                      "label": "Bake colour (L*)",
+                      "unit": "L*",
+                      "asset": "VIS-L2",
+                      "tag": "colour_l"
+                    },
+                    {
+                      "name": "moisture",
+                      "level": "Tag",
+                      "label": "Biscuit moisture",
+                      "unit": "%",
+                      "asset": "VIS-L2",
+                      "tag": "moisture"
+                    },
+                    {
+                      "name": "diameter",
+                      "level": "Tag",
+                      "label": "Mean biscuit diameter",
+                      "unit": "mm",
+                      "asset": "VIS-L2",
+                      "tag": "diameter"
+                    },
+                    {
+                      "name": "broken",
+                      "level": "Tag",
+                      "label": "Broken and misshapen pieces",
+                      "unit": "%",
+                      "asset": "VIS-L2",
+                      "tag": "broken"
+                    }
+                  ]
+                },
+                {
+                  "name": "sw-l2",
+                  "level": "Work unit",
+                  "label": "L2 cream sandwiching machine, 4 lanes",
+                  "asset": "SW-L2",
+                  "children": [
+                    {
+                      "name": "cream_wt",
+                      "level": "Tag",
+                      "label": "Cream deposit weight per sandwich",
+                      "unit": "g",
+                      "asset": "SW-L2",
+                      "tag": "cream_wt"
+                    },
+                    {
+                      "name": "cream_temp",
+                      "level": "Tag",
+                      "label": "Cream temperature at depositor",
+                      "unit": "°C",
+                      "asset": "SW-L2",
+                      "tag": "cream_temp"
+                    },
+                    {
+                      "name": "spm",
+                      "level": "Tag",
+                      "label": "Sandwiches per minute",
+                      "unit": "per min",
+                      "asset": "SW-L2",
+                      "tag": "spm"
+                    }
+                  ]
+                },
+                {
+                  "name": "crm-01",
+                  "level": "Work unit",
+                  "label": "Cream room · cream mixer and holding tanks",
+                  "asset": "CRM-01",
+                  "children": [
+                    {
+                      "name": "room_temp",
+                      "level": "Tag",
+                      "label": "Cream room temperature",
+                      "unit": "°C",
+                      "asset": "CRM-01",
+                      "tag": "room_temp"
+                    },
+                    {
+                      "name": "room_rh",
+                      "level": "Tag",
+                      "label": "Cream room humidity",
+                      "unit": "%RH",
+                      "asset": "CRM-01",
+                      "tag": "room_rh"
+                    },
+                    {
+                      "name": "batch_temp",
+                      "level": "Tag",
+                      "label": "Cream batch temperature after mixing",
+                      "unit": "°C",
+                      "asset": "CRM-01",
+                      "tag": "batch_temp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "line-3",
+              "level": "Work center",
+              "label": "Line 3 · cracker (laminated)",
+              "children": [
+                {
+                  "name": "sht-l3",
+                  "level": "Work unit",
+                  "label": "L3 laminator, sheeter and cutter",
+                  "asset": "SHT-L3",
+                  "children": [
+                    {
+                      "name": "sheet_mm",
+                      "level": "Tag",
+                      "label": "Dough sheet thickness at last gauge roll",
+                      "unit": "mm",
+                      "asset": "SHT-L3",
+                      "tag": "sheet_mm"
+                    },
+                    {
+                      "name": "roll_load",
+                      "level": "Tag",
+                      "label": "Gauge roll 3 load",
+                      "unit": "kN",
+                      "asset": "SHT-L3",
+                      "tag": "roll_load"
+                    },
+                    {
+                      "name": "cutter_rpm",
+                      "level": "Tag",
+                      "label": "Rotary cutter speed",
+                      "unit": "rpm",
+                      "asset": "SHT-L3",
+                      "tag": "cutter_rpm"
+                    }
+                  ]
+                },
+                {
+                  "name": "ovn-l3",
+                  "level": "Work unit",
+                  "label": "L3 tunnel oven 60 m, 4 zones, gas-fired",
+                  "asset": "OVN-L3",
+                  "children": [
+                    {
+                      "name": "z2_temp",
+                      "level": "Tag",
+                      "label": "Zone 2 temperature",
+                      "unit": "°C",
+                      "asset": "OVN-L3",
+                      "tag": "z2_temp"
+                    },
+                    {
+                      "name": "z4_temp",
+                      "level": "Tag",
+                      "label": "Zone 4 temperature",
+                      "unit": "°C",
+                      "asset": "OVN-L3",
+                      "tag": "z4_temp"
+                    },
+                    {
+                      "name": "band_speed",
+                      "level": "Tag",
+                      "label": "Oven band speed",
+                      "unit": "m/min",
+                      "asset": "OVN-L3",
+                      "tag": "band_speed"
+                    },
+                    {
+                      "name": "gas_flow",
+                      "level": "Tag",
+                      "label": "Burner gas flow",
+                      "unit": "Nm³/h",
+                      "asset": "OVN-L3",
+                      "tag": "gas_flow"
+                    },
+                    {
+                      "name": "fan_kw",
+                      "level": "Tag",
+                      "label": "Circulation and extraction fan power",
+                      "unit": "kW",
+                      "asset": "OVN-L3",
+                      "tag": "fan_kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-l3",
+                  "level": "Work unit",
+                  "label": "L3 oven-exit vision and NIR",
+                  "asset": "VIS-L3",
+                  "children": [
+                    {
+                      "name": "colour_l",
+                      "level": "Tag",
+                      "label": "Bake colour (L*)",
+                      "unit": "L*",
+                      "asset": "VIS-L3",
+                      "tag": "colour_l"
+                    },
+                    {
+                      "name": "moisture",
+                      "level": "Tag",
+                      "label": "Biscuit moisture",
+                      "unit": "%",
+                      "asset": "VIS-L3",
+                      "tag": "moisture"
+                    },
+                    {
+                      "name": "diameter",
+                      "level": "Tag",
+                      "label": "Mean biscuit diameter",
+                      "unit": "mm",
+                      "asset": "VIS-L3",
+                      "tag": "diameter"
+                    },
+                    {
+                      "name": "broken",
+                      "level": "Tag",
+                      "label": "Broken and misshapen pieces",
+                      "unit": "%",
+                      "asset": "VIS-L3",
+                      "tag": "broken"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "packing",
+          "level": "Area",
+          "label": "Packing hall",
+          "children": [
+            {
+              "name": "packing-hall",
+              "level": "Work center",
+              "label": "Primary packing",
+              "children": [
+                {
+                  "name": "pk-l1",
+                  "level": "Work unit",
+                  "label": "L1 flow-wrap packer · 75 g glucose pack",
+                  "asset": "PK-L1",
+                  "children": [
+                    {
+                      "name": "packs_min",
+                      "level": "Tag",
+                      "label": "Packs per minute",
+                      "unit": "packs/min",
+                      "asset": "PK-L1",
+                      "tag": "packs_min"
+                    },
+                    {
+                      "name": "seal_temp",
+                      "level": "Tag",
+                      "label": "End-seal jaw temperature",
+                      "unit": "°C",
+                      "asset": "PK-L1",
+                      "tag": "seal_temp"
+                    },
+                    {
+                      "name": "reject_pct",
+                      "level": "Tag",
+                      "label": "Packer rejects (seal, empty, film)",
+                      "unit": "%",
+                      "asset": "PK-L1",
+                      "tag": "reject_pct"
+                    },
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "Packing line OEE",
+                      "unit": "%",
+                      "asset": "PK-L1",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "microstops",
+                      "level": "Tag",
+                      "label": "Micro-stops",
+                      "unit": "per h",
+                      "asset": "PK-L1",
+                      "tag": "microstops"
+                    }
+                  ]
+                },
+                {
+                  "name": "cw-l1",
+                  "level": "Work unit",
+                  "label": "L1 checkweigher and metal detector",
+                  "asset": "CW-L1",
+                  "children": [
+                    {
+                      "name": "pack_wt",
+                      "level": "Tag",
+                      "label": "Mean net pack weight (75 g declared)",
+                      "unit": "g",
+                      "asset": "CW-L1",
+                      "tag": "pack_wt"
+                    },
+                    {
+                      "name": "under_rej",
+                      "level": "Tag",
+                      "label": "Under-weight rejects",
+                      "unit": "%",
+                      "asset": "CW-L1",
+                      "tag": "under_rej"
+                    },
+                    {
+                      "name": "md_rej",
+                      "level": "Tag",
+                      "label": "Metal detector rejects",
+                      "unit": "per h",
+                      "asset": "CW-L1",
+                      "tag": "md_rej"
+                    }
+                  ]
+                },
+                {
+                  "name": "pk-l2",
+                  "level": "Work unit",
+                  "label": "L2 flow-wrap packer · 60 g cream pack",
+                  "asset": "PK-L2",
+                  "children": [
+                    {
+                      "name": "packs_min",
+                      "level": "Tag",
+                      "label": "Packs per minute",
+                      "unit": "packs/min",
+                      "asset": "PK-L2",
+                      "tag": "packs_min"
+                    },
+                    {
+                      "name": "seal_temp",
+                      "level": "Tag",
+                      "label": "End-seal jaw temperature",
+                      "unit": "°C",
+                      "asset": "PK-L2",
+                      "tag": "seal_temp"
+                    },
+                    {
+                      "name": "reject_pct",
+                      "level": "Tag",
+                      "label": "Packer rejects (seal, empty, film)",
+                      "unit": "%",
+                      "asset": "PK-L2",
+                      "tag": "reject_pct"
+                    },
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "Packing line OEE",
+                      "unit": "%",
+                      "asset": "PK-L2",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "microstops",
+                      "level": "Tag",
+                      "label": "Micro-stops",
+                      "unit": "per h",
+                      "asset": "PK-L2",
+                      "tag": "microstops"
+                    }
+                  ]
+                },
+                {
+                  "name": "cw-l2",
+                  "level": "Work unit",
+                  "label": "L2 checkweigher and metal detector",
+                  "asset": "CW-L2",
+                  "children": [
+                    {
+                      "name": "pack_wt",
+                      "level": "Tag",
+                      "label": "Mean net pack weight (75 g declared)",
+                      "unit": "g",
+                      "asset": "CW-L2",
+                      "tag": "pack_wt"
+                    },
+                    {
+                      "name": "under_rej",
+                      "level": "Tag",
+                      "label": "Under-weight rejects",
+                      "unit": "%",
+                      "asset": "CW-L2",
+                      "tag": "under_rej"
+                    },
+                    {
+                      "name": "md_rej",
+                      "level": "Tag",
+                      "label": "Metal detector rejects",
+                      "unit": "per h",
+                      "asset": "CW-L2",
+                      "tag": "md_rej"
+                    }
+                  ]
+                },
+                {
+                  "name": "pk-l3",
+                  "level": "Work unit",
+                  "label": "L3 flow-wrap packer · 100 g cracker pack",
+                  "asset": "PK-L3",
+                  "children": [
+                    {
+                      "name": "packs_min",
+                      "level": "Tag",
+                      "label": "Packs per minute",
+                      "unit": "packs/min",
+                      "asset": "PK-L3",
+                      "tag": "packs_min"
+                    },
+                    {
+                      "name": "seal_temp",
+                      "level": "Tag",
+                      "label": "End-seal jaw temperature",
+                      "unit": "°C",
+                      "asset": "PK-L3",
+                      "tag": "seal_temp"
+                    },
+                    {
+                      "name": "reject_pct",
+                      "level": "Tag",
+                      "label": "Packer rejects (seal, empty, film)",
+                      "unit": "%",
+                      "asset": "PK-L3",
+                      "tag": "reject_pct"
+                    },
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "Packing line OEE",
+                      "unit": "%",
+                      "asset": "PK-L3",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "microstops",
+                      "level": "Tag",
+                      "label": "Micro-stops",
+                      "unit": "per h",
+                      "asset": "PK-L3",
+                      "tag": "microstops"
+                    }
+                  ]
+                },
+                {
+                  "name": "xr-l2",
+                  "level": "Work unit",
+                  "label": "L2 X-ray foreign body inspection",
+                  "asset": "XR-L2",
+                  "children": [
+                    {
+                      "name": "fb_rej",
+                      "level": "Tag",
+                      "label": "Foreign body rejects",
+                      "unit": "per h",
+                      "asset": "XR-L2",
+                      "tag": "fb_rej"
+                    },
+                    {
+                      "name": "test_pass",
+                      "level": "Tag",
+                      "label": "Test piece checks passed this shift",
+                      "unit": "%",
+                      "asset": "XR-L2",
+                      "tag": "test_pass"
+                    },
+                    {
+                      "name": "density_rej",
+                      "level": "Tag",
+                      "label": "Density and missing-piece rejects",
+                      "unit": "%",
+                      "asset": "XR-L2",
+                      "tag": "density_rej"
+                    }
+                  ]
+                },
+                {
+                  "name": "cp-l1",
+                  "level": "Work unit",
+                  "label": "L1 case packer · 48 packs a case",
+                  "asset": "CP-L1",
+                  "children": [
+                    {
+                      "name": "cases_h",
+                      "level": "Tag",
+                      "label": "Shipper cases per hour",
+                      "unit": "per h",
+                      "asset": "CP-L1",
+                      "tag": "cases_h"
+                    },
+                    {
+                      "name": "microstops",
+                      "level": "Tag",
+                      "label": "Micro-stops",
+                      "unit": "per h",
+                      "asset": "CP-L1",
+                      "tag": "microstops"
+                    },
+                    {
+                      "name": "jam_min",
+                      "level": "Tag",
+                      "label": "Jam downtime this shift",
+                      "unit": "min",
+                      "asset": "CP-L1",
+                      "tag": "jam_min"
+                    }
+                  ]
+                },
+                {
+                  "name": "cp-l2",
+                  "level": "Work unit",
+                  "label": "L2 case packer · 60 packs a case",
+                  "asset": "CP-L2",
+                  "children": [
+                    {
+                      "name": "cases_h",
+                      "level": "Tag",
+                      "label": "Shipper cases per hour",
+                      "unit": "per h",
+                      "asset": "CP-L2",
+                      "tag": "cases_h"
+                    },
+                    {
+                      "name": "microstops",
+                      "level": "Tag",
+                      "label": "Micro-stops",
+                      "unit": "per h",
+                      "asset": "CP-L2",
+                      "tag": "microstops"
+                    },
+                    {
+                      "name": "jam_min",
+                      "level": "Tag",
+                      "label": "Jam downtime this shift",
+                      "unit": "min",
+                      "asset": "CP-L2",
+                      "tag": "jam_min"
+                    }
+                  ]
+                },
+                {
+                  "name": "cp-l3",
+                  "level": "Work unit",
+                  "label": "L3 case packer · 36 packs a case",
+                  "asset": "CP-L3",
+                  "children": [
+                    {
+                      "name": "cases_h",
+                      "level": "Tag",
+                      "label": "Shipper cases per hour",
+                      "unit": "per h",
+                      "asset": "CP-L3",
+                      "tag": "cases_h"
+                    },
+                    {
+                      "name": "microstops",
+                      "level": "Tag",
+                      "label": "Micro-stops",
+                      "unit": "per h",
+                      "asset": "CP-L3",
+                      "tag": "microstops"
+                    },
+                    {
+                      "name": "jam_min",
+                      "level": "Tag",
+                      "label": "Jam downtime this shift",
+                      "unit": "min",
+                      "asset": "CP-L3",
+                      "tag": "jam_min"
+                    }
+                  ]
+                },
+                {
+                  "name": "ocr-01",
+                  "level": "Work unit",
+                  "label": "Date code, label and carton count reader",
+                  "asset": "OCR-01",
+                  "children": [
+                    {
+                      "name": "code_ok",
+                      "level": "Tag",
+                      "label": "Date and batch code legible and correct",
+                      "unit": "%",
+                      "asset": "OCR-01",
+                      "tag": "code_ok"
+                    },
+                    {
+                      "name": "label_mismatch",
+                      "level": "Tag",
+                      "label": "Wrong label or film caught",
+                      "unit": "per week",
+                      "asset": "OCR-01",
+                      "tag": "label_mismatch"
+                    },
+                    {
+                      "name": "cartons_h",
+                      "level": "Tag",
+                      "label": "Cartons counted",
+                      "unit": "per h",
+                      "asset": "OCR-01",
+                      "tag": "cartons_h"
+                    }
+                  ]
+                },
+                {
+                  "name": "hyg-01",
+                  "level": "Work unit",
+                  "label": "Hygiene and safety cameras · packing hall and oven deck",
+                  "asset": "HYG-01",
+                  "children": [
+                    {
+                      "name": "ppe_viol",
+                      "level": "Tag",
+                      "label": "Hairnet, glove and coat misses",
+                      "unit": "per h",
+                      "asset": "HYG-01",
+                      "tag": "ppe_viol"
+                    },
+                    {
+                      "name": "zone_intr",
+                      "level": "Tag",
+                      "label": "Entries into the oven and robot zones",
+                      "unit": "per shift",
+                      "asset": "HYG-01",
+                      "tag": "zone_intr"
+                    },
+                    {
+                      "name": "pest",
+                      "level": "Tag",
+                      "label": "Pest sightings",
+                      "unit": "per day",
+                      "asset": "HYG-01",
+                      "tag": "pest"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "chilled-water",
+              "level": "Work center",
+              "label": "Chilled water (dough jackets, cream room)",
+              "children": [
+                {
+                  "name": "ch-01",
+                  "level": "Work unit",
+                  "label": "Chiller 1 · 110 TR screw",
+                  "asset": "CH-01",
+                  "children": [
+                    {
+                      "name": "supply_temp",
+                      "level": "Tag",
+                      "label": "Chilled water supply temperature",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "supply_temp"
+                    },
+                    {
+                      "name": "delta_t",
+                      "level": "Tag",
+                      "label": "Evaporator ΔT",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "delta_t"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "CH-01",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "air",
+              "level": "Work center",
+              "label": "Compressed air",
+              "children": [
+                {
+                  "name": "ac-01",
+                  "level": "Work unit",
+                  "label": "Screw compressor 75 kW #1",
+                  "asset": "AC-01",
+                  "children": [
+                    {
+                      "name": "load_factor",
+                      "level": "Tag",
+                      "label": "Load factor (loaded ÷ running)",
+                      "unit": "%",
+                      "asset": "AC-01",
+                      "tag": "load_factor"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Header pressure",
+                      "unit": "bar",
+                      "asset": "AC-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "AC-01",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "ac-02",
+                  "level": "Work unit",
+                  "label": "Screw compressor 75 kW #2",
+                  "asset": "AC-02",
+                  "children": [
+                    {
+                      "name": "load_factor",
+                      "level": "Tag",
+                      "label": "Load factor (loaded ÷ running)",
+                      "unit": "%",
+                      "asset": "AC-02",
+                      "tag": "load_factor"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Header pressure",
+                      "unit": "bar",
+                      "asset": "AC-02",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "AC-02",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "power",
+              "level": "Work center",
+              "label": "Power distribution",
+              "children": [
+                {
+                  "name": "mdb-01",
+                  "level": "Work unit",
+                  "label": "Main incomer 22 kV / 3.5 MVA",
+                  "asset": "MDB-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MDB-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "MDB-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
