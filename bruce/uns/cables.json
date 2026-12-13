@@ -1,0 +1,2084 @@
+{
+  "name": "satmala",
+  "level": "Enterprise",
+  "label": "Satmala Conductors & Cables",
+  "children": [
+    {
+      "name": "waluj",
+      "level": "Site",
+      "label": "Waluj integrated works",
+      "children": [
+        {
+          "name": "rod",
+          "level": "Area",
+          "label": "Conductor division · aluminium rod mill",
+          "children": [
+            {
+              "name": "ccr",
+              "level": "Work center",
+              "label": "Continuous casting and rolling line",
+              "children": [
+                {
+                  "name": "mf-01",
+                  "level": "Work unit",
+                  "label": "Melting furnace · 20 t",
+                  "asset": "MF-01",
+                  "children": [
+                    {
+                      "name": "bath_temp",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "MF-01",
+                      "tag": "bath_temp"
+                    },
+                    {
+                      "name": "melt_rate",
+                      "level": "Tag",
+                      "label": "Melting rate",
+                      "unit": "t/h",
+                      "asset": "MF-01",
+                      "tag": "melt_rate"
+                    },
+                    {
+                      "name": "gas_flow",
+                      "level": "Tag",
+                      "label": "Natural gas flow",
+                      "unit": "Nm³/h",
+                      "asset": "MF-01",
+                      "tag": "gas_flow"
+                    },
+                    {
+                      "name": "sp_gas",
+                      "level": "Tag",
+                      "label": "Specific gas consumption",
+                      "unit": "Nm³/t",
+                      "asset": "MF-01",
+                      "tag": "sp_gas"
+                    },
+                    {
+                      "name": "stack_temp",
+                      "level": "Tag",
+                      "label": "Flue gas temperature after the recuperator",
+                      "unit": "°C",
+                      "asset": "MF-01",
+                      "tag": "stack_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "hf-01",
+                  "level": "Work unit",
+                  "label": "Holding furnace · 15 t",
+                  "asset": "HF-01",
+                  "children": [
+                    {
+                      "name": "metal_temp",
+                      "level": "Tag",
+                      "label": "Metal temperature at the launder",
+                      "unit": "°C",
+                      "asset": "HF-01",
+                      "tag": "metal_temp"
+                    },
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Metal level",
+                      "unit": "%",
+                      "asset": "HF-01",
+                      "tag": "level"
+                    },
+                    {
+                      "name": "hydrogen",
+                      "level": "Tag",
+                      "label": "Hydrogen in the melt",
+                      "unit": "ml/100 g",
+                      "asset": "HF-01",
+                      "tag": "hydrogen"
+                    },
+                    {
+                      "name": "iron",
+                      "level": "Tag",
+                      "label": "Iron in the melt (spectrometer)",
+                      "unit": "%",
+                      "asset": "HF-01",
+                      "tag": "iron"
+                    }
+                  ]
+                },
+                {
+                  "name": "cw-01",
+                  "level": "Work unit",
+                  "label": "Casting wheel and steel belt",
+                  "asset": "CW-01",
+                  "children": [
+                    {
+                      "name": "wheel_speed",
+                      "level": "Tag",
+                      "label": "Casting speed",
+                      "unit": "m/min",
+                      "asset": "CW-01",
+                      "tag": "wheel_speed"
+                    },
+                    {
+                      "name": "bar_temp",
+                      "level": "Tag",
+                      "label": "Cast bar temperature at mill entry",
+                      "unit": "°C",
+                      "asset": "CW-01",
+                      "tag": "bar_temp"
+                    },
+                    {
+                      "name": "cw_flow",
+                      "level": "Tag",
+                      "label": "Wheel cooling water flow",
+                      "unit": "m³/h",
+                      "asset": "CW-01",
+                      "tag": "cw_flow"
+                    },
+                    {
+                      "name": "cw_temp",
+                      "level": "Tag",
+                      "label": "Cooling water supply temperature",
+                      "unit": "°C",
+                      "asset": "CW-01",
+                      "tag": "cw_temp"
+                    },
+                    {
+                      "name": "belt_life",
+                      "level": "Tag",
+                      "label": "Steel belt life used",
+                      "unit": "%",
+                      "asset": "CW-01",
+                      "tag": "belt_life"
+                    }
+                  ]
+                },
+                {
+                  "name": "rm-01",
+                  "level": "Work unit",
+                  "label": "Rolling mill · 15 stands",
+                  "asset": "RM-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Main drive load",
+                      "unit": "%",
+                      "asset": "RM-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "gearbox_vibration",
+                      "level": "Tag",
+                      "label": "Gearbox vibration, worst stand",
+                      "unit": "mm/s",
+                      "asset": "RM-01",
+                      "tag": "gearbox_vibration"
+                    },
+                    {
+                      "name": "gearbox_oil_temp",
+                      "level": "Tag",
+                      "label": "Gearbox oil temperature, worst stand",
+                      "unit": "°C",
+                      "asset": "RM-01",
+                      "tag": "gearbox_oil_temp"
+                    },
+                    {
+                      "name": "emulsion_temp",
+                      "level": "Tag",
+                      "label": "Rolling emulsion temperature",
+                      "unit": "°C",
+                      "asset": "RM-01",
+                      "tag": "emulsion_temp"
+                    },
+                    {
+                      "name": "emulsion_conc",
+                      "level": "Tag",
+                      "label": "Rolling emulsion concentration",
+                      "unit": "%",
+                      "asset": "RM-01",
+                      "tag": "emulsion_conc"
+                    }
+                  ]
+                },
+                {
+                  "name": "cl-01",
+                  "level": "Work unit",
+                  "label": "Quench tube and coiler · 9.5 mm rod",
+                  "asset": "CL-01",
+                  "children": [
+                    {
+                      "name": "throughput",
+                      "level": "Tag",
+                      "label": "Rod output",
+                      "unit": "t/h",
+                      "asset": "CL-01",
+                      "tag": "throughput"
+                    },
+                    {
+                      "name": "rod_temp",
+                      "level": "Tag",
+                      "label": "Rod temperature at the coiler",
+                      "unit": "°C",
+                      "asset": "CL-01",
+                      "tag": "rod_temp"
+                    },
+                    {
+                      "name": "rod_dia",
+                      "level": "Tag",
+                      "label": "Rod diameter (laser gauge)",
+                      "unit": "mm",
+                      "asset": "CL-01",
+                      "tag": "rod_dia"
+                    },
+                    {
+                      "name": "uts",
+                      "level": "Tag",
+                      "label": "Rod tensile strength, last coil",
+                      "unit": "MPa",
+                      "asset": "CL-01",
+                      "tag": "uts"
+                    },
+                    {
+                      "name": "conductivity",
+                      "level": "Tag",
+                      "label": "Rod conductivity, last coil",
+                      "unit": "% IACS",
+                      "asset": "CL-01",
+                      "tag": "conductivity"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "conductor",
+          "level": "Area",
+          "label": "Conductor division · drawing and stranding",
+          "children": [
+            {
+              "name": "al-drawing",
+              "level": "Work center",
+              "label": "Aluminium wire drawing",
+              "children": [
+                {
+                  "name": "rbd-01",
+                  "level": "Work unit",
+                  "label": "Aluminium rod breakdown machine 1",
+                  "asset": "RBD-01",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Drawing speed",
+                      "unit": "m/s",
+                      "asset": "RBD-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Wire breaks per tonne",
+                      "unit": "breaks/t",
+                      "asset": "RBD-01",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "wire_dia",
+                      "level": "Tag",
+                      "label": "Wire diameter at exit (laser gauge)",
+                      "unit": "mm",
+                      "asset": "RBD-01",
+                      "tag": "wire_dia"
+                    },
+                    {
+                      "name": "lube_temp",
+                      "level": "Tag",
+                      "label": "Drawing lubricant temperature",
+                      "unit": "°C",
+                      "asset": "RBD-01",
+                      "tag": "lube_temp"
+                    },
+                    {
+                      "name": "output",
+                      "level": "Tag",
+                      "label": "Output",
+                      "unit": "t/h",
+                      "asset": "RBD-01",
+                      "tag": "output"
+                    }
+                  ]
+                },
+                {
+                  "name": "rbd-02",
+                  "level": "Work unit",
+                  "label": "Aluminium rod breakdown machine 2",
+                  "asset": "RBD-02",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Drawing speed",
+                      "unit": "m/s",
+                      "asset": "RBD-02",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Wire breaks per tonne",
+                      "unit": "breaks/t",
+                      "asset": "RBD-02",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "wire_dia",
+                      "level": "Tag",
+                      "label": "Wire diameter at exit (laser gauge)",
+                      "unit": "mm",
+                      "asset": "RBD-02",
+                      "tag": "wire_dia"
+                    },
+                    {
+                      "name": "lube_temp",
+                      "level": "Tag",
+                      "label": "Drawing lubricant temperature",
+                      "unit": "°C",
+                      "asset": "RBD-02",
+                      "tag": "lube_temp"
+                    },
+                    {
+                      "name": "output",
+                      "level": "Tag",
+                      "label": "Output",
+                      "unit": "t/h",
+                      "asset": "RBD-02",
+                      "tag": "output"
+                    }
+                  ]
+                },
+                {
+                  "name": "af-01",
+                  "level": "Work unit",
+                  "label": "Ageing furnace · AAAC alloy wire",
+                  "asset": "AF-01",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Furnace temperature",
+                      "unit": "°C",
+                      "asset": "AF-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "spread",
+                      "level": "Tag",
+                      "label": "Temperature spread across the load",
+                      "unit": "°C",
+                      "asset": "AF-01",
+                      "tag": "spread"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Furnace power",
+                      "unit": "kW",
+                      "asset": "AF-01",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "stranding",
+              "level": "Work center",
+              "label": "Conductor stranding",
+              "children": [
+                {
+                  "name": "st-01",
+                  "level": "Work unit",
+                  "label": "Strander 1 · 54 bobbins · ACSR Moose",
+                  "asset": "ST-01",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "ST-01",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "lay_ratio",
+                      "level": "Tag",
+                      "label": "Lay ratio, outer layer",
+                      "unit": "",
+                      "asset": "ST-01",
+                      "tag": "lay_ratio"
+                    },
+                    {
+                      "name": "tension_dev",
+                      "level": "Tag",
+                      "label": "Bobbin tension deviation, worst bobbin",
+                      "unit": "%",
+                      "asset": "ST-01",
+                      "tag": "tension_dev"
+                    },
+                    {
+                      "name": "missing_wire",
+                      "level": "Tag",
+                      "label": "Missing or broken wire stops, this shift",
+                      "unit": "",
+                      "asset": "ST-01",
+                      "tag": "missing_wire"
+                    },
+                    {
+                      "name": "bearing_temp",
+                      "level": "Tag",
+                      "label": "Cage bearing temperature, worst",
+                      "unit": "°C",
+                      "asset": "ST-01",
+                      "tag": "bearing_temp"
+                    },
+                    {
+                      "name": "cage_vibration",
+                      "level": "Tag",
+                      "label": "Cage support vibration",
+                      "unit": "mm/s",
+                      "asset": "ST-01",
+                      "tag": "cage_vibration"
+                    },
+                    {
+                      "name": "output",
+                      "level": "Tag",
+                      "label": "Output",
+                      "unit": "t/h",
+                      "asset": "ST-01",
+                      "tag": "output"
+                    }
+                  ]
+                },
+                {
+                  "name": "st-02",
+                  "level": "Work unit",
+                  "label": "Strander 2 · 37 bobbins · AAAC",
+                  "asset": "ST-02",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "ST-02",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "lay_ratio",
+                      "level": "Tag",
+                      "label": "Lay ratio, outer layer",
+                      "unit": "",
+                      "asset": "ST-02",
+                      "tag": "lay_ratio"
+                    },
+                    {
+                      "name": "tension_dev",
+                      "level": "Tag",
+                      "label": "Bobbin tension deviation, worst bobbin",
+                      "unit": "%",
+                      "asset": "ST-02",
+                      "tag": "tension_dev"
+                    },
+                    {
+                      "name": "missing_wire",
+                      "level": "Tag",
+                      "label": "Missing or broken wire stops, this shift",
+                      "unit": "",
+                      "asset": "ST-02",
+                      "tag": "missing_wire"
+                    },
+                    {
+                      "name": "bearing_temp",
+                      "level": "Tag",
+                      "label": "Cage bearing temperature, worst",
+                      "unit": "°C",
+                      "asset": "ST-02",
+                      "tag": "bearing_temp"
+                    },
+                    {
+                      "name": "cage_vibration",
+                      "level": "Tag",
+                      "label": "Cage support vibration",
+                      "unit": "mm/s",
+                      "asset": "ST-02",
+                      "tag": "cage_vibration"
+                    },
+                    {
+                      "name": "output",
+                      "level": "Tag",
+                      "label": "Output",
+                      "unit": "t/h",
+                      "asset": "ST-02",
+                      "tag": "output"
+                    }
+                  ]
+                },
+                {
+                  "name": "st-03",
+                  "level": "Work unit",
+                  "label": "Strander 3 · 61 bobbins · HTLS",
+                  "asset": "ST-03",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "ST-03",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "lay_ratio",
+                      "level": "Tag",
+                      "label": "Lay ratio, outer layer",
+                      "unit": "",
+                      "asset": "ST-03",
+                      "tag": "lay_ratio"
+                    },
+                    {
+                      "name": "tension_dev",
+                      "level": "Tag",
+                      "label": "Bobbin tension deviation, worst bobbin",
+                      "unit": "%",
+                      "asset": "ST-03",
+                      "tag": "tension_dev"
+                    },
+                    {
+                      "name": "missing_wire",
+                      "level": "Tag",
+                      "label": "Missing or broken wire stops, this shift",
+                      "unit": "",
+                      "asset": "ST-03",
+                      "tag": "missing_wire"
+                    },
+                    {
+                      "name": "bearing_temp",
+                      "level": "Tag",
+                      "label": "Cage bearing temperature, worst",
+                      "unit": "°C",
+                      "asset": "ST-03",
+                      "tag": "bearing_temp"
+                    },
+                    {
+                      "name": "cage_vibration",
+                      "level": "Tag",
+                      "label": "Cage support vibration",
+                      "unit": "mm/s",
+                      "asset": "ST-03",
+                      "tag": "cage_vibration"
+                    },
+                    {
+                      "name": "output",
+                      "level": "Tag",
+                      "label": "Output",
+                      "unit": "t/h",
+                      "asset": "ST-03",
+                      "tag": "output"
+                    }
+                  ]
+                },
+                {
+                  "name": "dw-01",
+                  "level": "Work unit",
+                  "label": "Conductor drum take-up and winding",
+                  "asset": "DW-01",
+                  "children": [
+                    {
+                      "name": "length_dev",
+                      "level": "Tag",
+                      "label": "Drum length above the order length",
+                      "unit": "%",
+                      "asset": "DW-01",
+                      "tag": "length_dev"
+                    },
+                    {
+                      "name": "traverse_faults",
+                      "level": "Tag",
+                      "label": "Traverse and layer faults, this shift",
+                      "unit": "",
+                      "asset": "DW-01",
+                      "tag": "traverse_faults"
+                    },
+                    {
+                      "name": "tension",
+                      "level": "Tag",
+                      "label": "Winding tension",
+                      "unit": "kN",
+                      "asset": "DW-01",
+                      "tag": "tension"
+                    },
+                    {
+                      "name": "drums",
+                      "level": "Tag",
+                      "label": "Drums wound today",
+                      "unit": "",
+                      "asset": "DW-01",
+                      "tag": "drums"
+                    }
+                  ]
+                },
+                {
+                  "name": "ctl-01",
+                  "level": "Work unit",
+                  "label": "Conductor test lab · results from LIMS",
+                  "asset": "CTL-01",
+                  "children": [
+                    {
+                      "name": "res_margin",
+                      "level": "Tag",
+                      "label": "Resistance below the standard maximum (metal give-away)",
+                      "unit": "%",
+                      "asset": "CTL-01",
+                      "tag": "res_margin"
+                    },
+                    {
+                      "name": "breaking_load",
+                      "level": "Tag",
+                      "label": "Breaking load against the standard minimum",
+                      "unit": "%",
+                      "asset": "CTL-01",
+                      "tag": "breaking_load"
+                    },
+                    {
+                      "name": "conductivity",
+                      "level": "Tag",
+                      "label": "Wire conductivity",
+                      "unit": "% IACS",
+                      "asset": "CTL-01",
+                      "tag": "conductivity"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wire",
+          "level": "Area",
+          "label": "Cable division · drawing and conductor",
+          "children": [
+            {
+              "name": "cu-drawing",
+              "level": "Work center",
+              "label": "Copper and aluminium drawing, bunching and stranding",
+              "children": [
+                {
+                  "name": "crb-01",
+                  "level": "Work unit",
+                  "label": "Copper rod breakdown machine with annealer",
+                  "asset": "CRB-01",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Drawing speed",
+                      "unit": "m/s",
+                      "asset": "CRB-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "annealer_voltage",
+                      "level": "Tag",
+                      "label": "Annealer voltage",
+                      "unit": "V",
+                      "asset": "CRB-01",
+                      "tag": "annealer_voltage"
+                    },
+                    {
+                      "name": "elongation",
+                      "level": "Tag",
+                      "label": "Elongation of annealed wire",
+                      "unit": "%",
+                      "asset": "CRB-01",
+                      "tag": "elongation"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Wire breaks per tonne",
+                      "unit": "breaks/t",
+                      "asset": "CRB-01",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "emulsion_conc",
+                      "level": "Tag",
+                      "label": "Drawing emulsion concentration",
+                      "unit": "%",
+                      "asset": "CRB-01",
+                      "tag": "emulsion_conc"
+                    }
+                  ]
+                },
+                {
+                  "name": "mwd-01",
+                  "level": "Work unit",
+                  "label": "Multi-wire drawing machine 1 · 16 wires",
+                  "asset": "MWD-01",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Drawing speed",
+                      "unit": "m/s",
+                      "asset": "MWD-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Wire breaks per tonne",
+                      "unit": "breaks/t",
+                      "asset": "MWD-01",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "emulsion_conc",
+                      "level": "Tag",
+                      "label": "Drawing emulsion concentration",
+                      "unit": "%",
+                      "asset": "MWD-01",
+                      "tag": "emulsion_conc"
+                    },
+                    {
+                      "name": "emulsion_temp",
+                      "level": "Tag",
+                      "label": "Drawing emulsion temperature",
+                      "unit": "°C",
+                      "asset": "MWD-01",
+                      "tag": "emulsion_temp"
+                    },
+                    {
+                      "name": "annealer_voltage",
+                      "level": "Tag",
+                      "label": "Annealer voltage",
+                      "unit": "V",
+                      "asset": "MWD-01",
+                      "tag": "annealer_voltage"
+                    },
+                    {
+                      "name": "elongation",
+                      "level": "Tag",
+                      "label": "Elongation of annealed wire",
+                      "unit": "%",
+                      "asset": "MWD-01",
+                      "tag": "elongation"
+                    },
+                    {
+                      "name": "die_life",
+                      "level": "Tag",
+                      "label": "Finishing die life used, oldest die set",
+                      "unit": "%",
+                      "asset": "MWD-01",
+                      "tag": "die_life"
+                    },
+                    {
+                      "name": "output",
+                      "level": "Tag",
+                      "label": "Output",
+                      "unit": "t/h",
+                      "asset": "MWD-01",
+                      "tag": "output"
+                    }
+                  ]
+                },
+                {
+                  "name": "mwd-02",
+                  "level": "Work unit",
+                  "label": "Multi-wire drawing machine 2 · 16 wires",
+                  "asset": "MWD-02",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Drawing speed",
+                      "unit": "m/s",
+                      "asset": "MWD-02",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Wire breaks per tonne",
+                      "unit": "breaks/t",
+                      "asset": "MWD-02",
+                      "tag": "breaks"
+                    },
+                    {
+                      "name": "emulsion_conc",
+                      "level": "Tag",
+                      "label": "Drawing emulsion concentration",
+                      "unit": "%",
+                      "asset": "MWD-02",
+                      "tag": "emulsion_conc"
+                    },
+                    {
+                      "name": "emulsion_temp",
+                      "level": "Tag",
+                      "label": "Drawing emulsion temperature",
+                      "unit": "°C",
+                      "asset": "MWD-02",
+                      "tag": "emulsion_temp"
+                    },
+                    {
+                      "name": "annealer_voltage",
+                      "level": "Tag",
+                      "label": "Annealer voltage",
+                      "unit": "V",
+                      "asset": "MWD-02",
+                      "tag": "annealer_voltage"
+                    },
+                    {
+                      "name": "elongation",
+                      "level": "Tag",
+                      "label": "Elongation of annealed wire",
+                      "unit": "%",
+                      "asset": "MWD-02",
+                      "tag": "elongation"
+                    },
+                    {
+                      "name": "die_life",
+                      "level": "Tag",
+                      "label": "Finishing die life used, oldest die set",
+                      "unit": "%",
+                      "asset": "MWD-02",
+                      "tag": "die_life"
+                    },
+                    {
+                      "name": "output",
+                      "level": "Tag",
+                      "label": "Output",
+                      "unit": "t/h",
+                      "asset": "MWD-02",
+                      "tag": "output"
+                    }
+                  ]
+                },
+                {
+                  "name": "bn-01",
+                  "level": "Work unit",
+                  "label": "Double-twist buncher 1",
+                  "asset": "BN-01",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Bunching speed",
+                      "unit": "twists/min",
+                      "asset": "BN-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "lay_length",
+                      "level": "Tag",
+                      "label": "Lay length",
+                      "unit": "mm",
+                      "asset": "BN-01",
+                      "tag": "lay_length"
+                    },
+                    {
+                      "name": "breaks",
+                      "level": "Tag",
+                      "label": "Wire break stops, this shift",
+                      "unit": "",
+                      "asset": "BN-01",
+                      "tag": "breaks"
+                    }
+                  ]
+                },
+                {
+                  "name": "cs-01",
+                  "level": "Work unit",
+                  "label": "Compacting strander · round and sector conductor",
+                  "asset": "CS-01",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "CS-01",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "compact_dia",
+                      "level": "Tag",
+                      "label": "Compacted conductor diameter",
+                      "unit": "mm",
+                      "asset": "CS-01",
+                      "tag": "compact_dia"
+                    },
+                    {
+                      "name": "res_margin",
+                      "level": "Tag",
+                      "label": "Resistance below the standard maximum (metal give-away)",
+                      "unit": "%",
+                      "asset": "CS-01",
+                      "tag": "res_margin"
+                    },
+                    {
+                      "name": "bearing_temp",
+                      "level": "Tag",
+                      "label": "Cage bearing temperature, worst",
+                      "unit": "°C",
+                      "asset": "CS-01",
+                      "tag": "bearing_temp"
+                    },
+                    {
+                      "name": "missing_wire",
+                      "level": "Tag",
+                      "label": "Missing or broken wire stops, this shift",
+                      "unit": "",
+                      "asset": "CS-01",
+                      "tag": "missing_wire"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "insulation",
+          "level": "Area",
+          "label": "Cable division · insulation",
+          "children": [
+            {
+              "name": "lv-insulation",
+              "level": "Work center",
+              "label": "LV insulation lines",
+              "children": [
+                {
+                  "name": "ex-01",
+                  "level": "Work unit",
+                  "label": "Insulation line 1 · PVC",
+                  "asset": "EX-01",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "EX-01",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "screw_speed",
+                      "level": "Tag",
+                      "label": "Screw speed",
+                      "unit": "rpm",
+                      "asset": "EX-01",
+                      "tag": "screw_speed"
+                    },
+                    {
+                      "name": "melt_pressure",
+                      "level": "Tag",
+                      "label": "Melt pressure before the screen pack",
+                      "unit": "bar",
+                      "asset": "EX-01",
+                      "tag": "melt_pressure"
+                    },
+                    {
+                      "name": "giveaway",
+                      "level": "Tag",
+                      "label": "Insulation give-away above nominal thickness",
+                      "unit": "%",
+                      "asset": "EX-01",
+                      "tag": "giveaway"
+                    },
+                    {
+                      "name": "eccentricity",
+                      "level": "Tag",
+                      "label": "Eccentricity (X-ray gauge)",
+                      "unit": "%",
+                      "asset": "EX-01",
+                      "tag": "eccentricity"
+                    },
+                    {
+                      "name": "spark_faults",
+                      "level": "Tag",
+                      "label": "Spark faults per 100 km",
+                      "unit": "",
+                      "asset": "EX-01",
+                      "tag": "spark_faults"
+                    },
+                    {
+                      "name": "compound_moisture",
+                      "level": "Tag",
+                      "label": "Compound moisture at the hopper",
+                      "unit": "ppm",
+                      "asset": "EX-01",
+                      "tag": "compound_moisture"
+                    },
+                    {
+                      "name": "trough_temp",
+                      "level": "Tag",
+                      "label": "Cooling trough water temperature",
+                      "unit": "°C",
+                      "asset": "EX-01",
+                      "tag": "trough_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "ex-02",
+                  "level": "Work unit",
+                  "label": "Insulation line 2 · XLPE (sioplas)",
+                  "asset": "EX-02",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "EX-02",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "screw_speed",
+                      "level": "Tag",
+                      "label": "Screw speed",
+                      "unit": "rpm",
+                      "asset": "EX-02",
+                      "tag": "screw_speed"
+                    },
+                    {
+                      "name": "melt_pressure",
+                      "level": "Tag",
+                      "label": "Melt pressure before the screen pack",
+                      "unit": "bar",
+                      "asset": "EX-02",
+                      "tag": "melt_pressure"
+                    },
+                    {
+                      "name": "giveaway",
+                      "level": "Tag",
+                      "label": "Insulation give-away above nominal thickness",
+                      "unit": "%",
+                      "asset": "EX-02",
+                      "tag": "giveaway"
+                    },
+                    {
+                      "name": "eccentricity",
+                      "level": "Tag",
+                      "label": "Eccentricity (X-ray gauge)",
+                      "unit": "%",
+                      "asset": "EX-02",
+                      "tag": "eccentricity"
+                    },
+                    {
+                      "name": "spark_faults",
+                      "level": "Tag",
+                      "label": "Spark faults per 100 km",
+                      "unit": "",
+                      "asset": "EX-02",
+                      "tag": "spark_faults"
+                    },
+                    {
+                      "name": "compound_moisture",
+                      "level": "Tag",
+                      "label": "Compound moisture at the hopper",
+                      "unit": "ppm",
+                      "asset": "EX-02",
+                      "tag": "compound_moisture"
+                    },
+                    {
+                      "name": "trough_temp",
+                      "level": "Tag",
+                      "label": "Cooling trough water temperature",
+                      "unit": "°C",
+                      "asset": "EX-02",
+                      "tag": "trough_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "ex-03",
+                  "level": "Work unit",
+                  "label": "Insulation line 3 · XLPE (sioplas)",
+                  "asset": "EX-03",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "EX-03",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "screw_speed",
+                      "level": "Tag",
+                      "label": "Screw speed",
+                      "unit": "rpm",
+                      "asset": "EX-03",
+                      "tag": "screw_speed"
+                    },
+                    {
+                      "name": "melt_pressure",
+                      "level": "Tag",
+                      "label": "Melt pressure before the screen pack",
+                      "unit": "bar",
+                      "asset": "EX-03",
+                      "tag": "melt_pressure"
+                    },
+                    {
+                      "name": "giveaway",
+                      "level": "Tag",
+                      "label": "Insulation give-away above nominal thickness",
+                      "unit": "%",
+                      "asset": "EX-03",
+                      "tag": "giveaway"
+                    },
+                    {
+                      "name": "eccentricity",
+                      "level": "Tag",
+                      "label": "Eccentricity (X-ray gauge)",
+                      "unit": "%",
+                      "asset": "EX-03",
+                      "tag": "eccentricity"
+                    },
+                    {
+                      "name": "spark_faults",
+                      "level": "Tag",
+                      "label": "Spark faults per 100 km",
+                      "unit": "",
+                      "asset": "EX-03",
+                      "tag": "spark_faults"
+                    },
+                    {
+                      "name": "compound_moisture",
+                      "level": "Tag",
+                      "label": "Compound moisture at the hopper",
+                      "unit": "ppm",
+                      "asset": "EX-03",
+                      "tag": "compound_moisture"
+                    },
+                    {
+                      "name": "trough_temp",
+                      "level": "Tag",
+                      "label": "Cooling trough water temperature",
+                      "unit": "°C",
+                      "asset": "EX-03",
+                      "tag": "trough_temp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ccv",
+              "level": "Work center",
+              "label": "CCV line · MV XLPE up to 33 kV",
+              "children": [
+                {
+                  "name": "ccv-ext",
+                  "level": "Work unit",
+                  "label": "CCV triple extrusion group",
+                  "asset": "CCV-EXT",
+                  "children": [
+                    {
+                      "name": "melt_pressure",
+                      "level": "Tag",
+                      "label": "Insulation extruder melt pressure",
+                      "unit": "bar",
+                      "asset": "CCV-EXT",
+                      "tag": "melt_pressure"
+                    },
+                    {
+                      "name": "melt_temp",
+                      "level": "Tag",
+                      "label": "Insulation melt temperature",
+                      "unit": "°C",
+                      "asset": "CCV-EXT",
+                      "tag": "melt_temp"
+                    },
+                    {
+                      "name": "ins_thickness",
+                      "level": "Tag",
+                      "label": "Insulation thickness, average (X-ray gauge)",
+                      "unit": "mm",
+                      "asset": "CCV-EXT",
+                      "tag": "ins_thickness"
+                    },
+                    {
+                      "name": "eccentricity",
+                      "level": "Tag",
+                      "label": "Eccentricity (X-ray gauge)",
+                      "unit": "%",
+                      "asset": "CCV-EXT",
+                      "tag": "eccentricity"
+                    },
+                    {
+                      "name": "giveaway",
+                      "level": "Tag",
+                      "label": "Insulation give-away above nominal thickness",
+                      "unit": "%",
+                      "asset": "CCV-EXT",
+                      "tag": "giveaway"
+                    }
+                  ]
+                },
+                {
+                  "name": "ccv-tube",
+                  "level": "Work unit",
+                  "label": "CCV curing tube · 4 heating zones",
+                  "asset": "CCV-TUBE",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "CCV-TUBE",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "n2_pressure",
+                      "level": "Tag",
+                      "label": "Nitrogen pressure in the tube",
+                      "unit": "bar",
+                      "asset": "CCV-TUBE",
+                      "tag": "n2_pressure"
+                    },
+                    {
+                      "name": "zone1_temp",
+                      "level": "Tag",
+                      "label": "Curing zone 1 temperature",
+                      "unit": "°C",
+                      "asset": "CCV-TUBE",
+                      "tag": "zone1_temp"
+                    },
+                    {
+                      "name": "zone2_temp",
+                      "level": "Tag",
+                      "label": "Curing zone 2 temperature",
+                      "unit": "°C",
+                      "asset": "CCV-TUBE",
+                      "tag": "zone2_temp"
+                    },
+                    {
+                      "name": "zone3_temp",
+                      "level": "Tag",
+                      "label": "Curing zone 3 temperature",
+                      "unit": "°C",
+                      "asset": "CCV-TUBE",
+                      "tag": "zone3_temp"
+                    },
+                    {
+                      "name": "zone4_temp",
+                      "level": "Tag",
+                      "label": "Curing zone 4 temperature",
+                      "unit": "°C",
+                      "asset": "CCV-TUBE",
+                      "tag": "zone4_temp"
+                    },
+                    {
+                      "name": "hot_set",
+                      "level": "Tag",
+                      "label": "Hot-set elongation, predicted by the cure model",
+                      "unit": "%",
+                      "asset": "CCV-TUBE",
+                      "tag": "hot_set"
+                    }
+                  ]
+                },
+                {
+                  "name": "ccv-cool",
+                  "level": "Work unit",
+                  "label": "CCV cooling section and end seal",
+                  "asset": "CCV-COOL",
+                  "children": [
+                    {
+                      "name": "water_temp",
+                      "level": "Tag",
+                      "label": "Cooling water temperature",
+                      "unit": "°C",
+                      "asset": "CCV-COOL",
+                      "tag": "water_temp"
+                    },
+                    {
+                      "name": "exit_temp",
+                      "level": "Tag",
+                      "label": "Cable surface temperature at the end seal",
+                      "unit": "°C",
+                      "asset": "CCV-COOL",
+                      "tag": "exit_temp"
+                    },
+                    {
+                      "name": "sag",
+                      "level": "Tag",
+                      "label": "Catenary position (touch-down sensor)",
+                      "unit": "%",
+                      "asset": "CCV-COOL",
+                      "tag": "sag"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cabling",
+          "level": "Area",
+          "label": "Cable division · laying-up, armouring and sheath",
+          "children": [
+            {
+              "name": "finishing",
+              "level": "Work center",
+              "label": "Laying-up, armouring and sheathing",
+              "children": [
+                {
+                  "name": "lu-01",
+                  "level": "Work unit",
+                  "label": "Drum twister laying-up machine",
+                  "asset": "LU-01",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "LU-01",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "lay_length",
+                      "level": "Tag",
+                      "label": "Lay length of the cores",
+                      "unit": "mm",
+                      "asset": "LU-01",
+                      "tag": "lay_length"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Machine efficiency",
+                      "unit": "%",
+                      "asset": "LU-01",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "sh-01",
+                  "level": "Work unit",
+                  "label": "Sheath line 1 · inner sheath",
+                  "asset": "SH-01",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "SH-01",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "screw_speed",
+                      "level": "Tag",
+                      "label": "Screw speed",
+                      "unit": "rpm",
+                      "asset": "SH-01",
+                      "tag": "screw_speed"
+                    },
+                    {
+                      "name": "melt_pressure",
+                      "level": "Tag",
+                      "label": "Melt pressure before the screen pack",
+                      "unit": "bar",
+                      "asset": "SH-01",
+                      "tag": "melt_pressure"
+                    },
+                    {
+                      "name": "melt_temp",
+                      "level": "Tag",
+                      "label": "Melt temperature",
+                      "unit": "°C",
+                      "asset": "SH-01",
+                      "tag": "melt_temp"
+                    },
+                    {
+                      "name": "dia_dev",
+                      "level": "Tag",
+                      "label": "Overall diameter above nominal (laser gauge)",
+                      "unit": "mm",
+                      "asset": "SH-01",
+                      "tag": "dia_dev"
+                    },
+                    {
+                      "name": "giveaway",
+                      "level": "Tag",
+                      "label": "Sheath give-away above nominal thickness",
+                      "unit": "%",
+                      "asset": "SH-01",
+                      "tag": "giveaway"
+                    },
+                    {
+                      "name": "surface_defects",
+                      "level": "Tag",
+                      "label": "Surface defects per km (camera)",
+                      "unit": "",
+                      "asset": "SH-01",
+                      "tag": "surface_defects"
+                    }
+                  ]
+                },
+                {
+                  "name": "ar-01",
+                  "level": "Work unit",
+                  "label": "Armouring machine · GI wire and strip",
+                  "asset": "AR-01",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "AR-01",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "coverage",
+                      "level": "Tag",
+                      "label": "Armour coverage",
+                      "unit": "%",
+                      "asset": "AR-01",
+                      "tag": "coverage"
+                    },
+                    {
+                      "name": "missing_wire",
+                      "level": "Tag",
+                      "label": "Missing or broken armour wire stops, this shift",
+                      "unit": "",
+                      "asset": "AR-01",
+                      "tag": "missing_wire"
+                    },
+                    {
+                      "name": "bearing_temp",
+                      "level": "Tag",
+                      "label": "Cage bearing temperature, worst",
+                      "unit": "°C",
+                      "asset": "AR-01",
+                      "tag": "bearing_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "sh-02",
+                  "level": "Work unit",
+                  "label": "Sheath line 2 · outer sheath",
+                  "asset": "SH-02",
+                  "children": [
+                    {
+                      "name": "line_speed",
+                      "level": "Tag",
+                      "label": "Line speed",
+                      "unit": "m/min",
+                      "asset": "SH-02",
+                      "tag": "line_speed"
+                    },
+                    {
+                      "name": "screw_speed",
+                      "level": "Tag",
+                      "label": "Screw speed",
+                      "unit": "rpm",
+                      "asset": "SH-02",
+                      "tag": "screw_speed"
+                    },
+                    {
+                      "name": "melt_pressure",
+                      "level": "Tag",
+                      "label": "Melt pressure before the screen pack",
+                      "unit": "bar",
+                      "asset": "SH-02",
+                      "tag": "melt_pressure"
+                    },
+                    {
+                      "name": "melt_temp",
+                      "level": "Tag",
+                      "label": "Melt temperature",
+                      "unit": "°C",
+                      "asset": "SH-02",
+                      "tag": "melt_temp"
+                    },
+                    {
+                      "name": "dia_dev",
+                      "level": "Tag",
+                      "label": "Overall diameter above nominal (laser gauge)",
+                      "unit": "mm",
+                      "asset": "SH-02",
+                      "tag": "dia_dev"
+                    },
+                    {
+                      "name": "giveaway",
+                      "level": "Tag",
+                      "label": "Sheath give-away above nominal thickness",
+                      "unit": "%",
+                      "asset": "SH-02",
+                      "tag": "giveaway"
+                    },
+                    {
+                      "name": "surface_defects",
+                      "level": "Tag",
+                      "label": "Surface defects per km (camera)",
+                      "unit": "",
+                      "asset": "SH-02",
+                      "tag": "surface_defects"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "level": "Area",
+          "label": "Testing, packing and yard",
+          "children": [
+            {
+              "name": "test-dispatch",
+              "level": "Work center",
+              "label": "Routine test, drum packing and dispatch",
+              "children": [
+                {
+                  "name": "hv-01",
+                  "level": "Work unit",
+                  "label": "Routine test bay · HV and partial discharge",
+                  "asset": "HV-01",
+                  "children": [
+                    {
+                      "name": "fpy",
+                      "level": "Tag",
+                      "label": "First-pass yield at routine test, this week",
+                      "unit": "%",
+                      "asset": "HV-01",
+                      "tag": "fpy"
+                    },
+                    {
+                      "name": "pd",
+                      "level": "Tag",
+                      "label": "Partial discharge, last MV drum",
+                      "unit": "pC",
+                      "asset": "HV-01",
+                      "tag": "pd"
+                    },
+                    {
+                      "name": "rework",
+                      "level": "Tag",
+                      "label": "Drums for rework or short length, this week",
+                      "unit": "%",
+                      "asset": "HV-01",
+                      "tag": "rework"
+                    },
+                    {
+                      "name": "drums",
+                      "level": "Tag",
+                      "label": "Drums tested today",
+                      "unit": "",
+                      "asset": "HV-01",
+                      "tag": "drums"
+                    }
+                  ]
+                },
+                {
+                  "name": "lab-01",
+                  "level": "Work unit",
+                  "label": "Cable lab · results from LIMS",
+                  "asset": "LAB-01",
+                  "children": [
+                    {
+                      "name": "res_margin",
+                      "level": "Tag",
+                      "label": "Conductor resistance below the standard maximum",
+                      "unit": "%",
+                      "asset": "LAB-01",
+                      "tag": "res_margin"
+                    },
+                    {
+                      "name": "hot_set",
+                      "level": "Tag",
+                      "label": "Hot-set elongation, last lab test",
+                      "unit": "%",
+                      "asset": "LAB-01",
+                      "tag": "hot_set"
+                    },
+                    {
+                      "name": "min_thickness",
+                      "level": "Tag",
+                      "label": "Minimum insulation thickness against the standard minimum",
+                      "unit": "%",
+                      "asset": "LAB-01",
+                      "tag": "min_thickness"
+                    },
+                    {
+                      "name": "elongation",
+                      "level": "Tag",
+                      "label": "Annealed copper wire elongation",
+                      "unit": "%",
+                      "asset": "LAB-01",
+                      "tag": "elongation"
+                    }
+                  ]
+                },
+                {
+                  "name": "pk-01",
+                  "level": "Work unit",
+                  "label": "Drum packing and lagging",
+                  "asset": "PK-01",
+                  "children": [
+                    {
+                      "name": "drums",
+                      "level": "Tag",
+                      "label": "Drums packed today",
+                      "unit": "",
+                      "asset": "PK-01",
+                      "tag": "drums"
+                    },
+                    {
+                      "name": "length_dev",
+                      "level": "Tag",
+                      "label": "Drum length above the order length",
+                      "unit": "%",
+                      "asset": "PK-01",
+                      "tag": "length_dev"
+                    },
+                    {
+                      "name": "label_mismatch",
+                      "level": "Tag",
+                      "label": "Drum label mismatches caught, this week",
+                      "unit": "",
+                      "asset": "PK-01",
+                      "tag": "label_mismatch"
+                    }
+                  ]
+                },
+                {
+                  "name": "yd-01",
+                  "level": "Work unit",
+                  "label": "Drum yard and loading bays",
+                  "asset": "YD-01",
+                  "children": [
+                    {
+                      "name": "drums_in_yard",
+                      "level": "Tag",
+                      "label": "Drums in the yard",
+                      "unit": "",
+                      "asset": "YD-01",
+                      "tag": "drums_in_yard"
+                    },
+                    {
+                      "name": "locate_time",
+                      "level": "Tag",
+                      "label": "Time to find a drum for loading",
+                      "unit": "min",
+                      "asset": "YD-01",
+                      "tag": "locate_time"
+                    },
+                    {
+                      "name": "trucks",
+                      "level": "Tag",
+                      "label": "Trucks loaded today",
+                      "unit": "",
+                      "asset": "YD-01",
+                      "tag": "trucks"
+                    },
+                    {
+                      "name": "otif",
+                      "level": "Tag",
+                      "label": "On time in full, this month",
+                      "unit": "%",
+                      "asset": "YD-01",
+                      "tag": "otif"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "vision",
+          "level": "Area",
+          "label": "Vision inspection and safety",
+          "children": [
+            {
+              "name": "cameras",
+              "level": "Work center",
+              "label": "Vision stations",
+              "children": [
+                {
+                  "name": "csv-01",
+                  "level": "Work unit",
+                  "label": "Cable surface and print inspection · sheath line 2",
+                  "asset": "CSV-01",
+                  "children": [
+                    {
+                      "name": "defects_km",
+                      "level": "Tag",
+                      "label": "Surface defects per km",
+                      "unit": "",
+                      "asset": "CSV-01",
+                      "tag": "defects_km"
+                    },
+                    {
+                      "name": "lumps",
+                      "level": "Tag",
+                      "label": "Lumps and neck-downs, this shift",
+                      "unit": "",
+                      "asset": "CSV-01",
+                      "tag": "lumps"
+                    },
+                    {
+                      "name": "print_ok",
+                      "level": "Tag",
+                      "label": "Print legible and correct (OCR)",
+                      "unit": "%",
+                      "asset": "CSV-01",
+                      "tag": "print_ok"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Model confidence, average",
+                      "unit": "%",
+                      "asset": "CSV-01",
+                      "tag": "conf"
+                    },
+                    {
+                      "name": "inspected",
+                      "level": "Tag",
+                      "label": "Length inspected, this shift",
+                      "unit": "km",
+                      "asset": "CSV-01",
+                      "tag": "inspected"
+                    }
+                  ]
+                },
+                {
+                  "name": "stv-01",
+                  "level": "Work unit",
+                  "label": "Strander and armour wire cameras",
+                  "asset": "STV-01",
+                  "children": [
+                    {
+                      "name": "missing_wire",
+                      "level": "Tag",
+                      "label": "Missing or broken wire events, today",
+                      "unit": "",
+                      "asset": "STV-01",
+                      "tag": "missing_wire"
+                    },
+                    {
+                      "name": "birdcage",
+                      "level": "Tag",
+                      "label": "Bird-caging and lay gap events, today",
+                      "unit": "",
+                      "asset": "STV-01",
+                      "tag": "birdcage"
+                    },
+                    {
+                      "name": "armour_gap",
+                      "level": "Tag",
+                      "label": "Armour wire gaps wider than one wire, today",
+                      "unit": "",
+                      "asset": "STV-01",
+                      "tag": "armour_gap"
+                    }
+                  ]
+                },
+                {
+                  "name": "rdv-01",
+                  "level": "Work unit",
+                  "label": "Rod and strand surface camera",
+                  "asset": "RDV-01",
+                  "children": [
+                    {
+                      "name": "defects",
+                      "level": "Tag",
+                      "label": "Rod surface defects per coil",
+                      "unit": "",
+                      "asset": "RDV-01",
+                      "tag": "defects"
+                    },
+                    {
+                      "name": "grease",
+                      "level": "Tag",
+                      "label": "Grease coverage on the steel core (ACSR)",
+                      "unit": "%",
+                      "asset": "RDV-01",
+                      "tag": "grease"
+                    },
+                    {
+                      "name": "conf",
+                      "level": "Tag",
+                      "label": "Model confidence, average",
+                      "unit": "%",
+                      "asset": "RDV-01",
+                      "tag": "conf"
+                    }
+                  ]
+                },
+                {
+                  "name": "dwv-01",
+                  "level": "Work unit",
+                  "label": "Drum winding and yard cameras",
+                  "asset": "DWV-01",
+                  "children": [
+                    {
+                      "name": "crossed_turns",
+                      "level": "Tag",
+                      "label": "Crossed turns and layer faults, today",
+                      "unit": "",
+                      "asset": "DWV-01",
+                      "tag": "crossed_turns"
+                    },
+                    {
+                      "name": "flange_clear",
+                      "level": "Tag",
+                      "label": "Flange clearance, lowest drum today",
+                      "unit": "mm",
+                      "asset": "DWV-01",
+                      "tag": "flange_clear"
+                    },
+                    {
+                      "name": "label_ocr",
+                      "level": "Tag",
+                      "label": "Drum labels read and matched with the order",
+                      "unit": "%",
+                      "asset": "DWV-01",
+                      "tag": "label_ocr"
+                    },
+                    {
+                      "name": "located",
+                      "level": "Tag",
+                      "label": "Drums with a known yard location",
+                      "unit": "%",
+                      "asset": "DWV-01",
+                      "tag": "located"
+                    }
+                  ]
+                },
+                {
+                  "name": "sfv-01",
+                  "level": "Work unit",
+                  "label": "Safety cameras · furnace, take-ups and yard",
+                  "asset": "SFV-01",
+                  "children": [
+                    {
+                      "name": "ppe_viol",
+                      "level": "Tag",
+                      "label": "PPE violations, last hour",
+                      "unit": "",
+                      "asset": "SFV-01",
+                      "tag": "ppe_viol"
+                    },
+                    {
+                      "name": "zone_intr",
+                      "level": "Tag",
+                      "label": "Entries into rotating-cage zones, this shift",
+                      "unit": "",
+                      "asset": "SFV-01",
+                      "tag": "zone_intr"
+                    },
+                    {
+                      "name": "fork_prox",
+                      "level": "Tag",
+                      "label": "Forklift–pedestrian near misses, this shift",
+                      "unit": "",
+                      "asset": "SFV-01",
+                      "tag": "fork_prox"
+                    },
+                    {
+                      "name": "smoke_score",
+                      "level": "Tag",
+                      "label": "Smoke and fire score, highest camera",
+                      "unit": "",
+                      "asset": "SFV-01",
+                      "tag": "smoke_score"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "utilities",
+              "level": "Work center",
+              "label": "Air, cooling water, nitrogen and power",
+              "children": [
+                {
+                  "name": "cmp-01",
+                  "level": "Work unit",
+                  "label": "Screw air compressors 1–3",
+                  "asset": "CMP-01",
+                  "children": [
+                    {
+                      "name": "specific_energy",
+                      "level": "Tag",
+                      "label": "Specific energy",
+                      "unit": "kWh/Nm³",
+                      "asset": "CMP-01",
+                      "tag": "specific_energy"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar g",
+                      "asset": "CMP-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Compressor power",
+                      "unit": "kW",
+                      "asset": "CMP-01",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "chl-01",
+                  "level": "Work unit",
+                  "label": "Chillers and cooling water system",
+                  "asset": "CHL-01",
+                  "children": [
+                    {
+                      "name": "kw_tr",
+                      "level": "Tag",
+                      "label": "Chiller plant specific power",
+                      "unit": "kW/TR",
+                      "asset": "CHL-01",
+                      "tag": "kw_tr"
+                    },
+                    {
+                      "name": "supply_temp",
+                      "level": "Tag",
+                      "label": "Cooling water supply temperature",
+                      "unit": "°C",
+                      "asset": "CHL-01",
+                      "tag": "supply_temp"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Cooling load",
+                      "unit": "TR",
+                      "asset": "CHL-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Chiller plant power",
+                      "unit": "kW",
+                      "asset": "CHL-01",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "n2-01",
+                  "level": "Work unit",
+                  "label": "Nitrogen plant for the CCV line",
+                  "asset": "N2-01",
+                  "children": [
+                    {
+                      "name": "purity",
+                      "level": "Tag",
+                      "label": "Nitrogen purity",
+                      "unit": "%",
+                      "asset": "N2-01",
+                      "tag": "purity"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Receiver pressure",
+                      "unit": "bar",
+                      "asset": "N2-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Nitrogen flow to the CCV line",
+                      "unit": "Nm³/h",
+                      "asset": "N2-01",
+                      "tag": "flow"
+                    }
+                  ]
+                },
+                {
+                  "name": "tr-01",
+                  "level": "Work unit",
+                  "label": "33 kV main incomer and transformers",
+                  "asset": "TR-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "TR-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "TR-01",
+                      "tag": "pf"
+                    },
+                    {
+                      "name": "md",
+                      "level": "Tag",
+                      "label": "Maximum demand, this month",
+                      "unit": "kVA",
+                      "asset": "TR-01",
+                      "tag": "md"
+                    },
+                    {
+                      "name": "thd",
+                      "level": "Tag",
+                      "label": "Voltage THD",
+                      "unit": "%",
+                      "asset": "TR-01",
+                      "tag": "thd"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

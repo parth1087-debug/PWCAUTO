@@ -1,0 +1,323 @@
+{
+  "demo": "cmms",
+  "workspace": "ws_0ujXMGzdP8",
+  "relations": [
+    {
+      "from": "HT-01",
+      "relation": "feeds",
+      "to": "TR-01",
+      "note": "11 kV VCB"
+    },
+    {
+      "from": "HT-01",
+      "relation": "feeds",
+      "to": "TR-02",
+      "note": "11 kV VCB"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "PCC-01",
+      "note": "section 1"
+    },
+    {
+      "from": "TR-02",
+      "relation": "feeds",
+      "to": "PCC-01",
+      "note": "section 2"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "MCC-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "MCC-02"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "UPS-01"
+    },
+    {
+      "from": "APFC-01",
+      "relation": "compensates",
+      "to": "PCC-01",
+      "note": "reactive power"
+    },
+    {
+      "from": "DG-01",
+      "relation": "backs_up",
+      "to": "HT-01",
+      "note": "grid outage"
+    },
+    {
+      "from": "MCC-01",
+      "relation": "feeds",
+      "to": "EXT-01"
+    },
+    {
+      "from": "MCC-01",
+      "relation": "feeds",
+      "to": "EXT-02"
+    },
+    {
+      "from": "MCC-01",
+      "relation": "feeds",
+      "to": "IMM-01"
+    },
+    {
+      "from": "MCC-01",
+      "relation": "feeds",
+      "to": "IMM-02"
+    },
+    {
+      "from": "MCC-01",
+      "relation": "feeds",
+      "to": "CNV-01"
+    },
+    {
+      "from": "MCC-01",
+      "relation": "feeds",
+      "to": "CRN-01"
+    },
+    {
+      "from": "MCC-01",
+      "relation": "feeds",
+      "to": "CNC-01"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "AC-01"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "AC-02"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "CTF-01"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "CWP-01"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "CWP-02"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "CH-01"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "IDF-01"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "FDF-01"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "TFH-01"
+    },
+    {
+      "from": "EXT-01",
+      "relation": "flows",
+      "to": "CNV-01",
+      "note": "granules"
+    },
+    {
+      "from": "EXT-02",
+      "relation": "flows",
+      "to": "CNV-01",
+      "note": "granules"
+    },
+    {
+      "from": "CNV-01",
+      "relation": "flows",
+      "to": "IMM-01",
+      "note": "granules from the silos"
+    },
+    {
+      "from": "CNV-01",
+      "relation": "flows",
+      "to": "IMM-02",
+      "note": "granules from the silos"
+    },
+    {
+      "from": "LUB-01",
+      "relation": "supplies",
+      "to": "EXT-01",
+      "note": "grease"
+    },
+    {
+      "from": "LUB-01",
+      "relation": "supplies",
+      "to": "CNV-01",
+      "note": "grease to pulleys and idlers"
+    },
+    {
+      "from": "TFH-01",
+      "relation": "supplies",
+      "to": "EXT-01",
+      "note": "thermic fluid"
+    },
+    {
+      "from": "TFH-01",
+      "relation": "supplies",
+      "to": "EXT-02",
+      "note": "thermic fluid"
+    },
+    {
+      "from": "IDF-01",
+      "relation": "supplies",
+      "to": "TFH-01",
+      "note": "flue gas draft"
+    },
+    {
+      "from": "FDF-01",
+      "relation": "supplies",
+      "to": "TFH-01",
+      "note": "combustion air"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "IMM-01",
+      "note": "mould water"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "IMM-02",
+      "note": "mould water"
+    },
+    {
+      "from": "CWP-01",
+      "relation": "supplies",
+      "to": "EXT-01",
+      "note": "barrel cooling"
+    },
+    {
+      "from": "CWP-02",
+      "relation": "supplies",
+      "to": "CH-01",
+      "note": "condenser water"
+    },
+    {
+      "from": "CTF-01",
+      "relation": "supplies",
+      "to": "CWP-01",
+      "note": "cooled tower water"
+    },
+    {
+      "from": "CTF-01",
+      "relation": "supplies",
+      "to": "CWP-02",
+      "note": "cooled tower water"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "IMM-01",
+      "note": "ejector air"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "IMM-02",
+      "note": "ejector air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "EXT-01",
+      "note": "cutter air"
+    },
+    {
+      "from": "UPS-01",
+      "relation": "supplies",
+      "to": "HT-01",
+      "note": "protection and SCADA supply"
+    },
+    {
+      "from": "VIS-01",
+      "relation": "inspects",
+      "to": "PCC-01",
+      "note": "thermal image of joints"
+    },
+    {
+      "from": "VIS-01",
+      "relation": "inspects",
+      "to": "MCC-01",
+      "note": "thermal image"
+    },
+    {
+      "from": "VIS-02",
+      "relation": "inspects",
+      "to": "CNV-01",
+      "note": "belt tracking"
+    },
+    {
+      "from": "VIS-02",
+      "relation": "inspects",
+      "to": "CWP-01",
+      "note": "pump leaks"
+    },
+    {
+      "from": "VIS-03",
+      "relation": "inspects",
+      "to": "AC-02",
+      "note": "gauge reading"
+    },
+    {
+      "from": "VIS-04",
+      "relation": "inspects",
+      "to": "IMM-01",
+      "note": "LOTO and guarding"
+    },
+    {
+      "from": "IDF-01",
+      "relation": "causes",
+      "to": "TFH-01",
+      "note": "fan vibration 7.4 mm/s: heater trip risk"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "causes",
+      "to": "MCC-01",
+      "note": "hot Y-phase joint: trip risk for compounding and moulding"
+    },
+    {
+      "from": "LUB-01",
+      "relation": "causes",
+      "to": "CNV-01",
+      "note": "blocked grease line: tail pulley bearing and belt mistracking"
+    },
+    {
+      "from": "HT-01",
+      "relation": "causes",
+      "to": "TR-01",
+      "note": "partial discharge 420 pC on panel 3"
+    },
+    {
+      "from": "EXT-01",
+      "relation": "causes",
+      "to": "CNV-01",
+      "note": "gearbox water 520 ppm: bearing risk, output loss"
+    }
+  ]
+}

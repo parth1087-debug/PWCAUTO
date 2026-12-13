@@ -1,0 +1,996 @@
+{
+  "name": "navya",
+  "level": "Enterprise",
+  "label": "Navya Tyres",
+  "children": [
+    {
+      "name": "oragadam",
+      "level": "Site",
+      "label": "Oragadam Plant · car radial",
+      "children": [
+        {
+          "name": "chn-mix",
+          "level": "Area",
+          "label": "Oragadam · mixing",
+          "children": [
+            {
+              "name": "chn-mixers",
+              "level": "Work center",
+              "label": "Mixing hall",
+              "children": [
+                {
+                  "name": "mx-01",
+                  "level": "Work unit",
+                  "label": "Banbury mixer 1 · final batch",
+                  "asset": "MX-01",
+                  "children": [
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Rotor motor power",
+                      "unit": "kW",
+                      "asset": "MX-01",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "batch_temp",
+                      "level": "Tag",
+                      "label": "Batch temperature at dump",
+                      "unit": "°C",
+                      "asset": "MX-01",
+                      "tag": "batch_temp"
+                    },
+                    {
+                      "name": "kwh_batch",
+                      "level": "Tag",
+                      "label": "Energy for each batch",
+                      "unit": "kWh",
+                      "asset": "MX-01",
+                      "tag": "kwh_batch"
+                    },
+                    {
+                      "name": "mooney",
+                      "level": "Tag",
+                      "label": "Mooney viscosity · ML 1+4",
+                      "unit": "MU",
+                      "asset": "MX-01",
+                      "tag": "mooney"
+                    }
+                  ]
+                },
+                {
+                  "name": "mx-02",
+                  "level": "Work unit",
+                  "label": "Banbury mixer 2 · master batch",
+                  "asset": "MX-02",
+                  "children": [
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Rotor motor power",
+                      "unit": "kW",
+                      "asset": "MX-02",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "batch_temp",
+                      "level": "Tag",
+                      "label": "Batch temperature at dump",
+                      "unit": "°C",
+                      "asset": "MX-02",
+                      "tag": "batch_temp"
+                    },
+                    {
+                      "name": "kwh_batch",
+                      "level": "Tag",
+                      "label": "Energy for each batch",
+                      "unit": "kWh",
+                      "asset": "MX-02",
+                      "tag": "kwh_batch"
+                    },
+                    {
+                      "name": "mooney",
+                      "level": "Tag",
+                      "label": "Mooney viscosity · ML 1+4",
+                      "unit": "MU",
+                      "asset": "MX-02",
+                      "tag": "mooney"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "chn-comp",
+          "level": "Area",
+          "label": "Oragadam · components and building",
+          "children": [
+            {
+              "name": "chn-comp-1",
+              "level": "Work center",
+              "label": "Components and building",
+              "children": [
+                {
+                  "name": "ex-01",
+                  "level": "Work unit",
+                  "label": "Triplex extruder · tread",
+                  "asset": "EX-01",
+                  "children": [
+                    {
+                      "name": "screw_rpm",
+                      "level": "Tag",
+                      "label": "Screw speed",
+                      "unit": "rpm",
+                      "asset": "EX-01",
+                      "tag": "screw_rpm"
+                    },
+                    {
+                      "name": "melt_temp",
+                      "level": "Tag",
+                      "label": "Compound temperature at the die",
+                      "unit": "°C",
+                      "asset": "EX-01",
+                      "tag": "melt_temp"
+                    },
+                    {
+                      "name": "weight",
+                      "level": "Tag",
+                      "label": "Tread weight",
+                      "unit": "g/m",
+                      "asset": "EX-01",
+                      "tag": "weight"
+                    },
+                    {
+                      "name": "splice",
+                      "level": "Tag",
+                      "label": "Tread splice length",
+                      "unit": "mm",
+                      "asset": "EX-01",
+                      "tag": "splice"
+                    }
+                  ]
+                },
+                {
+                  "name": "cal-01",
+                  "level": "Work unit",
+                  "label": "Steel cord calender",
+                  "asset": "CAL-01",
+                  "children": [
+                    {
+                      "name": "gauge",
+                      "level": "Tag",
+                      "label": "Ply gauge",
+                      "unit": "mm",
+                      "asset": "CAL-01",
+                      "tag": "gauge"
+                    },
+                    {
+                      "name": "epdm",
+                      "level": "Tag",
+                      "label": "Cord ends for each dm",
+                      "unit": "ends/dm",
+                      "asset": "CAL-01",
+                      "tag": "epdm"
+                    },
+                    {
+                      "name": "tension_spread",
+                      "level": "Tag",
+                      "label": "Cord tension spread across the width",
+                      "unit": "%",
+                      "asset": "CAL-01",
+                      "tag": "tension_spread"
+                    }
+                  ]
+                },
+                {
+                  "name": "tbm-07",
+                  "level": "Work unit",
+                  "label": "Building machine 7 · two stage",
+                  "asset": "TBM-07",
+                  "children": [
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Build cycle",
+                      "unit": "s",
+                      "asset": "TBM-07",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "gt_weight",
+                      "level": "Tag",
+                      "label": "Green tyre weight",
+                      "unit": "kg",
+                      "asset": "TBM-07",
+                      "tag": "gt_weight"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-gt-01",
+                  "level": "Work unit",
+                  "label": "Green tyre camera",
+                  "asset": "VIS-GT-01",
+                  "children": [
+                    {
+                      "name": "reject_ppm",
+                      "level": "Tag",
+                      "label": "Rejects",
+                      "unit": "ppm",
+                      "asset": "VIS-GT-01",
+                      "tag": "reject_ppm"
+                    },
+                    {
+                      "name": "confidence",
+                      "level": "Tag",
+                      "label": "Model confidence",
+                      "unit": "%",
+                      "asset": "VIS-GT-01",
+                      "tag": "confidence"
+                    },
+                    {
+                      "name": "false_rej",
+                      "level": "Tag",
+                      "label": "False rejects",
+                      "unit": "%",
+                      "asset": "VIS-GT-01",
+                      "tag": "false_rej"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "chn-cure",
+          "level": "Area",
+          "label": "Oragadam · curing",
+          "children": [
+            {
+              "name": "chn-cure-row-6",
+              "level": "Work center",
+              "label": "Press row 6",
+              "children": [
+                {
+                  "name": "cp-114",
+                  "level": "Work unit",
+                  "label": "Curing press 114 · dual cavity",
+                  "asset": "CP-114",
+                  "children": [
+                    {
+                      "name": "platen_temp",
+                      "level": "Tag",
+                      "label": "Platen temperature",
+                      "unit": "°C",
+                      "asset": "CP-114",
+                      "tag": "platen_temp"
+                    },
+                    {
+                      "name": "bladder_p",
+                      "level": "Tag",
+                      "label": "Bladder pressure",
+                      "unit": "bar",
+                      "asset": "CP-114",
+                      "tag": "bladder_p"
+                    },
+                    {
+                      "name": "steam_cure",
+                      "level": "Tag",
+                      "label": "Steam for each cure",
+                      "unit": "kg",
+                      "asset": "CP-114",
+                      "tag": "steam_cure"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cure cycle",
+                      "unit": "min",
+                      "asset": "CP-114",
+                      "tag": "cycle"
+                    }
+                  ]
+                },
+                {
+                  "name": "cp-115",
+                  "level": "Work unit",
+                  "label": "Curing press 115 · dual cavity",
+                  "asset": "CP-115",
+                  "children": [
+                    {
+                      "name": "platen_temp",
+                      "level": "Tag",
+                      "label": "Platen temperature",
+                      "unit": "°C",
+                      "asset": "CP-115",
+                      "tag": "platen_temp"
+                    },
+                    {
+                      "name": "bladder_p",
+                      "level": "Tag",
+                      "label": "Bladder pressure",
+                      "unit": "bar",
+                      "asset": "CP-115",
+                      "tag": "bladder_p"
+                    },
+                    {
+                      "name": "steam_cure",
+                      "level": "Tag",
+                      "label": "Steam for each cure",
+                      "unit": "kg",
+                      "asset": "CP-115",
+                      "tag": "steam_cure"
+                    },
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Cure cycle",
+                      "unit": "min",
+                      "asset": "CP-115",
+                      "tag": "cycle"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "chn-fin",
+          "level": "Area",
+          "label": "Oragadam · final finish",
+          "children": [
+            {
+              "name": "chn-fin-1",
+              "level": "Work center",
+              "label": "Final finish line 1",
+              "children": [
+                {
+                  "name": "uf-03",
+                  "level": "Work unit",
+                  "label": "Uniformity and balance machine 3",
+                  "asset": "UF-03",
+                  "children": [
+                    {
+                      "name": "rfv",
+                      "level": "Tag",
+                      "label": "Radial force variation",
+                      "unit": "N",
+                      "asset": "UF-03",
+                      "tag": "rfv"
+                    },
+                    {
+                      "name": "conicity",
+                      "level": "Tag",
+                      "label": "Conicity",
+                      "unit": "N",
+                      "asset": "UF-03",
+                      "tag": "conicity"
+                    },
+                    {
+                      "name": "reject_pct",
+                      "level": "Tag",
+                      "label": "Uniformity rejects",
+                      "unit": "%",
+                      "asset": "UF-03",
+                      "tag": "reject_pct"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-sw-01",
+                  "level": "Work unit",
+                  "label": "Sidewall and DOT code camera",
+                  "asset": "VIS-SW-01",
+                  "children": [
+                    {
+                      "name": "reject_ppm",
+                      "level": "Tag",
+                      "label": "Rejects",
+                      "unit": "ppm",
+                      "asset": "VIS-SW-01",
+                      "tag": "reject_ppm"
+                    },
+                    {
+                      "name": "confidence",
+                      "level": "Tag",
+                      "label": "Model confidence",
+                      "unit": "%",
+                      "asset": "VIS-SW-01",
+                      "tag": "confidence"
+                    },
+                    {
+                      "name": "false_rej",
+                      "level": "Tag",
+                      "label": "False rejects",
+                      "unit": "%",
+                      "asset": "VIS-SW-01",
+                      "tag": "false_rej"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "chn-util",
+          "level": "Area",
+          "label": "Oragadam · utilities and power",
+          "children": [
+            {
+              "name": "chn-steam",
+              "level": "Work center",
+              "label": "Steam and nitrogen",
+              "children": [
+                {
+                  "name": "blr-01",
+                  "level": "Work unit",
+                  "label": "Boiler 1 · 16 t/h",
+                  "asset": "BLR-01",
+                  "children": [
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Steam flow",
+                      "unit": "t/h",
+                      "asset": "BLR-01",
+                      "tag": "steam"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Boiler efficiency",
+                      "unit": "%",
+                      "asset": "BLR-01",
+                      "tag": "efficiency"
+                    },
+                    {
+                      "name": "condensate",
+                      "level": "Tag",
+                      "label": "Condensate return",
+                      "unit": "%",
+                      "asset": "BLR-01",
+                      "tag": "condensate"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Flue gas O₂",
+                      "unit": "%",
+                      "asset": "BLR-01",
+                      "tag": "o2"
+                    }
+                  ]
+                },
+                {
+                  "name": "n2-02",
+                  "level": "Work unit",
+                  "label": "Nitrogen generator 2 · PSA",
+                  "asset": "N2-02",
+                  "children": [
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Nitrogen flow",
+                      "unit": "Nm³/h",
+                      "asset": "N2-02",
+                      "tag": "flow"
+                    },
+                    {
+                      "name": "purity",
+                      "level": "Tag",
+                      "label": "Purity",
+                      "unit": "%",
+                      "asset": "N2-02",
+                      "tag": "purity"
+                    },
+                    {
+                      "name": "kwh_nm3",
+                      "level": "Tag",
+                      "label": "Energy for each Nm³",
+                      "unit": "kWh/Nm³",
+                      "asset": "N2-02",
+                      "tag": "kwh_nm3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "chn-air-cool",
+              "level": "Work center",
+              "label": "Air and cooling",
+              "children": [
+                {
+                  "name": "ac-01",
+                  "level": "Work unit",
+                  "label": "Screw compressor 250 kW · VSD",
+                  "asset": "AC-01",
+                  "children": [
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "AC-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "%",
+                      "asset": "AC-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "AC-01",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "kw_cfm",
+                      "level": "Tag",
+                      "label": "Specific power",
+                      "unit": "kW/cfm",
+                      "asset": "AC-01",
+                      "tag": "kw_cfm"
+                    }
+                  ]
+                },
+                {
+                  "name": "ch-01",
+                  "level": "Work unit",
+                  "label": "Chiller 400 TR",
+                  "asset": "CH-01",
+                  "children": [
+                    {
+                      "name": "supply",
+                      "level": "Tag",
+                      "label": "Chilled water supply",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "supply"
+                    },
+                    {
+                      "name": "cop",
+                      "level": "Tag",
+                      "label": "COP",
+                      "unit": "",
+                      "asset": "CH-01",
+                      "tag": "cop"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "CH-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ct-01",
+                  "level": "Work unit",
+                  "label": "Cooling tower 1",
+                  "asset": "CT-01",
+                  "children": [
+                    {
+                      "name": "cold_water",
+                      "level": "Tag",
+                      "label": "Cold water",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "cold_water"
+                    },
+                    {
+                      "name": "approach",
+                      "level": "Tag",
+                      "label": "Approach to wet bulb",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "approach"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "chn-power",
+              "level": "Work center",
+              "label": "Power",
+              "children": [
+                {
+                  "name": "inc-01",
+                  "level": "Work unit",
+                  "label": "110 kV grid incomer",
+                  "asset": "INC-01",
+                  "children": [
+                    {
+                      "name": "kva",
+                      "level": "Tag",
+                      "label": "Demand",
+                      "unit": "kVA",
+                      "asset": "INC-01",
+                      "tag": "kva"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "INC-01",
+                      "tag": "pf"
+                    }
+                  ]
+                },
+                {
+                  "name": "tr-01",
+                  "level": "Work unit",
+                  "label": "Transformer 3.15 MVA",
+                  "asset": "TR-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "%",
+                      "asset": "TR-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Oil temperature",
+                      "unit": "°C",
+                      "asset": "TR-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "thd",
+                      "level": "Tag",
+                      "label": "Current THD",
+                      "unit": "%",
+                      "asset": "TR-01",
+                      "tag": "thd"
+                    }
+                  ]
+                },
+                {
+                  "name": "dg-01",
+                  "level": "Work unit",
+                  "label": "DG set 2,000 kVA",
+                  "asset": "DG-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "%",
+                      "asset": "DG-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "Fuel in the tank",
+                      "unit": "%",
+                      "asset": "DG-01",
+                      "tag": "fuel"
+                    }
+                  ]
+                },
+                {
+                  "name": "pv-01",
+                  "level": "Work unit",
+                  "label": "Rooftop solar 4 MWp",
+                  "asset": "PV-01",
+                  "children": [
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "PV-01",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "pr",
+                      "level": "Tag",
+                      "label": "Performance ratio",
+                      "unit": "%",
+                      "asset": "PV-01",
+                      "tag": "pr"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sanand",
+      "level": "Site",
+      "label": "Sanand Plant · truck and bus radial",
+      "children": [
+        {
+          "name": "snd-tbr",
+          "level": "Area",
+          "label": "Sanand · truck and bus radial",
+          "children": [
+            {
+              "name": "snd-line-1",
+              "level": "Work center",
+              "label": "Mixing, calender and X-ray",
+              "children": [
+                {
+                  "name": "mx-03",
+                  "level": "Work unit",
+                  "label": "Banbury mixer 3 · TBR final batch",
+                  "asset": "MX-03",
+                  "children": [
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Rotor motor power",
+                      "unit": "kW",
+                      "asset": "MX-03",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "batch_temp",
+                      "level": "Tag",
+                      "label": "Batch temperature at dump",
+                      "unit": "°C",
+                      "asset": "MX-03",
+                      "tag": "batch_temp"
+                    },
+                    {
+                      "name": "kwh_batch",
+                      "level": "Tag",
+                      "label": "Energy for each batch",
+                      "unit": "kWh",
+                      "asset": "MX-03",
+                      "tag": "kwh_batch"
+                    },
+                    {
+                      "name": "mooney",
+                      "level": "Tag",
+                      "label": "Mooney viscosity · ML 1+4",
+                      "unit": "MU",
+                      "asset": "MX-03",
+                      "tag": "mooney"
+                    }
+                  ]
+                },
+                {
+                  "name": "cal-02",
+                  "level": "Work unit",
+                  "label": "Steel cord calender 2",
+                  "asset": "CAL-02",
+                  "children": [
+                    {
+                      "name": "gauge",
+                      "level": "Tag",
+                      "label": "Ply gauge",
+                      "unit": "mm",
+                      "asset": "CAL-02",
+                      "tag": "gauge"
+                    },
+                    {
+                      "name": "epdm",
+                      "level": "Tag",
+                      "label": "Cord ends for each dm",
+                      "unit": "ends/dm",
+                      "asset": "CAL-02",
+                      "tag": "epdm"
+                    },
+                    {
+                      "name": "tension_spread",
+                      "level": "Tag",
+                      "label": "Cord tension spread across the width",
+                      "unit": "%",
+                      "asset": "CAL-02",
+                      "tag": "tension_spread"
+                    }
+                  ]
+                },
+                {
+                  "name": "xr-02",
+                  "level": "Work unit",
+                  "label": "X-ray inspection 2",
+                  "asset": "XR-02",
+                  "children": [
+                    {
+                      "name": "reject_pct",
+                      "level": "Tag",
+                      "label": "X-ray rejects",
+                      "unit": "%",
+                      "asset": "XR-02",
+                      "tag": "reject_pct"
+                    },
+                    {
+                      "name": "confidence",
+                      "level": "Tag",
+                      "label": "Model confidence",
+                      "unit": "%",
+                      "asset": "XR-02",
+                      "tag": "confidence"
+                    }
+                  ]
+                },
+                {
+                  "name": "tr-03",
+                  "level": "Work unit",
+                  "label": "Transformer 3 · 5 MVA",
+                  "asset": "TR-03",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "%",
+                      "asset": "TR-03",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Oil temperature",
+                      "unit": "°C",
+                      "asset": "TR-03",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "thd",
+                      "level": "Tag",
+                      "label": "Current THD",
+                      "unit": "%",
+                      "asset": "TR-03",
+                      "tag": "thd"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chakan",
+      "level": "Site",
+      "label": "Chakan Plant · two-wheeler",
+      "children": [
+        {
+          "name": "pne-2w",
+          "level": "Area",
+          "label": "Chakan · two-wheeler",
+          "children": [
+            {
+              "name": "pne-line-1",
+              "level": "Work center",
+              "label": "Building and utilities",
+              "children": [
+                {
+                  "name": "tbm-17",
+                  "level": "Work unit",
+                  "label": "Building machine 17",
+                  "asset": "TBM-17",
+                  "children": [
+                    {
+                      "name": "cycle",
+                      "level": "Tag",
+                      "label": "Build cycle",
+                      "unit": "s",
+                      "asset": "TBM-17",
+                      "tag": "cycle"
+                    },
+                    {
+                      "name": "gt_weight",
+                      "level": "Tag",
+                      "label": "Green tyre weight",
+                      "unit": "kg",
+                      "asset": "TBM-17",
+                      "tag": "gt_weight"
+                    }
+                  ]
+                },
+                {
+                  "name": "ac-02",
+                  "level": "Work unit",
+                  "label": "Screw compressor 200 kW",
+                  "asset": "AC-02",
+                  "children": [
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "AC-02",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "%",
+                      "asset": "AC-02",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "AC-02",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "kw_cfm",
+                      "level": "Tag",
+                      "label": "Specific power",
+                      "unit": "kW/cfm",
+                      "asset": "AC-02",
+                      "tag": "kw_cfm"
+                    }
+                  ]
+                },
+                {
+                  "name": "blr-02",
+                  "level": "Work unit",
+                  "label": "Boiler 2 · 10 t/h",
+                  "asset": "BLR-02",
+                  "children": [
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Steam flow",
+                      "unit": "t/h",
+                      "asset": "BLR-02",
+                      "tag": "steam"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Boiler efficiency",
+                      "unit": "%",
+                      "asset": "BLR-02",
+                      "tag": "efficiency"
+                    },
+                    {
+                      "name": "condensate",
+                      "level": "Tag",
+                      "label": "Condensate return",
+                      "unit": "%",
+                      "asset": "BLR-02",
+                      "tag": "condensate"
+                    },
+                    {
+                      "name": "o2",
+                      "level": "Tag",
+                      "label": "Flue gas O₂",
+                      "unit": "%",
+                      "asset": "BLR-02",
+                      "tag": "o2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

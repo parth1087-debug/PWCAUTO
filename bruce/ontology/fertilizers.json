@@ -1,0 +1,183 @@
+{
+  "demo": "fertilizers",
+  "workspace": "ws_4UaZeDPL6i",
+  "relations": [
+    {
+      "from": "GRID-01",
+      "relation": "flows",
+      "to": "REF-01",
+      "note": "natural gas feed and fuel"
+    },
+    {
+      "from": "REF-01",
+      "relation": "flows",
+      "to": "SEC-01",
+      "note": "reformed gas"
+    },
+    {
+      "from": "SEC-01",
+      "relation": "flows",
+      "to": "CO2R-01",
+      "note": "shifted gas"
+    },
+    {
+      "from": "CO2R-01",
+      "relation": "flows",
+      "to": "SGC-01",
+      "note": "syngas"
+    },
+    {
+      "from": "SGC-01",
+      "relation": "flows",
+      "to": "NH3-01",
+      "note": "compressed syngas"
+    },
+    {
+      "from": "NH3-01",
+      "relation": "flows",
+      "to": "TK-01",
+      "note": "liquid ammonia"
+    },
+    {
+      "from": "CO2R-01",
+      "relation": "flows",
+      "to": "CO2C-01",
+      "note": "CO₂"
+    },
+    {
+      "from": "CO2C-01",
+      "relation": "flows",
+      "to": "UR-01",
+      "note": "HP CO₂"
+    },
+    {
+      "from": "TK-01",
+      "relation": "flows",
+      "to": "UR-01",
+      "note": "ammonia"
+    },
+    {
+      "from": "UR-01",
+      "relation": "flows",
+      "to": "PRL-01",
+      "note": "urea melt"
+    },
+    {
+      "from": "PRL-01",
+      "relation": "flows",
+      "to": "BAG-01",
+      "note": "urea prills"
+    },
+    {
+      "from": "PRL-01",
+      "relation": "flows",
+      "to": "BAG-02",
+      "note": "urea prills"
+    },
+    {
+      "from": "TK-01",
+      "relation": "flows",
+      "to": "GRN-01",
+      "note": "ammonia for neutralisation"
+    },
+    {
+      "from": "GRN-01",
+      "relation": "flows",
+      "to": "DRY-01",
+      "note": "wet granules"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "flows",
+      "to": "GRN-01",
+      "note": "oversize and fines recycle"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "flows",
+      "to": "BAG-03",
+      "note": "NPK"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "flows",
+      "to": "BAG-04",
+      "note": "NPK"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "SGC-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "CO2C-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "PRL-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "GRN-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "DRY-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "BAG-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "BAG-02"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "BAG-03"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "BAG-04"
+    },
+    {
+      "from": "PRL-01",
+      "relation": "inspects",
+      "to": "UR-01",
+      "note": "prill size and dust"
+    },
+    {
+      "from": "DRY-01",
+      "relation": "causes",
+      "to": "GRN-01",
+      "note": "oversize 10 %: recycle loop overloaded, on-size 84 %"
+    },
+    {
+      "from": "SGC-01",
+      "relation": "causes",
+      "to": "NH3-01",
+      "note": "HP case vibration rising: trip would stop ammonia synthesis"
+    },
+    {
+      "from": "REF-01",
+      "relation": "causes",
+      "to": "SEC-01",
+      "note": "hot band in row 4: firing cut limits gas to the secondary"
+    },
+    {
+      "from": "PRL-01",
+      "relation": "causes",
+      "to": "BAG-01",
+      "note": "scrubber losing efficiency: dust 48 mg/Nm³"
+    }
+  ]
+}

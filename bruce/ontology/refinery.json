@@ -1,0 +1,181 @@
+{
+  "demo": "refinery",
+  "workspace": "ws_ymTdmBpqmJ",
+  "relations": [
+    {
+      "from": "TK-201",
+      "relation": "flows",
+      "to": "DES-01",
+      "note": "crude"
+    },
+    {
+      "from": "DES-01",
+      "relation": "flows",
+      "to": "E-101",
+      "note": "desalted crude"
+    },
+    {
+      "from": "E-101",
+      "relation": "flows",
+      "to": "E-104"
+    },
+    {
+      "from": "E-104",
+      "relation": "flows",
+      "to": "E-107"
+    },
+    {
+      "from": "E-107",
+      "relation": "flows",
+      "to": "E-110"
+    },
+    {
+      "from": "E-110",
+      "relation": "flows",
+      "to": "HTR-01",
+      "note": "crude at the coil inlet"
+    },
+    {
+      "from": "HTR-01",
+      "relation": "flows",
+      "to": "CDU-01",
+      "note": "heated crude"
+    },
+    {
+      "from": "CDU-01",
+      "relation": "supplies",
+      "to": "E-101",
+      "note": "kero pumparound heat"
+    },
+    {
+      "from": "CDU-01",
+      "relation": "supplies",
+      "to": "E-104",
+      "note": "diesel heat"
+    },
+    {
+      "from": "VDU-01",
+      "relation": "supplies",
+      "to": "E-107",
+      "note": "vacuum residue heat"
+    },
+    {
+      "from": "VDU-01",
+      "relation": "supplies",
+      "to": "E-110",
+      "note": "HVGO heat"
+    },
+    {
+      "from": "CDU-01",
+      "relation": "flows",
+      "to": "VDU-01",
+      "note": "reduced crude"
+    },
+    {
+      "from": "CDU-01",
+      "relation": "flows",
+      "to": "DHDT-01",
+      "note": "straight-run diesel"
+    },
+    {
+      "from": "VDU-01",
+      "relation": "flows",
+      "to": "FCC-01",
+      "note": "VGO"
+    },
+    {
+      "from": "DHDT-01",
+      "relation": "flows",
+      "to": "TK-305",
+      "note": "BS-VI diesel"
+    },
+    {
+      "from": "FCC-01",
+      "relation": "flows",
+      "to": "DHDT-01",
+      "note": "light cycle oil"
+    },
+    {
+      "from": "DHDT-01",
+      "relation": "flows",
+      "to": "SRU-01",
+      "note": "sour gas"
+    },
+    {
+      "from": "FCC-01",
+      "relation": "flows",
+      "to": "SRU-01",
+      "note": "sour gas"
+    },
+    {
+      "from": "FCC-01",
+      "relation": "flows",
+      "to": "FLR-01",
+      "note": "relief and off-gas"
+    },
+    {
+      "from": "CDU-01",
+      "relation": "flows",
+      "to": "FLR-01",
+      "note": "relief"
+    },
+    {
+      "from": "COR-01",
+      "relation": "inspects",
+      "to": "CDU-01",
+      "note": "overhead corrosion rate"
+    },
+    {
+      "from": "CPP-01",
+      "relation": "supplies",
+      "to": "HTR-01",
+      "note": "power to fans and pumps"
+    },
+    {
+      "from": "CPP-01",
+      "relation": "supplies",
+      "to": "FLR-01",
+      "note": "steam to the flare tip"
+    },
+    {
+      "from": "CPP-01",
+      "relation": "feeds",
+      "to": "FCC-01"
+    },
+    {
+      "from": "CPP-01",
+      "relation": "feeds",
+      "to": "CDU-01"
+    },
+    {
+      "from": "E-107",
+      "relation": "causes",
+      "to": "HTR-01",
+      "note": "fouled exchanger: coil inlet down 7 °C, 2 Gcal/h more firing"
+    },
+    {
+      "from": "HTR-01",
+      "relation": "causes",
+      "to": "CDU-01",
+      "note": "pass 3 skin 631 °C: throughput cut risk"
+    },
+    {
+      "from": "DES-01",
+      "relation": "causes",
+      "to": "COR-01",
+      "note": "salt carry-over: chloride 34 ppm, corrosion 13 mpy"
+    },
+    {
+      "from": "DHDT-01",
+      "relation": "causes",
+      "to": "TK-305",
+      "note": "catalyst near end of run: sulphur 8.7 ppm against 10"
+    },
+    {
+      "from": "CPP-01",
+      "relation": "causes",
+      "to": "FLR-01",
+      "note": "low tip steam: smoky flare"
+    }
+  ]
+}

@@ -9,6 +9,817 @@
       "label": "Rolling Complex",
       "children": [
         {
+          "name": "ironmaking",
+          "level": "Area",
+          "label": "Ironmaking",
+          "children": [
+            {
+              "name": "pellet-plant",
+              "level": "Work center",
+              "label": "Pellet plant",
+              "children": [
+                {
+                  "name": "bd-01",
+                  "level": "Work unit",
+                  "label": "Balling disc 1 · 7.5 m",
+                  "asset": "BD-01",
+                  "children": [
+                    {
+                      "name": "feed",
+                      "level": "Tag",
+                      "label": "Green mix feed",
+                      "unit": "t/h",
+                      "asset": "BD-01",
+                      "tag": "feed"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Disc speed",
+                      "unit": "rpm",
+                      "asset": "BD-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "moisture",
+                      "level": "Tag",
+                      "label": "Green ball moisture",
+                      "unit": "%",
+                      "asset": "BD-01",
+                      "tag": "moisture"
+                    },
+                    {
+                      "name": "size_9_16",
+                      "level": "Tag",
+                      "label": "Green balls 9–16 mm",
+                      "unit": "%",
+                      "asset": "BD-01",
+                      "tag": "size_9_16"
+                    }
+                  ]
+                },
+                {
+                  "name": "ind-01",
+                  "level": "Work unit",
+                  "label": "Induration grate · drying and preheat",
+                  "asset": "IND-01",
+                  "children": [
+                    {
+                      "name": "udd_temp",
+                      "level": "Tag",
+                      "label": "Updraft drying (UDD) hood temp",
+                      "unit": "°C",
+                      "asset": "IND-01",
+                      "tag": "udd_temp"
+                    },
+                    {
+                      "name": "ddd_temp",
+                      "level": "Tag",
+                      "label": "Downdraft drying (DDD) hood temp",
+                      "unit": "°C",
+                      "asset": "IND-01",
+                      "tag": "ddd_temp"
+                    },
+                    {
+                      "name": "ph_temp",
+                      "level": "Tag",
+                      "label": "Preheat (PH) hood temp",
+                      "unit": "°C",
+                      "asset": "IND-01",
+                      "tag": "ph_temp"
+                    },
+                    {
+                      "name": "grate_speed",
+                      "level": "Tag",
+                      "label": "Grate speed",
+                      "unit": "m/min",
+                      "asset": "IND-01",
+                      "tag": "grate_speed"
+                    },
+                    {
+                      "name": "bed_height",
+                      "level": "Tag",
+                      "label": "Bed height",
+                      "unit": "mm",
+                      "asset": "IND-01",
+                      "tag": "bed_height"
+                    }
+                  ]
+                },
+                {
+                  "name": "ind-02",
+                  "level": "Work unit",
+                  "label": "Induration grate · firing and cooling",
+                  "asset": "IND-02",
+                  "children": [
+                    {
+                      "name": "firing_temp",
+                      "level": "Tag",
+                      "label": "Firing zone hood temp",
+                      "unit": "°C",
+                      "asset": "IND-02",
+                      "tag": "firing_temp"
+                    },
+                    {
+                      "name": "af_temp",
+                      "level": "Tag",
+                      "label": "After-firing (AF) hood temp",
+                      "unit": "°C",
+                      "asset": "IND-02",
+                      "tag": "af_temp"
+                    },
+                    {
+                      "name": "c1_temp",
+                      "level": "Tag",
+                      "label": "Cooling zone 1 (C1) air temp",
+                      "unit": "°C",
+                      "asset": "IND-02",
+                      "tag": "c1_temp"
+                    },
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "Burner fuel (NG)",
+                      "unit": "Nm³/h",
+                      "asset": "IND-02",
+                      "tag": "fuel"
+                    },
+                    {
+                      "name": "ccs",
+                      "level": "Tag",
+                      "label": "Fired pellet CCS",
+                      "unit": "kg/p",
+                      "asset": "IND-02",
+                      "tag": "ccs"
+                    }
+                  ]
+                },
+                {
+                  "name": "pf-01",
+                  "level": "Work unit",
+                  "label": "Cooling air fan",
+                  "asset": "PF-01",
+                  "children": [
+                    {
+                      "name": "wb_press",
+                      "level": "Tag",
+                      "label": "Wind-box pressure",
+                      "unit": "mmWC",
+                      "asset": "PF-01",
+                      "tag": "wb_press"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "PF-01",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Bearing vibration",
+                      "unit": "mm/s",
+                      "asset": "PF-01",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "pf-02",
+                  "level": "Work unit",
+                  "label": "Wind-box recuperation fan",
+                  "asset": "PF-02",
+                  "children": [
+                    {
+                      "name": "wb_press",
+                      "level": "Tag",
+                      "label": "Wind-box pressure",
+                      "unit": "mmWC",
+                      "asset": "PF-02",
+                      "tag": "wb_press"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "PF-02",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Bearing vibration",
+                      "unit": "mm/s",
+                      "asset": "PF-02",
+                      "tag": "vibration"
+                    }
+                  ]
+                },
+                {
+                  "name": "pf-03",
+                  "level": "Work unit",
+                  "label": "Waste gas fan",
+                  "asset": "PF-03",
+                  "children": [
+                    {
+                      "name": "wb_press",
+                      "level": "Tag",
+                      "label": "Wind-box pressure",
+                      "unit": "mmWC",
+                      "asset": "PF-03",
+                      "tag": "wb_press"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "PF-03",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Bearing vibration",
+                      "unit": "mm/s",
+                      "asset": "PF-03",
+                      "tag": "vibration"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "dri",
+              "level": "Work center",
+              "label": "DRI kiln",
+              "children": [
+                {
+                  "name": "drk-01",
+                  "level": "Work unit",
+                  "label": "DRI rotary kiln 500 tpd",
+                  "asset": "DRK-01",
+                  "children": [
+                    {
+                      "name": "feed",
+                      "level": "Tag",
+                      "label": "Ore + coal feed",
+                      "unit": "t/h",
+                      "asset": "DRK-01",
+                      "tag": "feed"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Kiln speed",
+                      "unit": "rpm",
+                      "asset": "DRK-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "outlet_temp",
+                      "level": "Tag",
+                      "label": "Kiln outlet gas temp",
+                      "unit": "°C",
+                      "asset": "DRK-01",
+                      "tag": "outlet_temp"
+                    },
+                    {
+                      "name": "air_flow",
+                      "level": "Tag",
+                      "label": "Air tube flow (total)",
+                      "unit": "Nm³/h",
+                      "asset": "DRK-01",
+                      "tag": "air_flow"
+                    }
+                  ]
+                },
+                {
+                  "name": "drt-01",
+                  "level": "Work unit",
+                  "label": "Kiln axial thermocouples",
+                  "asset": "DRT-01",
+                  "children": [
+                    {
+                      "name": "z1",
+                      "level": "Tag",
+                      "label": "Zone 1 (feed end) temp",
+                      "unit": "°C",
+                      "asset": "DRT-01",
+                      "tag": "z1"
+                    },
+                    {
+                      "name": "z3",
+                      "level": "Tag",
+                      "label": "Zone 3 temp",
+                      "unit": "°C",
+                      "asset": "DRT-01",
+                      "tag": "z3"
+                    },
+                    {
+                      "name": "z5",
+                      "level": "Tag",
+                      "label": "Zone 5 temp",
+                      "unit": "°C",
+                      "asset": "DRT-01",
+                      "tag": "z5"
+                    },
+                    {
+                      "name": "z7",
+                      "level": "Tag",
+                      "label": "Zone 7 temp",
+                      "unit": "°C",
+                      "asset": "DRT-01",
+                      "tag": "z7"
+                    },
+                    {
+                      "name": "z9",
+                      "level": "Tag",
+                      "label": "Zone 9 (discharge) temp",
+                      "unit": "°C",
+                      "asset": "DRT-01",
+                      "tag": "z9"
+                    }
+                  ]
+                },
+                {
+                  "name": "rc-01",
+                  "level": "Work unit",
+                  "label": "Rotary cooler",
+                  "asset": "RC-01",
+                  "children": [
+                    {
+                      "name": "product_temp",
+                      "level": "Tag",
+                      "label": "Product discharge temp",
+                      "unit": "°C",
+                      "asset": "RC-01",
+                      "tag": "product_temp"
+                    },
+                    {
+                      "name": "water_flow",
+                      "level": "Tag",
+                      "label": "Shell spray water",
+                      "unit": "m³/h",
+                      "asset": "RC-01",
+                      "tag": "water_flow"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Cooler speed",
+                      "unit": "rpm",
+                      "asset": "RC-01",
+                      "tag": "speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "whb-01",
+                  "level": "Work unit",
+                  "label": "Waste heat boiler",
+                  "asset": "WHB-01",
+                  "children": [
+                    {
+                      "name": "steam",
+                      "level": "Tag",
+                      "label": "Steam generation",
+                      "unit": "t/h",
+                      "asset": "WHB-01",
+                      "tag": "steam"
+                    },
+                    {
+                      "name": "steam_press",
+                      "level": "Tag",
+                      "label": "Steam pressure",
+                      "unit": "bar",
+                      "asset": "WHB-01",
+                      "tag": "steam_press"
+                    },
+                    {
+                      "name": "gas_in_temp",
+                      "level": "Tag",
+                      "label": "Gas inlet temp",
+                      "unit": "°C",
+                      "asset": "WHB-01",
+                      "tag": "gas_in_temp"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Turbine output",
+                      "unit": "MW",
+                      "asset": "WHB-01",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "coke-ovens",
+              "level": "Work center",
+              "label": "Coke ovens",
+              "children": [
+                {
+                  "name": "cob-01",
+                  "level": "Work unit",
+                  "label": "Coke oven battery · 48 ovens",
+                  "asset": "COB-01",
+                  "children": [
+                    {
+                      "name": "flue_temp",
+                      "level": "Tag",
+                      "label": "Heating flue temp (mean)",
+                      "unit": "°C",
+                      "asset": "COB-01",
+                      "tag": "flue_temp"
+                    },
+                    {
+                      "name": "coking_time",
+                      "level": "Tag",
+                      "label": "Gross coking time",
+                      "unit": "h",
+                      "asset": "COB-01",
+                      "tag": "coking_time"
+                    },
+                    {
+                      "name": "cm_press",
+                      "level": "Tag",
+                      "label": "Collecting main pressure",
+                      "unit": "mmWC",
+                      "asset": "COB-01",
+                      "tag": "cm_press"
+                    },
+                    {
+                      "name": "ug_gas",
+                      "level": "Tag",
+                      "label": "Underfiring gas",
+                      "unit": "Nm³/h",
+                      "asset": "COB-01",
+                      "tag": "ug_gas"
+                    },
+                    {
+                      "name": "pushes",
+                      "level": "Tag",
+                      "label": "Pushes today",
+                      "unit": "count",
+                      "asset": "COB-01",
+                      "tag": "pushes"
+                    }
+                  ]
+                },
+                {
+                  "name": "pm-01",
+                  "level": "Work unit",
+                  "label": "Pusher machine",
+                  "asset": "PM-01",
+                  "children": [
+                    {
+                      "name": "push_force",
+                      "level": "Tag",
+                      "label": "Peak pushing force",
+                      "unit": "t",
+                      "asset": "PM-01",
+                      "tag": "push_force"
+                    },
+                    {
+                      "name": "ram_current",
+                      "level": "Tag",
+                      "label": "Ram motor current",
+                      "unit": "A",
+                      "asset": "PM-01",
+                      "tag": "ram_current"
+                    },
+                    {
+                      "name": "travel_speed",
+                      "level": "Tag",
+                      "label": "Travel speed",
+                      "unit": "m/min",
+                      "asset": "PM-01",
+                      "tag": "travel_speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "qt-01",
+                  "level": "Work unit",
+                  "label": "Wet quench tower",
+                  "asset": "QT-01",
+                  "children": [
+                    {
+                      "name": "coke_moist",
+                      "level": "Tag",
+                      "label": "Coke moisture after quench",
+                      "unit": "%",
+                      "asset": "QT-01",
+                      "tag": "coke_moist"
+                    },
+                    {
+                      "name": "quench_water",
+                      "level": "Tag",
+                      "label": "Quench water per push",
+                      "unit": "m³",
+                      "asset": "QT-01",
+                      "tag": "quench_water"
+                    },
+                    {
+                      "name": "wharf_temp",
+                      "level": "Tag",
+                      "label": "Coke temp on the wharf",
+                      "unit": "°C",
+                      "asset": "QT-01",
+                      "tag": "wharf_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "bpp-01",
+                  "level": "Work unit",
+                  "label": "By-product plant · gas cleaning",
+                  "asset": "BPP-01",
+                  "children": [
+                    {
+                      "name": "cog_flow",
+                      "level": "Tag",
+                      "label": "Coke oven gas make",
+                      "unit": "Nm³/h",
+                      "asset": "BPP-01",
+                      "tag": "cog_flow"
+                    },
+                    {
+                      "name": "cog_cv",
+                      "level": "Tag",
+                      "label": "COG calorific value",
+                      "unit": "kcal/Nm³",
+                      "asset": "BPP-01",
+                      "tag": "cog_cv"
+                    },
+                    {
+                      "name": "pc_out",
+                      "level": "Tag",
+                      "label": "Primary cooler gas outlet temp",
+                      "unit": "°C",
+                      "asset": "BPP-01",
+                      "tag": "pc_out"
+                    },
+                    {
+                      "name": "holder",
+                      "level": "Tag",
+                      "label": "Gas holder level",
+                      "unit": "%",
+                      "asset": "BPP-01",
+                      "tag": "holder"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "blast-furnace",
+              "level": "Work center",
+              "label": "Mini blast furnace",
+              "children": [
+                {
+                  "name": "bf-01",
+                  "level": "Work unit",
+                  "label": "Blast furnace 450 m³",
+                  "asset": "BF-01",
+                  "children": [
+                    {
+                      "name": "hb_flow",
+                      "level": "Tag",
+                      "label": "Hot blast flow",
+                      "unit": "Nm³/min",
+                      "asset": "BF-01",
+                      "tag": "hb_flow"
+                    },
+                    {
+                      "name": "hb_temp",
+                      "level": "Tag",
+                      "label": "Hot blast temp",
+                      "unit": "°C",
+                      "asset": "BF-01",
+                      "tag": "hb_temp"
+                    },
+                    {
+                      "name": "hb_press",
+                      "level": "Tag",
+                      "label": "Hot blast pressure",
+                      "unit": "bar",
+                      "asset": "BF-01",
+                      "tag": "hb_press"
+                    },
+                    {
+                      "name": "o2_enrich",
+                      "level": "Tag",
+                      "label": "Oxygen enrichment",
+                      "unit": "%",
+                      "asset": "BF-01",
+                      "tag": "o2_enrich"
+                    },
+                    {
+                      "name": "hm_rate",
+                      "level": "Tag",
+                      "label": "Hot metal rate",
+                      "unit": "t/h",
+                      "asset": "BF-01",
+                      "tag": "hm_rate"
+                    }
+                  ]
+                },
+                {
+                  "name": "bft-01",
+                  "level": "Work unit",
+                  "label": "BF top and gas cleaning",
+                  "asset": "BFT-01",
+                  "children": [
+                    {
+                      "name": "top_temp",
+                      "level": "Tag",
+                      "label": "Top gas temp",
+                      "unit": "°C",
+                      "asset": "BFT-01",
+                      "tag": "top_temp"
+                    },
+                    {
+                      "name": "co",
+                      "level": "Tag",
+                      "label": "Top gas CO",
+                      "unit": "%",
+                      "asset": "BFT-01",
+                      "tag": "co"
+                    },
+                    {
+                      "name": "co2",
+                      "level": "Tag",
+                      "label": "Top gas CO₂",
+                      "unit": "%",
+                      "asset": "BFT-01",
+                      "tag": "co2"
+                    },
+                    {
+                      "name": "stockline",
+                      "level": "Tag",
+                      "label": "Stockline (radar)",
+                      "unit": "m",
+                      "asset": "BFT-01",
+                      "tag": "stockline"
+                    },
+                    {
+                      "name": "top_press",
+                      "level": "Tag",
+                      "label": "Top pressure",
+                      "unit": "bar",
+                      "asset": "BFT-01",
+                      "tag": "top_press"
+                    }
+                  ]
+                },
+                {
+                  "name": "bfh-01",
+                  "level": "Work unit",
+                  "label": "BF hearth",
+                  "asset": "BFH-01",
+                  "children": [
+                    {
+                      "name": "hearth_temp",
+                      "level": "Tag",
+                      "label": "Hearth wall thermocouple (max)",
+                      "unit": "°C",
+                      "asset": "BFH-01",
+                      "tag": "hearth_temp"
+                    },
+                    {
+                      "name": "hm_temp",
+                      "level": "Tag",
+                      "label": "Hot metal temp at cast",
+                      "unit": "°C",
+                      "asset": "BFH-01",
+                      "tag": "hm_temp"
+                    },
+                    {
+                      "name": "hm_si",
+                      "level": "Tag",
+                      "label": "Hot metal Si",
+                      "unit": "%",
+                      "asset": "BFH-01",
+                      "tag": "hm_si"
+                    }
+                  ]
+                },
+                {
+                  "name": "stv-01",
+                  "level": "Work unit",
+                  "label": "Hot blast stove 1",
+                  "asset": "STV-01",
+                  "children": [
+                    {
+                      "name": "dome_temp",
+                      "level": "Tag",
+                      "label": "Dome temp",
+                      "unit": "°C",
+                      "asset": "STV-01",
+                      "tag": "dome_temp"
+                    },
+                    {
+                      "name": "waste_gas_temp",
+                      "level": "Tag",
+                      "label": "Waste gas temp",
+                      "unit": "°C",
+                      "asset": "STV-01",
+                      "tag": "waste_gas_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "stv-02",
+                  "level": "Work unit",
+                  "label": "Hot blast stove 2",
+                  "asset": "STV-02",
+                  "children": [
+                    {
+                      "name": "dome_temp",
+                      "level": "Tag",
+                      "label": "Dome temp",
+                      "unit": "°C",
+                      "asset": "STV-02",
+                      "tag": "dome_temp"
+                    },
+                    {
+                      "name": "waste_gas_temp",
+                      "level": "Tag",
+                      "label": "Waste gas temp",
+                      "unit": "°C",
+                      "asset": "STV-02",
+                      "tag": "waste_gas_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "stv-03",
+                  "level": "Work unit",
+                  "label": "Hot blast stove 3",
+                  "asset": "STV-03",
+                  "children": [
+                    {
+                      "name": "dome_temp",
+                      "level": "Tag",
+                      "label": "Dome temp",
+                      "unit": "°C",
+                      "asset": "STV-03",
+                      "tag": "dome_temp"
+                    },
+                    {
+                      "name": "waste_gas_temp",
+                      "level": "Tag",
+                      "label": "Waste gas temp",
+                      "unit": "°C",
+                      "asset": "STV-03",
+                      "tag": "waste_gas_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "pci-01",
+                  "level": "Work unit",
+                  "label": "Coal injection plant",
+                  "asset": "PCI-01",
+                  "children": [
+                    {
+                      "name": "coal_rate",
+                      "level": "Tag",
+                      "label": "Coal injection",
+                      "unit": "t/h",
+                      "asset": "PCI-01",
+                      "tag": "coal_rate"
+                    },
+                    {
+                      "name": "pci_rate",
+                      "level": "Tag",
+                      "label": "PCI rate",
+                      "unit": "kg/thm",
+                      "asset": "PCI-01",
+                      "tag": "pci_rate"
+                    },
+                    {
+                      "name": "convey_press",
+                      "level": "Tag",
+                      "label": "Conveying pressure",
+                      "unit": "bar",
+                      "asset": "PCI-01",
+                      "tag": "convey_press"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "name": "melt-shop",
           "level": "Area",
           "label": "Melt shop",
@@ -81,6 +892,181 @@
                       "tag": "power"
                     }
                   ]
+                },
+                {
+                  "name": "scam-01",
+                  "level": "Work unit",
+                  "label": "Scrap bucket grading camera",
+                  "asset": "SCAM-01",
+                  "children": [
+                    {
+                      "name": "hms_share",
+                      "level": "Tag",
+                      "label": "Heavy melting scrap share",
+                      "unit": "%",
+                      "asset": "SCAM-01",
+                      "tag": "hms_share"
+                    },
+                    {
+                      "name": "contam",
+                      "level": "Tag",
+                      "label": "Sealed or contaminated items",
+                      "unit": "per 100 t",
+                      "asset": "SCAM-01",
+                      "tag": "contam"
+                    },
+                    {
+                      "name": "bulk_density",
+                      "level": "Tag",
+                      "label": "Bucket bulk density",
+                      "unit": "t/m³",
+                      "asset": "SCAM-01",
+                      "tag": "bulk_density"
+                    }
+                  ]
+                },
+                {
+                  "name": "lir-01",
+                  "level": "Work unit",
+                  "label": "Ladle shell IR scanner",
+                  "asset": "LIR-01",
+                  "children": [
+                    {
+                      "name": "shell_max",
+                      "level": "Tag",
+                      "label": "Hottest ladle shell",
+                      "unit": "°C",
+                      "asset": "LIR-01",
+                      "tag": "shell_max"
+                    },
+                    {
+                      "name": "heats",
+                      "level": "Tag",
+                      "label": "Heats on the hottest ladle",
+                      "unit": "heats",
+                      "asset": "LIR-01",
+                      "tag": "heats"
+                    }
+                  ]
+                },
+                {
+                  "name": "fes-01",
+                  "level": "Work unit",
+                  "label": "Fume extraction and bag house",
+                  "asset": "FES-01",
+                  "children": [
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Bag house ΔP",
+                      "unit": "mmWC",
+                      "asset": "FES-01",
+                      "tag": "dp"
+                    },
+                    {
+                      "name": "stack_dust",
+                      "level": "Tag",
+                      "label": "Stack dust",
+                      "unit": "mg/Nm³",
+                      "asset": "FES-01",
+                      "tag": "stack_dust"
+                    },
+                    {
+                      "name": "fan_power",
+                      "level": "Tag",
+                      "label": "ID fan power",
+                      "unit": "kW",
+                      "asset": "FES-01",
+                      "tag": "fan_power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "if-line",
+              "level": "Work center",
+              "label": "Induction furnace",
+              "children": [
+                {
+                  "name": "if-01",
+                  "level": "Work unit",
+                  "label": "Induction furnace 20 t",
+                  "asset": "IF-01",
+                  "children": [
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "IF-01",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "frequency",
+                      "level": "Tag",
+                      "label": "Frequency",
+                      "unit": "Hz",
+                      "asset": "IF-01",
+                      "tag": "frequency"
+                    },
+                    {
+                      "name": "melt_temp",
+                      "level": "Tag",
+                      "label": "Melt temperature",
+                      "unit": "°C",
+                      "asset": "IF-01",
+                      "tag": "melt_temp"
+                    },
+                    {
+                      "name": "earth_leak",
+                      "level": "Tag",
+                      "label": "Earth leakage (lining)",
+                      "unit": "mA",
+                      "asset": "IF-01",
+                      "tag": "earth_leak"
+                    },
+                    {
+                      "name": "lining_wear",
+                      "level": "Tag",
+                      "label": "Crucible lining wear",
+                      "unit": "%",
+                      "asset": "IF-01",
+                      "tag": "lining_wear"
+                    }
+                  ]
+                },
+                {
+                  "name": "ifc-01",
+                  "level": "Work unit",
+                  "label": "IF cooling water skid",
+                  "asset": "IFC-01",
+                  "children": [
+                    {
+                      "name": "cw_dt",
+                      "level": "Tag",
+                      "label": "Coil cooling water ΔT",
+                      "unit": "°C",
+                      "asset": "IFC-01",
+                      "tag": "cw_dt"
+                    },
+                    {
+                      "name": "cw_flow",
+                      "level": "Tag",
+                      "label": "Coil cooling water flow",
+                      "unit": "m³/h",
+                      "asset": "IFC-01",
+                      "tag": "cw_flow"
+                    },
+                    {
+                      "name": "cw_in_temp",
+                      "level": "Tag",
+                      "label": "Cooling water inlet temp",
+                      "unit": "°C",
+                      "asset": "IFC-01",
+                      "tag": "cw_in_temp"
+                    }
+                  ]
                 }
               ]
             }
@@ -125,6 +1111,38 @@
                       "unit": "m³/h",
                       "asset": "CCM-01",
                       "tag": "mould_flow"
+                    }
+                  ]
+                },
+                {
+                  "name": "bcam-01",
+                  "level": "Work unit",
+                  "label": "Billet surface camera at the cooling bed",
+                  "asset": "BCAM-01",
+                  "children": [
+                    {
+                      "name": "crack_rate",
+                      "level": "Tag",
+                      "label": "Billets with surface cracks",
+                      "unit": "%",
+                      "asset": "BCAM-01",
+                      "tag": "crack_rate"
+                    },
+                    {
+                      "name": "pinhole",
+                      "level": "Tag",
+                      "label": "Pinholes",
+                      "unit": "per 100 billets",
+                      "asset": "BCAM-01",
+                      "tag": "pinhole"
+                    },
+                    {
+                      "name": "rhomb",
+                      "level": "Tag",
+                      "label": "Rhomboidity",
+                      "unit": "mm",
+                      "asset": "BCAM-01",
+                      "tag": "rhomb"
                     }
                   ]
                 }
@@ -274,6 +1292,54 @@
                       "unit": "°C",
                       "asset": "FS-01",
                       "tag": "roll_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "mcam-01",
+                  "level": "Work unit",
+                  "label": "Mill line camera · stands 12–18",
+                  "asset": "MCAM-01",
+                  "children": [
+                    {
+                      "name": "front_dev",
+                      "level": "Tag",
+                      "label": "Bar front-end deviation",
+                      "unit": "mm",
+                      "asset": "MCAM-01",
+                      "tag": "front_dev"
+                    },
+                    {
+                      "name": "loop_dev",
+                      "level": "Tag",
+                      "label": "Looper height deviation",
+                      "unit": "mm",
+                      "asset": "MCAM-01",
+                      "tag": "loop_dev"
+                    }
+                  ]
+                },
+                {
+                  "name": "tmt-01",
+                  "level": "Work unit",
+                  "label": "Bar counting and tag camera",
+                  "asset": "TMT-01",
+                  "children": [
+                    {
+                      "name": "count_err",
+                      "level": "Tag",
+                      "label": "Bar count errors",
+                      "unit": "per 1,000 bundles",
+                      "asset": "TMT-01",
+                      "tag": "count_err"
+                    },
+                    {
+                      "name": "tag_ok",
+                      "level": "Tag",
+                      "label": "Bundle tags read",
+                      "unit": "%",
+                      "asset": "TMT-01",
+                      "tag": "tag_ok"
                     }
                   ]
                 }

@@ -1,0 +1,483 @@
+{
+  "demo": "cables",
+  "workspace": "ws_40MUKZkPo2",
+  "relations": [
+    {
+      "from": "MF-01",
+      "relation": "flows",
+      "to": "HF-01",
+      "note": "molten aluminium"
+    },
+    {
+      "from": "HF-01",
+      "relation": "flows",
+      "to": "CW-01",
+      "note": "metal to the casting wheel"
+    },
+    {
+      "from": "CW-01",
+      "relation": "flows",
+      "to": "RM-01",
+      "note": "cast bar"
+    },
+    {
+      "from": "RM-01",
+      "relation": "flows",
+      "to": "CL-01",
+      "note": "hot rod"
+    },
+    {
+      "from": "RDV-01",
+      "relation": "inspects",
+      "to": "CL-01",
+      "note": "rod surface defects"
+    },
+    {
+      "from": "CL-01",
+      "relation": "flows",
+      "to": "RBD-01",
+      "note": "9.5 mm rod"
+    },
+    {
+      "from": "CL-01",
+      "relation": "flows",
+      "to": "RBD-02",
+      "note": "9.5 mm rod"
+    },
+    {
+      "from": "RBD-01",
+      "relation": "flows",
+      "to": "ST-01",
+      "note": "EC grade wire"
+    },
+    {
+      "from": "RBD-02",
+      "relation": "flows",
+      "to": "AF-01",
+      "note": "alloy wire for ageing"
+    },
+    {
+      "from": "AF-01",
+      "relation": "flows",
+      "to": "ST-02",
+      "note": "aged AAAC wire"
+    },
+    {
+      "from": "RBD-01",
+      "relation": "flows",
+      "to": "ST-03",
+      "note": "wire for HTLS"
+    },
+    {
+      "from": "ST-01",
+      "relation": "flows",
+      "to": "DW-01",
+      "note": "ACSR Moose"
+    },
+    {
+      "from": "ST-02",
+      "relation": "flows",
+      "to": "DW-01",
+      "note": "AAAC"
+    },
+    {
+      "from": "ST-03",
+      "relation": "flows",
+      "to": "DW-01",
+      "note": "HTLS"
+    },
+    {
+      "from": "CTL-01",
+      "relation": "tests",
+      "to": "ST-01",
+      "note": "breaking load, resistance, lay ratio"
+    },
+    {
+      "from": "CTL-01",
+      "relation": "tests",
+      "to": "ST-02",
+      "note": "breaking load, resistance"
+    },
+    {
+      "from": "STV-01",
+      "relation": "inspects",
+      "to": "ST-01",
+      "note": "wire breaks and lay"
+    },
+    {
+      "from": "DWV-01",
+      "relation": "inspects",
+      "to": "DW-01",
+      "note": "drum winding"
+    },
+    {
+      "from": "CRB-01",
+      "relation": "flows",
+      "to": "MWD-01",
+      "note": "annealed copper wire"
+    },
+    {
+      "from": "CRB-01",
+      "relation": "flows",
+      "to": "MWD-02",
+      "note": "annealed copper wire"
+    },
+    {
+      "from": "MWD-01",
+      "relation": "flows",
+      "to": "BN-01",
+      "note": "fine wires"
+    },
+    {
+      "from": "MWD-02",
+      "relation": "flows",
+      "to": "CS-01",
+      "note": "wires for compacted conductor"
+    },
+    {
+      "from": "BN-01",
+      "relation": "flows",
+      "to": "EX-01",
+      "note": "bunched conductor"
+    },
+    {
+      "from": "CS-01",
+      "relation": "flows",
+      "to": "EX-02",
+      "note": "round and sector conductor"
+    },
+    {
+      "from": "CS-01",
+      "relation": "flows",
+      "to": "EX-03",
+      "note": "round and sector conductor"
+    },
+    {
+      "from": "CS-01",
+      "relation": "flows",
+      "to": "CCV-EXT",
+      "note": "MV conductor"
+    },
+    {
+      "from": "CCV-EXT",
+      "relation": "flows",
+      "to": "CCV-TUBE",
+      "note": "triple-extruded core"
+    },
+    {
+      "from": "CCV-TUBE",
+      "relation": "flows",
+      "to": "CCV-COOL",
+      "note": "cured core"
+    },
+    {
+      "from": "EX-01",
+      "relation": "flows",
+      "to": "LU-01",
+      "note": "insulated cores"
+    },
+    {
+      "from": "EX-02",
+      "relation": "flows",
+      "to": "LU-01",
+      "note": "insulated cores"
+    },
+    {
+      "from": "EX-03",
+      "relation": "flows",
+      "to": "LU-01",
+      "note": "insulated cores"
+    },
+    {
+      "from": "CCV-COOL",
+      "relation": "flows",
+      "to": "LU-01",
+      "note": "MV cores"
+    },
+    {
+      "from": "LU-01",
+      "relation": "flows",
+      "to": "SH-01",
+      "note": "laid-up cores"
+    },
+    {
+      "from": "SH-01",
+      "relation": "flows",
+      "to": "AR-01",
+      "note": "inner sheathed cable"
+    },
+    {
+      "from": "AR-01",
+      "relation": "flows",
+      "to": "SH-02",
+      "note": "armoured cable"
+    },
+    {
+      "from": "SH-02",
+      "relation": "flows",
+      "to": "HV-01",
+      "note": "finished cable"
+    },
+    {
+      "from": "HV-01",
+      "relation": "flows",
+      "to": "PK-01",
+      "note": "tested drums"
+    },
+    {
+      "from": "PK-01",
+      "relation": "flows",
+      "to": "YD-01",
+      "note": "packed drums"
+    },
+    {
+      "from": "DW-01",
+      "relation": "flows",
+      "to": "YD-01",
+      "note": "conductor drums"
+    },
+    {
+      "from": "CSV-01",
+      "relation": "inspects",
+      "to": "SH-02",
+      "note": "sheath surface and print"
+    },
+    {
+      "from": "STV-01",
+      "relation": "inspects",
+      "to": "AR-01",
+      "note": "armour wire breaks"
+    },
+    {
+      "from": "LAB-01",
+      "relation": "tests",
+      "to": "CCV-COOL",
+      "note": "hot set and PD"
+    },
+    {
+      "from": "LAB-01",
+      "relation": "tests",
+      "to": "EX-02",
+      "note": "hot set and spark faults"
+    },
+    {
+      "from": "HV-01",
+      "relation": "tests",
+      "to": "SH-02",
+      "note": "HV and partial discharge"
+    },
+    {
+      "from": "SFV-01",
+      "relation": "inspects",
+      "to": "MF-01",
+      "note": "furnace area safety"
+    },
+    {
+      "from": "SFV-01",
+      "relation": "inspects",
+      "to": "YD-01",
+      "note": "yard safety"
+    },
+    {
+      "from": "DWV-01",
+      "relation": "inspects",
+      "to": "YD-01",
+      "note": "drum yard"
+    },
+    {
+      "from": "N2-01",
+      "relation": "supplies",
+      "to": "CCV-TUBE",
+      "note": "dry nitrogen curing"
+    },
+    {
+      "from": "CHL-01",
+      "relation": "supplies",
+      "to": "CCV-COOL",
+      "note": "cooling water"
+    },
+    {
+      "from": "CHL-01",
+      "relation": "supplies",
+      "to": "MWD-01",
+      "note": "emulsion cooling"
+    },
+    {
+      "from": "CHL-01",
+      "relation": "supplies",
+      "to": "MWD-02",
+      "note": "emulsion cooling"
+    },
+    {
+      "from": "CHL-01",
+      "relation": "supplies",
+      "to": "RM-01",
+      "note": "roll cooling"
+    },
+    {
+      "from": "CHL-01",
+      "relation": "supplies",
+      "to": "EX-02",
+      "note": "water trough"
+    },
+    {
+      "from": "CHL-01",
+      "relation": "supplies",
+      "to": "SH-02",
+      "note": "water trough"
+    },
+    {
+      "from": "CMP-01",
+      "relation": "supplies",
+      "to": "ST-01",
+      "note": "brake and bobbin air"
+    },
+    {
+      "from": "CMP-01",
+      "relation": "supplies",
+      "to": "AR-01",
+      "note": "brake air"
+    },
+    {
+      "from": "CMP-01",
+      "relation": "supplies",
+      "to": "CRB-01",
+      "note": "blow-off air"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "MF-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "HF-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "RM-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "RBD-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "RBD-02"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "ST-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "ST-02"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "ST-03"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CRB-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "MWD-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "MWD-02"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "EX-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "EX-02"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "EX-03"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CCV-EXT"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CCV-TUBE"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "SH-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "SH-02"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CMP-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CHL-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "N2-01"
+    },
+    {
+      "from": "SH-02",
+      "relation": "causes",
+      "to": "CSV-01",
+      "note": "diameter loop in manual: give-away 9.6 %"
+    },
+    {
+      "from": "EX-02",
+      "relation": "causes",
+      "to": "HV-01",
+      "note": "wet XLPE and a choked screen: spark faults 8.6 per 100 km"
+    },
+    {
+      "from": "CHL-01",
+      "relation": "causes",
+      "to": "MWD-01",
+      "note": "weak and hot emulsion: wire breaks 3.9 per tonne"
+    },
+    {
+      "from": "CCV-TUBE",
+      "relation": "causes",
+      "to": "LAB-01",
+      "note": "zone 3 at 351 °C: hot-set risk on 3 drums of 33 kV cable"
+    },
+    {
+      "from": "RM-01",
+      "relation": "causes",
+      "to": "CL-01",
+      "note": "stand 7 gearbox vibration: cobble risk"
+    }
+  ]
+}

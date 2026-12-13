@@ -12,6 +12,11 @@ export const MIMICS = {
     { id: 'quality-ppm', name: 'Quality · customer PPM, rejects and complaints', level: 'L2', board: true, desc: 'Customer PPM for 12 months, internal rejects by defect, rejects by line and complaints by customer.' },
     { id: 'cnc-twin', name: 'CNC hobber HB-04 · machine twin', level: 'L3', desc: 'Spindle, axes, coolant and tool with live loads and the bearing alarm.' },
     { id: 'ht-line', name: 'Heat treatment line · process view', level: 'L2', desc: 'Mesh belt furnace, quench and induction hardening with zone temperatures.' },
+    { id: 'twin-auto-press', name: 'Press shop · two presses', level: 'L1', section: 'twins', group: 'Machines', order: 1, desc: 'Fine-blanking press, power press and the press shop safety camera with its keep-out zone' },
+    { id: 'twin-auto-sprocket', name: 'Sprocket lines · four CNC hobbers', level: 'L1', section: 'twins', group: 'Machines', order: 2, desc: 'HB-01 to HB-04 with stack lights and the sprocket vision station' },
+    { id: 'twin-auto-ht', name: 'Heat treatment', level: 'L1', section: 'twins', group: 'Machines', order: 3, desc: 'Two induction cells, sealed quench and mesh belt furnaces and the hardness lab' },
+    { id: 'twin-auto-asm', name: 'Chain assembly A', level: 'L1', section: 'twins', group: 'Lines', order: 4, desc: 'Two chain assembly lines, chain vision, wear and pitch gauge and kit camera' },
+    { id: 'twin-auto-util', name: 'Compressor room and power', level: 'L1', section: 'twins', group: 'Utilities', order: 5, desc: 'Two screw compressors, receiver, header and the plant transformer' },
   ],
   cement: [
     { id: 'cyclone-jam', name: 'Cyclone jamming severity · jam score of each preheater stage', level: 'L1', desc: 'The five preheater stages with a jam score, draft and cone temperature each, what drives the C4 score, the CCR playbook and jams before and after the model went live.' },
@@ -29,6 +34,8 @@ export const MIMICS = {
     { id: 'emissions-env', name: 'Emissions · stack, coal mill CO and alternative fuels', level: 'L2', board: true, desc: 'Stack NOx and dust for 48 hours, coal mill CO, dust by stack and alternative fuel use.' },
     { id: 'kiln-line', name: 'Pyro line · preheater, kiln and cooler', level: 'L2', desc: 'Cyclone tower, calciner, rotary kiln, grate cooler and ID fan with draft, temperatures and gas analysis.' },
     { id: 'mill-circuit', name: 'Mill circuits · raw and cement mill', level: 'L2', desc: 'Vertical roller mill and ball mill circuits with separator, bag house and fans.' },
+    { id: 'twin-kiln', name: 'Kiln and preheater', level: 'L1', section: 'twins', group: 'Pyro', order: 1, desc: 'Raw mill, preheater, rotary kiln, cooler, coal mill and stack in 3D with the shell scan and flame cameras' },
+    { id: 'twin-grinding', name: 'Grinding unit', level: 'L1', section: 'twins', group: 'Grinding', order: 2, desc: 'Cement mills with media charge, separators, silos, packers and truck loading in 3D' },
   ],
   steel: [
     { id: 'ladle-fleet', name: 'Ladle fleet · shell IR, lining heats and where each ladle is', level: 'L1', desc: 'All 12 ladles with their place in the melt shop, IR shell temperature and heats on the lining, ladle L-07 heat by heat, and lining life by campaign.' },
@@ -44,6 +51,11 @@ export const MIMICS = {
     { id: 'pellet-plant', name: 'Pellet plant · induration machine', level: 'L2', desc: 'Balling discs, travelling grate zones, process fans and wind-box pressures.' },
     { id: 'induction-furnace', name: 'Induction furnace · melt shop', level: 'L3', desc: 'Crucible, power supply, cooling water and melt temperature.' },
     { id: 'rolling-mill', name: 'Bar mill · reheating to cooling bed', level: 'L2', desc: 'Reheating furnace, roughing, intermediate and finishing stands with loads.' },
+    { id: 'iron-twin-3d', name: '3D digital twin · DRI kiln, blast furnace and EAF', level: 'L1', desc: 'A 3D model of the ironmaking route and the melt shop with live values: orbit and zoom, fly to a unit, thermal and cutaway views of the kiln, BF, stoves and EAF.' },
+    { id: 'twin-pellet-dri', name: 'Pellet and DRI', level: 'L1', section: 'twins', group: 'Ironmaking', order: 1, desc: '3D twin of the pellet plant and the DRI kiln: balling disc, travelling grate with its hoods and fans, the rotary kiln, cooler and waste heat boiler, with live values, thermal and cutaway views.' },
+    { id: 'twin-coke-oven', name: 'Coke oven', level: 'L1', section: 'twins', group: 'Ironmaking', order: 2, desc: '3D twin of the 48-oven coke battery: pusher machine, quench car and tower, collecting main and by-product plant, with the coking progress of every oven.' },
+    { id: 'twin-blast-furnace', name: 'Blast furnace', level: 'L1', section: 'twins', group: 'Ironmaking', order: 3, desc: '3D twin of the mini blast furnace: stoves, hot blast main and bustle pipe, tuyeres, top and gas cleaning, cast house and the hot metal car, with thermal and cutaway views.' },
+    { id: 'twin-eaf', name: 'EAF', level: 'L1', section: 'twins', group: 'Steelmaking', order: 4, desc: '3D twin of the EAF melt shop: furnace, electrodes and transformer, DRI bunker, ladle furnace, ladles, scrap bucket and fume extraction, with thermal and cutaway views.' },
   ],
   'pharma-api': [
     { id: 'golden-batch', name: 'Golden batch · R-101 against the best batches, with the Raman probe', level: 'L1', desc: 'Batch phases, mass temperature, conversion and impurity of the running batch against the golden band, the critical process parameters, and the batches of this campaign.' },
@@ -54,6 +66,7 @@ export const MIMICS = {
     { id: 'solvent-recovery', name: 'Solvent recovery · column, losses and vapour', level: 'L2', board: true, desc: 'Methanol column ΔP and purity for 48 hours, recovery by solvent, where solvent is lost and vapour at the SRP.' },
     { id: 'api-utilities', name: 'Utilities · chiller, steam and MEE', level: 'L2', board: true, desc: 'Chiller COP for 10 days, energy by area, steam use and MEE steam economy.' },
     { id: 'reactor-train', name: 'API block · reactor train SCADA', level: 'L2', desc: 'Glass-lined reactors with jackets, condenser, receivers, centrifuge and ANFD.' },
+    { id: 'twin-api', name: 'API plant · whole process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Reactor bay, isolation, drying, Grade D room, solvent recovery, utilities and ZLD effluent plant in one 3D twin' },
   ],
   'pharma-formulation': [
     { id: 'pack-oee', name: 'Packaging line OEE · both blister lines, machine by machine', level: 'L1', desc: 'Pack lines 1 and 2 from blister machine to case packer with each machine state, line OEE split into availability, speed and quality, where line 1 lost its shift, line 2 micro-stops by reason and OEE by hour.' },
@@ -65,14 +78,21 @@ export const MIMICS = {
     { id: 'pack-oee-board', name: 'Packaging OEE · losses, changeovers and formats', level: 'L1', board: true, desc: 'OEE of both lines for 14 days, losses by category today, changeover times and OEE by pack format.' },
     { id: 'tablet-quality', name: 'Tablet quality · weight, force and dissolution', level: 'L2', board: true, desc: 'Weight RSD of TP-02 against TP-01 for 48 hours, force spread by station, tablet defects and dissolution by batch.' },
     { id: 'cleanroom-hvac', name: 'Cleanrooms · DP, filters and HVAC power', level: 'L2', board: true, desc: 'Compression suite DP and AHU-03 filter for 4 days, room DP by suite, HVAC power by AHU and room RH.' },
+    { id: 'twin-osd', name: 'OSD block · granulation to case', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Granulation, blending, compression, coating and both blister pack lines with the AHUs and utilities in one 3D twin' },
   ],
   solar: [
     { id: 'solar-portfolio', name: 'Solar portfolio · three plants', level: 'L1', desc: 'Map of the plants with export, PR and irradiance.' },
     { id: 'solar-sld', name: 'Bhadla plant · single-line diagram', level: 'L2', desc: 'Strings and inverters to inverter-duty transformers, pooling substation and grid.' },
+    { id: 'twin-bhadla', name: 'Bhadla plant', level: 'L1', section: 'twins', group: 'Plants', order: 1, desc: 'Whole Bhadla plant in 3D: tracker blocks, inverter stations, weather station and pooling substation' },
+    { id: 'twin-pavagada', name: 'Pavagada plant', level: 'L1', section: 'twins', group: 'Plants', order: 2, desc: 'Whole Pavagada plant in 3D: fixed-tilt blocks, string inverters, soiling station and substation' },
+    { id: 'twin-kurnool', name: 'Kurnool plant', level: 'L1', section: 'twins', group: 'Plants', order: 3, desc: 'Whole Kurnool plant in 3D: tracker blocks, inverters, reference cell and substation' },
   ],
   wind: [
     { id: 'wind-farm', name: 'Wind farms · turbine layout', level: 'L1', desc: 'Turbines on feeders with power, wind and state.' },
     { id: 'nacelle', name: 'MP-WTG-07 · nacelle twin', level: 'L3', desc: 'Rotor, main bearing, gearbox, generator, converter and yaw with live values.' },
+    { id: 'twin-muppandal', name: 'Muppandal wind farm', level: 'L1', section: 'twins', group: 'Farms', order: 1, desc: 'Five turbines, met mast and pooling substation in 3D with live rotor speed and yaw' },
+    { id: 'twin-jaisalmer', name: 'Jaisalmer wind farm', level: 'L1', section: 'twins', group: 'Farms', order: 2, desc: 'Five turbines, met mast and pooling substation in 3D with live rotor speed and yaw' },
+    { id: 'twin-kutch', name: 'Kutch wind farm', level: 'L1', section: 'twins', group: 'Farms', order: 3, desc: 'Five turbines, met mast and pooling substation in 3D with live rotor speed and yaw' },
   ],
   ems: [
     { id: 'energy-flow', name: 'Energy flow · campus overview', level: 'L1', desc: 'Grid, solar and DG to utilities and loads.' },
@@ -84,6 +104,10 @@ export const MIMICS = {
     { id: 'gas-network', name: 'Gas network', level: 'L2', desc: 'PNG metering skid, pressure regulation and consumers.' },
     { id: 'dg-vfd', name: 'DG sets and VFDs', level: 'L3', desc: 'Diesel generators and variable-speed drives with load and efficiency.' },
     { id: 'power-quality', name: 'Power quality', level: 'L3', desc: 'Voltage, PF, harmonics, unbalance and frequency at the incomer and busbars.' },
+    { id: 'twin-chillers', name: 'Chiller circuit', level: 'L1', section: 'twins', group: 'Utilities', order: 1, desc: 'Chillers, primary and secondary pumps, AHUs and cooling towers in 3D' },
+    { id: 'twin-compressors', name: 'Compressor circuit', level: 'L1', section: 'twins', group: 'Utilities', order: 2, desc: 'Compressors, dryer, receiver and plant header in 3D with live leak load' },
+    { id: 'twin-substation', name: 'HT substation and PCC', level: 'L1', section: 'twins', group: 'Electrical', order: 3, desc: '33 kV incomer, transformers, PCC busbars, MCCs and DG sets in 3D' },
+    { id: 'twin-transformers', name: 'Power transformers', level: 'L1', section: 'twins', group: 'Electrical', order: 4, desc: 'TR-01 and TR-02 in detail with cutaway core and windings coloured by temperature' },
   ],
   tyre: [
     /* Navya Tyres boards: production and process (8), energy and utilities (9) and quality and vision (7). board: true hides the drawing header. */
@@ -111,6 +135,11 @@ export const MIMICS = {
     { id: 'vision-green', name: 'Green tyre camera inspection', level: 'L2', board: true, desc: 'Each green tyre checked by camera before curing for open splices, trapped air, bead and turn-up faults.' },
     { id: 'vision-sidewall', name: 'Sidewall and DOT code inspection', level: 'L2', board: true, desc: 'Each cured tyre checked by camera for sidewall blemish, flow cracks and bulges, and the DOT code and serial read and checked.' },
     { id: 'traceability', name: 'Tyre traceability · from compound to warehouse', level: 'L2', board: true, desc: 'One tyre traced by its barcode to the compound batches, the components, the building machine, the curing press and each test.' },
+    { id: 'twin-cure', name: 'Press row 6 · five curing presses', level: 'L1', section: 'twins', group: 'Machines', order: 1, desc: 'Five dual-cavity curing presses opening, loading and closing on the cure cycle, with the green tyre and cured tyre belts' },
+    { id: 'twin-mix', name: 'Mixing hall · Banbury mixers', level: 'L1', section: 'twins', group: 'Machines', order: 2, desc: 'MX-01 and MX-02 on their structure with ram, chamber, sheeter and batch-off cooler' },
+    { id: 'twin-build', name: 'Components and building', level: 'L1', section: 'twins', group: 'Machines', order: 3, desc: 'Triplex extruder tread line, steel cord calender, building machine 7 and the green tyre camera' },
+    { id: 'twin-finish', name: 'Final finish line 1', level: 'L1', section: 'twins', group: 'Machines', order: 4, desc: 'Uniformity and balance machine and the sidewall and DOT code camera' },
+    { id: 'twin-tyre-util', name: 'Utilities · steam, nitrogen, air, power', level: 'L1', section: 'twins', group: 'Utilities', order: 5, desc: 'Boiler, PSA nitrogen, compressor, chiller and tower, incomer, transformer, DG and rooftop solar' },
   ],
   lgb: [
     /* LGB group boards: power and utilities (18) and vision-based quality (8). board: true hides the drawing header. */
@@ -140,6 +169,13 @@ export const MIMICS = {
     { id: 'vision-blanking', name: 'Fine blanked plate inspection', level: 'L2', board: true, desc: 'Burr height, die roll, clean shear and hole position of each fine blanked plate, with die wear.' },
     { id: 'vision-kit', name: 'Kit packing and label check', level: 'L2', board: true, desc: 'Each chain and sprocket kit checked for the right parts, sprocket teeth, label and print before it is sealed.' },
     { id: 'vision-forging', name: 'Forging surface and dimension check', level: 'L2', board: true, desc: 'Laps, cracks, underfill, scale and size of each forging at the press, linked to the billet temperature.' },
+    { id: 'twin-heat-treat', name: 'Heat treatment furnaces', level: 'L1', section: 'twins', group: 'Production', order: 1, desc: 'Sealed quench and mesh belt furnaces in 3D with zone temperature, carbon potential and energy per kg' },
+    { id: 'twin-assembly', name: 'Chain assembly line 3', level: 'L1', section: 'twins', group: 'Production', order: 2, desc: 'Assembly line with the seal and assembly cameras and the pitch gauge in 3D' },
+    { id: 'twin-sprocket', name: 'Sprocket line', level: 'L1', section: 'twins', group: 'Production', order: 3, desc: 'CNC hobbers, induction hardening and sprocket vision in 3D' },
+    { id: 'twin-press', name: 'Fine blanking press', level: 'L1', section: 'twins', group: 'Production', order: 4, desc: 'Fine blanking press FB-07 and plate vision in 3D' },
+    { id: 'twin-forging', name: 'Forging cell 3', level: 'L1', section: 'twins', group: 'Production', order: 5, desc: 'Induction billet heater, forging presses and surface camera in 3D with thermal view' },
+    { id: 'twin-utilities', name: 'Utilities', level: 'L1', section: 'twins', group: 'Utilities', order: 6, desc: 'Compressors, chiller, cooling tower, substation, DG and rooftop solar in 3D' },
+    { id: 'twin-bawal', name: 'Bawal kit packing and power', level: 'L1', section: 'twins', group: 'Utilities', order: 7, desc: 'Kit packing line with camera and the Bawal substation in 3D' },
   ],
   pipes: [
     { id: 'extrusion-line', name: 'Extrusion line · process view', level: 'L2', desc: 'Mixer, extruder barrel zones, die, vacuum tank, haul-off, cutter and belling.' },
@@ -169,6 +205,11 @@ export const MIMICS = {
     { id: 'water-network', name: 'Water delivery network · towers, chillers, pumps and users', level: 'L2', board: true, desc: 'The water delivery network of one plant as a process drawing: cooling towers, condenser pumps, chillers, the chilled water tank, pumps, headers and the users, with live values.' },
     { id: 'air-network', name: 'Air delivery network · compressors, receivers and ring main', level: 'L2', board: true, desc: 'The compressed air network of one plant as a process drawing: compressors, receivers, dryer, ring main and the users, with pressure, flow and leak load.' },
     { id: 'demand-benchmark', name: 'Demand and plant benchmark', level: 'L1', board: true, desc: 'Peak demand against contract demand by plant, the demand profile of a day, power factor and the plant-to-plant benchmark.' },
+    { id: 'twin-plant', name: 'Plant · compounding to pipe and fittings', level: 'L1', section: 'twins', group: 'Plant', order: 1, desc: '3D twin of the whole plant: CPD bay, the three extrusion lines, IMM cell B and the utilities, with live values, thermal and cutaway views.' },
+    { id: 'twin-extrusion', name: 'Extrusion hall · L03, L05, L07', level: 'L1', section: 'twins', group: 'Production', order: 2, desc: '3D twin of the extrusion hall: extruders, vacuum calibrators, spray tanks, wall gauges, haul-offs, cutters and belling tables of three lines, with the pipe moving at line speed.' },
+    { id: 'twin-imm', name: 'IMM cell B · fittings', level: 'L1', section: 'twins', group: 'Production', order: 3, desc: '3D twin of three injection moulding machines with clamps, moulds and pickers following the live cycle, and stack lights for their state.' },
+    { id: 'twin-cpd', name: 'CPD bay · compounding', level: 'L1', section: 'twins', group: 'Production', order: 4, desc: '3D twin of the compounding bay: resin silos, two hot and cooler mixer sets and the conveying to the extruders.' },
+    { id: 'twin-utilities', name: 'Utilities · chillers, air and power', level: 'L1', section: 'twins', group: 'Utilities', order: 5, desc: '3D twin of the chiller house and cooling tower, the compressor room and the 33 kV incomer with its transformer and switchgear.' },
   ],
   power: [
     { id: 'boiler-scada', name: 'Boiler · complete SCADA screen', level: 'L2', desc: 'Furnace, burners and mills, water walls, drum, superheaters, reheater, economiser, APH, ESP, ID/FD/PA fans and stack.' },
@@ -177,32 +218,41 @@ export const MIMICS = {
     { id: 'aux-scheduler', name: 'Auxiliary scheduler · fans, pumps, mills', level: 'L2', desc: 'Recommended run and standby of ID, FD, PA fans, BFPs, mills, CEPs, CW pumps and cooling tower fans for the load forecast.' },
     { id: 'soot-blowing', name: 'Soot blower automation · recommendation', level: 'L2', desc: 'Boiler sections with cleanliness factor, heat absorption and the recommended blower sequence.' },
     { id: 'setpoint-screen', name: 'Combustion and cycle setpoints · recommendation', level: 'L2', desc: 'Current and recommended setpoints on the boiler and turbine with expected heat-rate gain.' },
+    { id: 'twin-unit', name: '100 MW unit · whole plant', level: 'L1', section: 'twins', group: 'Plant', order: 1, desc: 'Boiler, turbine, condenser, deaerator, heaters, BFP, CEP, cooling tower, coal and ash handling, ESP and stack in one 3D twin' },
   ],
   conveyor: [
     { id: 'belt-health', name: 'Belt conveyor · vision health view', level: 'L2', desc: 'Camera views of the belt with detected tears, edge damage, mistracking and spillage, plus idler and pulley condition.' },
     { id: 'tray-health', name: 'Tray conveyor · vision health view', level: 'L2', desc: 'Tray line with detected bent, cracked or missing trays, chain and drive condition.' },
     { id: 'conveyor-network', name: 'Conveyor network · live map', level: 'L1', desc: 'All conveyors with running state, load, belt health and open defects.' },
+    { id: 'twin-rmhs', name: 'Raw material handling system', level: 'L1', section: 'twins', group: 'Plant', order: 1, desc: 'Tippler, belts, stockyard, trunk incline, shuttle, tray conveyors and BF belt in one 3D twin with every vision station' },
   ],
   'sheet-vision': [
     { id: 'inspection-live', name: 'Surface inspection · live strip view', level: 'L2', desc: 'Moving strip with detected defects by class and position, per line: aluminium, cold rolled steel and colour coated.' },
     { id: 'coil-map', name: 'Coil defect map and grading', level: 'L3', desc: 'Defect map along the coil length and width with class, severity, grade decision and images.' },
     { id: 'line-overview', name: 'Lines overview · inspection stations', level: 'L1', desc: 'The three lines with cameras, speed, defect rate and coils on hold.' },
+    { id: 'twin-al', name: 'Aluminium mill and levelling line', level: 'L1', section: 'twins', group: 'Lines', order: 1, desc: 'Bharuch cold mill 1 and tension levelling line 1 with the inspection station and cameras' },
+    { id: 'twin-crm', name: 'Tandem cold mill', level: 'L1', section: 'twins', group: 'Lines', order: 2, desc: 'Khopoli pickling line, five stands, emulsion, inspection station and cameras' },
+    { id: 'twin-ccl', name: 'Colour coating line', level: 'L1', section: 'twins', group: 'Lines', order: 3, desc: 'Ranjangaon 2-coat 2-bake line from cleaning to recoiler with the inspection station and cameras' },
   ],
   safety: [
     { id: 'camera-wall', name: 'Safety camera wall · live detections', level: 'L2', desc: 'Camera tiles with live detections: helmet, PPE, walkway, intrusion, overcrowding, boundary, phone use.' },
     { id: 'site-map', name: 'Site safety map · zones and cameras', level: 'L1', desc: 'Plant layout with zones, cameras, live violations and heat of repeat locations.' },
     { id: 'incident-review', name: 'Violation review · evidence and action', level: 'L3', desc: 'One violation with the snapshot, rule, person or contractor group, history and the action taken.' },
+    { id: 'twin-plant', name: 'Whole plant and cameras', level: 'L1', section: 'twins', group: 'Plant', order: 1, desc: 'Whole plant in 3D with every camera field of view, zones tinted by state and live people counts' },
   ],
   chemicals: [
     { id: 'golden-batch', name: 'Golden batch · live batch vs golden profile', level: 'L2', desc: 'The running batch against the golden envelope by phase, with deviations, predicted yield and cycle time.' },
     { id: 'reactor-scada', name: 'Reactor section · process view', level: 'L2', desc: 'Reactors, dosing, condensers, distillation and filtration with live values and batch phase.' },
     { id: 'batch-compare', name: 'Batch comparison · cycle time and yield', level: 'L3', desc: 'Recent batches ranked, phase-wise cycle time against golden, yield drivers and the recommended recipe changes.' },
+    { id: 'twin-plant', name: 'Block B · whole process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Dosing vessels, acylation reactors, distillation, crystalliser, centrifuge, dryers and the utility yard in one 3D twin' },
   ],
   logbook: [
     { id: 'logbook-today', name: 'Logbook today · entries due, done and missed', level: 'L1', desc: 'Every logsheet, checklist, lab record and production entry for the shift: due, done, late or missed, by area and person, with open approvals.' },
     { id: 'entry-analytics', name: 'Entry analytics · what the logbooks tell us', level: 'L2', desc: 'Readings out of limit, trends from logged values, checklist failures, breakdown causes and production against plan, all from the entries.' },
     { id: 'workflow-tracker', name: 'Workflow tracker · from entry to closure', level: 'L2', desc: 'Each entry that started a workflow: abnormal reading, failed check, breakdown RCA or lab out-of-spec, with stage, owner, age and escalation.' },
     { id: 'paper-vs-digital', name: 'Paper to digital · adoption and value', level: 'L1', desc: 'Registers digitised, compliance before and after, time saved, errors caught at entry and audit readiness.' },
+    { id: 'twin-log-forge', name: '3D twin: forge shop', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Whole shop: billet shear, two press lines with heaters, forging and trim presses, harden-quench-temper line, shot blast, MPI and machining cell' },
+    { id: 'twin-log-util', name: '3D twin: utilities and lab', level: 'L1', section: 'twins', group: '3D twins', order: 2, desc: '11 kV incomer, compressor, cooling tower and the spectrometer, hardness tester and CMM' },
   ],
   textiles: [
     { id: 'poly-spinning', name: 'Polymer to POY · CP and spinning line', level: 'L2', desc: 'Esterifier, prepolymeriser, finisher and melt pumps to the spin beam, quench, godets and winders, with pack pressure and pack life by position.' },
@@ -218,6 +268,13 @@ export const MIMICS = {
     { id: 'grade-change', name: 'Grade change · transition waste and recipes', level: 'L2', board: true, desc: 'Transition waste and changeover time by product pair against the best past change, waste by month, the steps of the best changeover for the next planned change and the recipes kept.' },
     { id: 'energy-per-kg', name: 'Energy per kg · by product and utility', level: 'L2', board: true, desc: 'Power and fuel for each kg of each product family, the split by utility, the daily value against the best week, idle running hours and the renewable share.' },
     { id: 'margin-per-kg', name: 'Margin per kg · contribution at the PTA and MEG prices of today', level: 'L1', board: true, desc: 'Contribution in ₹ per kg by product family and customer segment at the PTA and MEG prices of today, the price trend and the open orders that lose money.' },
+    { id: 'twin-tex-cp', name: '3D twin · CP line', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'PTA and MEG to melt and chips: esterifier, prepolymeriser, finisher under vacuum, HTM heaters, melt pumps and the chip line as one live process.' },
+    { id: 'twin-tex-spin', name: '3D twin · melt spinning', level: 'L1', section: 'twins', group: '3D twins', order: 2, desc: 'Spinning tower of POY lines 1 and 2 and FDY line 1: spin beams, quench, godets and winders with growing packages.' },
+    { id: 'twin-tex-dty', name: '3D twin · DTY hall', level: 'L1', section: 'twins', group: '3D twins', order: 3, desc: 'The five DTY machines with creels, heaters and take-up, and the package inspection conveyor.' },
+    { id: 'twin-tex-cotton', name: '3D twin · cotton mill', level: 'L1', section: 'twins', group: '3D twins', order: 4, desc: 'Blow room to autoconer as one process, with the contamination sorter and the humidification plants.' },
+    { id: 'twin-tex-iy', name: '3D twin · technical yarn', level: 'L1', section: 'twins', group: '3D twins', order: 5, desc: 'Industrial yarn spin-draw line, twisting and cabling, air-jet texturising and the textile lab.' },
+    { id: 'twin-tex-util', name: '3D twin · utilities', level: 'L1', section: 'twins', group: '3D twins', order: 6, desc: 'Centrifugal compressors and dryers, chiller plant and towers, 66 kV incomer and ZLD.' },
+    { id: 'twin-tex-dispatch', name: '3D twin · packing and dispatch', level: 'L1', section: 'twins', group: '3D twins', order: 7, desc: 'Packing and palletising line, godown with cameras and the six loading bays.' },
   ],
   cables: [
     { id: 'rod-mill', name: 'Aluminium rod mill · casting and rolling line', level: 'L2', desc: 'Melting and holding furnaces, casting wheel, 15-stand rolling mill, quench tube and coiler, with metal temperature, gearbox health, and rod diameter, tensile strength and conductivity.' },
@@ -226,6 +283,14 @@ export const MIMICS = {
     { id: 'ccv-line', name: 'CCV line · MV XLPE curing and drum status', level: 'L2', desc: 'Triple extrusion, the catenary curing tube with its heating zones and nitrogen pressure, cooling, and the hot-set and partial discharge status of each drum.' },
     { id: 'surface-vision', name: 'Cable surface and print inspection · camera and decision', level: 'L3', desc: 'Camera view of the cable after the sheath line, with each surface defect found, the print read by OCR, the pass or hold decision, counts by defect class and defects per km.' },
     { id: 'vision-wall', name: 'Vision wall · strander, drums, yard and safety cameras', level: 'L1', desc: 'Camera tiles for missing wire at the strander, drum winding quality, drum label OCR in the yard, furnace PPE, rotating-cage zones and the loading bay.' },
+    { id: 'twin-cable-rod', name: '3D twin · aluminium rod mill', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Shaft furnace, holding furnace, casting wheel, 15-stand mill, quench and coiler as one live 3D process.' },
+    { id: 'twin-cable-strand', name: '3D twin · aluminium drawing and stranding', level: 'L1', section: 'twins', group: '3D twins', order: 2, desc: 'Two rod breakdown machines, the ageing furnace and the three stranders with turning cages, take-ups and wire cameras.' },
+    { id: 'twin-cable-draw', name: '3D twin · copper drawing and bunching', level: 'L1', section: 'twins', group: '3D twins', order: 3, desc: 'Copper rod breakdown, two multi-wire drawing machines, the buncher and the compacting strander.' },
+    { id: 'twin-cable-insul', name: '3D twin · LV insulation lines', level: 'L1', section: 'twins', group: '3D twins', order: 4, desc: 'The three insulation lines from pay-off through extruder, trough, gauge and spark tester to take-up.' },
+    { id: 'twin-cable-ccv', name: '3D twin · CCV line', level: 'L1', section: 'twins', group: '3D twins', order: 5, desc: 'Triple head on the tower, the catenary curing tube with four heated zones, cooling and take-up.' },
+    { id: 'twin-cable-finish', name: '3D twin · laying-up, armouring and sheathing', level: 'L1', section: 'twins', group: '3D twins', order: 6, desc: 'Drum twister, sheath line 1, armouring machine and sheath line 2 with the surface and print camera.' },
+    { id: 'twin-cable-dispatch', name: '3D twin · routine test and drum yard', level: 'L1', section: 'twins', group: '3D twins', order: 7, desc: 'HV and PD test bay, cable lab, drum packing and the drum yard with its cameras.' },
+    { id: 'twin-cable-util', name: '3D twin · utilities', level: 'L1', section: 'twins', group: '3D twins', order: 8, desc: 'Compressors, chillers and cooling tower, nitrogen plant and the 33 kV incomer.' },
   ],
   biscuits: [
     { id: 'dough-room', name: 'Dough room · flour intake, sieving and mixing', level: 'L2', desc: 'Flour silos, the rotary sifter with its sieve camera and the three horizontal mixers on chilled water, with dough temperature of the last batches against the 27–29 °C band.' },
@@ -244,6 +309,8 @@ export const MIMICS = {
     { id: 'changeover-allergen', name: 'Allergen changeover · time, steps and swabs', level: 'L2', board: true, desc: 'Changeover time of the last twelve changes on line 2, allergen against other changes, the steps against the best run, swab results and the changeover matrix.' },
     { id: 'waste-rework', name: 'Waste and rework · by stage and source', level: 'L2', board: true, desc: 'Waste by stage for 14 days against the target, waste by source with where it goes, and the share of rework in the dough against its limit.' },
     { id: 'sku-margin', name: 'SKU margin · contribution at today’s flour and palm oil prices', level: 'L1', board: true, desc: 'Price split of each SKU into raw material and packing, conversion and contribution, the contribution bridge, flour and sugar prices and the orders below average.' },
+    { id: 'twin-bake-plant', name: '3D twin · biscuit plant', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Flour silos to case on all three lines: mixers, moulder and sheeters, tunnel ovens by zone, oven-exit cameras, coolers, sandwicher and the packing islands.' },
+    { id: 'twin-bake-util', name: '3D twin · utilities', level: 'L1', section: 'twins', group: '3D twins', order: 2, desc: 'Chiller for dough and cream room, two compressors and the 22 kV incomer.' },
   ],
   cmms: [
     { id: 'asset-map', name: 'Plant asset map · condition, health and open work of every asset', level: 'L1', desc: 'Every mechanical, utility, electrical and vision asset by area, with its state, its worst live value and its health score, the open alerts, the work queue and the sensors on the CMMS.' },
@@ -261,6 +328,9 @@ export const MIMICS = {
     { id: 'tpm-losses', name: 'TPM · OEE and the 16 major losses', level: 'L1', board: true, desc: 'OEE with availability, performance and quality rates, the 16 major losses, OEE by machine and the why-why of the top chronic loss for Kobetsu Kaizen.' },
     { id: 'shift-logbook', name: 'Shift logbook and handover · maintenance', level: 'L2', board: true, desc: 'The digital shift log by discipline, jobs handed over, permits and LOTO, the log sheet readings done and the handover drafted by the agent.' },
     { id: 'skills-tools', name: 'Skill matrix and tool management', level: 'L2', board: true, desc: 'Skill levels of each technician against the maintenance skills, single-expert gaps, and the tool crib with life used and calibration due.' },
+    { id: 'twin-cmms-plant', name: '3D twin: compounding and moulding', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Both twin-screw compounding lines, granule belt and silos, auto-lube, two injection moulders under the crane and the tool room VMC' },
+    { id: 'twin-cmms-util', name: '3D twin: utilities', level: 'L1', section: 'twins', group: '3D twins', order: 2, desc: 'Compressors, cooling tower and pumps, process chiller and the thermic heater with its FD and ID fans' },
+    { id: 'twin-cmms-elec', name: '3D twin: electrical', level: 'L1', section: 'twins', group: '3D twins', order: 3, desc: '11 kV HT board, transformers, LT PCC with MCCs and APFC, DG set and UPS' },
   ],
   oee: [
     { id: 'oee-floor', name: 'Factory floor · OEE of every machine, live', level: 'L1', desc: 'Every CNC, injection moulding machine, extruder, filler and packaging machine with OEE, availability, performance and quality, its state and the reason for any loss, the line OEE at the bottleneck, the six big losses and the open losses with a cause.' },
@@ -278,6 +348,12 @@ export const MIMICS = {
     { id: 'quality-scrap', name: 'Quality and scrap · rejects, defects and give-away', level: 'L2', board: true, desc: 'Reject rate by line for 48 hours, defects by class from every camera, rejects by cavity on IMM-02 and scrap value by month.' },
     { id: 'micro-stops', name: 'Minor stops and speed loss · the hidden losses', level: 'L2', board: true, desc: 'Filler minor stops each hour, minor stops by machine and hour, the V-curve of bottle line 1 and speed against ideal for each machine.' },
     { id: 'energy-per-unit', name: 'Energy per unit · kWh per 1,000 units and idle energy', level: 'L2', board: true, desc: 'kWh per 1,000 units for 30 days and by line, idle energy by machine and the energy split of the plant.' },
+    { id: 'twin-bottle', name: 'Bottle line 1 · rinser to case packer', level: 'L1', section: 'twins', group: 'Lines', order: 1, desc: 'The whole 1 L PET line in one twin: rinser, filler, capper, both camera stations, labeller and case packer with bottles moving at filler speed' },
+    { id: 'twin-pack', name: 'Packaging line 1 · flow-wrap to pallet', level: 'L1', section: 'twins', group: 'Lines', order: 2, desc: 'Flow-wrapper, seal and print camera, checkweigher, cartoner and robot palletiser' },
+    { id: 'twin-cnc', name: 'CNC cell · five machines', level: 'L1', section: 'twins', group: 'Machines', order: 3, desc: 'Three VMC and HMC housing machines and two turning centres with live stack lights' },
+    { id: 'twin-imm', name: 'Moulding bay · four IMMs', level: 'L1', section: 'twins', group: 'Machines', order: 4, desc: 'Four injection moulding machines with dryers, mould temperature controllers and the part camera' },
+    { id: 'twin-extrusion', name: 'Pipe extrusion · two lines', level: 'L1', section: 'twins', group: 'Machines', order: 5, desc: 'HDPE and PVC extrusion lines from doser to belling table' },
+    { id: 'twin-util', name: 'Utilities · air, chilled water, power', level: 'L1', section: 'twins', group: 'Utilities', order: 6, desc: 'Compressor, chiller and main LT incomer' },
   ],
   chips: [
     { id: 'pc-line', name: 'Chips line 2 · potato store to sealed pack', level: 'L1', desc: 'Cold store, intake and sorter, peeler, slicer, fryer, NIR, colour camera, seasoner, three packers and the checkweigher with their live values and the open alert.' },
@@ -289,6 +365,7 @@ export const MIMICS = {
     { id: 'acrylamide', name: 'Acrylamide · prediction, potato sugars and cold stores', level: 'L2', board: true, desc: 'Predicted acrylamide for 48 h, acrylamide against reducing sugars, store temperatures and the monthly mean.' },
     { id: 'packing-board', name: 'Packing · OEE, residual oxygen and give-away', level: 'L2', board: true, desc: 'Residual O₂ by packer, OEE by packer, give-away by weigher bucket and OEE losses.' },
     { id: 'utilities-board', name: 'Utilities · PNG, power and nitrogen per kg', level: 'L2', board: true, desc: 'PNG per tonne by line, heater combustion, power per kg by use, nitrogen by packer.' },
+    { id: 'twin-chips-plant', name: '3D twin · chips plant', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Cold stores and intake, then peel, slice, fryer, NIR, colour sorter, seasoner and packers on both lines as one live process.' },
   ],
   airport: [
     { id: 'terminal', name: 'Terminal 1 · zones, movers, central plant and open alerts', level: 'L1', desc: 'Every zone with temperature, CO₂, humidity and passengers, the gates pier, reclaim belts, lifts, escalators and travelators, the central plant and the open alerts by system.' },
@@ -304,6 +381,10 @@ export const MIMICS = {
     { id: 'om-sla', name: 'O&M and SLA · work orders, MTTR and PPM', level: 'L1', board: true, desc: 'Work orders opened and closed, open jobs by system, MTTR by system and PPM done on time.' },
     { id: 'comfort-iaq', name: 'Comfort and air quality · temperature, CO₂ and humidity', level: 'L2', board: true, desc: 'CO₂ by zone for 24 h, temperature by zone and hour, comfort complaints and humidity by zone.' },
     { id: 'electrical-readiness', name: 'Electrical readiness · bus ducts, UPS and DG sets', level: 'L2', board: true, desc: 'Bus duct joint temperature by phase, UPS backup time, hottest joint by duct and DG readiness.' },
+    { id: 'twin-air-terminal', name: '3D twin: terminal building', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Whole terminal cut open: check-in and baggage hall, security queue, lounge, gates pier with aircraft, reclaim carousels, lifts, escalators and roof AHUs' },
+    { id: 'twin-air-chw', name: '3D twin: chiller plant', level: 'L1', section: 'twins', group: '3D twins', order: 2, desc: 'Four chillers, secondary pumps and four cooling tower cells feeding the terminal AHUs' },
+    { id: 'twin-air-power', name: '3D twin: power', level: 'L1', section: 'twins', group: '3D twins', order: 3, desc: '33 kV incomer, transformers, LT PCC, bus ducts to their loads, DG house and UPS rooms' },
+    { id: 'twin-air-water', name: '3D twin: water and fire', level: 'L1', section: 'twins', group: '3D twins', order: 4, desc: 'Raw water tank, RO plant, overhead tank, fire pump house and hydrant ring main' },
   ],
   pdm: [
     { id: 'fleet-health', name: 'Machine health · all 50 machines, fault found and solution', level: 'L1', desc: 'Every monitored machine by area with velocity, state and ISO zone, counts by risk, and the faults found with the recommended solution.' },
@@ -314,6 +395,9 @@ export const MIMICS = {
     { id: 'reliability-board', name: 'Reliability · faults found, bad actors and savings', level: 'L1', board: true, desc: 'Faults found early against breakdowns for 12 months, faults by type, bad actors and warning time before failure.' },
     { id: 'iso-severity', name: 'ISO severity · machines by zone and rising machines', level: 'L2', board: true, desc: 'Machines in zones A to D, velocity of the machines with open faults for 14 days, zones by area, velocity by class and bearing envelope.' },
     { id: 'pdm-actions', name: 'PdM actions · open jobs, verification and savings', level: 'L2', board: true, desc: 'Actions opened and closed by week, the open jobs, repairs verified by the spectra and savings by source.' },
+    { id: 'twin-pdm-boiler', name: '3D twin: boiler house and coal', level: 'L1', section: 'twins', group: '3D twins', order: 1, desc: 'Coal yard, crusher house, five belts to the bunkers, limestone elevator, boiler with FD, PA and ID fans, ESP, stack and feed pumps' },
+    { id: 'twin-pdm-util', name: '3D twin: utilities', level: 'L1', section: 'twins', group: '3D twins', order: 2, desc: 'Cooling tower cells and CW pumps, compressors, chillers and CHW pumps, raw water and fire pumps' },
+    { id: 'twin-pdm-proc', name: '3D twin: process area', level: 'L1', section: 'twins', group: '3D twins', order: 3, desc: 'Process air blowers, reactors with agitators and vacuum pumps, slurry mixer, extruders with gearboxes and the ETP' },
   ],
   copper: [
     { id: 'cellhouse-thermal', name: 'Cell house thermal map · shorts in all 240 cells', level: 'L1', desc: 'Contact temperature of every cell in the six sections from the crane-mounted thermal cameras, hot contacts above 75 °C marked as shorts, the hot contact list with cell, cathode and cause, and shorts, cell voltage and current efficiency of each section.' },
@@ -331,6 +415,7 @@ export const MIMICS = {
     { id: 'acid-emissions', name: 'Acid plant and emissions · SO₂, conversion and fixation', level: 'L2', board: true, desc: 'Stack SO₂ and bed temperature, emissions against the consent, gas strength and sulphur fixation by month.' },
     { id: 'tankhouse-energy', name: 'Tankhouse energy · kWh per tonne, cell voltage and rectifiers', level: 'L2', board: true, desc: 'kWh per tonne cathode for 30 days, cell voltage by section, rectifier current and the plant power split.' },
     { id: 'anode-quality', name: 'Anode quality · weight, rejects and the shorts they cause', level: 'L2', board: true, desc: 'Anode weight through each charge, rejects by fault, shorts in the first 48 hours against anode spread and anode chemistry.' },
+    { id: 'twin-complex', name: 'Copper complex · whole process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Flash furnace, oxygen plant, converters, anode furnaces, casting wheel, acid plant, cell house with crane thermal cameras, rectifiers, stripping and CCR rod line in one 3D twin' },
   ],
   aluminium: [
     { id: 'potline-acd', name: 'Potline anode current map · imbalance of all 240 pots', level: 'L1', desc: 'Anode current imbalance of every pot in both potrooms from the current sensor on every anode, anodes reporting and out of band, localised anode effects, line current, the worst pots with their finding and the two open alerts.' },
@@ -346,6 +431,7 @@ export const MIMICS = {
     { id: 'carbon-quality', name: 'Carbon quality · stub drop, anode faults and net carbon', level: 'L2', board: true, desc: 'Stub drop and cast iron temperature, anode faults by class, baking fire by section and net carbon by month.' },
     { id: 'casthouse-quality', name: 'Cast house · metal purity, billets and dross', level: 'L2', board: true, desc: 'Iron and silicon in tapped metal, billet rejects by cause, the metal grade split and dross by month.' },
     { id: 'potline-energy', name: 'Potline energy · kWh per tonne and where it is lost', level: 'L2', board: true, desc: 'DC energy per tonne for 30 days, the plant energy split, cell voltage by pot and kWh per tonne by month.' },
+    { id: 'twin-smelter', name: 'Aluminium smelter · whole site', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Switchyard, rectifiers, both potrooms with the watched pots and tending machines, fume treatment, carbon plant, baking furnace, rodding shop and cast house in one 3D twin' },
   ],
   refinery: [
     { id: 'heater-tubes', name: 'Crude heater tube skin · IR map of all 160 radiant tubes', level: 'L1', desc: 'Skin temperature of every radiant tube of the crude heater in its four passes from the IR cameras on the peep rows, hot tubes against the 625 °C limit, pass flows and outlets, the hottest tubes with their cause and the open alert.' },
@@ -363,6 +449,7 @@ export const MIMICS = {
     { id: 'margin-yields', name: 'Margin and yields · GRM, product slate and giveaway', level: 'L1', board: true, desc: 'GRM for 30 days, product yields against the LP, giveaway by product and margin by crude.' },
     { id: 'corrosion-desalter', name: 'Overhead corrosion and desalter', level: 'L2', board: true, desc: 'Corrosion rate and chloride for 7 days, salt in desalted crude, wash water and mix valve, and corrosion by circuit.' },
     { id: 'energy-eii', name: 'Refinery energy · EII, fuel and loss and steam', level: 'L2', board: true, desc: 'Fuel and loss for 30 days, energy by unit, EII by month and where the extra fuel goes.' },
+    { id: 'twin-site', name: 'Refinery · whole site', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Tank farm, desalter, preheat train, crude heater, crude and vacuum columns, FCC, DHDT, SRU, flare and captive power in one 3D twin' },
   ],
   automobile: [
     { id: 'plant-line-map', name: 'Car plant line map · shops, buffers, JPH and andon', level: 'L1', desc: 'Press, body, paint and assembly shops with cars per hour, the white and painted body stores, the 48 assembly stations coloured by state, open andon calls and the alerts in each shop.' },
@@ -380,6 +467,7 @@ export const MIMICS = {
     { id: 'energy-per-car', name: 'Energy per car · by shop and in breaks', level: 'L2', board: true, desc: 'kWh per car for 30 days, energy by shop, power in breaks and weekends, and gas per car in the paint shop.' },
     { id: 'press-oee', name: 'Press shop OEE · strokes, die changes and losses', level: 'L2', board: true, desc: 'Press line OEE for 30 days, losses, die change times and tonnage by die.' },
     { id: 'ftt-warranty', name: 'First time through and warranty', level: 'L1', board: true, desc: 'FTT for 30 days, defects at the quality gates, warranty claims at 3 months by system and by month.' },
+    { id: 'twin-car-plant', name: 'Car plant · press to end-of-line', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Tandem press line, body shop robot cells, gap and flush, body stores, paint booth, oven and defect tunnel, trim, chassis and final lines and EOL test in one 3D twin' },
   ],
   'pulp-fibre': [
     { id: 'spinneret-map', name: 'Spinneret map · breaks at all 192 spinnerets from the cameras', level: 'L1', desc: 'Filament breaks an hour at every spinneret of both spinning machines from the cameras over each bath, positions above limit, spinneret pressure and bath chemistry, the worst positions with their cause and the open alert.' },
@@ -395,6 +483,7 @@ export const MIMICS = {
     { id: 'cs2-emissions', name: 'CS₂ and H₂S · recovery, stack and consumption', level: 'L2', board: true, desc: 'Stack CS₂ and recovery for 24 hours, CS₂ by bed, consumption per tonne by month and H₂S in the work area.' },
     { id: 'steam-water', name: 'Steam, power and water per tonne', level: 'L2', board: true, desc: 'Steam per tonne for 30 days, steam by plant, water per tonne by month and where steam is lost.' },
     { id: 'pulp-quality', name: 'Pulp quality · kappa, R18 and viscosity', level: 'L2', board: true, desc: 'R18 and viscosity by cook, H-factor against R18, brightness and ClO₂ by month.' },
+    { id: 'twin-complex', name: 'Pulp and fibre complex · whole process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Digester, bleach plant, pulp machine, viscose, spinning, after-treatment, CS2 recovery and acid station in one 3D twin' },
   ],
   'pulp-paper': [
     { id: 'cd-profile', name: 'PM-3 cross-direction profile · scanner map and actuators', level: 'L1', desc: 'Moisture across the sheet for the last 24 scans from the QCS scanner as a map, the current moisture and basis weight profiles, the 60 headbox dilution actuators with the stuck one, the reel grades and the open alert.' },
@@ -411,6 +500,7 @@ export const MIMICS = {
     { id: 'lime-kiln', name: 'Lime kiln · residual carbonate, shell scanner and fuel', level: 'L2', board: true, desc: 'Residual CaCO₃ and fuel for 7 days, the shell scanner by length and day, mud sodium and causticising efficiency.' },
     { id: 'energy-water', name: 'Steam, power and water per tonne paper', level: 'L2', board: true, desc: 'Steam per tonne for 30 days, steam by area, power generated and imported, and water per tonne by month.' },
     { id: 'fibre-quality', name: 'Fibre line · kappa, brightness and bleach chemicals', level: 'L2', board: true, desc: 'Kappa and brightness by hour, ClO₂ per tonne by month, chip quality and AOX against the consent.' },
+    { id: 'twin-mill', name: 'Pulp and paper mill · whole process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Woodyard, digester, bleach plant, PM-3, recovery island, lime kiln, turbine and ETP in one 3D twin' },
   ],
   fertilizers: [
     { id: 'granule-vision', name: 'NPK granule size · belt camera granulometry', level: 'L1', desc: 'Granule size measured by the camera on the product belt every 10 s: the size distribution now against normal, on-size and oversize for 24 hours, the crusher, screens and recycle loop with gap and mole ratio, and the open alert.' },
@@ -426,5 +516,6 @@ export const MIMICS = {
     { id: 'ammonia-energy', name: 'Ammonia energy · GJ per tonne, reformer and gas', level: 'L2', board: true, desc: 'Energy per tonne of ammonia for 30 days, where the gas goes, reformer tube skins by row and energy by month.' },
     { id: 'urea-prilling', name: 'Urea · synthesis, prill quality and tower dust', level: 'L2', board: true, desc: 'Tower dust for 24 hours, prill size, biuret and moisture, synthesis ratio and conversion.' },
     { id: 'emissions-safety', name: 'Emissions and ammonia safety', level: 'L2', board: true, desc: 'Ammonia detectors by area, leak rounds, stack values against the consent and safety events by month.' },
+    { id: 'twin-complex', name: 'Fertiliser complex · whole process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Reformers, CO2 removal, syngas compressor, ammonia converter and tank, urea HP loop, prilling tower, NPK granulation train and four bagging lines in one 3D twin' },
   ],
 };

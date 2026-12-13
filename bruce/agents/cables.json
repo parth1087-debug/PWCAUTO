@@ -1,0 +1,355 @@
+{
+  "demo": "cables",
+  "live": {
+    "copilot": "6b110d96bd3cbb3e0c8f9902",
+    "uns": "ws_40MUKZkPo2"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "cables"
+    }
+  },
+  "agents": [
+    {
+      "id": "cables.giveaway",
+      "name": "Extrusion Give-away Agent",
+      "version": "2.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch every insulation and sheath line and the CCV line: thickness, diameter and eccentricity from the gauges, screw speed, line speed, melt pressure, curing zones and nitrogen. Keep the thickness close to nominal without going below the standard minimum. When give-away or cure drifts, find what changed, give the cost in ₹ a day and propose the recipe step. The extrusion manager decides.",
+      "skills": [
+        "giveaway-control"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.anomaly_explain",
+        "mes.get_order_log",
+        "mes.get_drum_genealogy",
+        "lims.get_results",
+        "qm.create_quality_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "giveaway > 7 for 30m"
+        },
+        {
+          "type": "event",
+          "on": "zone3_temp < 365 for 15m"
+        }
+      ],
+      "can_call": [
+        "cables.quality",
+        "cables.asset-health"
+      ],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-05",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "cables",
+        "uns": "satmala/waluj/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "cables.drawing",
+      "name": "Drawing & Stranding Agent",
+      "version": "1.8.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch the rod breakdown and multi-wire drawing machines, annealers, bunchers and stranders: wire breaks, emulsion, die life, annealer voltage, elongation, lay ratio, bobbin tension and missing wire stops. Compare each machine with its sister machine, name the cause by wire and die, and plan die changes with bobbin changes. Recommend the wire size that meets the resistance with the least metal.",
+      "skills": [
+        "break-rca"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.anomaly_explain",
+        "mes.get_break_log",
+        "mes.get_die_history",
+        "lims.get_results",
+        "vision.get_detections"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "breaks > 2.2 for 2h"
+        },
+        {
+          "type": "event",
+          "on": "missing_wire > 3"
+        }
+      ],
+      "can_call": [
+        "cables.asset-health",
+        "cables.quality"
+      ],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "cables",
+        "uns": "satmala/waluj/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "cables.asset-health",
+      "name": "Asset Health Agent",
+      "version": "3.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch vibration, temperature and run hours on rolling mill gearboxes, strander and armouring cage bearings, capstans, extruder gearboxes and compressors. Diagnose the fault from the spectrum, estimate remaining life, compare the cost of a failure with a planned change, and draft the work order for the next roll, die or bobbin change window.",
+      "skills": [
+        "vibration-rul"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.anomaly_explain",
+        "cmms.create_notification",
+        "cmms.create_work_order",
+        "cmms.get_spares"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "gearbox_vibration > 4.5"
+        },
+        {
+          "type": "event",
+          "on": "bearing_temp > 75"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "cables",
+        "uns": "satmala/waluj/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "cables.quality",
+      "name": "Quality & Vision Agent",
+      "version": "1.6.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Read the surface and print inspection cameras, the spark testers, the strander and drum cameras and the lab and routine test results. Decide pass, repair or hold for each drum with the reason, and trace defects to the line, compound lot and tooling. Check drum labels against the order at packing and loading. Scope holds and draft them with evidence. Never release a held drum.",
+      "skills": [
+        "surface-grading"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "plantdb.search_docs",
+        "plantdb.uns_search",
+        "vision.get_detections",
+        "lims.get_results",
+        "mes.get_drum_genealogy",
+        "qm.create_quality_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "spark_faults > 5"
+        },
+        {
+          "type": "event",
+          "on": "defects_km > 2"
+        },
+        {
+          "type": "event",
+          "on": "smoke_score > 30"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-05",
+        "P-09"
+      ],
+      "data_scope": {
+        "demo": "cables",
+        "uns": "satmala/waluj/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "cables.energy",
+      "name": "Energy & Furnace Agent",
+      "version": "1.4.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track gas per tonne on the melting and holding furnaces, kWh per tonne of rod and wire, and kWh per km of cable by line. Watch furnace temperatures, recuperator performance, compressors, chillers, the nitrogen plant, power factor and maximum demand. Separate holding and idle energy from production energy and give each gap a ₹ value and an owner.",
+      "skills": [
+        "furnace-energy"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_kpis",
+        "cmms.create_work_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "sp_gas > 92"
+        },
+        {
+          "type": "schedule",
+          "cron": "30 10 * * 1"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "cables",
+        "uns": "satmala/waluj/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "cables.briefing",
+      "name": "Daily Management Briefing Agent",
+      "version": "1.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write the one-page daily briefing for the directors and the plant head: output against plan, OEE, metal scrap, give-away, first-pass yield and downtime in ₹, the three items that cost the most money now with their cause and action, orders at risk and drums on hold. Write the shift report at each shift end.",
+      "skills": [
+        "mgmt-brief"
+      ],
+      "tools": [
+        "plantdb.get_production",
+        "plantdb.get_kpis",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.list_messages",
+        "erp.get_orders",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "30 7 * * *"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 6,14,22 * * *"
+        },
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "cables",
+        "uns": "satmala/waluj/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

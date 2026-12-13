@@ -1,0 +1,295 @@
+{
+  "demo": "biscuits",
+  "live": {
+    "copilot": "6b16bba688c0b2586e381603",
+    "uns": "ws_HwqzW63Y8I"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "biscuits"
+    }
+  },
+  "agents": [
+    {
+      "id": "biscuits.process",
+      "name": "Baking Process Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Keep every oven inside the bake window for the SKU on the process order. Find causes of colour, moisture and size drifts from zone temperatures, burners and band speed, and draft changes as approvals.",
+      "skills": [
+        "bake-rca"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.forecast",
+        "sap.get_process_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "moisture > 2.8"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "biscuits",
+        "uns": "kesar-valley-foods/ranjangaon/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "biscuits.asset-health",
+      "name": "Asset Health Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track oven burners, packer seal jaws, mixers, sheeter rolls and chillers. Raise notifications and work orders in SAP PM with the spare checked.",
+      "skills": [
+        "asset-health"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.rul_predict",
+        "sap_pm.create_notification",
+        "sap_pm.create_order",
+        "sap.get_stock"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "health < 50"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "biscuits",
+        "uns": "kesar-valley-foods/ranjangaon/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "biscuits.giveaway",
+      "name": "Packing & Give-away Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Hold net pack weight just above the declared quantity. Trace give-away to the moulder, cutter or checkweigher, cost it in ₹ and propose legal settings for approval.",
+      "skills": [
+        "giveaway"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "plantdb.get_kpi_trend",
+        "sap.get_process_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "pack_wt > 79.5"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02"
+      ],
+      "data_scope": {
+        "demo": "biscuits",
+        "uns": "kesar-valley-foods/ranjangaon/#"
+      },
+      "domain": "cost"
+    },
+    {
+      "id": "biscuits.quality",
+      "name": "Biscuit Quality Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch colour, moisture, size, breakage, cream weight and seal rejects against the product specification. Scope QC holds and allergen changeovers, and never release a hold by itself.",
+      "skills": [
+        "bake-rca"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "plantdb.search_docs",
+        "lims.get_results",
+        "sap.create_quality_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "broken > 2.0"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-05"
+      ],
+      "data_scope": {
+        "demo": "biscuits",
+        "uns": "kesar-valley-foods/ranjangaon/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "biscuits.energy",
+      "name": "Utilities & Energy Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Hold oven gas and electricity per tonne at the best-shift level. Find idle firing, extraction losses, chiller fouling and air leaks.",
+      "skills": [
+        "gas-energy"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpi_trend"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "supply_temp > 10"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "biscuits",
+        "uns": "kesar-valley-foods/ranjangaon/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "biscuits.reports",
+      "name": "Shift Report Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write the shift report with tonnes by SKU, OEE with its components, loss Pareto, give-away, waste and QC holds, and send it at shift change.",
+      "skills": [
+        "shift-report",
+        "true-cycle"
+      ],
+      "tools": [
+        "plantdb.get_production",
+        "plantdb.get_kpis",
+        "plantdb.get_oee_losses",
+        "plantdb.list_messages",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 6,14,22 * * *"
+        },
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "biscuits",
+        "uns": "kesar-valley-foods/ranjangaon/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

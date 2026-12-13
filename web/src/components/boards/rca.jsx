@@ -7,7 +7,8 @@
    5. Which failures closed in the period, and do they repeat? (closed RCAs with recurrence)
    The trend and the closed-RCA list follow the period selector. */
 import React, { useState } from 'react';
-import { Sparkles, Wrench, Cpu } from 'lucide-react';
+import { Sparkles, Wrench, Cpu, ChevronRight } from 'lucide-react';
+import { DetailDrawer, DrawerStyle, useDrawer, stepper } from '../DetailDrawer.jsx';
 import { useApp } from '../../App.jsx';
 import { Card, Tag, Empty } from '../ui.jsx';
 import { Trend } from '../charts.jsx';
@@ -26,7 +27,9 @@ export function RcaView({ c }) {
   const raw = (c.demo.events || []).filter(e => e.title && db.assetById[e.asset]);
   const cases = raw.map(e => ({ e, k: rcaCase(db, e, app.messages || []) })).sort((x, y) => y.k.exposureL - x.k.exposureL || x.k.f.rulDays - y.k.f.rulDays);
   const [sel, setSel] = useState(null);
+  const dr = useDrawer(c.demo);
   const cur = cases.find(x => x.e.id === sel) || cases[0];
+  const st = stepper(cases.map(x => x.e.id), sel, setSel);
   const closed = closedRca(db, R.from, R.to, 8);
   if (!cur) return <Card><Empty>No open anomalies. All monitored assets are inside their normal bands.</Empty></Card>;
   const { e, k } = cur;
@@ -43,42 +46,9 @@ export function RcaView({ c }) {
   const conf = diag.length ? diag.reduce((s, x) => s + x.e.diagnosis.confidence, 0) / diag.length : null;
   const winLabel = win.inDays === 0 ? 'tonight' : `${when(win.start)}, in ${win.inDays} d`;
   const step = stepOf(k.status);
-
-  return (
-    <div className="grid" style={{ gap: 16 }}>
-      <Headline tone={due.length ? 'bad' : 'brand'}><div>
-        <b>{cases.length}</b> open anomal{cases.length === 1 ? 'y' : 'ies'} put <b>{inr(totL)}</b> and about <b>{fmtNum(totH, 0)} h</b> of downtime at risk over the next 30 days if no action is taken. Next window: {winLabel}.
-        {' '}Biggest: <b>{cases[0].e.asset}</b>, {cases[0].e.diagnosis ? cases[0].e.diagnosis.title.toLowerCase() : cases[0].e.title.toLowerCase()} ({inr(cases[0].k.exposureL)}).
-        {due.length > 0 && <> <b style={{ color: 'var(--bad)' }}>{due.map(x => x.e.asset).filter((v, i, arr) => arr.indexOf(v) === i).join(', ')}</b> cannot wait for the window.</>}
-      </div></Headline>
-
-      <div className="kpis" style={{ gridTemplateColumns: 'repeat(5, minmax(0,1fr))', marginBottom: 0 }}>
-        <MKpi label="Open anomalies" value={cases.length} note={`${bad} alarm · ${cases.length - bad} warning`} />
-        <MKpi label="₹ at risk, 30 days" value={totL} fmt={inr} note={`≈ ${fmtNum(totH, 0)} h downtime if not acted on`} />
-        <MKpi label="Act before window" value={due.length} note={due.length ? 'controlled stop needed' : 'all can wait for the window'} />
-        <MKpi label="With work order" value={pending} note={`of ${cases.length} · approval or raised`} />
-        <MKpi label="Diagnosis confidence" value={conf != null ? conf * 100 : null} unit="%" note={`${diag.length} diagnosed by agents`} />
-      </div>
-
-      <Card title="Open anomalies" sub="ranked by ₹ exposure in 30 days if not acted on (probability × cost of failure) · select one" flush
-        csv={{ name: 'open-anomalies', rows: () => cases.map(({ e: x, k: y }) => ({ anomaly: x.title, asset: x.asset, severity: x.severity, detected_min_ago: x.minutesAgo, life_left_days: y.f.rulDays, p_fail_before_window: +y.pBefore.toFixed(2), p_fail_30d: +y.p30.toFixed(2), exposure_h: y.exposureH, exposure_lakh: y.exposureL, fix_cost_lakh: y.fixL, status: y.status })) }}>
-        <div className="scroll-x"><table className="t"><thead><tr><th>Anomaly</th><th className="r">Detected</th><th className="r">Life left</th><th className="r">P(fail) before window</th><th className="r">P(fail) 30 d</th><th className="r">Exposure</th><th className="r">Fix cost</th><th>Status</th></tr></thead><tbody>
-          {cases.map(({ e: x, k: y }) => <tr key={x.id} className={`click ${x.id === e.id ? 'on' : ''}`} onClick={() => setSel(x.id)}>
-            <td><div className="row" style={{ gap: 8, alignItems: 'flex-start' }}><span className={`rail ${x.severity === 'bad' ? 'bad' : 'warn'}`} style={{ width: 3, alignSelf: 'stretch', flex: 'none' }} />
-              <span><div style={{ fontWeight: 600, fontSize: 12.5 }}>{x.title}</div><div className="muted" style={{ fontSize: 11.5 }}>{x.asset} · {a && db.assetById[x.asset].name} · {x.agent}</div></span></div></td>
-            <td className="r num muted" style={{ whiteSpace: 'nowrap' }}>{age(x.minutesAgo)} ago</td>
-            <td className="r num" style={{ color: y.f.rulDays < 15 ? 'var(--bad)' : undefined }}>{y.f.rulDays} d</td>
-            <td className="r num">{y.process ? '—' : pct(y.pBefore)}</td>
-            <td className="r num">{y.process ? '—' : pct(y.p30)}</td>
-            <td className="r num">{y.process ? <Tag c="line">Process loss</Tag> : <><b>{inr(y.exposureL, true)}</b><div className="muted" style={{ fontSize: 11 }}>{fmtNum(y.exposureH, 1)} h</div></>}</td>
-            <td className="r num">{inr(y.fixL, true)}</td>
-            <td><Tag c={STATUS[y.status]}>{y.status}</Tag></td>
-          </tr>)}
-        </tbody></table></div>
-      </Card>
-
+  const detail = <>
       <div className="grid g21">
-        <Card title={e.title} sub={`${e.asset} · ${a.name} · ${a.line.name} · ${def.name}, ${R.label || R.days + ' d'}`} actions={<Tag c={e.severity === 'bad' ? 'bad' : 'warn'}>{e.severity === 'bad' ? 'Alarm' : 'Warning'}</Tag>}>
+        <Card title={dr ? def.name : e.title} sub={dr ? `${R.label || R.days + ' d'} · limits and anomaly start marked` : `${e.asset} · ${a.name} · ${a.line.name} · ${def.name}, ${R.label || R.days + ' d'}`} actions={<Tag c={e.severity === 'bad' ? 'bad' : 'warn'}>{e.severity === 'bad' ? 'Alarm' : 'Warning'}</Tag>}>
           <Trend data={hist.points} series={[{ key: 'v', name: def.name, type: 'line' }]} unit={def.unit} days={R.days} height={220}
             refs={[...(def.hi != null && def.hi > 0 ? [{ y: def.hi, label: `High ${def.hi}` }] : []), ...(def.lo ? [{ y: def.lo, label: `Low ${def.lo}` }] : [])]}
             xRefs={start >= R.from ? [{ x: start, label: 'anomaly start' }] : []} />
@@ -97,7 +67,7 @@ export function RcaView({ c }) {
         </Card>
       </div>
 
-      <div className="grid g2">
+      <div className="grid g2 rca-act">
         <Card title="Impact: do nothing vs act" sub={k.process ? 'process anomaly · efficiency or quality loss, no failure risk' : `next 30 days · next window ${winLabel}`} flush>
           <table className="t"><thead><tr><th /><th className="r">If not acted on</th><th className="r">Planned fix</th></tr></thead><tbody>
             <tr><td className="muted">Probability of failure</td><td className="r num">{pct(k.pBefore)} before window · {pct(k.p30)} in 30 d</td><td className="r num">—</td></tr>
@@ -123,6 +93,47 @@ export function RcaView({ c }) {
           </div>
         </Card>
       </div>
+  </>;
+
+  return (
+    <div className="grid" style={{ gap: 16 }}>
+      {dr && <DrawerStyle />}
+      <Headline tone={due.length ? 'bad' : 'brand'}><div>
+        <b>{cases.length}</b> open anomal{cases.length === 1 ? 'y' : 'ies'} put <b>{inr(totL)}</b> and about <b>{fmtNum(totH, 0)} h</b> of downtime at risk over the next 30 days if no action is taken. Next window: {winLabel}.
+        {' '}Biggest: <b>{cases[0].e.asset}</b>, {cases[0].e.diagnosis ? cases[0].e.diagnosis.title.toLowerCase() : cases[0].e.title.toLowerCase()} ({inr(cases[0].k.exposureL)}).
+        {due.length > 0 && <> <b style={{ color: 'var(--bad)' }}>{due.map(x => x.e.asset).filter((v, i, arr) => arr.indexOf(v) === i).join(', ')}</b> cannot wait for the window.</>}
+      </div></Headline>
+
+      <div className="kpis" style={{ gridTemplateColumns: 'repeat(5, minmax(0,1fr))', marginBottom: 0 }}>
+        <MKpi label="Open anomalies" value={cases.length} note={`${bad} alarm · ${cases.length - bad} warning`} />
+        <MKpi label="₹ at risk, 30 days" value={totL} fmt={inr} note={`≈ ${fmtNum(totH, 0)} h downtime if not acted on`} />
+        <MKpi label="Act before window" value={due.length} note={due.length ? 'controlled stop needed' : 'all can wait for the window'} />
+        <MKpi label="With work order" value={pending} note={`of ${cases.length} · approval or raised`} />
+        <MKpi label="Diagnosis confidence" value={conf != null ? conf * 100 : null} unit="%" note={`${diag.length} diagnosed by agents`} />
+      </div>
+
+      <Card title="Open anomalies" sub={`ranked by ₹ exposure in 30 days if not acted on (probability × cost of failure) · ${dr ? 'click one for root cause, impact and action' : 'select one'}`} flush
+        csv={{ name: 'open-anomalies', rows: () => cases.map(({ e: x, k: y }) => ({ anomaly: x.title, asset: x.asset, severity: x.severity, detected_min_ago: x.minutesAgo, life_left_days: y.f.rulDays, p_fail_before_window: +y.pBefore.toFixed(2), p_fail_30d: +y.p30.toFixed(2), exposure_h: y.exposureH, exposure_lakh: y.exposureL, fix_cost_lakh: y.fixL, status: y.status })) }}>
+        <div className="scroll-x"><table className={`t ${dr ? 'dd-rows' : ''}`}><thead><tr><th>Anomaly</th><th className="r">Detected</th><th className="r">Life left</th><th className="r">P(fail) before window</th><th className="r">P(fail) 30 d</th><th className="r">Exposure</th><th className="r">Fix cost</th><th>Status</th>{dr && <th aria-label="Open" />}</tr></thead><tbody>
+          {cases.map(({ e: x, k: y }) => <tr key={x.id} className={`click ${x.id === e.id && (!dr || sel) ? 'on' : ''}`} onClick={() => setSel(x.id)}>
+            <td><div className="row" style={{ gap: 8, alignItems: 'flex-start' }}><span className={`rail ${x.severity === 'bad' ? 'bad' : 'warn'}`} style={{ width: 3, alignSelf: 'stretch', flex: 'none' }} />
+              <span><div style={{ fontWeight: 600, fontSize: 12.5 }}>{x.title}</div><div className="muted" style={{ fontSize: 11.5 }}>{x.asset} · {a && db.assetById[x.asset].name} · {x.agent}</div></span></div></td>
+            <td className="r num muted" style={{ whiteSpace: 'nowrap' }}>{age(x.minutesAgo)} ago</td>
+            <td className="r num" style={{ color: y.f.rulDays < 15 ? 'var(--bad)' : undefined }}>{y.f.rulDays} d</td>
+            <td className="r num">{y.process ? '—' : pct(y.pBefore)}</td>
+            <td className="r num">{y.process ? '—' : pct(y.p30)}</td>
+            <td className="r num">{y.process ? <Tag c="line">Process loss</Tag> : <><b>{inr(y.exposureL, true)}</b><div className="muted" style={{ fontSize: 11 }}>{fmtNum(y.exposureH, 1)} h</div></>}</td>
+            <td className="r num">{inr(y.fixL, true)}</td>
+            <td><Tag c={STATUS[y.status]}>{y.status}</Tag></td>
+            {dr && <td style={{ width: 28, paddingLeft: 0 }}><ChevronRight size={16} className="dd-go" /></td>}
+          </tr>)}
+        </tbody></table></div>
+      </Card>
+
+      {!dr && detail}
+      {dr && <DetailDrawer open={!!sel} wide onClose={() => setSel(null)} {...st}
+        title={e.title} sub={`${e.asset} · ${a.name} · ${a.line.name} · ${e.agent}`}
+        badge={<Tag c={STATUS[k.status]}>{k.status}</Tag>}>{detail}</DetailDrawer>}
 
       <Card title="Failures closed in the period" sub={`major breakdowns (longer than 1.6 × MTTR) · ${R.label || R.days + ' d'} · repeats = same asset and cause in the 120 days before`} flush
         csv={{ name: 'closed-rca', rows: () => closed.map(w => ({ date: new Date(w.raised).toISOString(), asset: w.asset, cause: w.cause, downtime_h: w.downH, loss_lakh: w.lossL, repeats: w.repeats, countermeasure: w.action })) }}>

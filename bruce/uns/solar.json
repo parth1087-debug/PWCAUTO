@@ -1,0 +1,1199 @@
+{
+  "name": "suryodaya",
+  "level": "Enterprise",
+  "label": "Suryodaya Renewables",
+  "children": [
+    {
+      "name": "bhadla",
+      "level": "Site",
+      "label": "Bhadla Solar Park · 300 MWp",
+      "children": [
+        {
+          "name": "bh-generation",
+          "level": "Area",
+          "label": "Bhadla generation blocks",
+          "children": [
+            {
+              "name": "bh-block-a",
+              "level": "Work center",
+              "label": "Block A · 150 MWp",
+              "children": [
+                {
+                  "name": "bh-inv-01",
+                  "level": "Work unit",
+                  "label": "Central inverter 3.3 MW #1",
+                  "asset": "BH-INV-01",
+                  "children": [
+                    {
+                      "name": "dc_power",
+                      "level": "Tag",
+                      "label": "DC power",
+                      "unit": "MW",
+                      "asset": "BH-INV-01",
+                      "tag": "dc_power"
+                    },
+                    {
+                      "name": "ac_power",
+                      "level": "Tag",
+                      "label": "AC power",
+                      "unit": "MW",
+                      "asset": "BH-INV-01",
+                      "tag": "ac_power"
+                    },
+                    {
+                      "name": "igbt_temp",
+                      "level": "Tag",
+                      "label": "IGBT module temperature",
+                      "unit": "°C",
+                      "asset": "BH-INV-01",
+                      "tag": "igbt_temp"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Conversion efficiency",
+                      "unit": "%",
+                      "asset": "BH-INV-01",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "bh-inv-02",
+                  "level": "Work unit",
+                  "label": "Central inverter 3.3 MW #2",
+                  "asset": "BH-INV-02",
+                  "children": [
+                    {
+                      "name": "dc_power",
+                      "level": "Tag",
+                      "label": "DC power",
+                      "unit": "MW",
+                      "asset": "BH-INV-02",
+                      "tag": "dc_power"
+                    },
+                    {
+                      "name": "ac_power",
+                      "level": "Tag",
+                      "label": "AC power",
+                      "unit": "MW",
+                      "asset": "BH-INV-02",
+                      "tag": "ac_power"
+                    },
+                    {
+                      "name": "igbt_temp",
+                      "level": "Tag",
+                      "label": "IGBT module temperature",
+                      "unit": "°C",
+                      "asset": "BH-INV-02",
+                      "tag": "igbt_temp"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Conversion efficiency",
+                      "unit": "%",
+                      "asset": "BH-INV-02",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "bh-inv-03",
+                  "level": "Work unit",
+                  "label": "Central inverter 3.3 MW #3",
+                  "asset": "BH-INV-03",
+                  "children": [
+                    {
+                      "name": "dc_power",
+                      "level": "Tag",
+                      "label": "DC power",
+                      "unit": "MW",
+                      "asset": "BH-INV-03",
+                      "tag": "dc_power"
+                    },
+                    {
+                      "name": "ac_power",
+                      "level": "Tag",
+                      "label": "AC power",
+                      "unit": "MW",
+                      "asset": "BH-INV-03",
+                      "tag": "ac_power"
+                    },
+                    {
+                      "name": "igbt_temp",
+                      "level": "Tag",
+                      "label": "IGBT module temperature",
+                      "unit": "°C",
+                      "asset": "BH-INV-03",
+                      "tag": "igbt_temp"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Conversion efficiency",
+                      "unit": "%",
+                      "asset": "BH-INV-03",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "bh-idt-03",
+                  "level": "Work unit",
+                  "label": "IDT 6.6 MVA, 33 kV, ICR-03",
+                  "asset": "BH-IDT-03",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "kVA",
+                      "asset": "BH-IDT-03",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Top oil temperature",
+                      "unit": "°C",
+                      "asset": "BH-IDT-03",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "winding_temp",
+                      "level": "Tag",
+                      "label": "Winding hot-spot temperature",
+                      "unit": "°C",
+                      "asset": "BH-IDT-03",
+                      "tag": "winding_temp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "bh-block-b",
+              "level": "Work center",
+              "label": "Block B · 150 MWp",
+              "children": [
+                {
+                  "name": "bh-inv-04",
+                  "level": "Work unit",
+                  "label": "Central inverter 3.3 MW #4",
+                  "asset": "BH-INV-04",
+                  "children": [
+                    {
+                      "name": "dc_power",
+                      "level": "Tag",
+                      "label": "DC power",
+                      "unit": "MW",
+                      "asset": "BH-INV-04",
+                      "tag": "dc_power"
+                    },
+                    {
+                      "name": "ac_power",
+                      "level": "Tag",
+                      "label": "AC power",
+                      "unit": "MW",
+                      "asset": "BH-INV-04",
+                      "tag": "ac_power"
+                    },
+                    {
+                      "name": "igbt_temp",
+                      "level": "Tag",
+                      "label": "IGBT module temperature",
+                      "unit": "°C",
+                      "asset": "BH-INV-04",
+                      "tag": "igbt_temp"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Conversion efficiency",
+                      "unit": "%",
+                      "asset": "BH-INV-04",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "bh-trk-07",
+                  "level": "Work unit",
+                  "label": "Tracker row controller TRK-07",
+                  "asset": "BH-TRK-07",
+                  "children": [
+                    {
+                      "name": "angle",
+                      "level": "Tag",
+                      "label": "Tracker angle",
+                      "unit": "°",
+                      "asset": "BH-TRK-07",
+                      "tag": "angle"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Slew motor current",
+                      "unit": "A",
+                      "asset": "BH-TRK-07",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "tracking_error",
+                      "level": "Tag",
+                      "label": "Tracking error vs set angle",
+                      "unit": "°",
+                      "asset": "BH-TRK-07",
+                      "tag": "tracking_error"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bh-pooling",
+          "level": "Area",
+          "label": "Bhadla pooling substation",
+          "children": [
+            {
+              "name": "bh-pss",
+              "level": "Work center",
+              "label": "33/220 kV pooling substation",
+              "children": [
+                {
+                  "name": "bh-ptr-01",
+                  "level": "Work unit",
+                  "label": "Power transformer 315 MVA",
+                  "asset": "BH-PTR-01",
+                  "children": [
+                    {
+                      "name": "export_mw",
+                      "level": "Tag",
+                      "label": "Export at 220 kV",
+                      "unit": "MW",
+                      "asset": "BH-PTR-01",
+                      "tag": "export_mw"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Top oil temperature",
+                      "unit": "°C",
+                      "asset": "BH-PTR-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "winding_temp",
+                      "level": "Tag",
+                      "label": "Winding hot-spot temperature",
+                      "unit": "°C",
+                      "asset": "BH-PTR-01",
+                      "tag": "winding_temp"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor at POI",
+                      "unit": "",
+                      "asset": "BH-PTR-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bh-weather",
+          "level": "Area",
+          "label": "Bhadla weather station",
+          "children": [
+            {
+              "name": "bh-wms",
+              "level": "Work center",
+              "label": "WMS",
+              "children": [
+                {
+                  "name": "bh-wms-01",
+                  "level": "Work unit",
+                  "label": "Weather station (Class A pyranometers)",
+                  "asset": "BH-WMS-01",
+                  "children": [
+                    {
+                      "name": "ghi",
+                      "level": "Tag",
+                      "label": "Global horizontal irradiance",
+                      "unit": "W/m²",
+                      "asset": "BH-WMS-01",
+                      "tag": "ghi"
+                    },
+                    {
+                      "name": "poa",
+                      "level": "Tag",
+                      "label": "Plane-of-array irradiance",
+                      "unit": "W/m²",
+                      "asset": "BH-WMS-01",
+                      "tag": "poa"
+                    },
+                    {
+                      "name": "module_temp",
+                      "level": "Tag",
+                      "label": "Module back-sheet temperature",
+                      "unit": "°C",
+                      "asset": "BH-WMS-01",
+                      "tag": "module_temp"
+                    },
+                    {
+                      "name": "ambient_temp",
+                      "level": "Tag",
+                      "label": "Ambient temperature",
+                      "unit": "°C",
+                      "asset": "BH-WMS-01",
+                      "tag": "ambient_temp"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Wind speed",
+                      "unit": "m/s",
+                      "asset": "BH-WMS-01",
+                      "tag": "wind_speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "bh-sms-01",
+                  "level": "Work unit",
+                  "label": "Soiling station",
+                  "asset": "BH-SMS-01",
+                  "children": [
+                    {
+                      "name": "soiling_ratio",
+                      "level": "Tag",
+                      "label": "Soiling ratio (dirty / clean cell)",
+                      "unit": "",
+                      "asset": "BH-SMS-01",
+                      "tag": "soiling_ratio"
+                    },
+                    {
+                      "name": "ref_cell",
+                      "level": "Tag",
+                      "label": "Reference cell irradiance",
+                      "unit": "W/m²",
+                      "asset": "BH-SMS-01",
+                      "tag": "ref_cell"
+                    },
+                    {
+                      "name": "pyr_deviation",
+                      "level": "Tag",
+                      "label": "Pyranometer vs reference cell deviation",
+                      "unit": "%",
+                      "asset": "BH-SMS-01",
+                      "tag": "pyr_deviation"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pavagada",
+      "level": "Site",
+      "label": "Pavagada · 200 MWp",
+      "children": [
+        {
+          "name": "pv-generation",
+          "level": "Area",
+          "label": "Pavagada generation blocks",
+          "children": [
+            {
+              "name": "pv-block-a",
+              "level": "Work center",
+              "label": "Block A · 100 MWp fixed tilt",
+              "children": [
+                {
+                  "name": "pv-inv-01",
+                  "level": "Work unit",
+                  "label": "String inverter group A1 (20 × 225 kW)",
+                  "asset": "PV-INV-01",
+                  "children": [
+                    {
+                      "name": "dc_power",
+                      "level": "Tag",
+                      "label": "DC power",
+                      "unit": "kW",
+                      "asset": "PV-INV-01",
+                      "tag": "dc_power"
+                    },
+                    {
+                      "name": "ac_power",
+                      "level": "Tag",
+                      "label": "AC power",
+                      "unit": "kW",
+                      "asset": "PV-INV-01",
+                      "tag": "ac_power"
+                    },
+                    {
+                      "name": "string_current",
+                      "level": "Tag",
+                      "label": "Average string current",
+                      "unit": "A",
+                      "asset": "PV-INV-01",
+                      "tag": "string_current"
+                    },
+                    {
+                      "name": "igbt_temp",
+                      "level": "Tag",
+                      "label": "IGBT module temperature",
+                      "unit": "°C",
+                      "asset": "PV-INV-01",
+                      "tag": "igbt_temp"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Conversion efficiency",
+                      "unit": "%",
+                      "asset": "PV-INV-01",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "pv-inv-02",
+                  "level": "Work unit",
+                  "label": "String inverter group A2 (20 × 225 kW)",
+                  "asset": "PV-INV-02",
+                  "children": [
+                    {
+                      "name": "dc_power",
+                      "level": "Tag",
+                      "label": "DC power",
+                      "unit": "kW",
+                      "asset": "PV-INV-02",
+                      "tag": "dc_power"
+                    },
+                    {
+                      "name": "ac_power",
+                      "level": "Tag",
+                      "label": "AC power",
+                      "unit": "kW",
+                      "asset": "PV-INV-02",
+                      "tag": "ac_power"
+                    },
+                    {
+                      "name": "string_current",
+                      "level": "Tag",
+                      "label": "Average string current",
+                      "unit": "A",
+                      "asset": "PV-INV-02",
+                      "tag": "string_current"
+                    },
+                    {
+                      "name": "igbt_temp",
+                      "level": "Tag",
+                      "label": "IGBT module temperature",
+                      "unit": "°C",
+                      "asset": "PV-INV-02",
+                      "tag": "igbt_temp"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Conversion efficiency",
+                      "unit": "%",
+                      "asset": "PV-INV-02",
+                      "tag": "efficiency"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "pv-block-b",
+              "level": "Work center",
+              "label": "Block B · 100 MWp fixed tilt",
+              "children": [
+                {
+                  "name": "pv-inv-05",
+                  "level": "Work unit",
+                  "label": "String inverter group B1 (20 × 225 kW)",
+                  "asset": "PV-INV-05",
+                  "children": [
+                    {
+                      "name": "dc_power",
+                      "level": "Tag",
+                      "label": "DC power",
+                      "unit": "kW",
+                      "asset": "PV-INV-05",
+                      "tag": "dc_power"
+                    },
+                    {
+                      "name": "ac_power",
+                      "level": "Tag",
+                      "label": "AC power",
+                      "unit": "kW",
+                      "asset": "PV-INV-05",
+                      "tag": "ac_power"
+                    },
+                    {
+                      "name": "string_current",
+                      "level": "Tag",
+                      "label": "Average string current",
+                      "unit": "A",
+                      "asset": "PV-INV-05",
+                      "tag": "string_current"
+                    },
+                    {
+                      "name": "igbt_temp",
+                      "level": "Tag",
+                      "label": "IGBT module temperature",
+                      "unit": "°C",
+                      "asset": "PV-INV-05",
+                      "tag": "igbt_temp"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Conversion efficiency",
+                      "unit": "%",
+                      "asset": "PV-INV-05",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "pv-inv-06",
+                  "level": "Work unit",
+                  "label": "String inverter group B2 (20 × 225 kW)",
+                  "asset": "PV-INV-06",
+                  "children": [
+                    {
+                      "name": "dc_power",
+                      "level": "Tag",
+                      "label": "DC power",
+                      "unit": "kW",
+                      "asset": "PV-INV-06",
+                      "tag": "dc_power"
+                    },
+                    {
+                      "name": "ac_power",
+                      "level": "Tag",
+                      "label": "AC power",
+                      "unit": "kW",
+                      "asset": "PV-INV-06",
+                      "tag": "ac_power"
+                    },
+                    {
+                      "name": "string_current",
+                      "level": "Tag",
+                      "label": "Average string current",
+                      "unit": "A",
+                      "asset": "PV-INV-06",
+                      "tag": "string_current"
+                    },
+                    {
+                      "name": "igbt_temp",
+                      "level": "Tag",
+                      "label": "IGBT module temperature",
+                      "unit": "°C",
+                      "asset": "PV-INV-06",
+                      "tag": "igbt_temp"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Conversion efficiency",
+                      "unit": "%",
+                      "asset": "PV-INV-06",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "pv-idt-02",
+                  "level": "Work unit",
+                  "label": "IDT 6.6 MVA, 33 kV, Block B",
+                  "asset": "PV-IDT-02",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "kVA",
+                      "asset": "PV-IDT-02",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Top oil temperature",
+                      "unit": "°C",
+                      "asset": "PV-IDT-02",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "winding_temp",
+                      "level": "Tag",
+                      "label": "Winding hot-spot temperature",
+                      "unit": "°C",
+                      "asset": "PV-IDT-02",
+                      "tag": "winding_temp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pv-pooling",
+          "level": "Area",
+          "label": "Pavagada pooling substation",
+          "children": [
+            {
+              "name": "pv-pss",
+              "level": "Work center",
+              "label": "33/220 kV pooling substation",
+              "children": [
+                {
+                  "name": "pv-ptr-01",
+                  "level": "Work unit",
+                  "label": "Power transformer 200 MVA",
+                  "asset": "PV-PTR-01",
+                  "children": [
+                    {
+                      "name": "export_mw",
+                      "level": "Tag",
+                      "label": "Export at 220 kV",
+                      "unit": "MW",
+                      "asset": "PV-PTR-01",
+                      "tag": "export_mw"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Top oil temperature",
+                      "unit": "°C",
+                      "asset": "PV-PTR-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "winding_temp",
+                      "level": "Tag",
+                      "label": "Winding hot-spot temperature",
+                      "unit": "°C",
+                      "asset": "PV-PTR-01",
+                      "tag": "winding_temp"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor at POI",
+                      "unit": "",
+                      "asset": "PV-PTR-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pv-weather",
+          "level": "Area",
+          "label": "Pavagada weather station",
+          "children": [
+            {
+              "name": "pv-wms",
+              "level": "Work center",
+              "label": "WMS",
+              "children": [
+                {
+                  "name": "pv-wms-01",
+                  "level": "Work unit",
+                  "label": "Weather station",
+                  "asset": "PV-WMS-01",
+                  "children": [
+                    {
+                      "name": "ghi",
+                      "level": "Tag",
+                      "label": "Global horizontal irradiance",
+                      "unit": "W/m²",
+                      "asset": "PV-WMS-01",
+                      "tag": "ghi"
+                    },
+                    {
+                      "name": "poa",
+                      "level": "Tag",
+                      "label": "Plane-of-array irradiance",
+                      "unit": "W/m²",
+                      "asset": "PV-WMS-01",
+                      "tag": "poa"
+                    },
+                    {
+                      "name": "module_temp",
+                      "level": "Tag",
+                      "label": "Module back-sheet temperature",
+                      "unit": "°C",
+                      "asset": "PV-WMS-01",
+                      "tag": "module_temp"
+                    },
+                    {
+                      "name": "ambient_temp",
+                      "level": "Tag",
+                      "label": "Ambient temperature",
+                      "unit": "°C",
+                      "asset": "PV-WMS-01",
+                      "tag": "ambient_temp"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Wind speed",
+                      "unit": "m/s",
+                      "asset": "PV-WMS-01",
+                      "tag": "wind_speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "pv-sms-01",
+                  "level": "Work unit",
+                  "label": "Soiling station Block B",
+                  "asset": "PV-SMS-01",
+                  "children": [
+                    {
+                      "name": "soiling_ratio",
+                      "level": "Tag",
+                      "label": "Soiling ratio (dirty / clean cell)",
+                      "unit": "",
+                      "asset": "PV-SMS-01",
+                      "tag": "soiling_ratio"
+                    },
+                    {
+                      "name": "ref_cell",
+                      "level": "Tag",
+                      "label": "Reference cell irradiance",
+                      "unit": "W/m²",
+                      "asset": "PV-SMS-01",
+                      "tag": "ref_cell"
+                    },
+                    {
+                      "name": "pyr_deviation",
+                      "level": "Tag",
+                      "label": "Pyranometer vs reference cell deviation",
+                      "unit": "%",
+                      "asset": "PV-SMS-01",
+                      "tag": "pyr_deviation"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kurnool",
+      "level": "Site",
+      "label": "Kurnool · 150 MWp",
+      "children": [
+        {
+          "name": "kn-generation",
+          "level": "Area",
+          "label": "Kurnool generation blocks",
+          "children": [
+            {
+              "name": "kn-block-a",
+              "level": "Work center",
+              "label": "Block A · 75 MWp tracker",
+              "children": [
+                {
+                  "name": "kn-inv-01",
+                  "level": "Work unit",
+                  "label": "Central inverter 2.5 MW #1",
+                  "asset": "KN-INV-01",
+                  "children": [
+                    {
+                      "name": "dc_power",
+                      "level": "Tag",
+                      "label": "DC power",
+                      "unit": "MW",
+                      "asset": "KN-INV-01",
+                      "tag": "dc_power"
+                    },
+                    {
+                      "name": "ac_power",
+                      "level": "Tag",
+                      "label": "AC power",
+                      "unit": "MW",
+                      "asset": "KN-INV-01",
+                      "tag": "ac_power"
+                    },
+                    {
+                      "name": "igbt_temp",
+                      "level": "Tag",
+                      "label": "IGBT module temperature",
+                      "unit": "°C",
+                      "asset": "KN-INV-01",
+                      "tag": "igbt_temp"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Conversion efficiency",
+                      "unit": "%",
+                      "asset": "KN-INV-01",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "kn-inv-02",
+                  "level": "Work unit",
+                  "label": "Central inverter 2.5 MW #2",
+                  "asset": "KN-INV-02",
+                  "children": [
+                    {
+                      "name": "dc_power",
+                      "level": "Tag",
+                      "label": "DC power",
+                      "unit": "MW",
+                      "asset": "KN-INV-02",
+                      "tag": "dc_power"
+                    },
+                    {
+                      "name": "ac_power",
+                      "level": "Tag",
+                      "label": "AC power",
+                      "unit": "MW",
+                      "asset": "KN-INV-02",
+                      "tag": "ac_power"
+                    },
+                    {
+                      "name": "igbt_temp",
+                      "level": "Tag",
+                      "label": "IGBT module temperature",
+                      "unit": "°C",
+                      "asset": "KN-INV-02",
+                      "tag": "igbt_temp"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Conversion efficiency",
+                      "unit": "%",
+                      "asset": "KN-INV-02",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "kn-trk-11",
+                  "level": "Work unit",
+                  "label": "Tracker row controller TRK-11",
+                  "asset": "KN-TRK-11",
+                  "children": [
+                    {
+                      "name": "angle",
+                      "level": "Tag",
+                      "label": "Tracker angle",
+                      "unit": "°",
+                      "asset": "KN-TRK-11",
+                      "tag": "angle"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Slew motor current",
+                      "unit": "A",
+                      "asset": "KN-TRK-11",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "tracking_error",
+                      "level": "Tag",
+                      "label": "Tracking error vs set angle",
+                      "unit": "°",
+                      "asset": "KN-TRK-11",
+                      "tag": "tracking_error"
+                    }
+                  ]
+                },
+                {
+                  "name": "kn-trk-12",
+                  "level": "Work unit",
+                  "label": "Tracker row controller TRK-12",
+                  "asset": "KN-TRK-12",
+                  "children": [
+                    {
+                      "name": "angle",
+                      "level": "Tag",
+                      "label": "Tracker angle",
+                      "unit": "°",
+                      "asset": "KN-TRK-12",
+                      "tag": "angle"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Slew motor current",
+                      "unit": "A",
+                      "asset": "KN-TRK-12",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "tracking_error",
+                      "level": "Tag",
+                      "label": "Tracking error vs set angle",
+                      "unit": "°",
+                      "asset": "KN-TRK-12",
+                      "tag": "tracking_error"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "kn-block-b",
+              "level": "Work center",
+              "label": "Block B · 75 MWp tracker",
+              "children": [
+                {
+                  "name": "kn-inv-03",
+                  "level": "Work unit",
+                  "label": "Central inverter 2.5 MW #3",
+                  "asset": "KN-INV-03",
+                  "children": [
+                    {
+                      "name": "dc_power",
+                      "level": "Tag",
+                      "label": "DC power",
+                      "unit": "MW",
+                      "asset": "KN-INV-03",
+                      "tag": "dc_power"
+                    },
+                    {
+                      "name": "ac_power",
+                      "level": "Tag",
+                      "label": "AC power",
+                      "unit": "MW",
+                      "asset": "KN-INV-03",
+                      "tag": "ac_power"
+                    },
+                    {
+                      "name": "igbt_temp",
+                      "level": "Tag",
+                      "label": "IGBT module temperature",
+                      "unit": "°C",
+                      "asset": "KN-INV-03",
+                      "tag": "igbt_temp"
+                    },
+                    {
+                      "name": "efficiency",
+                      "level": "Tag",
+                      "label": "Conversion efficiency",
+                      "unit": "%",
+                      "asset": "KN-INV-03",
+                      "tag": "efficiency"
+                    }
+                  ]
+                },
+                {
+                  "name": "kn-idt-02",
+                  "level": "Work unit",
+                  "label": "IDT 5 MVA, 33 kV, ICR-02",
+                  "asset": "KN-IDT-02",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "kVA",
+                      "asset": "KN-IDT-02",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Top oil temperature",
+                      "unit": "°C",
+                      "asset": "KN-IDT-02",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "winding_temp",
+                      "level": "Tag",
+                      "label": "Winding hot-spot temperature",
+                      "unit": "°C",
+                      "asset": "KN-IDT-02",
+                      "tag": "winding_temp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "kn-pooling",
+          "level": "Area",
+          "label": "Kurnool pooling substation",
+          "children": [
+            {
+              "name": "kn-pss",
+              "level": "Work center",
+              "label": "33/220 kV pooling substation",
+              "children": [
+                {
+                  "name": "kn-ptr-01",
+                  "level": "Work unit",
+                  "label": "Power transformer 160 MVA",
+                  "asset": "KN-PTR-01",
+                  "children": [
+                    {
+                      "name": "export_mw",
+                      "level": "Tag",
+                      "label": "Export at 220 kV",
+                      "unit": "MW",
+                      "asset": "KN-PTR-01",
+                      "tag": "export_mw"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Top oil temperature",
+                      "unit": "°C",
+                      "asset": "KN-PTR-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "winding_temp",
+                      "level": "Tag",
+                      "label": "Winding hot-spot temperature",
+                      "unit": "°C",
+                      "asset": "KN-PTR-01",
+                      "tag": "winding_temp"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor at POI",
+                      "unit": "",
+                      "asset": "KN-PTR-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "kn-weather",
+          "level": "Area",
+          "label": "Kurnool weather station",
+          "children": [
+            {
+              "name": "kn-wms",
+              "level": "Work center",
+              "label": "WMS",
+              "children": [
+                {
+                  "name": "kn-wms-01",
+                  "level": "Work unit",
+                  "label": "Weather station",
+                  "asset": "KN-WMS-01",
+                  "children": [
+                    {
+                      "name": "ghi",
+                      "level": "Tag",
+                      "label": "Global horizontal irradiance",
+                      "unit": "W/m²",
+                      "asset": "KN-WMS-01",
+                      "tag": "ghi"
+                    },
+                    {
+                      "name": "poa",
+                      "level": "Tag",
+                      "label": "Plane-of-array irradiance",
+                      "unit": "W/m²",
+                      "asset": "KN-WMS-01",
+                      "tag": "poa"
+                    },
+                    {
+                      "name": "module_temp",
+                      "level": "Tag",
+                      "label": "Module back-sheet temperature",
+                      "unit": "°C",
+                      "asset": "KN-WMS-01",
+                      "tag": "module_temp"
+                    },
+                    {
+                      "name": "ambient_temp",
+                      "level": "Tag",
+                      "label": "Ambient temperature",
+                      "unit": "°C",
+                      "asset": "KN-WMS-01",
+                      "tag": "ambient_temp"
+                    },
+                    {
+                      "name": "wind_speed",
+                      "level": "Tag",
+                      "label": "Wind speed",
+                      "unit": "m/s",
+                      "asset": "KN-WMS-01",
+                      "tag": "wind_speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "kn-sms-01",
+                  "level": "Work unit",
+                  "label": "Soiling & reference cell station",
+                  "asset": "KN-SMS-01",
+                  "children": [
+                    {
+                      "name": "soiling_ratio",
+                      "level": "Tag",
+                      "label": "Soiling ratio (dirty / clean cell)",
+                      "unit": "",
+                      "asset": "KN-SMS-01",
+                      "tag": "soiling_ratio"
+                    },
+                    {
+                      "name": "ref_cell",
+                      "level": "Tag",
+                      "label": "Reference cell irradiance",
+                      "unit": "W/m²",
+                      "asset": "KN-SMS-01",
+                      "tag": "ref_cell"
+                    },
+                    {
+                      "name": "pyr_deviation",
+                      "level": "Tag",
+                      "label": "Pyranometer vs reference cell deviation",
+                      "unit": "%",
+                      "asset": "KN-SMS-01",
+                      "tag": "pyr_deviation"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

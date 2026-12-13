@@ -1,0 +1,938 @@
+{
+  "name": "lgb",
+  "level": "Enterprise",
+  "label": "L.G. Balakrishnan & Bros",
+  "children": [
+    {
+      "name": "annur",
+      "level": "Site",
+      "label": "Annur Plant",
+      "children": [
+        {
+          "name": "anr-ht",
+          "level": "Area",
+          "label": "Annur · heat treatment",
+          "children": [
+            {
+              "name": "anr-furnaces",
+              "level": "Work center",
+              "label": "Furnace line",
+              "children": [
+                {
+                  "name": "htf-01",
+                  "level": "Work unit",
+                  "label": "Sealed quench furnace · carburising",
+                  "asset": "HTF-01",
+                  "children": [
+                    {
+                      "name": "zone_temp",
+                      "level": "Tag",
+                      "label": "Zone temperature",
+                      "unit": "°C",
+                      "asset": "HTF-01",
+                      "tag": "zone_temp"
+                    },
+                    {
+                      "name": "carbon_potential",
+                      "level": "Tag",
+                      "label": "Carbon potential",
+                      "unit": "%C",
+                      "asset": "HTF-01",
+                      "tag": "carbon_potential"
+                    },
+                    {
+                      "name": "kwh_kg",
+                      "level": "Tag",
+                      "label": "Energy per kg",
+                      "unit": "kWh/kg",
+                      "asset": "HTF-01",
+                      "tag": "kwh_kg"
+                    },
+                    {
+                      "name": "gas_flow",
+                      "level": "Tag",
+                      "label": "Endo and burner gas",
+                      "unit": "sm³/h",
+                      "asset": "HTF-01",
+                      "tag": "gas_flow"
+                    }
+                  ]
+                },
+                {
+                  "name": "htf-02",
+                  "level": "Work unit",
+                  "label": "Mesh belt hardening furnace",
+                  "asset": "HTF-02",
+                  "children": [
+                    {
+                      "name": "zone_temp",
+                      "level": "Tag",
+                      "label": "Zone temperature",
+                      "unit": "°C",
+                      "asset": "HTF-02",
+                      "tag": "zone_temp"
+                    },
+                    {
+                      "name": "carbon_potential",
+                      "level": "Tag",
+                      "label": "Carbon potential",
+                      "unit": "%C",
+                      "asset": "HTF-02",
+                      "tag": "carbon_potential"
+                    },
+                    {
+                      "name": "kwh_kg",
+                      "level": "Tag",
+                      "label": "Energy per kg",
+                      "unit": "kWh/kg",
+                      "asset": "HTF-02",
+                      "tag": "kwh_kg"
+                    },
+                    {
+                      "name": "gas_flow",
+                      "level": "Tag",
+                      "label": "Endo and burner gas",
+                      "unit": "sm³/h",
+                      "asset": "HTF-02",
+                      "tag": "gas_flow"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "anr-asm",
+          "level": "Area",
+          "label": "Annur · chain assembly",
+          "children": [
+            {
+              "name": "anr-asm-3",
+              "level": "Work center",
+              "label": "Assembly line 3",
+              "children": [
+                {
+                  "name": "ca-03",
+                  "level": "Work unit",
+                  "label": "Chain assembly line 3",
+                  "asset": "CA-03",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Assembly speed",
+                      "unit": "links/min",
+                      "asset": "CA-03",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "rivet_force",
+                      "level": "Tag",
+                      "label": "Riveting force",
+                      "unit": "kN",
+                      "asset": "CA-03",
+                      "tag": "rivet_force"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "CA-03",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-asm-01",
+                  "level": "Work unit",
+                  "label": "Chain assembly vision",
+                  "asset": "VIS-ASM-01",
+                  "children": [
+                    {
+                      "name": "reject_ppm",
+                      "level": "Tag",
+                      "label": "Rejects",
+                      "unit": "ppm",
+                      "asset": "VIS-ASM-01",
+                      "tag": "reject_ppm"
+                    },
+                    {
+                      "name": "confidence",
+                      "level": "Tag",
+                      "label": "Model confidence",
+                      "unit": "%",
+                      "asset": "VIS-ASM-01",
+                      "tag": "confidence"
+                    },
+                    {
+                      "name": "false_rej",
+                      "level": "Tag",
+                      "label": "False rejects",
+                      "unit": "%",
+                      "asset": "VIS-ASM-01",
+                      "tag": "false_rej"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-sea-01",
+                  "level": "Work unit",
+                  "label": "O-ring seal vision",
+                  "asset": "VIS-SEA-01",
+                  "children": [
+                    {
+                      "name": "reject_ppm",
+                      "level": "Tag",
+                      "label": "Rejects",
+                      "unit": "ppm",
+                      "asset": "VIS-SEA-01",
+                      "tag": "reject_ppm"
+                    },
+                    {
+                      "name": "confidence",
+                      "level": "Tag",
+                      "label": "Model confidence",
+                      "unit": "%",
+                      "asset": "VIS-SEA-01",
+                      "tag": "confidence"
+                    },
+                    {
+                      "name": "false_rej",
+                      "level": "Tag",
+                      "label": "False rejects",
+                      "unit": "%",
+                      "asset": "VIS-SEA-01",
+                      "tag": "false_rej"
+                    }
+                  ]
+                },
+                {
+                  "name": "pg-01",
+                  "level": "Work unit",
+                  "label": "Chain length and pitch gauge",
+                  "asset": "PG-01",
+                  "children": [
+                    {
+                      "name": "length_err",
+                      "level": "Tag",
+                      "label": "Length error over 100 links",
+                      "unit": "mm",
+                      "asset": "PG-01",
+                      "tag": "length_err"
+                    },
+                    {
+                      "name": "pitch_spread",
+                      "level": "Tag",
+                      "label": "Pitch spread",
+                      "unit": "µm",
+                      "asset": "PG-01",
+                      "tag": "pitch_spread"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "anr-util",
+          "level": "Area",
+          "label": "Annur · utilities and power",
+          "children": [
+            {
+              "name": "anr-air",
+              "level": "Work center",
+              "label": "Compressed air",
+              "children": [
+                {
+                  "name": "ac-01",
+                  "level": "Work unit",
+                  "label": "Screw compressor 132 kW · VSD",
+                  "asset": "AC-01",
+                  "children": [
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "AC-01",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "%",
+                      "asset": "AC-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "AC-01",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "kw_cfm",
+                      "level": "Tag",
+                      "label": "Specific power",
+                      "unit": "kW/cfm",
+                      "asset": "AC-01",
+                      "tag": "kw_cfm"
+                    }
+                  ]
+                },
+                {
+                  "name": "ac-02",
+                  "level": "Work unit",
+                  "label": "Screw compressor 110 kW",
+                  "asset": "AC-02",
+                  "children": [
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Discharge pressure",
+                      "unit": "bar",
+                      "asset": "AC-02",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "%",
+                      "asset": "AC-02",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "AC-02",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "kw_cfm",
+                      "level": "Tag",
+                      "label": "Specific power",
+                      "unit": "kW/cfm",
+                      "asset": "AC-02",
+                      "tag": "kw_cfm"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "anr-cooling",
+              "level": "Work center",
+              "label": "Cooling water",
+              "children": [
+                {
+                  "name": "ch-01",
+                  "level": "Work unit",
+                  "label": "Chiller 180 TR",
+                  "asset": "CH-01",
+                  "children": [
+                    {
+                      "name": "supply",
+                      "level": "Tag",
+                      "label": "Chilled water supply",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "supply"
+                    },
+                    {
+                      "name": "cop",
+                      "level": "Tag",
+                      "label": "COP",
+                      "unit": "",
+                      "asset": "CH-01",
+                      "tag": "cop"
+                    },
+                    {
+                      "name": "approach",
+                      "level": "Tag",
+                      "label": "Condenser approach",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "approach"
+                    }
+                  ]
+                },
+                {
+                  "name": "ct-01",
+                  "level": "Work unit",
+                  "label": "Cooling tower 1",
+                  "asset": "CT-01",
+                  "children": [
+                    {
+                      "name": "cold_water",
+                      "level": "Tag",
+                      "label": "Cold water",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "cold_water"
+                    },
+                    {
+                      "name": "approach",
+                      "level": "Tag",
+                      "label": "Approach to wet bulb",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "approach"
+                    },
+                    {
+                      "name": "fan_kw",
+                      "level": "Tag",
+                      "label": "Fan power",
+                      "unit": "kW",
+                      "asset": "CT-01",
+                      "tag": "fan_kw"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "anr-power",
+              "level": "Work center",
+              "label": "Power",
+              "children": [
+                {
+                  "name": "inc-01",
+                  "level": "Work unit",
+                  "label": "22 kV grid incomer",
+                  "asset": "INC-01",
+                  "children": [
+                    {
+                      "name": "kva",
+                      "level": "Tag",
+                      "label": "Demand",
+                      "unit": "kVA",
+                      "asset": "INC-01",
+                      "tag": "kva"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "INC-01",
+                      "tag": "pf"
+                    },
+                    {
+                      "name": "thd_v",
+                      "level": "Tag",
+                      "label": "Voltage THD",
+                      "unit": "%",
+                      "asset": "INC-01",
+                      "tag": "thd_v"
+                    }
+                  ]
+                },
+                {
+                  "name": "tr-01",
+                  "level": "Work unit",
+                  "label": "Transformer 2.5 MVA",
+                  "asset": "TR-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "%",
+                      "asset": "TR-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Oil temperature",
+                      "unit": "°C",
+                      "asset": "TR-01",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "thd",
+                      "level": "Tag",
+                      "label": "Current THD",
+                      "unit": "%",
+                      "asset": "TR-01",
+                      "tag": "thd"
+                    }
+                  ]
+                },
+                {
+                  "name": "dg-01",
+                  "level": "Work unit",
+                  "label": "DG set 1,010 kVA",
+                  "asset": "DG-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "%",
+                      "asset": "DG-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "sfc",
+                      "level": "Tag",
+                      "label": "Fuel for each kWh",
+                      "unit": "L/kWh",
+                      "asset": "DG-01",
+                      "tag": "sfc"
+                    },
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "Fuel in the tank",
+                      "unit": "%",
+                      "asset": "DG-01",
+                      "tag": "fuel"
+                    }
+                  ]
+                },
+                {
+                  "name": "pv-01",
+                  "level": "Work unit",
+                  "label": "Rooftop solar 1.4 MWp",
+                  "asset": "PV-01",
+                  "children": [
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "PV-01",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "pr",
+                      "level": "Tag",
+                      "label": "Performance ratio",
+                      "unit": "%",
+                      "asset": "PV-01",
+                      "tag": "pr"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pongalur",
+      "level": "Site",
+      "label": "Pongalur Plant",
+      "children": [
+        {
+          "name": "pgl-fb",
+          "level": "Area",
+          "label": "Pongalur · fine blanking",
+          "children": [
+            {
+              "name": "pgl-presses",
+              "level": "Work center",
+              "label": "Fine blanking presses",
+              "children": [
+                {
+                  "name": "fb-07",
+                  "level": "Work unit",
+                  "label": "Fine blanking press 630 T",
+                  "asset": "FB-07",
+                  "children": [
+                    {
+                      "name": "spm",
+                      "level": "Tag",
+                      "label": "Stroke rate",
+                      "unit": "spm",
+                      "asset": "FB-07",
+                      "tag": "spm"
+                    },
+                    {
+                      "name": "kwh_stroke",
+                      "level": "Tag",
+                      "label": "Energy per stroke",
+                      "unit": "Wh",
+                      "asset": "FB-07",
+                      "tag": "kwh_stroke"
+                    },
+                    {
+                      "name": "pack_kw",
+                      "level": "Tag",
+                      "label": "Hydraulic pack power",
+                      "unit": "kW",
+                      "asset": "FB-07",
+                      "tag": "pack_kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-bla-01",
+                  "level": "Work unit",
+                  "label": "Fine blanked plate vision",
+                  "asset": "VIS-BLA-01",
+                  "children": [
+                    {
+                      "name": "reject_ppm",
+                      "level": "Tag",
+                      "label": "Rejects",
+                      "unit": "ppm",
+                      "asset": "VIS-BLA-01",
+                      "tag": "reject_ppm"
+                    },
+                    {
+                      "name": "confidence",
+                      "level": "Tag",
+                      "label": "Model confidence",
+                      "unit": "%",
+                      "asset": "VIS-BLA-01",
+                      "tag": "confidence"
+                    },
+                    {
+                      "name": "false_rej",
+                      "level": "Tag",
+                      "label": "False rejects",
+                      "unit": "%",
+                      "asset": "VIS-BLA-01",
+                      "tag": "false_rej"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vallam-vadagal",
+      "level": "Site",
+      "label": "Vallam Vadagal Plant",
+      "children": [
+        {
+          "name": "vvg-sp",
+          "level": "Area",
+          "label": "Vallam Vadagal · sprockets",
+          "children": [
+            {
+              "name": "vvg-line-1",
+              "level": "Work center",
+              "label": "Sprocket line 1",
+              "children": [
+                {
+                  "name": "hb-11",
+                  "level": "Work unit",
+                  "label": "CNC hobber 11",
+                  "asset": "HB-11",
+                  "children": [
+                    {
+                      "name": "spindle_load",
+                      "level": "Tag",
+                      "label": "Spindle load",
+                      "unit": "%",
+                      "asset": "HB-11",
+                      "tag": "spindle_load"
+                    },
+                    {
+                      "name": "motor_current",
+                      "level": "Tag",
+                      "label": "Spindle motor current",
+                      "unit": "A",
+                      "asset": "HB-11",
+                      "tag": "motor_current"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "HB-11",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ih-04",
+                  "level": "Work unit",
+                  "label": "Induction hardening 4",
+                  "asset": "IH-04",
+                  "children": [
+                    {
+                      "name": "coil_power",
+                      "level": "Tag",
+                      "label": "Coil power",
+                      "unit": "kW",
+                      "asset": "IH-04",
+                      "tag": "coil_power"
+                    },
+                    {
+                      "name": "quench_flow",
+                      "level": "Tag",
+                      "label": "Quench water flow",
+                      "unit": "L/min",
+                      "asset": "IH-04",
+                      "tag": "quench_flow"
+                    },
+                    {
+                      "name": "kwh_pc",
+                      "level": "Tag",
+                      "label": "Energy per sprocket",
+                      "unit": "kWh/pc",
+                      "asset": "IH-04",
+                      "tag": "kwh_pc"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-spr-01",
+                  "level": "Work unit",
+                  "label": "Sprocket surface vision",
+                  "asset": "VIS-SPR-01",
+                  "children": [
+                    {
+                      "name": "reject_ppm",
+                      "level": "Tag",
+                      "label": "Rejects",
+                      "unit": "ppm",
+                      "asset": "VIS-SPR-01",
+                      "tag": "reject_ppm"
+                    },
+                    {
+                      "name": "confidence",
+                      "level": "Tag",
+                      "label": "Model confidence",
+                      "unit": "%",
+                      "asset": "VIS-SPR-01",
+                      "tag": "confidence"
+                    },
+                    {
+                      "name": "false_rej",
+                      "level": "Tag",
+                      "label": "False rejects",
+                      "unit": "%",
+                      "asset": "VIS-SPR-01",
+                      "tag": "false_rej"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bawal",
+      "level": "Site",
+      "label": "Bawal Plant",
+      "children": [
+        {
+          "name": "bwl-pw",
+          "level": "Area",
+          "label": "Bawal · power and kits",
+          "children": [
+            {
+              "name": "bwl-power",
+              "level": "Work center",
+              "label": "Power and kits",
+              "children": [
+                {
+                  "name": "inc-b1",
+                  "level": "Work unit",
+                  "label": "11 kV grid incomer",
+                  "asset": "INC-B1",
+                  "children": [
+                    {
+                      "name": "kva",
+                      "level": "Tag",
+                      "label": "Demand",
+                      "unit": "kVA",
+                      "asset": "INC-B1",
+                      "tag": "kva"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "INC-B1",
+                      "tag": "pf"
+                    },
+                    {
+                      "name": "thd_v",
+                      "level": "Tag",
+                      "label": "Voltage THD",
+                      "unit": "%",
+                      "asset": "INC-B1",
+                      "tag": "thd_v"
+                    }
+                  ]
+                },
+                {
+                  "name": "tr-b2",
+                  "level": "Work unit",
+                  "label": "Transformer 2 MVA",
+                  "asset": "TR-B2",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Load",
+                      "unit": "%",
+                      "asset": "TR-B2",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "oil_temp",
+                      "level": "Tag",
+                      "label": "Oil temperature",
+                      "unit": "°C",
+                      "asset": "TR-B2",
+                      "tag": "oil_temp"
+                    },
+                    {
+                      "name": "thd",
+                      "level": "Tag",
+                      "label": "Current THD",
+                      "unit": "%",
+                      "asset": "TR-B2",
+                      "tag": "thd"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-kit-01",
+                  "level": "Work unit",
+                  "label": "Kit packing camera",
+                  "asset": "VIS-KIT-01",
+                  "children": [
+                    {
+                      "name": "reject_ppm",
+                      "level": "Tag",
+                      "label": "Rejects",
+                      "unit": "ppm",
+                      "asset": "VIS-KIT-01",
+                      "tag": "reject_ppm"
+                    },
+                    {
+                      "name": "confidence",
+                      "level": "Tag",
+                      "label": "Model confidence",
+                      "unit": "%",
+                      "asset": "VIS-KIT-01",
+                      "tag": "confidence"
+                    },
+                    {
+                      "name": "false_rej",
+                      "level": "Tag",
+                      "label": "False rejects",
+                      "unit": "%",
+                      "asset": "VIS-KIT-01",
+                      "tag": "false_rej"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lgb-forge",
+      "level": "Site",
+      "label": "LGB Forge",
+      "children": [
+        {
+          "name": "frg-forge",
+          "level": "Area",
+          "label": "LGB Forge · forging",
+          "children": [
+            {
+              "name": "frg-cell-3",
+              "level": "Work center",
+              "label": "Forging cell 3",
+              "children": [
+                {
+                  "name": "bh-03",
+                  "level": "Work unit",
+                  "label": "Induction billet heater 900 kW",
+                  "asset": "BH-03",
+                  "children": [
+                    {
+                      "name": "exit_temp",
+                      "level": "Tag",
+                      "label": "Billet exit temperature",
+                      "unit": "°C",
+                      "asset": "BH-03",
+                      "tag": "exit_temp"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Heater power",
+                      "unit": "kW",
+                      "asset": "BH-03",
+                      "tag": "power"
+                    },
+                    {
+                      "name": "kwh_kg",
+                      "level": "Tag",
+                      "label": "Energy per kg",
+                      "unit": "kWh/kg",
+                      "asset": "BH-03",
+                      "tag": "kwh_kg"
+                    }
+                  ]
+                },
+                {
+                  "name": "vis-for-01",
+                  "level": "Work unit",
+                  "label": "Forging surface camera",
+                  "asset": "VIS-FOR-01",
+                  "children": [
+                    {
+                      "name": "reject_ppm",
+                      "level": "Tag",
+                      "label": "Rejects",
+                      "unit": "ppm",
+                      "asset": "VIS-FOR-01",
+                      "tag": "reject_ppm"
+                    },
+                    {
+                      "name": "confidence",
+                      "level": "Tag",
+                      "label": "Model confidence",
+                      "unit": "%",
+                      "asset": "VIS-FOR-01",
+                      "tag": "confidence"
+                    },
+                    {
+                      "name": "false_rej",
+                      "level": "Tag",
+                      "label": "False rejects",
+                      "unit": "%",
+                      "asset": "VIS-FOR-01",
+                      "tag": "false_rej"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

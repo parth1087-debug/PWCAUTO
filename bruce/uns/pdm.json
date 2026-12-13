@@ -1,0 +1,2588 @@
+{
+  "name": "vindhya-process",
+  "level": "Enterprise",
+  "label": "Vindhya Process Industries",
+  "children": [
+    {
+      "name": "bharuch",
+      "level": "Site",
+      "label": "Bharuch works",
+      "children": [
+        {
+          "name": "boiler",
+          "level": "Area",
+          "label": "Boiler house",
+          "children": [
+            {
+              "name": "fans",
+              "level": "Work center",
+              "label": "Boiler fans",
+              "children": [
+                {
+                  "name": "id-01",
+                  "level": "Work unit",
+                  "label": "ID fan 1 · 1,050 kW",
+                  "asset": "ID-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "ID-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "ID-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "ID-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "ID-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "ID-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "id-02",
+                  "level": "Work unit",
+                  "label": "ID fan 2 · 1,050 kW",
+                  "asset": "ID-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "ID-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "ID-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "ID-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "ID-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "ID-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "fd-01",
+                  "level": "Work unit",
+                  "label": "FD fan · 710 kW",
+                  "asset": "FD-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "FD-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "FD-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "FD-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "FD-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "FD-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "pa-01",
+                  "level": "Work unit",
+                  "label": "PA fan · 450 kW",
+                  "asset": "PA-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "PA-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "PA-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "PA-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "PA-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "PA-01",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "bfp",
+              "level": "Work center",
+              "label": "Boiler feed pumps",
+              "children": [
+                {
+                  "name": "bfp-01",
+                  "level": "Work unit",
+                  "label": "Boiler feed pump 1",
+                  "asset": "BFP-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BFP-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BFP-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BFP-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BFP-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "noise",
+                      "level": "Tag",
+                      "label": "Noise level",
+                      "unit": "dB(A)",
+                      "asset": "BFP-01",
+                      "tag": "noise"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BFP-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "bfp-02",
+                  "level": "Work unit",
+                  "label": "Boiler feed pump 2",
+                  "asset": "BFP-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BFP-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BFP-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BFP-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BFP-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "noise",
+                      "level": "Tag",
+                      "label": "Noise level",
+                      "unit": "dB(A)",
+                      "asset": "BFP-02",
+                      "tag": "noise"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BFP-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "bfp-03",
+                  "level": "Work unit",
+                  "label": "Boiler feed pump 3 (standby)",
+                  "asset": "BFP-03",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BFP-03",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BFP-03",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BFP-03",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BFP-03",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "noise",
+                      "level": "Tag",
+                      "label": "Noise level",
+                      "unit": "dB(A)",
+                      "asset": "BFP-03",
+                      "tag": "noise"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BFP-03",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "cw",
+              "level": "Work center",
+              "label": "Cooling water",
+              "children": [
+                {
+                  "name": "cwp-01",
+                  "level": "Work unit",
+                  "label": "CW pump 1",
+                  "asset": "CWP-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CWP-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CWP-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CWP-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CWP-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CWP-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "cwp-02",
+                  "level": "Work unit",
+                  "label": "CW pump 2",
+                  "asset": "CWP-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CWP-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CWP-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CWP-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CWP-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CWP-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "cwp-03",
+                  "level": "Work unit",
+                  "label": "CW pump 3",
+                  "asset": "CWP-03",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CWP-03",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CWP-03",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CWP-03",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CWP-03",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CWP-03",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "cwp-04",
+                  "level": "Work unit",
+                  "label": "CW pump 4 (standby)",
+                  "asset": "CWP-04",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CWP-04",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CWP-04",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CWP-04",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CWP-04",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CWP-04",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ctf-01",
+                  "level": "Work unit",
+                  "label": "Cooling tower fan 1",
+                  "asset": "CTF-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CTF-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CTF-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CTF-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CTF-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CTF-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ctf-02",
+                  "level": "Work unit",
+                  "label": "Cooling tower fan 2",
+                  "asset": "CTF-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CTF-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CTF-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CTF-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CTF-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CTF-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ctf-03",
+                  "level": "Work unit",
+                  "label": "Cooling tower fan 3",
+                  "asset": "CTF-03",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CTF-03",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CTF-03",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CTF-03",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CTF-03",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CTF-03",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ctf-04",
+                  "level": "Work unit",
+                  "label": "Cooling tower fan 4",
+                  "asset": "CTF-04",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CTF-04",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CTF-04",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CTF-04",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CTF-04",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CTF-04",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "air-chw",
+              "level": "Work center",
+              "label": "Compressed air and chilled water",
+              "children": [
+                {
+                  "name": "ac-01",
+                  "level": "Work unit",
+                  "label": "Screw compressor 1 · 250 kW",
+                  "asset": "AC-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "AC-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "AC-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "AC-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "AC-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "AC-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ac-02",
+                  "level": "Work unit",
+                  "label": "Screw compressor 2 · 250 kW",
+                  "asset": "AC-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "AC-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "AC-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "AC-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "AC-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "AC-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ac-03",
+                  "level": "Work unit",
+                  "label": "Screw compressor 3 · 250 kW",
+                  "asset": "AC-03",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "AC-03",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "AC-03",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "AC-03",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "AC-03",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "AC-03",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ch-01",
+                  "level": "Work unit",
+                  "label": "Centrifugal chiller 1 · 800 TR",
+                  "asset": "CH-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CH-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CH-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CH-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CH-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ch-02",
+                  "level": "Work unit",
+                  "label": "Centrifugal chiller 2 · 800 TR",
+                  "asset": "CH-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CH-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CH-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CH-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CH-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CH-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "chwp-01",
+                  "level": "Work unit",
+                  "label": "Chilled water pump 1",
+                  "asset": "CHWP-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CHWP-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CHWP-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CHWP-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CHWP-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CHWP-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "chwp-02",
+                  "level": "Work unit",
+                  "label": "Chilled water pump 2",
+                  "asset": "CHWP-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CHWP-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CHWP-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CHWP-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CHWP-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CHWP-02",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "water",
+              "level": "Work center",
+              "label": "Raw water and fire",
+              "children": [
+                {
+                  "name": "rwp-01",
+                  "level": "Work unit",
+                  "label": "Raw water pump",
+                  "asset": "RWP-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "RWP-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "RWP-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "RWP-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "RWP-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "RWP-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "fhp-01",
+                  "level": "Work unit",
+                  "label": "Fire hydrant pump",
+                  "asset": "FHP-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "FHP-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "FHP-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "FHP-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "FHP-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "FHP-01",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "process",
+          "level": "Area",
+          "label": "Process",
+          "children": [
+            {
+              "name": "blowers",
+              "level": "Work center",
+              "label": "Process air blowers",
+              "children": [
+                {
+                  "name": "bl-01",
+                  "level": "Work unit",
+                  "label": "Process air blower 1",
+                  "asset": "BL-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BL-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BL-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BL-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BL-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BL-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "bl-02",
+                  "level": "Work unit",
+                  "label": "Process air blower 2",
+                  "asset": "BL-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BL-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BL-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BL-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BL-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BL-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "bl-03",
+                  "level": "Work unit",
+                  "label": "Process air blower 3",
+                  "asset": "BL-03",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BL-03",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BL-03",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BL-03",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BL-03",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BL-03",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "bl-04",
+                  "level": "Work unit",
+                  "label": "Process air blower 4",
+                  "asset": "BL-04",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BL-04",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BL-04",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BL-04",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BL-04",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BL-04",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "reaction",
+              "level": "Work center",
+              "label": "Reactors and mixers",
+              "children": [
+                {
+                  "name": "mx-01",
+                  "level": "Work unit",
+                  "label": "Reactor agitator 1",
+                  "asset": "MX-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "MX-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "MX-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "MX-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "MX-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "MX-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "mx-02",
+                  "level": "Work unit",
+                  "label": "Reactor agitator 2",
+                  "asset": "MX-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "MX-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "MX-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "MX-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "MX-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "MX-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "mx-03",
+                  "level": "Work unit",
+                  "label": "Slurry mixer",
+                  "asset": "MX-03",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "MX-03",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "MX-03",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "MX-03",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "MX-03",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "MX-03",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "vp-01",
+                  "level": "Work unit",
+                  "label": "Vacuum pump 1",
+                  "asset": "VP-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "VP-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "VP-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "VP-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "VP-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "VP-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "vp-02",
+                  "level": "Work unit",
+                  "label": "Vacuum pump 2",
+                  "asset": "VP-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "VP-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "VP-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "VP-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "VP-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "VP-02",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "extrusion",
+              "level": "Work center",
+              "label": "Extrusion",
+              "children": [
+                {
+                  "name": "ex-01",
+                  "level": "Work unit",
+                  "label": "Extruder 1 main motor",
+                  "asset": "EX-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "EX-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "EX-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "EX-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "EX-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "EX-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ex-02",
+                  "level": "Work unit",
+                  "label": "Extruder 2 main motor",
+                  "asset": "EX-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "EX-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "EX-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "EX-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "EX-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "EX-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "gb-ex1",
+                  "level": "Work unit",
+                  "label": "Extruder 1 gearbox",
+                  "asset": "GB-EX1",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "GB-EX1",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "GB-EX1",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "GB-EX1",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "GB-EX1",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "GB-EX1",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "gb-ex2",
+                  "level": "Work unit",
+                  "label": "Extruder 2 gearbox",
+                  "asset": "GB-EX2",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "GB-EX2",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "GB-EX2",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "GB-EX2",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "GB-EX2",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "GB-EX2",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "etp",
+          "level": "Area",
+          "label": "Effluent treatment",
+          "children": [
+            {
+              "name": "etp",
+              "level": "Work center",
+              "label": "ETP",
+              "children": [
+                {
+                  "name": "ab-01",
+                  "level": "Work unit",
+                  "label": "Aeration blower 1",
+                  "asset": "AB-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "AB-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "AB-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "AB-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "AB-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "AB-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ab-02",
+                  "level": "Work unit",
+                  "label": "Aeration blower 2",
+                  "asset": "AB-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "AB-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "AB-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "AB-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "AB-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "AB-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "sp-01",
+                  "level": "Work unit",
+                  "label": "Sludge pump",
+                  "asset": "SP-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "SP-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "SP-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "SP-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "SP-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "SP-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "tp-01",
+                  "level": "Work unit",
+                  "label": "Treated water pump",
+                  "asset": "TP-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "TP-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "TP-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "TP-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "TP-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "TP-01",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "handling",
+          "level": "Area",
+          "label": "Material handling",
+          "children": [
+            {
+              "name": "crushing",
+              "level": "Work center",
+              "label": "Crushing",
+              "children": [
+                {
+                  "name": "cr-01",
+                  "level": "Work unit",
+                  "label": "Coal crusher",
+                  "asset": "CR-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "CR-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "CR-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "CR-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "CR-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "CR-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "hm-01",
+                  "level": "Work unit",
+                  "label": "Hammer mill",
+                  "asset": "HM-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "HM-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "HM-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "HM-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "HM-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "HM-01",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "conveyors",
+              "level": "Work center",
+              "label": "Conveyors",
+              "children": [
+                {
+                  "name": "bc-01",
+                  "level": "Work unit",
+                  "label": "Belt conveyor 1 drive",
+                  "asset": "BC-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BC-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BC-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BC-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BC-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BC-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "bc-02",
+                  "level": "Work unit",
+                  "label": "Belt conveyor 2 drive",
+                  "asset": "BC-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BC-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BC-02",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BC-02",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BC-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BC-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "bc-03",
+                  "level": "Work unit",
+                  "label": "Belt conveyor 3 drive",
+                  "asset": "BC-03",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BC-03",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BC-03",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BC-03",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BC-03",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BC-03",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "bc-04",
+                  "level": "Work unit",
+                  "label": "Belt conveyor 4 drive",
+                  "asset": "BC-04",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BC-04",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BC-04",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BC-04",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BC-04",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BC-04",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "bc-05",
+                  "level": "Work unit",
+                  "label": "Belt conveyor 5 drive",
+                  "asset": "BC-05",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BC-05",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BC-05",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BC-05",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BC-05",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BC-05",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "be-01",
+                  "level": "Work unit",
+                  "label": "Bucket elevator drive",
+                  "asset": "BE-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "BE-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "BE-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "BE-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "BE-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "BE-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "sc-01",
+                  "level": "Work unit",
+                  "label": "Screw conveyor drive",
+                  "asset": "SC-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Vibration velocity, RMS (worst axis)",
+                      "unit": "mm/s",
+                      "asset": "SC-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "acc",
+                      "level": "Tag",
+                      "label": "Vibration acceleration, RMS",
+                      "unit": "g",
+                      "asset": "SC-01",
+                      "tag": "acc"
+                    },
+                    {
+                      "name": "env",
+                      "level": "Tag",
+                      "label": "Acceleration envelope (bearing)",
+                      "unit": "gE",
+                      "asset": "SC-01",
+                      "tag": "env"
+                    },
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Bearing housing temperature",
+                      "unit": "°C",
+                      "asset": "SC-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Motor power",
+                      "unit": "kW",
+                      "asset": "SC-01",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "power",
+          "level": "Area",
+          "label": "Power",
+          "children": [
+            {
+              "name": "pcc",
+              "level": "Work center",
+              "label": "33 kV supply",
+              "children": [
+                {
+                  "name": "pcc-01",
+                  "level": "Work unit",
+                  "label": "Main 33 kV PCC incomer",
+                  "asset": "PCC-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "MW",
+                      "asset": "PCC-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "PCC-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,8 +2,37 @@
 import { RELATIONS as ems, REL_LABEL } from './ems.js';
 import { RELATIONS as textiles } from './textiles.js';
 import { RELATIONS as pipes } from './pipes.js';
+import { RELATIONS as auto } from './auto.js';
+import { RELATIONS as cement } from './cement.js';
+import { RELATIONS as steel } from './steel.js';
+import { RELATIONS as pharmaApi } from './pharma-api.js';
+import { RELATIONS as pharmaFormulation } from './pharma-formulation.js';
+import { RELATIONS as solar } from './solar.js';
+import { RELATIONS as wind } from './wind.js';
+import { RELATIONS as lgb } from './lgb.js';
+import { RELATIONS as tyre } from './tyre.js';
+import { RELATIONS as power } from './power.js';
+import { RELATIONS as chemicals } from './chemicals.js';
+import { RELATIONS as safety } from './safety.js';
+import { RELATIONS as sheetVision } from './sheet-vision.js';
+import { RELATIONS as conveyor } from './conveyor.js';
+import { RELATIONS as logbook } from './logbook.js';
+import { RELATIONS as cables } from './cables.js';
+import { RELATIONS as biscuits } from './biscuits.js';
+import { RELATIONS as cmms } from './cmms.js';
+import { RELATIONS as oee } from './oee.js';
+import { RELATIONS as copper } from './copper.js';
+import { RELATIONS as aluminium } from './aluminium.js';
+import { RELATIONS as refinery } from './refinery.js';
+import { RELATIONS as automobile } from './automobile.js';
+import { RELATIONS as pulpFibre } from './pulp-fibre.js';
+import { RELATIONS as pulpPaper } from './pulp-paper.js';
+import { RELATIONS as fertilizers } from './fertilizers.js';
+import { RELATIONS as pdm } from './pdm.js';
+import { RELATIONS as chips } from './chips.js';
+import { RELATIONS as airport } from './airport.js';
 export { REL_LABEL };
-export const ONTOLOGY = { ems, textiles, pipes };
+export const ONTOLOGY = { ems, textiles, pipes, auto, cement, steel, 'pharma-api': pharmaApi, 'pharma-formulation': pharmaFormulation, solar, wind, lgb, tyre, power, chemicals, safety, 'sheet-vision': sheetVision, conveyor, logbook, cables, biscuits, cmms, oee, copper, aluminium, refinery, automobile, 'pulp-fibre': pulpFibre, 'pulp-paper': pulpPaper, fertilizers, pdm, chips, airport };
 /** Relations of one asset: { up: [...], down: [...] } each { asset, rel, note }. */
 export function relationsOf(demoId, assetId) {
   const all = ONTOLOGY[demoId] || [];

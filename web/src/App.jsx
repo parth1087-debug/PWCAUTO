@@ -217,7 +217,7 @@ export default function App() {
   );
 }
 
-const SEC_ICON = { decision: Lightbulb, monitoring: MonitorDot, overview: LayoutDashboard, production: Activity, quality: Target, maintenance: Wrench, utility: Zap };
+const SEC_ICON = { twins: Box, decision: Lightbulb, monitoring: MonitorDot, overview: LayoutDashboard, production: Activity, quality: Target, maintenance: Wrench, utility: Zap };
 
 /** The in-place Copilot panel. Expand widens it over the page for long answers, tables and charts; the choice is remembered. */
 function CopilotPanel({ panel, close }) {

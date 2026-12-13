@@ -1,0 +1,444 @@
+{
+  "demo": "ems",
+  "workspace": "ws_qFAh35wBgB",
+  "relations": [
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "TR-01",
+      "note": "33 kV feeder"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "TR-02",
+      "note": "33 kV feeder"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "BB-01",
+      "note": "415 V incomer ACB"
+    },
+    {
+      "from": "TR-02",
+      "relation": "feeds",
+      "to": "BB-02",
+      "note": "415 V incomer ACB"
+    },
+    {
+      "from": "BB-01",
+      "relation": "feeds",
+      "to": "BC-01",
+      "note": "bus coupler, normally open"
+    },
+    {
+      "from": "BC-01",
+      "relation": "feeds",
+      "to": "BB-02",
+      "note": "bus coupler, normally open"
+    },
+    {
+      "from": "SOL-01",
+      "relation": "feeds",
+      "to": "BB-01",
+      "note": "1 MWp rooftop solar"
+    },
+    {
+      "from": "DG-01",
+      "relation": "feeds",
+      "to": "BB-02",
+      "note": "DG bus"
+    },
+    {
+      "from": "DG-02",
+      "relation": "feeds",
+      "to": "BB-02",
+      "note": "DG bus"
+    },
+    {
+      "from": "BB-01",
+      "relation": "feeds",
+      "to": "MCC-01",
+      "note": "process block"
+    },
+    {
+      "from": "BB-01",
+      "relation": "feeds",
+      "to": "MCC-02",
+      "note": "utility block"
+    },
+    {
+      "from": "BB-01",
+      "relation": "feeds",
+      "to": "UPS-01",
+      "note": "critical loads"
+    },
+    {
+      "from": "BB-02",
+      "relation": "feeds",
+      "to": "MCC-03",
+      "note": "HVAC"
+    },
+    {
+      "from": "BB-02",
+      "relation": "feeds",
+      "to": "VFD-01",
+      "note": "VFD panel"
+    },
+    {
+      "from": "BB-02",
+      "relation": "feeds",
+      "to": "VFD-02",
+      "note": "VFD panel"
+    },
+    {
+      "from": "BB-02",
+      "relation": "feeds",
+      "to": "VFD-03",
+      "note": "VFD panel"
+    },
+    {
+      "from": "BB-02",
+      "relation": "feeds",
+      "to": "VFD-04",
+      "note": "VFD panel"
+    },
+    {
+      "from": "BB-02",
+      "relation": "feeds",
+      "to": "VFD-05",
+      "note": "VFD panel"
+    },
+    {
+      "from": "APFC-01",
+      "relation": "compensates",
+      "to": "BB-01",
+      "note": "reactive power, target PF 0.99"
+    },
+    {
+      "from": "HF-01",
+      "relation": "compensates",
+      "to": "BB-02",
+      "note": "5th and 7th harmonics from the drives"
+    },
+    {
+      "from": "DG-01",
+      "relation": "backs_up",
+      "to": "GRID-01",
+      "note": "grid outage"
+    },
+    {
+      "from": "DG-02",
+      "relation": "backs_up",
+      "to": "GRID-01",
+      "note": "grid outage"
+    },
+    {
+      "from": "UPS-01",
+      "relation": "backs_up",
+      "to": "MCC-01",
+      "note": "ride-through for controls"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "AC-01"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "AC-02"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "AC-03"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "AC-04"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "ADR-01"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "RO-01"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "ETP-01"
+    },
+    {
+      "from": "MCC-02",
+      "relation": "feeds",
+      "to": "BLR-02",
+      "note": "fans and feeders"
+    },
+    {
+      "from": "MCC-03",
+      "relation": "feeds",
+      "to": "CH-01"
+    },
+    {
+      "from": "MCC-03",
+      "relation": "feeds",
+      "to": "CH-02"
+    },
+    {
+      "from": "MCC-03",
+      "relation": "feeds",
+      "to": "CH-03"
+    },
+    {
+      "from": "MCC-03",
+      "relation": "feeds",
+      "to": "PCHP-01"
+    },
+    {
+      "from": "MCC-03",
+      "relation": "feeds",
+      "to": "PCHP-02"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "ADR-01",
+      "note": "wet air"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "ADR-01",
+      "note": "wet air"
+    },
+    {
+      "from": "AC-03",
+      "relation": "supplies",
+      "to": "ADR-01",
+      "note": "wet air, VSD trim"
+    },
+    {
+      "from": "AC-04",
+      "relation": "supplies",
+      "to": "ADR-01",
+      "note": "wet air"
+    },
+    {
+      "from": "ADR-01",
+      "relation": "supplies",
+      "to": "AR-01",
+      "note": "dry air"
+    },
+    {
+      "from": "AR-01",
+      "relation": "supplies",
+      "to": "MCC-01",
+      "note": "plant air header to the process block"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "PCHP-01",
+      "note": "chilled water"
+    },
+    {
+      "from": "CH-02",
+      "relation": "supplies",
+      "to": "PCHP-01",
+      "note": "chilled water"
+    },
+    {
+      "from": "CH-03",
+      "relation": "supplies",
+      "to": "PCHP-02",
+      "note": "chilled water"
+    },
+    {
+      "from": "PCHP-01",
+      "relation": "supplies",
+      "to": "VFD-03",
+      "note": "primary to secondary loop"
+    },
+    {
+      "from": "PCHP-02",
+      "relation": "supplies",
+      "to": "VFD-03",
+      "note": "primary to secondary loop"
+    },
+    {
+      "from": "VFD-03",
+      "relation": "drives",
+      "to": "PCHP-01",
+      "note": "secondary CHW pump speed"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "CH-01",
+      "note": "condenser water"
+    },
+    {
+      "from": "CT-02",
+      "relation": "supplies",
+      "to": "CH-02",
+      "note": "condenser water"
+    },
+    {
+      "from": "CT-02",
+      "relation": "supplies",
+      "to": "CH-03",
+      "note": "condenser water"
+    },
+    {
+      "from": "VFD-04",
+      "relation": "drives",
+      "to": "CT-01",
+      "note": "tower fan"
+    },
+    {
+      "from": "VFD-05",
+      "relation": "drives",
+      "to": "CT-02",
+      "note": "tower fan"
+    },
+    {
+      "from": "RO-01",
+      "relation": "supplies",
+      "to": "CT-01",
+      "note": "make-up water"
+    },
+    {
+      "from": "RO-01",
+      "relation": "supplies",
+      "to": "CT-02",
+      "note": "make-up water"
+    },
+    {
+      "from": "GMS-01",
+      "relation": "supplies",
+      "to": "PRS-01",
+      "note": "PNG at line pressure"
+    },
+    {
+      "from": "PRS-01",
+      "relation": "supplies",
+      "to": "BLR-01",
+      "note": "PNG at burner pressure"
+    },
+    {
+      "from": "PRS-01",
+      "relation": "supplies",
+      "to": "TFH-01",
+      "note": "PNG at burner pressure"
+    },
+    {
+      "from": "BLR-01",
+      "relation": "supplies",
+      "to": "SH-01",
+      "note": "steam 10.5 bar"
+    },
+    {
+      "from": "BLR-02",
+      "relation": "supplies",
+      "to": "SH-01",
+      "note": "steam 10.5 bar"
+    },
+    {
+      "from": "SH-01",
+      "relation": "supplies",
+      "to": "PRDS-01",
+      "note": "HP steam"
+    },
+    {
+      "from": "PRDS-01",
+      "relation": "supplies",
+      "to": "STZ-01",
+      "note": "LP steam, process block"
+    },
+    {
+      "from": "PRDS-01",
+      "relation": "supplies",
+      "to": "STZ-02",
+      "note": "LP steam, utility block"
+    },
+    {
+      "from": "STZ-01",
+      "relation": "supplies",
+      "to": "CRS-01",
+      "note": "condensate"
+    },
+    {
+      "from": "STZ-02",
+      "relation": "supplies",
+      "to": "CRS-01",
+      "note": "condensate"
+    },
+    {
+      "from": "CRS-01",
+      "relation": "supplies",
+      "to": "BLR-01",
+      "note": "feed water"
+    },
+    {
+      "from": "CRS-01",
+      "relation": "supplies",
+      "to": "BLR-02",
+      "note": "feed water"
+    },
+    {
+      "from": "RO-01",
+      "relation": "supplies",
+      "to": "CRS-01",
+      "note": "make-up water"
+    },
+    {
+      "from": "ETP-01",
+      "relation": "supplies",
+      "to": "RO-01",
+      "note": "treated water for reuse"
+    },
+    {
+      "from": "HF-01",
+      "relation": "causes",
+      "to": "TR-02",
+      "note": "filter offline → harmonic heating of the winding"
+    },
+    {
+      "from": "VFD-03",
+      "relation": "causes",
+      "to": "TR-02",
+      "note": "drive harmonics (THD-I) on BB-02"
+    },
+    {
+      "from": "AR-01",
+      "relation": "causes",
+      "to": "AC-03",
+      "note": "air leaks keep the VSD compressor loaded"
+    },
+    {
+      "from": "CT-02",
+      "relation": "causes",
+      "to": "CH-02",
+      "note": "high condenser water temperature and fouling raise kW/TR"
+    },
+    {
+      "from": "STZ-01",
+      "relation": "causes",
+      "to": "BLR-01",
+      "note": "failed traps raise steam and gas demand"
+    },
+    {
+      "from": "BB-01",
+      "relation": "causes",
+      "to": "MCC-01",
+      "note": "hot Y-phase joint is a trip risk for the process block"
+    }
+  ]
+}

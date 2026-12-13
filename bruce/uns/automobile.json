@@ -1,0 +1,580 @@
+{
+  "name": "pratham-motors",
+  "level": "Enterprise",
+  "label": "Pratham Motors",
+  "children": [
+    {
+      "name": "dholera",
+      "level": "Site",
+      "label": "Dholera car plant",
+      "children": [
+        {
+          "name": "press",
+          "level": "Area",
+          "label": "Press shop",
+          "children": [
+            {
+              "name": "press",
+              "level": "Work center",
+              "label": "Tandem line 1",
+              "children": [
+                {
+                  "name": "pr-01",
+                  "level": "Work unit",
+                  "label": "Tandem press line 1",
+                  "asset": "PR-01",
+                  "children": [
+                    {
+                      "name": "spm",
+                      "level": "Tag",
+                      "label": "Strokes per minute",
+                      "unit": "spm",
+                      "asset": "PR-01",
+                      "tag": "spm"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Lead press tonnage",
+                      "unit": "% of rated",
+                      "asset": "PR-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "oee",
+                      "level": "Tag",
+                      "label": "Press line OEE",
+                      "unit": "%",
+                      "asset": "PR-01",
+                      "tag": "oee"
+                    },
+                    {
+                      "name": "change",
+                      "level": "Tag",
+                      "label": "Last die change",
+                      "unit": "min",
+                      "asset": "PR-01",
+                      "tag": "change"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "body",
+          "level": "Area",
+          "label": "Body shop",
+          "children": [
+            {
+              "name": "biw",
+              "level": "Work center",
+              "label": "Body-in-white",
+              "children": [
+                {
+                  "name": "bw-r12",
+                  "level": "Work unit",
+                  "label": "Robot cell R12 · side frame to roof",
+                  "asset": "BW-R12",
+                  "children": [
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Weld current (average)",
+                      "unit": "kA",
+                      "asset": "BW-R12",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "expel",
+                      "level": "Tag",
+                      "label": "Expulsion (spatter) rate",
+                      "unit": "%",
+                      "asset": "BW-R12",
+                      "tag": "expel"
+                    },
+                    {
+                      "name": "tip",
+                      "level": "Tag",
+                      "label": "Tip wear (since change)",
+                      "unit": "%",
+                      "asset": "BW-R12",
+                      "tag": "tip"
+                    },
+                    {
+                      "name": "dress",
+                      "level": "Tag",
+                      "label": "Tip dress quality",
+                      "unit": "%",
+                      "asset": "BW-R12",
+                      "tag": "dress"
+                    }
+                  ]
+                },
+                {
+                  "name": "bw-r27",
+                  "level": "Work unit",
+                  "label": "Robot cell R27 · underbody",
+                  "asset": "BW-R27",
+                  "children": [
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Weld current (average)",
+                      "unit": "kA",
+                      "asset": "BW-R27",
+                      "tag": "current"
+                    },
+                    {
+                      "name": "expel",
+                      "level": "Tag",
+                      "label": "Expulsion (spatter) rate",
+                      "unit": "%",
+                      "asset": "BW-R27",
+                      "tag": "expel"
+                    },
+                    {
+                      "name": "tip",
+                      "level": "Tag",
+                      "label": "Tip wear (since change)",
+                      "unit": "%",
+                      "asset": "BW-R27",
+                      "tag": "tip"
+                    },
+                    {
+                      "name": "dress",
+                      "level": "Tag",
+                      "label": "Tip dress quality",
+                      "unit": "%",
+                      "asset": "BW-R27",
+                      "tag": "dress"
+                    }
+                  ]
+                },
+                {
+                  "name": "bw-gf",
+                  "level": "Work unit",
+                  "label": "Gap and flush station",
+                  "asset": "BW-GF",
+                  "children": [
+                    {
+                      "name": "gap",
+                      "level": "Tag",
+                      "label": "Rear door gap (average)",
+                      "unit": "mm",
+                      "asset": "BW-GF",
+                      "tag": "gap"
+                    },
+                    {
+                      "name": "flush",
+                      "level": "Tag",
+                      "label": "Rear door flush (worst point)",
+                      "unit": "mm",
+                      "asset": "BW-GF",
+                      "tag": "flush"
+                    },
+                    {
+                      "name": "ok",
+                      "level": "Tag",
+                      "label": "Bodies in tolerance",
+                      "unit": "%",
+                      "asset": "BW-GF",
+                      "tag": "ok"
+                    }
+                  ]
+                },
+                {
+                  "name": "buf-wbs",
+                  "level": "Work unit",
+                  "label": "White body store",
+                  "asset": "BUF-WBS",
+                  "children": [
+                    {
+                      "name": "bodies",
+                      "level": "Tag",
+                      "label": "Bodies in buffer",
+                      "unit": "count",
+                      "asset": "BUF-WBS",
+                      "tag": "bodies"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "paint",
+          "level": "Area",
+          "label": "Paint shop",
+          "children": [
+            {
+              "name": "paint",
+              "level": "Work center",
+              "label": "Topcoat line",
+              "children": [
+                {
+                  "name": "pt-booth",
+                  "level": "Work unit",
+                  "label": "Topcoat booth",
+                  "asset": "PT-BOOTH",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Booth air temperature",
+                      "unit": "°C",
+                      "asset": "PT-BOOTH",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Booth relative humidity",
+                      "unit": "%",
+                      "asset": "PT-BOOTH",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "down",
+                      "level": "Tag",
+                      "label": "Downdraft air velocity",
+                      "unit": "m/s",
+                      "asset": "PT-BOOTH",
+                      "tag": "down"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Ceiling filter pressure drop",
+                      "unit": "Pa",
+                      "asset": "PT-BOOTH",
+                      "tag": "dp"
+                    }
+                  ]
+                },
+                {
+                  "name": "pt-oven",
+                  "level": "Work unit",
+                  "label": "Topcoat oven",
+                  "asset": "PT-OVEN",
+                  "children": [
+                    {
+                      "name": "zone",
+                      "level": "Tag",
+                      "label": "Zone 3 air temperature",
+                      "unit": "°C",
+                      "asset": "PT-OVEN",
+                      "tag": "zone"
+                    },
+                    {
+                      "name": "pti",
+                      "level": "Tag",
+                      "label": "Cure index on the roof (metal temperature)",
+                      "unit": "%",
+                      "asset": "PT-OVEN",
+                      "tag": "pti"
+                    },
+                    {
+                      "name": "gas",
+                      "level": "Tag",
+                      "label": "Gas per car",
+                      "unit": "Nm³",
+                      "asset": "PT-OVEN",
+                      "tag": "gas"
+                    }
+                  ]
+                },
+                {
+                  "name": "pt-insp",
+                  "level": "Work unit",
+                  "label": "Paint defect tunnel",
+                  "asset": "PT-INSP",
+                  "children": [
+                    {
+                      "name": "dpu",
+                      "level": "Tag",
+                      "label": "Paint defects per car",
+                      "unit": "DPU",
+                      "asset": "PT-INSP",
+                      "tag": "dpu"
+                    },
+                    {
+                      "name": "dirt",
+                      "level": "Tag",
+                      "label": "Dirt and fibre defects per car",
+                      "unit": "DPU",
+                      "asset": "PT-INSP",
+                      "tag": "dirt"
+                    },
+                    {
+                      "name": "ftr",
+                      "level": "Tag",
+                      "label": "Paint first time right",
+                      "unit": "%",
+                      "asset": "PT-INSP",
+                      "tag": "ftr"
+                    }
+                  ]
+                },
+                {
+                  "name": "buf-pbs",
+                  "level": "Work unit",
+                  "label": "Painted body store",
+                  "asset": "BUF-PBS",
+                  "children": [
+                    {
+                      "name": "bodies",
+                      "level": "Tag",
+                      "label": "Bodies in buffer",
+                      "unit": "count",
+                      "asset": "BUF-PBS",
+                      "tag": "bodies"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "assembly",
+          "level": "Area",
+          "label": "Assembly",
+          "children": [
+            {
+              "name": "asm",
+              "level": "Work center",
+              "label": "Trim, chassis and final",
+              "children": [
+                {
+                  "name": "asm-trim",
+                  "level": "Work unit",
+                  "label": "Trim line",
+                  "asset": "ASM-TRIM",
+                  "children": [
+                    {
+                      "name": "jph",
+                      "level": "Tag",
+                      "label": "Cars per hour",
+                      "unit": "cars/h",
+                      "asset": "ASM-TRIM",
+                      "tag": "jph"
+                    },
+                    {
+                      "name": "takt",
+                      "level": "Tag",
+                      "label": "Stations within takt",
+                      "unit": "%",
+                      "asset": "ASM-TRIM",
+                      "tag": "takt"
+                    },
+                    {
+                      "name": "stops",
+                      "level": "Tag",
+                      "label": "Line stop time this shift",
+                      "unit": "min",
+                      "asset": "ASM-TRIM",
+                      "tag": "stops"
+                    },
+                    {
+                      "name": "andon",
+                      "level": "Tag",
+                      "label": "Open andon calls",
+                      "unit": "count",
+                      "asset": "ASM-TRIM",
+                      "tag": "andon"
+                    }
+                  ]
+                },
+                {
+                  "name": "asm-chs",
+                  "level": "Work unit",
+                  "label": "Chassis line (marriage)",
+                  "asset": "ASM-CHS",
+                  "children": [
+                    {
+                      "name": "jph",
+                      "level": "Tag",
+                      "label": "Cars per hour",
+                      "unit": "cars/h",
+                      "asset": "ASM-CHS",
+                      "tag": "jph"
+                    },
+                    {
+                      "name": "takt",
+                      "level": "Tag",
+                      "label": "Stations within takt",
+                      "unit": "%",
+                      "asset": "ASM-CHS",
+                      "tag": "takt"
+                    },
+                    {
+                      "name": "stops",
+                      "level": "Tag",
+                      "label": "Line stop time this shift",
+                      "unit": "min",
+                      "asset": "ASM-CHS",
+                      "tag": "stops"
+                    },
+                    {
+                      "name": "andon",
+                      "level": "Tag",
+                      "label": "Open andon calls",
+                      "unit": "count",
+                      "asset": "ASM-CHS",
+                      "tag": "andon"
+                    }
+                  ]
+                },
+                {
+                  "name": "asm-fin",
+                  "level": "Work unit",
+                  "label": "Final line",
+                  "asset": "ASM-FIN",
+                  "children": [
+                    {
+                      "name": "jph",
+                      "level": "Tag",
+                      "label": "Cars per hour",
+                      "unit": "cars/h",
+                      "asset": "ASM-FIN",
+                      "tag": "jph"
+                    },
+                    {
+                      "name": "takt",
+                      "level": "Tag",
+                      "label": "Stations within takt",
+                      "unit": "%",
+                      "asset": "ASM-FIN",
+                      "tag": "takt"
+                    },
+                    {
+                      "name": "stops",
+                      "level": "Tag",
+                      "label": "Line stop time this shift",
+                      "unit": "min",
+                      "asset": "ASM-FIN",
+                      "tag": "stops"
+                    },
+                    {
+                      "name": "andon",
+                      "level": "Tag",
+                      "label": "Open andon calls",
+                      "unit": "count",
+                      "asset": "ASM-FIN",
+                      "tag": "andon"
+                    }
+                  ]
+                },
+                {
+                  "name": "tq-07",
+                  "level": "Work unit",
+                  "label": "Nutrunner C-07 · front suspension",
+                  "asset": "TQ-07",
+                  "children": [
+                    {
+                      "name": "nm",
+                      "level": "Tag",
+                      "label": "Final torque (average)",
+                      "unit": "Nm",
+                      "asset": "TQ-07",
+                      "tag": "nm"
+                    },
+                    {
+                      "name": "angle",
+                      "level": "Tag",
+                      "label": "Final angle (average)",
+                      "unit": "°",
+                      "asset": "TQ-07",
+                      "tag": "angle"
+                    },
+                    {
+                      "name": "nok",
+                      "level": "Tag",
+                      "label": "Bolts NOK",
+                      "unit": "%",
+                      "asset": "TQ-07",
+                      "tag": "nok"
+                    }
+                  ]
+                },
+                {
+                  "name": "eol-01",
+                  "level": "Work unit",
+                  "label": "End-of-line test",
+                  "asset": "EOL-01",
+                  "children": [
+                    {
+                      "name": "ftt",
+                      "level": "Tag",
+                      "label": "First time through (all gates)",
+                      "unit": "%",
+                      "asset": "EOL-01",
+                      "tag": "ftt"
+                    },
+                    {
+                      "name": "leak",
+                      "level": "Tag",
+                      "label": "Water test leaks",
+                      "unit": "%",
+                      "asset": "EOL-01",
+                      "tag": "leak"
+                    },
+                    {
+                      "name": "roll",
+                      "level": "Tag",
+                      "label": "Roller and brake test fails",
+                      "unit": "%",
+                      "asset": "EOL-01",
+                      "tag": "roll"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "power",
+              "level": "Work center",
+              "label": "Power",
+              "children": [
+                {
+                  "name": "grid-01",
+                  "level": "Work unit",
+                  "label": "Plant main incomer",
+                  "asset": "GRID-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "GRID-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "kwhcar",
+                      "level": "Tag",
+                      "label": "Energy per car",
+                      "unit": "kWh/car",
+                      "asset": "GRID-01",
+                      "tag": "kwhcar"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

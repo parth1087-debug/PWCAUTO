@@ -1,0 +1,408 @@
+{
+  "demo": "pdm",
+  "workspace": "ws_AJXB6Gn71P",
+  "relations": [
+    {
+      "from": "CR-01",
+      "relation": "flows",
+      "to": "BC-01",
+      "note": "crushed coal"
+    },
+    {
+      "from": "BC-01",
+      "relation": "flows",
+      "to": "BC-02",
+      "note": "transfer"
+    },
+    {
+      "from": "BC-02",
+      "relation": "flows",
+      "to": "BC-03",
+      "note": "transfer to the bunkers"
+    },
+    {
+      "from": "HM-01",
+      "relation": "flows",
+      "to": "BC-04",
+      "note": "milled material"
+    },
+    {
+      "from": "BC-04",
+      "relation": "flows",
+      "to": "BE-01"
+    },
+    {
+      "from": "BE-01",
+      "relation": "flows",
+      "to": "SC-01"
+    },
+    {
+      "from": "SC-01",
+      "relation": "flows",
+      "to": "BC-05",
+      "note": "to the process silos"
+    },
+    {
+      "from": "FD-01",
+      "relation": "supplies",
+      "to": "ID-01",
+      "note": "combustion air through the boiler"
+    },
+    {
+      "from": "FD-01",
+      "relation": "supplies",
+      "to": "ID-02",
+      "note": "combustion air through the boiler"
+    },
+    {
+      "from": "PA-01",
+      "relation": "supplies",
+      "to": "FD-01",
+      "note": "coal transport air to the burners"
+    },
+    {
+      "from": "BFP-03",
+      "relation": "backs_up",
+      "to": "BFP-01",
+      "note": "standby feed pump"
+    },
+    {
+      "from": "BFP-03",
+      "relation": "backs_up",
+      "to": "BFP-02",
+      "note": "standby feed pump"
+    },
+    {
+      "from": "CWP-01",
+      "relation": "supplies",
+      "to": "CH-01",
+      "note": "condenser water"
+    },
+    {
+      "from": "CWP-02",
+      "relation": "supplies",
+      "to": "CH-02",
+      "note": "condenser water"
+    },
+    {
+      "from": "CWP-03",
+      "relation": "supplies",
+      "to": "EX-01",
+      "note": "process cooling water"
+    },
+    {
+      "from": "CWP-04",
+      "relation": "backs_up",
+      "to": "CWP-03",
+      "note": "standby CW pump"
+    },
+    {
+      "from": "CTF-01",
+      "relation": "supplies",
+      "to": "CWP-01",
+      "note": "cooled tower water"
+    },
+    {
+      "from": "CTF-02",
+      "relation": "supplies",
+      "to": "CWP-01",
+      "note": "cooled tower water"
+    },
+    {
+      "from": "CTF-03",
+      "relation": "supplies",
+      "to": "CWP-01",
+      "note": "cooled tower water"
+    },
+    {
+      "from": "CTF-04",
+      "relation": "supplies",
+      "to": "CWP-01",
+      "note": "cooled tower water"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "CHWP-01",
+      "note": "chilled water"
+    },
+    {
+      "from": "CH-02",
+      "relation": "supplies",
+      "to": "CHWP-02",
+      "note": "chilled water"
+    },
+    {
+      "from": "CHWP-01",
+      "relation": "supplies",
+      "to": "MX-01",
+      "note": "reactor jacket cooling"
+    },
+    {
+      "from": "CHWP-02",
+      "relation": "supplies",
+      "to": "MX-02",
+      "note": "reactor jacket cooling"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "MX-03",
+      "note": "instrument air"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "EX-01",
+      "note": "instrument air"
+    },
+    {
+      "from": "AC-03",
+      "relation": "supplies",
+      "to": "BC-01",
+      "note": "dust suppression air"
+    },
+    {
+      "from": "RWP-01",
+      "relation": "supplies",
+      "to": "CTF-01",
+      "note": "make-up water"
+    },
+    {
+      "from": "RWP-01",
+      "relation": "supplies",
+      "to": "FHP-01",
+      "note": "fire water tank fill"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "FHP-01",
+      "note": "fire pump feeder"
+    },
+    {
+      "from": "VP-01",
+      "relation": "supplies",
+      "to": "MX-01",
+      "note": "reactor vacuum"
+    },
+    {
+      "from": "VP-02",
+      "relation": "supplies",
+      "to": "MX-02",
+      "note": "reactor vacuum"
+    },
+    {
+      "from": "BL-01",
+      "relation": "supplies",
+      "to": "MX-03",
+      "note": "process air"
+    },
+    {
+      "from": "BL-02",
+      "relation": "supplies",
+      "to": "MX-03",
+      "note": "process air"
+    },
+    {
+      "from": "BL-03",
+      "relation": "supplies",
+      "to": "MX-03",
+      "note": "process air"
+    },
+    {
+      "from": "BL-04",
+      "relation": "supplies",
+      "to": "MX-03",
+      "note": "process air"
+    },
+    {
+      "from": "MX-01",
+      "relation": "flows",
+      "to": "EX-01",
+      "note": "polymer"
+    },
+    {
+      "from": "MX-02",
+      "relation": "flows",
+      "to": "EX-02",
+      "note": "polymer"
+    },
+    {
+      "from": "EX-01",
+      "relation": "drives",
+      "to": "GB-EX1",
+      "note": "main motor to gearbox"
+    },
+    {
+      "from": "EX-02",
+      "relation": "drives",
+      "to": "GB-EX2",
+      "note": "main motor to gearbox"
+    },
+    {
+      "from": "AB-01",
+      "relation": "supplies",
+      "to": "SP-01",
+      "note": "aeration in the ETP basin"
+    },
+    {
+      "from": "AB-02",
+      "relation": "supplies",
+      "to": "SP-01",
+      "note": "aeration in the ETP basin"
+    },
+    {
+      "from": "SP-01",
+      "relation": "flows",
+      "to": "TP-01",
+      "note": "clarified water"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "ID-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "ID-02"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "FD-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "PA-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "BFP-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "BFP-02"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "CWP-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "CWP-02"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "CWP-03"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "AC-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "AC-02"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "AC-03"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "CH-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "CH-02"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "EX-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "EX-02"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "BL-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "BL-02"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "BL-03"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "BL-04"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "CR-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "HM-01"
+    },
+    {
+      "from": "ID-02",
+      "relation": "causes",
+      "to": "FD-01",
+      "note": "ID fan 2 unbalance: draft limited, boiler load cap"
+    },
+    {
+      "from": "CWP-03",
+      "relation": "causes",
+      "to": "EX-01",
+      "note": "misalignment: CW flow risk to extruder 1"
+    },
+    {
+      "from": "BC-02",
+      "relation": "causes",
+      "to": "BC-03",
+      "note": "gearbox bearing defect: coal feed stop risk"
+    },
+    {
+      "from": "GB-EX1",
+      "relation": "causes",
+      "to": "EX-01",
+      "note": "gear tooth wear: extruder 1 stop risk"
+    },
+    {
+      "from": "BFP-02",
+      "relation": "causes",
+      "to": "BFP-03",
+      "note": "cavitation: standby pump would have to take over"
+    },
+    {
+      "from": "BL-04",
+      "relation": "causes",
+      "to": "MX-03",
+      "note": "structural looseness on blower 4"
+    }
+  ]
+}

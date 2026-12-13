@@ -1,0 +1,186 @@
+{
+  "demo": "pulp-paper",
+  "workspace": "ws_4lEDauCJ2u",
+  "relations": [
+    {
+      "from": "CHIP-01",
+      "relation": "flows",
+      "to": "DIG-01",
+      "note": "screened chips"
+    },
+    {
+      "from": "DIG-01",
+      "relation": "flows",
+      "to": "BL-01",
+      "note": "brown stock"
+    },
+    {
+      "from": "BL-01",
+      "relation": "flows",
+      "to": "SP-01",
+      "note": "bleached pulp"
+    },
+    {
+      "from": "SP-01",
+      "relation": "flows",
+      "to": "PM-3",
+      "note": "stock"
+    },
+    {
+      "from": "PM-3",
+      "relation": "flows",
+      "to": "PM3-DRY",
+      "note": "wet web"
+    },
+    {
+      "from": "PM3-DRY",
+      "relation": "flows",
+      "to": "WND-01",
+      "note": "reel"
+    },
+    {
+      "from": "DIG-01",
+      "relation": "flows",
+      "to": "EV-01",
+      "note": "weak black liquor"
+    },
+    {
+      "from": "EV-01",
+      "relation": "flows",
+      "to": "RB-01",
+      "note": "heavy black liquor"
+    },
+    {
+      "from": "RB-01",
+      "relation": "flows",
+      "to": "CA-01",
+      "note": "green liquor"
+    },
+    {
+      "from": "CA-01",
+      "relation": "flows",
+      "to": "DIG-01",
+      "note": "white liquor"
+    },
+    {
+      "from": "CA-01",
+      "relation": "flows",
+      "to": "LK-01",
+      "note": "lime mud"
+    },
+    {
+      "from": "LK-01",
+      "relation": "flows",
+      "to": "CA-01",
+      "note": "burnt lime"
+    },
+    {
+      "from": "RB-01",
+      "relation": "supplies",
+      "to": "TG-01",
+      "note": "HP steam"
+    },
+    {
+      "from": "TG-01",
+      "relation": "supplies",
+      "to": "PM3-DRY",
+      "note": "LP steam to the dryers"
+    },
+    {
+      "from": "TG-01",
+      "relation": "supplies",
+      "to": "EV-01",
+      "note": "LP steam"
+    },
+    {
+      "from": "TG-01",
+      "relation": "supplies",
+      "to": "DIG-01",
+      "note": "MP steam"
+    },
+    {
+      "from": "EV-01",
+      "relation": "flows",
+      "to": "ETP-01",
+      "note": "condensate"
+    },
+    {
+      "from": "PM-3",
+      "relation": "flows",
+      "to": "ETP-01",
+      "note": "white water"
+    },
+    {
+      "from": "BL-01",
+      "relation": "flows",
+      "to": "ETP-01",
+      "note": "bleach filtrate"
+    },
+    {
+      "from": "TG-01",
+      "relation": "feeds",
+      "to": "CHIP-01",
+      "note": "cogenerated power"
+    },
+    {
+      "from": "TG-01",
+      "relation": "feeds",
+      "to": "SP-01",
+      "note": "cogenerated power"
+    },
+    {
+      "from": "TG-01",
+      "relation": "feeds",
+      "to": "PM-3",
+      "note": "cogenerated power"
+    },
+    {
+      "from": "TG-01",
+      "relation": "feeds",
+      "to": "WND-01",
+      "note": "cogenerated power"
+    },
+    {
+      "from": "TG-01",
+      "relation": "feeds",
+      "to": "LK-01",
+      "note": "cogenerated power"
+    },
+    {
+      "from": "TG-01",
+      "relation": "feeds",
+      "to": "ETP-01",
+      "note": "cogenerated power"
+    },
+    {
+      "from": "PM3-DRY",
+      "relation": "causes",
+      "to": "PM-3",
+      "note": "front-edge breaks in dryer group 2"
+    },
+    {
+      "from": "SP-01",
+      "relation": "causes",
+      "to": "PM-3",
+      "note": "CD moisture variation 1.15 %: wet streak"
+    },
+    {
+      "from": "RB-01",
+      "relation": "causes",
+      "to": "TG-01",
+      "note": "generating bank plugging: less steam"
+    },
+    {
+      "from": "LK-01",
+      "relation": "causes",
+      "to": "CA-01",
+      "note": "mud ring: residual CaCO₃ 3.1 %"
+    },
+    {
+      "from": "EV-01",
+      "relation": "causes",
+      "to": "ETP-01",
+      "note": "foul condensate to drain: COD 238 mg/l"
+    }
+  ]
+}

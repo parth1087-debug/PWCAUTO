@@ -1,0 +1,297 @@
+{
+  "demo": "pipes",
+  "live": {
+    "copilot": "6b0d73e8bee99942f628dfcc",
+    "uns": "ws_HYMCw1nnKo"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "pipes"
+    }
+  },
+  "agents": [
+    {
+      "id": "pipes.process",
+      "name": "Extrusion Process Agent",
+      "version": "1.4.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Keep extrusion lines inside the process window for the product on the work order. Find causes of melt pressure, throughput and temperature drifts and draft changes as approvals.",
+      "skills": [
+        "extrusion-rca",
+        "giveaway"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.forecast",
+        "ppfl_erp.get_work_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "melt_pressure > 260"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pipes",
+        "uns": "prince-pipes/haridwar/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "pipes.asset-health",
+      "name": "Asset Health Agent",
+      "version": "2.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track screw and barrel hours, heater bands, vacuum pumps, extruder drives and mould shot life. Raise notifications and work orders in PPFL ERP with the spare checked.",
+      "skills": [
+        "drive-health"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "deepsense.rul_predict",
+        "ppfl_erp.create_notification",
+        "ppfl_erp.create_work_order",
+        "ppfl_erp.get_stock"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "health < 50"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "pipes",
+        "uns": "prince-pipes/haridwar/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "pipes.quality",
+      "name": "Pipe Quality Agent",
+      "version": "1.7.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch wall, ovality, OD and weight per metre against the product card. Cut give-away, scope QC holds and never release a hold by itself.",
+      "skills": [
+        "giveaway"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "forms.get_qc_records",
+        "ppfl_erp.create_quality_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "weight_m > 1.93"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-05"
+      ],
+      "data_scope": {
+        "demo": "pipes",
+        "uns": "prince-pipes/haridwar/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "pipes.oee",
+      "name": "OEE & Loss Agent",
+      "version": "2.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Explain OEE, capacity utilisation and cost per tonne. Rank losses in hours and ₹, chase untagged stops and flag changeover overruns.",
+      "skills": [
+        "true-cycle"
+      ],
+      "tools": [
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_oee_losses",
+        "plantdb.get_production",
+        "ppfl_erp.get_work_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "line_oee < 55 for 60m"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pipes",
+        "uns": "prince-pipes/haridwar/#"
+      },
+      "domain": "cost"
+    },
+    {
+      "id": "pipes.energy",
+      "name": "Utilities & Energy Agent",
+      "version": "1.5.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Hold chilled water and air delivery at the lowest kWh per tonne. Find idle draw, leakage and units running out of step with the load.",
+      "skills": [
+        "utility-planning"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpi_trend"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "supply_temp > 15"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pipes",
+        "uns": "prince-pipes/haridwar/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "pipes.reports",
+      "name": "Shift Report Agent",
+      "version": "2.2.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write the shift report with tonnes, OEE with its components, loss Pareto, give-away and rejection, and send it at shift change.",
+      "skills": [
+        "shift-report"
+      ],
+      "tools": [
+        "plantdb.get_production",
+        "plantdb.get_kpis",
+        "plantdb.list_messages",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 6,14,22 * * *"
+        },
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "pipes",
+        "uns": "prince-pipes/haridwar/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

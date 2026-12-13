@@ -1,0 +1,972 @@
+{
+  "name": "vindhya-aluminium",
+  "level": "Enterprise",
+  "label": "Vindhya Aluminium",
+  "children": [
+    {
+      "name": "bargarh",
+      "level": "Site",
+      "label": "Bargarh smelter",
+      "children": [
+        {
+          "name": "potline",
+          "level": "Area",
+          "label": "Potline 1",
+          "children": [
+            {
+              "name": "room-a",
+              "level": "Work center",
+              "label": "Potroom A · pots 101–220",
+              "children": [
+                {
+                  "name": "pot-112",
+                  "level": "Work unit",
+                  "label": "Pot 112",
+                  "asset": "POT-112",
+                  "children": [
+                    {
+                      "name": "volts",
+                      "level": "Tag",
+                      "label": "Cell voltage",
+                      "unit": "V",
+                      "asset": "POT-112",
+                      "tag": "volts"
+                    },
+                    {
+                      "name": "imb",
+                      "level": "Tag",
+                      "label": "Anode current imbalance (CV of the 40 anodes)",
+                      "unit": "%",
+                      "asset": "POT-112",
+                      "tag": "imb"
+                    },
+                    {
+                      "name": "maxdev",
+                      "level": "Tag",
+                      "label": "Largest anode deviation from the mean",
+                      "unit": "%",
+                      "asset": "POT-112",
+                      "tag": "maxdev"
+                    },
+                    {
+                      "name": "lae",
+                      "level": "Tag",
+                      "label": "Localised anode effects, last 24 h",
+                      "unit": "count",
+                      "asset": "POT-112",
+                      "tag": "lae"
+                    },
+                    {
+                      "name": "bath",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "POT-112",
+                      "tag": "bath"
+                    },
+                    {
+                      "name": "superheat",
+                      "level": "Tag",
+                      "label": "Superheat",
+                      "unit": "°C",
+                      "asset": "POT-112",
+                      "tag": "superheat"
+                    },
+                    {
+                      "name": "noise",
+                      "level": "Tag",
+                      "label": "Cell resistance noise",
+                      "unit": "nΩ",
+                      "asset": "POT-112",
+                      "tag": "noise"
+                    }
+                  ]
+                },
+                {
+                  "name": "pot-127",
+                  "level": "Work unit",
+                  "label": "Pot 127",
+                  "asset": "POT-127",
+                  "children": [
+                    {
+                      "name": "volts",
+                      "level": "Tag",
+                      "label": "Cell voltage",
+                      "unit": "V",
+                      "asset": "POT-127",
+                      "tag": "volts"
+                    },
+                    {
+                      "name": "imb",
+                      "level": "Tag",
+                      "label": "Anode current imbalance (CV of the 40 anodes)",
+                      "unit": "%",
+                      "asset": "POT-127",
+                      "tag": "imb"
+                    },
+                    {
+                      "name": "maxdev",
+                      "level": "Tag",
+                      "label": "Largest anode deviation from the mean",
+                      "unit": "%",
+                      "asset": "POT-127",
+                      "tag": "maxdev"
+                    },
+                    {
+                      "name": "lae",
+                      "level": "Tag",
+                      "label": "Localised anode effects, last 24 h",
+                      "unit": "count",
+                      "asset": "POT-127",
+                      "tag": "lae"
+                    },
+                    {
+                      "name": "bath",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "POT-127",
+                      "tag": "bath"
+                    },
+                    {
+                      "name": "superheat",
+                      "level": "Tag",
+                      "label": "Superheat",
+                      "unit": "°C",
+                      "asset": "POT-127",
+                      "tag": "superheat"
+                    },
+                    {
+                      "name": "noise",
+                      "level": "Tag",
+                      "label": "Cell resistance noise",
+                      "unit": "nΩ",
+                      "asset": "POT-127",
+                      "tag": "noise"
+                    }
+                  ]
+                },
+                {
+                  "name": "pot-134",
+                  "level": "Work unit",
+                  "label": "Pot 134",
+                  "asset": "POT-134",
+                  "children": [
+                    {
+                      "name": "volts",
+                      "level": "Tag",
+                      "label": "Cell voltage",
+                      "unit": "V",
+                      "asset": "POT-134",
+                      "tag": "volts"
+                    },
+                    {
+                      "name": "imb",
+                      "level": "Tag",
+                      "label": "Anode current imbalance (CV of the 40 anodes)",
+                      "unit": "%",
+                      "asset": "POT-134",
+                      "tag": "imb"
+                    },
+                    {
+                      "name": "maxdev",
+                      "level": "Tag",
+                      "label": "Largest anode deviation from the mean",
+                      "unit": "%",
+                      "asset": "POT-134",
+                      "tag": "maxdev"
+                    },
+                    {
+                      "name": "lae",
+                      "level": "Tag",
+                      "label": "Localised anode effects, last 24 h",
+                      "unit": "count",
+                      "asset": "POT-134",
+                      "tag": "lae"
+                    },
+                    {
+                      "name": "bath",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "POT-134",
+                      "tag": "bath"
+                    },
+                    {
+                      "name": "superheat",
+                      "level": "Tag",
+                      "label": "Superheat",
+                      "unit": "°C",
+                      "asset": "POT-134",
+                      "tag": "superheat"
+                    },
+                    {
+                      "name": "noise",
+                      "level": "Tag",
+                      "label": "Cell resistance noise",
+                      "unit": "nΩ",
+                      "asset": "POT-134",
+                      "tag": "noise"
+                    }
+                  ]
+                },
+                {
+                  "name": "pot-148",
+                  "level": "Work unit",
+                  "label": "Pot 148",
+                  "asset": "POT-148",
+                  "children": [
+                    {
+                      "name": "volts",
+                      "level": "Tag",
+                      "label": "Cell voltage",
+                      "unit": "V",
+                      "asset": "POT-148",
+                      "tag": "volts"
+                    },
+                    {
+                      "name": "imb",
+                      "level": "Tag",
+                      "label": "Anode current imbalance (CV of the 40 anodes)",
+                      "unit": "%",
+                      "asset": "POT-148",
+                      "tag": "imb"
+                    },
+                    {
+                      "name": "maxdev",
+                      "level": "Tag",
+                      "label": "Largest anode deviation from the mean",
+                      "unit": "%",
+                      "asset": "POT-148",
+                      "tag": "maxdev"
+                    },
+                    {
+                      "name": "lae",
+                      "level": "Tag",
+                      "label": "Localised anode effects, last 24 h",
+                      "unit": "count",
+                      "asset": "POT-148",
+                      "tag": "lae"
+                    },
+                    {
+                      "name": "bath",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "POT-148",
+                      "tag": "bath"
+                    },
+                    {
+                      "name": "superheat",
+                      "level": "Tag",
+                      "label": "Superheat",
+                      "unit": "°C",
+                      "asset": "POT-148",
+                      "tag": "superheat"
+                    },
+                    {
+                      "name": "noise",
+                      "level": "Tag",
+                      "label": "Cell resistance noise",
+                      "unit": "nΩ",
+                      "asset": "POT-148",
+                      "tag": "noise"
+                    }
+                  ]
+                },
+                {
+                  "name": "acd-a",
+                  "level": "Work unit",
+                  "label": "ACD gateway · potroom A",
+                  "asset": "ACD-A",
+                  "children": [
+                    {
+                      "name": "anodes",
+                      "level": "Tag",
+                      "label": "Anodes reporting",
+                      "unit": "count",
+                      "asset": "ACD-A",
+                      "tag": "anodes"
+                    },
+                    {
+                      "name": "out",
+                      "level": "Tag",
+                      "label": "Anodes outside ±30 % of the pot mean",
+                      "unit": "count",
+                      "asset": "ACD-A",
+                      "tag": "out"
+                    },
+                    {
+                      "name": "lat",
+                      "level": "Tag",
+                      "label": "Data latency",
+                      "unit": "s",
+                      "asset": "ACD-A",
+                      "tag": "lat"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "room-b",
+              "level": "Work center",
+              "label": "Potroom B · pots 221–340",
+              "children": [
+                {
+                  "name": "pot-263",
+                  "level": "Work unit",
+                  "label": "Pot 263",
+                  "asset": "POT-263",
+                  "children": [
+                    {
+                      "name": "volts",
+                      "level": "Tag",
+                      "label": "Cell voltage",
+                      "unit": "V",
+                      "asset": "POT-263",
+                      "tag": "volts"
+                    },
+                    {
+                      "name": "imb",
+                      "level": "Tag",
+                      "label": "Anode current imbalance (CV of the 40 anodes)",
+                      "unit": "%",
+                      "asset": "POT-263",
+                      "tag": "imb"
+                    },
+                    {
+                      "name": "maxdev",
+                      "level": "Tag",
+                      "label": "Largest anode deviation from the mean",
+                      "unit": "%",
+                      "asset": "POT-263",
+                      "tag": "maxdev"
+                    },
+                    {
+                      "name": "lae",
+                      "level": "Tag",
+                      "label": "Localised anode effects, last 24 h",
+                      "unit": "count",
+                      "asset": "POT-263",
+                      "tag": "lae"
+                    },
+                    {
+                      "name": "bath",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "POT-263",
+                      "tag": "bath"
+                    },
+                    {
+                      "name": "superheat",
+                      "level": "Tag",
+                      "label": "Superheat",
+                      "unit": "°C",
+                      "asset": "POT-263",
+                      "tag": "superheat"
+                    },
+                    {
+                      "name": "noise",
+                      "level": "Tag",
+                      "label": "Cell resistance noise",
+                      "unit": "nΩ",
+                      "asset": "POT-263",
+                      "tag": "noise"
+                    }
+                  ]
+                },
+                {
+                  "name": "pot-279",
+                  "level": "Work unit",
+                  "label": "Pot 279",
+                  "asset": "POT-279",
+                  "children": [
+                    {
+                      "name": "volts",
+                      "level": "Tag",
+                      "label": "Cell voltage",
+                      "unit": "V",
+                      "asset": "POT-279",
+                      "tag": "volts"
+                    },
+                    {
+                      "name": "imb",
+                      "level": "Tag",
+                      "label": "Anode current imbalance (CV of the 40 anodes)",
+                      "unit": "%",
+                      "asset": "POT-279",
+                      "tag": "imb"
+                    },
+                    {
+                      "name": "maxdev",
+                      "level": "Tag",
+                      "label": "Largest anode deviation from the mean",
+                      "unit": "%",
+                      "asset": "POT-279",
+                      "tag": "maxdev"
+                    },
+                    {
+                      "name": "lae",
+                      "level": "Tag",
+                      "label": "Localised anode effects, last 24 h",
+                      "unit": "count",
+                      "asset": "POT-279",
+                      "tag": "lae"
+                    },
+                    {
+                      "name": "bath",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "POT-279",
+                      "tag": "bath"
+                    },
+                    {
+                      "name": "superheat",
+                      "level": "Tag",
+                      "label": "Superheat",
+                      "unit": "°C",
+                      "asset": "POT-279",
+                      "tag": "superheat"
+                    },
+                    {
+                      "name": "noise",
+                      "level": "Tag",
+                      "label": "Cell resistance noise",
+                      "unit": "nΩ",
+                      "asset": "POT-279",
+                      "tag": "noise"
+                    }
+                  ]
+                },
+                {
+                  "name": "pot-291",
+                  "level": "Work unit",
+                  "label": "Pot 291",
+                  "asset": "POT-291",
+                  "children": [
+                    {
+                      "name": "volts",
+                      "level": "Tag",
+                      "label": "Cell voltage",
+                      "unit": "V",
+                      "asset": "POT-291",
+                      "tag": "volts"
+                    },
+                    {
+                      "name": "imb",
+                      "level": "Tag",
+                      "label": "Anode current imbalance (CV of the 40 anodes)",
+                      "unit": "%",
+                      "asset": "POT-291",
+                      "tag": "imb"
+                    },
+                    {
+                      "name": "maxdev",
+                      "level": "Tag",
+                      "label": "Largest anode deviation from the mean",
+                      "unit": "%",
+                      "asset": "POT-291",
+                      "tag": "maxdev"
+                    },
+                    {
+                      "name": "lae",
+                      "level": "Tag",
+                      "label": "Localised anode effects, last 24 h",
+                      "unit": "count",
+                      "asset": "POT-291",
+                      "tag": "lae"
+                    },
+                    {
+                      "name": "bath",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "POT-291",
+                      "tag": "bath"
+                    },
+                    {
+                      "name": "superheat",
+                      "level": "Tag",
+                      "label": "Superheat",
+                      "unit": "°C",
+                      "asset": "POT-291",
+                      "tag": "superheat"
+                    },
+                    {
+                      "name": "noise",
+                      "level": "Tag",
+                      "label": "Cell resistance noise",
+                      "unit": "nΩ",
+                      "asset": "POT-291",
+                      "tag": "noise"
+                    }
+                  ]
+                },
+                {
+                  "name": "pot-305",
+                  "level": "Work unit",
+                  "label": "Pot 305",
+                  "asset": "POT-305",
+                  "children": [
+                    {
+                      "name": "volts",
+                      "level": "Tag",
+                      "label": "Cell voltage",
+                      "unit": "V",
+                      "asset": "POT-305",
+                      "tag": "volts"
+                    },
+                    {
+                      "name": "imb",
+                      "level": "Tag",
+                      "label": "Anode current imbalance (CV of the 40 anodes)",
+                      "unit": "%",
+                      "asset": "POT-305",
+                      "tag": "imb"
+                    },
+                    {
+                      "name": "maxdev",
+                      "level": "Tag",
+                      "label": "Largest anode deviation from the mean",
+                      "unit": "%",
+                      "asset": "POT-305",
+                      "tag": "maxdev"
+                    },
+                    {
+                      "name": "lae",
+                      "level": "Tag",
+                      "label": "Localised anode effects, last 24 h",
+                      "unit": "count",
+                      "asset": "POT-305",
+                      "tag": "lae"
+                    },
+                    {
+                      "name": "bath",
+                      "level": "Tag",
+                      "label": "Bath temperature",
+                      "unit": "°C",
+                      "asset": "POT-305",
+                      "tag": "bath"
+                    },
+                    {
+                      "name": "superheat",
+                      "level": "Tag",
+                      "label": "Superheat",
+                      "unit": "°C",
+                      "asset": "POT-305",
+                      "tag": "superheat"
+                    },
+                    {
+                      "name": "noise",
+                      "level": "Tag",
+                      "label": "Cell resistance noise",
+                      "unit": "nΩ",
+                      "asset": "POT-305",
+                      "tag": "noise"
+                    }
+                  ]
+                },
+                {
+                  "name": "acd-b",
+                  "level": "Work unit",
+                  "label": "ACD gateway · potroom B",
+                  "asset": "ACD-B",
+                  "children": [
+                    {
+                      "name": "anodes",
+                      "level": "Tag",
+                      "label": "Anodes reporting",
+                      "unit": "count",
+                      "asset": "ACD-B",
+                      "tag": "anodes"
+                    },
+                    {
+                      "name": "out",
+                      "level": "Tag",
+                      "label": "Anodes outside ±30 % of the pot mean",
+                      "unit": "count",
+                      "asset": "ACD-B",
+                      "tag": "out"
+                    },
+                    {
+                      "name": "lat",
+                      "level": "Tag",
+                      "label": "Data latency",
+                      "unit": "s",
+                      "asset": "ACD-B",
+                      "tag": "lat"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "dc",
+              "level": "Work center",
+              "label": "Rectifiers and fume treatment",
+              "children": [
+                {
+                  "name": "rect-01",
+                  "level": "Work unit",
+                  "label": "Rectifier station · 400 kA",
+                  "asset": "RECT-01",
+                  "children": [
+                    {
+                      "name": "amps",
+                      "level": "Tag",
+                      "label": "Line current",
+                      "unit": "kA",
+                      "asset": "RECT-01",
+                      "tag": "amps"
+                    },
+                    {
+                      "name": "volts",
+                      "level": "Tag",
+                      "label": "Potline voltage",
+                      "unit": "V",
+                      "asset": "RECT-01",
+                      "tag": "volts"
+                    },
+                    {
+                      "name": "mw",
+                      "level": "Tag",
+                      "label": "DC power",
+                      "unit": "MW",
+                      "asset": "RECT-01",
+                      "tag": "mw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ftp-01",
+                  "level": "Work unit",
+                  "label": "Fume treatment plant 1",
+                  "asset": "FTP-01",
+                  "children": [
+                    {
+                      "name": "hf",
+                      "level": "Tag",
+                      "label": "HF at the stack",
+                      "unit": "mg/Nm³",
+                      "asset": "FTP-01",
+                      "tag": "hf"
+                    },
+                    {
+                      "name": "dust",
+                      "level": "Tag",
+                      "label": "Dust at the stack",
+                      "unit": "mg/Nm³",
+                      "asset": "FTP-01",
+                      "tag": "dust"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Bag filter pressure drop",
+                      "unit": "mbar",
+                      "asset": "FTP-01",
+                      "tag": "dp"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Fume flow",
+                      "unit": "kNm³/h",
+                      "asset": "FTP-01",
+                      "tag": "flow"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carbon",
+          "level": "Area",
+          "label": "Carbon plant",
+          "children": [
+            {
+              "name": "carbon",
+              "level": "Work center",
+              "label": "Green anodes, baking and rodding",
+              "children": [
+                {
+                  "name": "gap-01",
+                  "level": "Work unit",
+                  "label": "Green anode plant",
+                  "asset": "GAP-01",
+                  "children": [
+                    {
+                      "name": "density",
+                      "level": "Tag",
+                      "label": "Green anode density",
+                      "unit": "g/cm³",
+                      "asset": "GAP-01",
+                      "tag": "density"
+                    },
+                    {
+                      "name": "pitch",
+                      "level": "Tag",
+                      "label": "Pitch content",
+                      "unit": "%",
+                      "asset": "GAP-01",
+                      "tag": "pitch"
+                    },
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Anodes per hour",
+                      "unit": "count",
+                      "asset": "GAP-01",
+                      "tag": "rate"
+                    }
+                  ]
+                },
+                {
+                  "name": "abf-01",
+                  "level": "Work unit",
+                  "label": "Anode baking furnace",
+                  "asset": "ABF-01",
+                  "children": [
+                    {
+                      "name": "fire",
+                      "level": "Tag",
+                      "label": "Firing zone temperature",
+                      "unit": "°C",
+                      "asset": "ABF-01",
+                      "tag": "fire"
+                    },
+                    {
+                      "name": "draft",
+                      "level": "Tag",
+                      "label": "Exhaust draught",
+                      "unit": "Pa",
+                      "asset": "ABF-01",
+                      "tag": "draft"
+                    },
+                    {
+                      "name": "gas",
+                      "level": "Tag",
+                      "label": "Fuel gas per tonne baked",
+                      "unit": "Nm³/t",
+                      "asset": "ABF-01",
+                      "tag": "gas"
+                    }
+                  ]
+                },
+                {
+                  "name": "rsh-01",
+                  "level": "Work unit",
+                  "label": "Rodding shop",
+                  "asset": "RSH-01",
+                  "children": [
+                    {
+                      "name": "iron",
+                      "level": "Tag",
+                      "label": "Cast iron pour temperature",
+                      "unit": "°C",
+                      "asset": "RSH-01",
+                      "tag": "iron"
+                    },
+                    {
+                      "name": "vdrop",
+                      "level": "Tag",
+                      "label": "Stub-to-carbon voltage drop (test)",
+                      "unit": "mV",
+                      "asset": "RSH-01",
+                      "tag": "vdrop"
+                    },
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Anodes rodded per hour",
+                      "unit": "count",
+                      "asset": "RSH-01",
+                      "tag": "rate"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "casthouse",
+          "level": "Area",
+          "label": "Cast house",
+          "children": [
+            {
+              "name": "cast",
+              "level": "Work center",
+              "label": "Holding furnaces and casters",
+              "children": [
+                {
+                  "name": "hf-01",
+                  "level": "Work unit",
+                  "label": "Holding furnace 1",
+                  "asset": "HF-01",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Metal temperature",
+                      "unit": "°C",
+                      "asset": "HF-01",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Metal level",
+                      "unit": "%",
+                      "asset": "HF-01",
+                      "tag": "level"
+                    },
+                    {
+                      "name": "fe",
+                      "level": "Tag",
+                      "label": "Iron in metal",
+                      "unit": "%",
+                      "asset": "HF-01",
+                      "tag": "fe"
+                    }
+                  ]
+                },
+                {
+                  "name": "hf-02",
+                  "level": "Work unit",
+                  "label": "Holding furnace 2",
+                  "asset": "HF-02",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Metal temperature",
+                      "unit": "°C",
+                      "asset": "HF-02",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Metal level",
+                      "unit": "%",
+                      "asset": "HF-02",
+                      "tag": "level"
+                    },
+                    {
+                      "name": "fe",
+                      "level": "Tag",
+                      "label": "Iron in metal",
+                      "unit": "%",
+                      "asset": "HF-02",
+                      "tag": "fe"
+                    }
+                  ]
+                },
+                {
+                  "name": "bc-01",
+                  "level": "Work unit",
+                  "label": "Billet caster",
+                  "asset": "BC-01",
+                  "children": [
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Casting speed",
+                      "unit": "mm/min",
+                      "asset": "BC-01",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "water",
+                      "level": "Tag",
+                      "label": "Mould water flow",
+                      "unit": "m³/h",
+                      "asset": "BC-01",
+                      "tag": "water"
+                    },
+                    {
+                      "name": "reject",
+                      "level": "Tag",
+                      "label": "Billet rejects (cracks, bleed-outs)",
+                      "unit": "%",
+                      "asset": "BC-01",
+                      "tag": "reject"
+                    }
+                  ]
+                },
+                {
+                  "name": "ing-01",
+                  "level": "Work unit",
+                  "label": "Ingot casting machine",
+                  "asset": "ING-01",
+                  "children": [
+                    {
+                      "name": "rate",
+                      "level": "Tag",
+                      "label": "Ingots per hour",
+                      "unit": "count",
+                      "asset": "ING-01",
+                      "tag": "rate"
+                    },
+                    {
+                      "name": "reject",
+                      "level": "Tag",
+                      "label": "Ingot rejects (dross, shape)",
+                      "unit": "%",
+                      "asset": "ING-01",
+                      "tag": "reject"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "power",
+          "level": "Area",
+          "label": "Power",
+          "children": [
+            {
+              "name": "grid",
+              "level": "Work center",
+              "label": "400 kV supply",
+              "children": [
+                {
+                  "name": "grid-01",
+                  "level": "Work unit",
+                  "label": "400 kV incomer",
+                  "asset": "GRID-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "MW",
+                      "asset": "GRID-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "GRID-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

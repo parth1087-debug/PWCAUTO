@@ -1,0 +1,277 @@
+{
+  "demo": "tyre",
+  "workspace": "ws_685rLyXStF",
+  "relations": [
+    {
+      "from": "MX-02",
+      "relation": "flows",
+      "to": "MX-01",
+      "note": "master batch"
+    },
+    {
+      "from": "MX-01",
+      "relation": "flows",
+      "to": "EX-01",
+      "note": "final batch compound for tread"
+    },
+    {
+      "from": "MX-01",
+      "relation": "flows",
+      "to": "CAL-01",
+      "note": "skim compound"
+    },
+    {
+      "from": "EX-01",
+      "relation": "flows",
+      "to": "TBM-07",
+      "note": "tread and sidewall"
+    },
+    {
+      "from": "CAL-01",
+      "relation": "flows",
+      "to": "TBM-07",
+      "note": "steel cord ply"
+    },
+    {
+      "from": "TBM-07",
+      "relation": "flows",
+      "to": "CP-114",
+      "note": "green tyres"
+    },
+    {
+      "from": "TBM-07",
+      "relation": "flows",
+      "to": "CP-115",
+      "note": "green tyres"
+    },
+    {
+      "from": "CP-114",
+      "relation": "flows",
+      "to": "UF-03",
+      "note": "cured tyres"
+    },
+    {
+      "from": "CP-115",
+      "relation": "flows",
+      "to": "UF-03",
+      "note": "cured tyres"
+    },
+    {
+      "from": "UF-03",
+      "relation": "flows",
+      "to": "VIS-SW-01",
+      "note": "tested tyres"
+    },
+    {
+      "from": "VIS-GT-01",
+      "relation": "inspects",
+      "to": "TBM-07",
+      "note": "green tyre splices and bead position"
+    },
+    {
+      "from": "UF-03",
+      "relation": "tests",
+      "to": "CP-114",
+      "note": "radial force, balance"
+    },
+    {
+      "from": "VIS-SW-01",
+      "relation": "inspects",
+      "to": "CP-115",
+      "note": "sidewall defects and DOT code"
+    },
+    {
+      "from": "BLR-01",
+      "relation": "supplies",
+      "to": "CP-114",
+      "note": "curing steam"
+    },
+    {
+      "from": "BLR-01",
+      "relation": "supplies",
+      "to": "CP-115",
+      "note": "curing steam"
+    },
+    {
+      "from": "N2-02",
+      "relation": "supplies",
+      "to": "CP-114",
+      "note": "bladder nitrogen"
+    },
+    {
+      "from": "N2-02",
+      "relation": "supplies",
+      "to": "CP-115",
+      "note": "bladder nitrogen"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "TBM-07",
+      "note": "drum and transfer ring air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "N2-02",
+      "note": "feed air for PSA"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "MX-01",
+      "note": "rotor and chamber cooling"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "MX-02",
+      "note": "rotor and chamber cooling"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "EX-01",
+      "note": "barrel cooling"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "CH-01",
+      "note": "condenser water"
+    },
+    {
+      "from": "CT-01",
+      "relation": "supplies",
+      "to": "CAL-01",
+      "note": "roll cooling"
+    },
+    {
+      "from": "INC-01",
+      "relation": "feeds",
+      "to": "TR-01",
+      "note": "110 kV grid"
+    },
+    {
+      "from": "PV-01",
+      "relation": "feeds",
+      "to": "TR-01",
+      "note": "rooftop solar on the LT bus"
+    },
+    {
+      "from": "DG-01",
+      "relation": "backs_up",
+      "to": "INC-01",
+      "note": "grid outage"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "MX-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "MX-02"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "EX-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CAL-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "TBM-07"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "AC-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "CH-01"
+    },
+    {
+      "from": "TR-01",
+      "relation": "feeds",
+      "to": "UF-03"
+    },
+    {
+      "from": "MX-03",
+      "relation": "flows",
+      "to": "CAL-02",
+      "note": "TBR skim compound"
+    },
+    {
+      "from": "XR-02",
+      "relation": "inspects",
+      "to": "CAL-02",
+      "note": "belt cord spacing in the cured TBR tyre"
+    },
+    {
+      "from": "TR-03",
+      "relation": "feeds",
+      "to": "MX-03"
+    },
+    {
+      "from": "TR-03",
+      "relation": "feeds",
+      "to": "CAL-02"
+    },
+    {
+      "from": "TR-03",
+      "relation": "feeds",
+      "to": "XR-02"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "TBM-17",
+      "note": "drum air"
+    },
+    {
+      "from": "BLR-02",
+      "relation": "supplies",
+      "to": "TBM-17",
+      "note": "process steam to the Chakan curing presses"
+    },
+    {
+      "from": "CP-114",
+      "relation": "causes",
+      "to": "BLR-01",
+      "note": "bladder leak: steam per cure 18 % over the average"
+    },
+    {
+      "from": "MX-01",
+      "relation": "causes",
+      "to": "EX-01",
+      "note": "dump 124 °C: Mooney rising, tread extrusion swell"
+    },
+    {
+      "from": "BLR-01",
+      "relation": "causes",
+      "to": "CP-115",
+      "note": "efficiency 78.4 %: higher fuel per cure"
+    },
+    {
+      "from": "CAL-02",
+      "relation": "causes",
+      "to": "XR-02",
+      "note": "cord spacing variation: rejects 4.2 % against 0.8 %"
+    },
+    {
+      "from": "TBM-07",
+      "relation": "causes",
+      "to": "UF-03",
+      "note": "splice and ply placement: radial force rejects 3.1 %"
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "demo": "refinery",
+  "live": {
+    "copilot": "6b16bbd988c0b2586e38162b",
+    "uns": "ws_ymTdmBpqmJ"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "refinery"
+    }
+  },
+  "agents": [
+    {
+      "id": "refinery.energy",
+      "name": "Preheat & Energy Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch the heat transfer of every preheat exchanger, find fouling and its cause, give the fuel cost and the best cleaning date; report fuel and loss and EII.",
+      "skills": [
+        "fouling"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "dcs.get_exchanger",
+        "lims.get_crude_assay",
+        "sap.create_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "UA < 75 %"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 7 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03"
+      ],
+      "data_scope": {
+        "demo": "refinery",
+        "uns": "sagartat-refining/dahej/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "refinery.heater",
+      "name": "Heater & Furnace Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Map the IR frames of the crude heater to every tube; find hot tubes, the pass and the cause; propose pass balancing, burner trim and decoke.",
+      "skills": [
+        "heater"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "vision.get_ir_frame",
+        "dcs.get_heater"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "skin > 625 °C"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02"
+      ],
+      "data_scope": {
+        "demo": "refinery",
+        "uns": "sagartat-refining/dahej/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "refinery.hydro",
+      "name": "Hydroprocessing Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Keep diesel below 10 ppm sulphur; track the catalyst and run length; propose feed and WABT changes.",
+      "skills": [
+        "hydro"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "lims.get_product"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "sulphur > 8 ppm"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02"
+      ],
+      "data_scope": {
+        "demo": "refinery",
+        "uns": "sagartat-refining/dahej/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "refinery.fcc",
+      "name": "FCC Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch riser, regenerator, afterburn and catalyst loss; propose conversion and yield moves.",
+      "skills": [
+        "hydro"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "dcs.get_fcc"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "refinery",
+        "uns": "sagartat-refining/dahej/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "refinery.flare",
+      "name": "Flare & Emissions Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch flare flow, steam and the smoke camera, SO₂ and NOx; find the relieving unit and keep the flare smokeless.",
+      "skills": [
+        "flare"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "cems.get_values",
+        "vision.get_smoke_index"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "smoke index > 2"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02"
+      ],
+      "data_scope": {
+        "demo": "refinery",
+        "uns": "sagartat-refining/dahej/#"
+      },
+      "domain": "environment"
+    },
+    {
+      "id": "refinery.corr",
+      "name": "Corrosion Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch overhead corrosion, chloride and pH and the desalter; propose wash water, mix valve and chemical changes.",
+      "skills": [
+        "fouling"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "corrosion.get_probe",
+        "lims.get_water"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "corrosion > 10 mpy"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "refinery",
+        "uns": "sagartat-refining/dahej/#"
+      },
+      "domain": "maintenance"
+    }
+  ]
+}

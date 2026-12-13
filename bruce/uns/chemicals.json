@@ -1,0 +1,938 @@
+{
+  "name": "tapti-crop",
+  "level": "Enterprise",
+  "label": "Tapti Crop Chemicals",
+  "children": [
+    {
+      "name": "dahej-u2",
+      "level": "Site",
+      "label": "Dahej Unit 2 · multi-purpose plant, block B",
+      "children": [
+        {
+          "name": "reaction",
+          "level": "Area",
+          "label": "Reaction",
+          "children": [
+            {
+              "name": "rx-train",
+              "level": "Work center",
+              "label": "Reaction train · acylation",
+              "children": [
+                {
+                  "name": "dv-201",
+                  "level": "Work unit",
+                  "label": "CAC dosing vessel 1.6 KL for R-201",
+                  "asset": "DV-201",
+                  "children": [
+                    {
+                      "name": "weight",
+                      "level": "Tag",
+                      "label": "Vessel net weight (load cells)",
+                      "unit": "kg",
+                      "asset": "DV-201",
+                      "tag": "weight"
+                    },
+                    {
+                      "name": "dosed_total",
+                      "level": "Tag",
+                      "label": "CAC dosed this batch",
+                      "unit": "kg",
+                      "asset": "DV-201",
+                      "tag": "dosed_total"
+                    },
+                    {
+                      "name": "valve",
+                      "level": "Tag",
+                      "label": "Dosing control valve opening",
+                      "unit": "%",
+                      "asset": "DV-201",
+                      "tag": "valve"
+                    },
+                    {
+                      "name": "n2_pressure",
+                      "level": "Tag",
+                      "label": "Nitrogen blanket pressure",
+                      "unit": "mbar g",
+                      "asset": "DV-201",
+                      "tag": "n2_pressure"
+                    }
+                  ]
+                },
+                {
+                  "name": "r-201",
+                  "level": "Work unit",
+                  "label": "Glass-lined reactor 6.3 KL · batch CDA-2611-047",
+                  "asset": "R-201",
+                  "children": [
+                    {
+                      "name": "mass_temp",
+                      "level": "Tag",
+                      "label": "Mass temperature",
+                      "unit": "°C",
+                      "asset": "R-201",
+                      "tag": "mass_temp"
+                    },
+                    {
+                      "name": "jacket_temp",
+                      "level": "Tag",
+                      "label": "Jacket inlet temperature",
+                      "unit": "°C",
+                      "asset": "R-201",
+                      "tag": "jacket_temp"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Reactor pressure",
+                      "unit": "mbar g",
+                      "asset": "R-201",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "agitator_current",
+                      "level": "Tag",
+                      "label": "Agitator current",
+                      "unit": "A",
+                      "asset": "R-201",
+                      "tag": "agitator_current"
+                    },
+                    {
+                      "name": "dosing_rate",
+                      "level": "Tag",
+                      "label": "CAC dosing rate",
+                      "unit": "kg/h",
+                      "asset": "R-201",
+                      "tag": "dosing_rate"
+                    },
+                    {
+                      "name": "conversion",
+                      "level": "Tag",
+                      "label": "Conversion (soft sensor, corrected at each in-process sample)",
+                      "unit": "%",
+                      "asset": "R-201",
+                      "tag": "conversion"
+                    },
+                    {
+                      "name": "conv_pred",
+                      "level": "Tag",
+                      "label": "Predicted conversion at end of hold",
+                      "unit": "%",
+                      "asset": "R-201",
+                      "tag": "conv_pred"
+                    },
+                    {
+                      "name": "conformance",
+                      "level": "Tag",
+                      "label": "Golden batch conformance score",
+                      "unit": "%",
+                      "asset": "R-201",
+                      "tag": "conformance"
+                    },
+                    {
+                      "name": "phase_no",
+                      "level": "Tag",
+                      "label": "Batch phase number (ISA-88)",
+                      "unit": "",
+                      "asset": "R-201",
+                      "tag": "phase_no"
+                    },
+                    {
+                      "name": "batch_elapsed",
+                      "level": "Tag",
+                      "label": "Batch elapsed time",
+                      "unit": "h",
+                      "asset": "R-201",
+                      "tag": "batch_elapsed"
+                    }
+                  ]
+                },
+                {
+                  "name": "dv-202",
+                  "level": "Work unit",
+                  "label": "CAC dosing vessel 1.6 KL for R-202",
+                  "asset": "DV-202",
+                  "children": [
+                    {
+                      "name": "weight",
+                      "level": "Tag",
+                      "label": "Vessel net weight (load cells)",
+                      "unit": "kg",
+                      "asset": "DV-202",
+                      "tag": "weight"
+                    },
+                    {
+                      "name": "dosed_total",
+                      "level": "Tag",
+                      "label": "CAC dosed this batch",
+                      "unit": "kg",
+                      "asset": "DV-202",
+                      "tag": "dosed_total"
+                    },
+                    {
+                      "name": "valve",
+                      "level": "Tag",
+                      "label": "Dosing control valve opening",
+                      "unit": "%",
+                      "asset": "DV-202",
+                      "tag": "valve"
+                    },
+                    {
+                      "name": "n2_pressure",
+                      "level": "Tag",
+                      "label": "Nitrogen blanket pressure",
+                      "unit": "mbar g",
+                      "asset": "DV-202",
+                      "tag": "n2_pressure"
+                    }
+                  ]
+                },
+                {
+                  "name": "r-202",
+                  "level": "Work unit",
+                  "label": "Glass-lined reactor 6.3 KL · batch CDA-2611-046",
+                  "asset": "R-202",
+                  "children": [
+                    {
+                      "name": "mass_temp",
+                      "level": "Tag",
+                      "label": "Mass temperature",
+                      "unit": "°C",
+                      "asset": "R-202",
+                      "tag": "mass_temp"
+                    },
+                    {
+                      "name": "jacket_temp",
+                      "level": "Tag",
+                      "label": "Jacket inlet temperature",
+                      "unit": "°C",
+                      "asset": "R-202",
+                      "tag": "jacket_temp"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Reactor pressure",
+                      "unit": "mbar g",
+                      "asset": "R-202",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "agitator_current",
+                      "level": "Tag",
+                      "label": "Agitator current",
+                      "unit": "A",
+                      "asset": "R-202",
+                      "tag": "agitator_current"
+                    },
+                    {
+                      "name": "dosing_rate",
+                      "level": "Tag",
+                      "label": "CAC dosing rate",
+                      "unit": "kg/h",
+                      "asset": "R-202",
+                      "tag": "dosing_rate"
+                    },
+                    {
+                      "name": "conversion",
+                      "level": "Tag",
+                      "label": "Conversion (soft sensor, corrected at each in-process sample)",
+                      "unit": "%",
+                      "asset": "R-202",
+                      "tag": "conversion"
+                    },
+                    {
+                      "name": "conv_pred",
+                      "level": "Tag",
+                      "label": "Predicted conversion at end of hold",
+                      "unit": "%",
+                      "asset": "R-202",
+                      "tag": "conv_pred"
+                    },
+                    {
+                      "name": "conformance",
+                      "level": "Tag",
+                      "label": "Golden batch conformance score",
+                      "unit": "%",
+                      "asset": "R-202",
+                      "tag": "conformance"
+                    },
+                    {
+                      "name": "phase_no",
+                      "level": "Tag",
+                      "label": "Batch phase number (ISA-88)",
+                      "unit": "",
+                      "asset": "R-202",
+                      "tag": "phase_no"
+                    },
+                    {
+                      "name": "batch_elapsed",
+                      "level": "Tag",
+                      "label": "Batch elapsed time",
+                      "unit": "h",
+                      "asset": "R-202",
+                      "tag": "batch_elapsed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "workup",
+          "level": "Area",
+          "label": "Work-up and solvent recovery",
+          "children": [
+            {
+              "name": "distillation",
+              "level": "Work center",
+              "label": "Wash and toluene distillation",
+              "children": [
+                {
+                  "name": "r-203",
+                  "level": "Work unit",
+                  "label": "SS 316 reactor 8 KL · wash and distillation pot",
+                  "asset": "R-203",
+                  "children": [
+                    {
+                      "name": "mass_temp",
+                      "level": "Tag",
+                      "label": "Pot (mass) temperature",
+                      "unit": "°C",
+                      "asset": "R-203",
+                      "tag": "mass_temp"
+                    },
+                    {
+                      "name": "steam_pressure",
+                      "level": "Tag",
+                      "label": "Jacket steam pressure",
+                      "unit": "bar g",
+                      "asset": "R-203",
+                      "tag": "steam_pressure"
+                    },
+                    {
+                      "name": "pressure",
+                      "level": "Tag",
+                      "label": "Pot pressure",
+                      "unit": "mbar abs",
+                      "asset": "R-203",
+                      "tag": "pressure"
+                    },
+                    {
+                      "name": "agitator_current",
+                      "level": "Tag",
+                      "label": "Agitator current",
+                      "unit": "A",
+                      "asset": "R-203",
+                      "tag": "agitator_current"
+                    },
+                    {
+                      "name": "ph",
+                      "level": "Tag",
+                      "label": "Aqueous layer pH, last wash",
+                      "unit": "pH",
+                      "asset": "R-203",
+                      "tag": "ph"
+                    },
+                    {
+                      "name": "phase_no",
+                      "level": "Tag",
+                      "label": "Batch phase number (ISA-88)",
+                      "unit": "",
+                      "asset": "R-203",
+                      "tag": "phase_no"
+                    },
+                    {
+                      "name": "batch_elapsed",
+                      "level": "Tag",
+                      "label": "Batch elapsed time",
+                      "unit": "h",
+                      "asset": "R-203",
+                      "tag": "batch_elapsed"
+                    }
+                  ]
+                },
+                {
+                  "name": "dc-201",
+                  "level": "Work unit",
+                  "label": "Distillation column, condenser and receiver",
+                  "asset": "DC-201",
+                  "children": [
+                    {
+                      "name": "top_pressure",
+                      "level": "Tag",
+                      "label": "Column top pressure",
+                      "unit": "mbar abs",
+                      "asset": "DC-201",
+                      "tag": "top_pressure"
+                    },
+                    {
+                      "name": "vapour_temp",
+                      "level": "Tag",
+                      "label": "Column top vapour temperature",
+                      "unit": "°C",
+                      "asset": "DC-201",
+                      "tag": "vapour_temp"
+                    },
+                    {
+                      "name": "reflux_ratio",
+                      "level": "Tag",
+                      "label": "Reflux ratio",
+                      "unit": "",
+                      "asset": "DC-201",
+                      "tag": "reflux_ratio"
+                    },
+                    {
+                      "name": "distillate_rate",
+                      "level": "Tag",
+                      "label": "Distillate rate to receiver",
+                      "unit": "L/h",
+                      "asset": "DC-201",
+                      "tag": "distillate_rate"
+                    },
+                    {
+                      "name": "solvent_recovery",
+                      "level": "Tag",
+                      "label": "Toluene recovered against charge (this batch, projected)",
+                      "unit": "%",
+                      "asset": "DC-201",
+                      "tag": "solvent_recovery"
+                    },
+                    {
+                      "name": "receiver_level",
+                      "level": "Tag",
+                      "label": "Distillate receiver level",
+                      "unit": "%",
+                      "asset": "DC-201",
+                      "tag": "receiver_level"
+                    }
+                  ]
+                },
+                {
+                  "name": "vp-201",
+                  "level": "Work unit",
+                  "label": "Liquid-ring vacuum pump skid",
+                  "asset": "VP-201",
+                  "children": [
+                    {
+                      "name": "suction_pressure",
+                      "level": "Tag",
+                      "label": "Suction pressure",
+                      "unit": "mbar abs",
+                      "asset": "VP-201",
+                      "tag": "suction_pressure"
+                    },
+                    {
+                      "name": "seal_temp",
+                      "level": "Tag",
+                      "label": "Seal liquid temperature",
+                      "unit": "°C",
+                      "asset": "VP-201",
+                      "tag": "seal_temp"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Vacuum pump power",
+                      "unit": "kW",
+                      "asset": "VP-201",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "isolation",
+          "level": "Area",
+          "label": "Isolation and drying",
+          "children": [
+            {
+              "name": "isolation-line",
+              "level": "Work center",
+              "label": "Crystallisation, filtration and drying",
+              "children": [
+                {
+                  "name": "cr-201",
+                  "level": "Work unit",
+                  "label": "Crystalliser 8 KL",
+                  "asset": "CR-201",
+                  "children": [
+                    {
+                      "name": "mass_temp",
+                      "level": "Tag",
+                      "label": "Slurry temperature",
+                      "unit": "°C",
+                      "asset": "CR-201",
+                      "tag": "mass_temp"
+                    },
+                    {
+                      "name": "cooling_rate",
+                      "level": "Tag",
+                      "label": "Cooling rate",
+                      "unit": "°C/h",
+                      "asset": "CR-201",
+                      "tag": "cooling_rate"
+                    },
+                    {
+                      "name": "seed_temp",
+                      "level": "Tag",
+                      "label": "Seeding temperature (this batch)",
+                      "unit": "°C",
+                      "asset": "CR-201",
+                      "tag": "seed_temp"
+                    },
+                    {
+                      "name": "jacket_temp",
+                      "level": "Tag",
+                      "label": "Jacket inlet temperature",
+                      "unit": "°C",
+                      "asset": "CR-201",
+                      "tag": "jacket_temp"
+                    },
+                    {
+                      "name": "agitator_current",
+                      "level": "Tag",
+                      "label": "Agitator current",
+                      "unit": "A",
+                      "asset": "CR-201",
+                      "tag": "agitator_current"
+                    },
+                    {
+                      "name": "phase_no",
+                      "level": "Tag",
+                      "label": "Batch phase number (ISA-88)",
+                      "unit": "",
+                      "asset": "CR-201",
+                      "tag": "phase_no"
+                    },
+                    {
+                      "name": "batch_elapsed",
+                      "level": "Tag",
+                      "label": "Batch elapsed time",
+                      "unit": "h",
+                      "asset": "CR-201",
+                      "tag": "batch_elapsed"
+                    }
+                  ]
+                },
+                {
+                  "name": "cf-201",
+                  "level": "Work unit",
+                  "label": "Bottom-discharge centrifuge 1,250 mm",
+                  "asset": "CF-201",
+                  "children": [
+                    {
+                      "name": "cycle_time",
+                      "level": "Tag",
+                      "label": "Filtration cycle time per load",
+                      "unit": "min",
+                      "asset": "CF-201",
+                      "tag": "cycle_time"
+                    },
+                    {
+                      "name": "cake_moisture",
+                      "level": "Tag",
+                      "label": "Wet cake moisture at discharge",
+                      "unit": "%",
+                      "asset": "CF-201",
+                      "tag": "cake_moisture"
+                    },
+                    {
+                      "name": "speed",
+                      "level": "Tag",
+                      "label": "Basket speed",
+                      "unit": "rpm",
+                      "asset": "CF-201",
+                      "tag": "speed"
+                    },
+                    {
+                      "name": "vibration",
+                      "level": "Tag",
+                      "label": "Bearing housing vibration",
+                      "unit": "mm/s",
+                      "asset": "CF-201",
+                      "tag": "vibration"
+                    },
+                    {
+                      "name": "current",
+                      "level": "Tag",
+                      "label": "Drive current",
+                      "unit": "A",
+                      "asset": "CF-201",
+                      "tag": "current"
+                    }
+                  ]
+                },
+                {
+                  "name": "rvd-201",
+                  "level": "Work unit",
+                  "label": "Rotary vacuum paddle dryer 1",
+                  "asset": "RVD-201",
+                  "children": [
+                    {
+                      "name": "product_temp",
+                      "level": "Tag",
+                      "label": "Product temperature",
+                      "unit": "°C",
+                      "asset": "RVD-201",
+                      "tag": "product_temp"
+                    },
+                    {
+                      "name": "vacuum",
+                      "level": "Tag",
+                      "label": "Dryer vacuum",
+                      "unit": "mbar abs",
+                      "asset": "RVD-201",
+                      "tag": "vacuum"
+                    },
+                    {
+                      "name": "lod",
+                      "level": "Tag",
+                      "label": "Loss on drying, last sample",
+                      "unit": "%",
+                      "asset": "RVD-201",
+                      "tag": "lod"
+                    },
+                    {
+                      "name": "drying_time",
+                      "level": "Tag",
+                      "label": "Drying time this batch",
+                      "unit": "h",
+                      "asset": "RVD-201",
+                      "tag": "drying_time"
+                    },
+                    {
+                      "name": "endpoint_lod",
+                      "level": "Tag",
+                      "label": "Drying end-point target (LOD)",
+                      "unit": "%",
+                      "asset": "RVD-201",
+                      "tag": "endpoint_lod"
+                    },
+                    {
+                      "name": "hw_temp",
+                      "level": "Tag",
+                      "label": "Jacket hot water temperature",
+                      "unit": "°C",
+                      "asset": "RVD-201",
+                      "tag": "hw_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "rvd-202",
+                  "level": "Work unit",
+                  "label": "Rotary vacuum paddle dryer 2",
+                  "asset": "RVD-202",
+                  "children": [
+                    {
+                      "name": "product_temp",
+                      "level": "Tag",
+                      "label": "Product temperature",
+                      "unit": "°C",
+                      "asset": "RVD-202",
+                      "tag": "product_temp"
+                    },
+                    {
+                      "name": "vacuum",
+                      "level": "Tag",
+                      "label": "Dryer vacuum",
+                      "unit": "mbar abs",
+                      "asset": "RVD-202",
+                      "tag": "vacuum"
+                    },
+                    {
+                      "name": "lod",
+                      "level": "Tag",
+                      "label": "Loss on drying, last sample",
+                      "unit": "%",
+                      "asset": "RVD-202",
+                      "tag": "lod"
+                    },
+                    {
+                      "name": "drying_time",
+                      "level": "Tag",
+                      "label": "Drying time this batch",
+                      "unit": "h",
+                      "asset": "RVD-202",
+                      "tag": "drying_time"
+                    },
+                    {
+                      "name": "endpoint_lod",
+                      "level": "Tag",
+                      "label": "Drying end-point target (LOD)",
+                      "unit": "%",
+                      "asset": "RVD-202",
+                      "tag": "endpoint_lod"
+                    },
+                    {
+                      "name": "hw_temp",
+                      "level": "Tag",
+                      "label": "Jacket hot water temperature",
+                      "unit": "°C",
+                      "asset": "RVD-202",
+                      "tag": "hw_temp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "utilities",
+          "level": "Area",
+          "label": "Utilities",
+          "children": [
+            {
+              "name": "cooling",
+              "level": "Work center",
+              "label": "Brine and cooling water",
+              "children": [
+                {
+                  "name": "chb-01",
+                  "level": "Work unit",
+                  "label": "Chilled brine plant 120 TR at −12 °C",
+                  "asset": "CHB-01",
+                  "children": [
+                    {
+                      "name": "supply_temp",
+                      "level": "Tag",
+                      "label": "Brine supply temperature",
+                      "unit": "°C",
+                      "asset": "CHB-01",
+                      "tag": "supply_temp"
+                    },
+                    {
+                      "name": "return_temp",
+                      "level": "Tag",
+                      "label": "Brine return temperature",
+                      "unit": "°C",
+                      "asset": "CHB-01",
+                      "tag": "return_temp"
+                    },
+                    {
+                      "name": "comp_load",
+                      "level": "Tag",
+                      "label": "Compressor capacity in use",
+                      "unit": "%",
+                      "asset": "CHB-01",
+                      "tag": "comp_load"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Brine plant power",
+                      "unit": "kW",
+                      "asset": "CHB-01",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "ct-01",
+                  "level": "Work unit",
+                  "label": "Cooling tower 400 TR",
+                  "asset": "CT-01",
+                  "children": [
+                    {
+                      "name": "supply_temp",
+                      "level": "Tag",
+                      "label": "Cooling water supply temperature",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "supply_temp"
+                    },
+                    {
+                      "name": "return_temp",
+                      "level": "Tag",
+                      "label": "Cooling water return temperature",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "return_temp"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Fans and pumps power",
+                      "unit": "kW",
+                      "asset": "CT-01",
+                      "tag": "power"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "steam-n2",
+              "level": "Work center",
+              "label": "Steam and nitrogen",
+              "children": [
+                {
+                  "name": "blr-01",
+                  "level": "Work unit",
+                  "label": "Steam header 8.5 bar, block B",
+                  "asset": "BLR-01",
+                  "children": [
+                    {
+                      "name": "header_pressure",
+                      "level": "Tag",
+                      "label": "Steam header pressure",
+                      "unit": "bar g",
+                      "asset": "BLR-01",
+                      "tag": "header_pressure"
+                    },
+                    {
+                      "name": "steam_flow",
+                      "level": "Tag",
+                      "label": "Steam flow to block B",
+                      "unit": "t/h",
+                      "asset": "BLR-01",
+                      "tag": "steam_flow"
+                    },
+                    {
+                      "name": "condensate_return",
+                      "level": "Tag",
+                      "label": "Condensate return",
+                      "unit": "%",
+                      "asset": "BLR-01",
+                      "tag": "condensate_return"
+                    }
+                  ]
+                },
+                {
+                  "name": "n2-01",
+                  "level": "Work unit",
+                  "label": "Nitrogen PSA plant 150 Nm³/h",
+                  "asset": "N2-01",
+                  "children": [
+                    {
+                      "name": "header_pressure",
+                      "level": "Tag",
+                      "label": "Nitrogen header pressure",
+                      "unit": "bar g",
+                      "asset": "N2-01",
+                      "tag": "header_pressure"
+                    },
+                    {
+                      "name": "purity",
+                      "level": "Tag",
+                      "label": "Nitrogen purity",
+                      "unit": "%",
+                      "asset": "N2-01",
+                      "tag": "purity"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Nitrogen flow to block B",
+                      "unit": "Nm³/h",
+                      "asset": "N2-01",
+                      "tag": "flow"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "power",
+              "level": "Work center",
+              "label": "Power",
+              "children": [
+                {
+                  "name": "mdb-01",
+                  "level": "Work unit",
+                  "label": "Block B main incomer 11 kV / 2.5 MVA",
+                  "asset": "MDB-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Active power",
+                      "unit": "kW",
+                      "asset": "MDB-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "MDB-01",
+                      "tag": "pf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "qc",
+          "level": "Area",
+          "label": "Quality control",
+          "children": [
+            {
+              "name": "qc-lab",
+              "level": "Work center",
+              "label": "QC laboratory",
+              "children": [
+                {
+                  "name": "qc-01",
+                  "level": "Work unit",
+                  "label": "QC laboratory · CDA-26 results from LIMS",
+                  "asset": "QC-01",
+                  "children": [
+                    {
+                      "name": "assay",
+                      "level": "Tag",
+                      "label": "HPLC assay, last tested batch",
+                      "unit": "%",
+                      "asset": "QC-01",
+                      "tag": "assay"
+                    },
+                    {
+                      "name": "unreacted_amine",
+                      "level": "Tag",
+                      "label": "Unreacted 2,6-xylidine at end of hold (IPC)",
+                      "unit": "%",
+                      "asset": "QC-01",
+                      "tag": "unreacted_amine"
+                    },
+                    {
+                      "name": "diacyl",
+                      "level": "Tag",
+                      "label": "Di-acylated impurity",
+                      "unit": "%",
+                      "asset": "QC-01",
+                      "tag": "diacyl"
+                    },
+                    {
+                      "name": "d50",
+                      "level": "Tag",
+                      "label": "Particle size D50",
+                      "unit": "µm",
+                      "asset": "QC-01",
+                      "tag": "d50"
+                    },
+                    {
+                      "name": "release_tat",
+                      "level": "Tag",
+                      "label": "QC release turnaround",
+                      "unit": "h",
+                      "asset": "QC-01",
+                      "tag": "release_tat"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

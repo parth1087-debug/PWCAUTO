@@ -49,6 +49,38 @@
                       "tag": "power"
                     }
                   ]
+                },
+                {
+                  "name": "bc-03",
+                  "level": "Work unit",
+                  "label": "Limestone belt to the stacker",
+                  "asset": "BC-03",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Belt load",
+                      "unit": "t/h",
+                      "asset": "BC-03",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "tracking",
+                      "level": "Tag",
+                      "label": "Belt tracking offset",
+                      "unit": "mm",
+                      "asset": "BC-03",
+                      "tag": "tracking"
+                    },
+                    {
+                      "name": "idler_temp",
+                      "level": "Tag",
+                      "label": "Hottest idler (IR)",
+                      "unit": "°C",
+                      "asset": "BC-03",
+                      "tag": "idler_temp"
+                    }
+                  ]
                 }
               ]
             },
@@ -220,6 +252,22 @@
                       "unit": "%",
                       "asset": "PH-01",
                       "tag": "ph_o2"
+                    },
+                    {
+                      "name": "c4_cone",
+                      "level": "Tag",
+                      "label": "C4 cone temperature",
+                      "unit": "°C",
+                      "asset": "PH-01",
+                      "tag": "c4_cone"
+                    },
+                    {
+                      "name": "jam_index",
+                      "level": "Tag",
+                      "label": "Cyclone jam severity score (AI)",
+                      "unit": "score",
+                      "asset": "PH-01",
+                      "tag": "jam_index"
                     }
                   ]
                 },
@@ -276,6 +324,230 @@
                       "unit": "°C",
                       "asset": "CL-01",
                       "tag": "clinker_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "hb-01",
+                  "level": "Work unit",
+                  "label": "Pyro heat balance · kiln line 1",
+                  "asset": "HB-01",
+                  "children": [
+                    {
+                      "name": "sph",
+                      "level": "Tag",
+                      "label": "Specific heat consumption, live heat balance",
+                      "unit": "kcal/kg clk",
+                      "asset": "HB-01",
+                      "tag": "sph"
+                    },
+                    {
+                      "name": "ph_loss",
+                      "level": "Tag",
+                      "label": "Preheater exit gas loss",
+                      "unit": "kcal/kg clk",
+                      "asset": "HB-01",
+                      "tag": "ph_loss"
+                    },
+                    {
+                      "name": "cooler_loss",
+                      "level": "Tag",
+                      "label": "Cooler exhaust and hot clinker loss",
+                      "unit": "kcal/kg clk",
+                      "asset": "HB-01",
+                      "tag": "cooler_loss"
+                    },
+                    {
+                      "name": "shell_loss",
+                      "level": "Tag",
+                      "label": "Kiln shell radiation loss",
+                      "unit": "kcal/kg clk",
+                      "asset": "HB-01",
+                      "tag": "shell_loss"
+                    },
+                    {
+                      "name": "false_air",
+                      "level": "Tag",
+                      "label": "False air, kiln inlet to preheater exit",
+                      "unit": "%",
+                      "asset": "HB-01",
+                      "tag": "false_air"
+                    }
+                  ]
+                },
+                {
+                  "name": "cml-01",
+                  "level": "Work unit",
+                  "label": "Coal mill and bag filter",
+                  "asset": "CML-01",
+                  "children": [
+                    {
+                      "name": "outlet_temp",
+                      "level": "Tag",
+                      "label": "Mill outlet temperature",
+                      "unit": "°C",
+                      "asset": "CML-01",
+                      "tag": "outlet_temp"
+                    },
+                    {
+                      "name": "co_ppm",
+                      "level": "Tag",
+                      "label": "CO at the coal bag filter",
+                      "unit": "ppm",
+                      "asset": "CML-01",
+                      "tag": "co_ppm"
+                    },
+                    {
+                      "name": "feed",
+                      "level": "Tag",
+                      "label": "Coal feed",
+                      "unit": "t/h",
+                      "asset": "CML-01",
+                      "tag": "feed"
+                    },
+                    {
+                      "name": "power",
+                      "level": "Tag",
+                      "label": "Power",
+                      "unit": "kW",
+                      "asset": "CML-01",
+                      "tag": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "afr-01",
+                  "level": "Work unit",
+                  "label": "Alternative fuel feeding",
+                  "asset": "AFR-01",
+                  "children": [
+                    {
+                      "name": "tsr",
+                      "level": "Tag",
+                      "label": "Thermal substitution rate",
+                      "unit": "%",
+                      "asset": "AFR-01",
+                      "tag": "tsr"
+                    },
+                    {
+                      "name": "afr_feed",
+                      "level": "Tag",
+                      "label": "AFR feed to the calciner",
+                      "unit": "t/h",
+                      "asset": "AFR-01",
+                      "tag": "afr_feed"
+                    }
+                  ]
+                },
+                {
+                  "name": "kcam-01",
+                  "level": "Work unit",
+                  "label": "Burning zone camera and shell scanner",
+                  "asset": "KCAM-01",
+                  "children": [
+                    {
+                      "name": "flame_len",
+                      "level": "Tag",
+                      "label": "Flame length",
+                      "unit": "m",
+                      "asset": "KCAM-01",
+                      "tag": "flame_len"
+                    },
+                    {
+                      "name": "coating_idx",
+                      "level": "Tag",
+                      "label": "Coating thickness index",
+                      "unit": "%",
+                      "asset": "KCAM-01",
+                      "tag": "coating_idx"
+                    },
+                    {
+                      "name": "hot_zone",
+                      "level": "Tag",
+                      "label": "Hottest shell position",
+                      "unit": "m",
+                      "asset": "KCAM-01",
+                      "tag": "hot_zone"
+                    }
+                  ]
+                },
+                {
+                  "name": "ccam-01",
+                  "level": "Work unit",
+                  "label": "Cooler inlet camera",
+                  "asset": "CCAM-01",
+                  "children": [
+                    {
+                      "name": "red_river",
+                      "level": "Tag",
+                      "label": "Red river index",
+                      "unit": "%",
+                      "asset": "CCAM-01",
+                      "tag": "red_river"
+                    },
+                    {
+                      "name": "inlet_build",
+                      "level": "Tag",
+                      "label": "Build-up at the cooler inlet",
+                      "unit": "%",
+                      "asset": "CCAM-01",
+                      "tag": "inlet_build"
+                    }
+                  ]
+                },
+                {
+                  "name": "cems-01",
+                  "level": "Work unit",
+                  "label": "Kiln stack CEMS",
+                  "asset": "CEMS-01",
+                  "children": [
+                    {
+                      "name": "dust",
+                      "level": "Tag",
+                      "label": "Stack dust",
+                      "unit": "mg/Nm³",
+                      "asset": "CEMS-01",
+                      "tag": "dust"
+                    },
+                    {
+                      "name": "nox",
+                      "level": "Tag",
+                      "label": "NOx",
+                      "unit": "mg/Nm³",
+                      "asset": "CEMS-01",
+                      "tag": "nox"
+                    },
+                    {
+                      "name": "so2",
+                      "level": "Tag",
+                      "label": "SO₂",
+                      "unit": "mg/Nm³",
+                      "asset": "CEMS-01",
+                      "tag": "so2"
+                    }
+                  ]
+                },
+                {
+                  "name": "whr-01",
+                  "level": "Work unit",
+                  "label": "Waste heat recovery plant 12 MW",
+                  "asset": "WHR-01",
+                  "children": [
+                    {
+                      "name": "power_mw",
+                      "level": "Tag",
+                      "label": "WHR generation",
+                      "unit": "MW",
+                      "asset": "WHR-01",
+                      "tag": "power_mw"
+                    },
+                    {
+                      "name": "steam_temp",
+                      "level": "Tag",
+                      "label": "AQC and PH boiler steam temperature",
+                      "unit": "°C",
+                      "asset": "WHR-01",
+                      "tag": "steam_temp"
                     }
                   ]
                 }
@@ -372,6 +644,102 @@
                       "tag": "power"
                     }
                   ]
+                },
+                {
+                  "name": "mch-01",
+                  "level": "Work unit",
+                  "label": "Cement mill 1 · grinding media charge",
+                  "asset": "MCH-01",
+                  "children": [
+                    {
+                      "name": "fill",
+                      "level": "Tag",
+                      "label": "Charge filling degree, compartment 2",
+                      "unit": "%",
+                      "asset": "MCH-01",
+                      "tag": "fill"
+                    },
+                    {
+                      "name": "wear",
+                      "level": "Tag",
+                      "label": "Media wear rate",
+                      "unit": "g/t cement",
+                      "asset": "MCH-01",
+                      "tag": "wear"
+                    },
+                    {
+                      "name": "ear",
+                      "level": "Tag",
+                      "label": "Mill ear sound level, compartment 2",
+                      "unit": "dB",
+                      "asset": "MCH-01",
+                      "tag": "ear"
+                    },
+                    {
+                      "name": "kwh_t",
+                      "level": "Tag",
+                      "label": "Mill specific power",
+                      "unit": "kWh/t",
+                      "asset": "MCH-01",
+                      "tag": "kwh_t"
+                    },
+                    {
+                      "name": "ball_mass",
+                      "level": "Tag",
+                      "label": "Media in compartment 2 (estimate)",
+                      "unit": "t",
+                      "asset": "MCH-01",
+                      "tag": "ball_mass"
+                    }
+                  ]
+                },
+                {
+                  "name": "mch-02",
+                  "level": "Work unit",
+                  "label": "Cement mill 2 · grinding media charge",
+                  "asset": "MCH-02",
+                  "children": [
+                    {
+                      "name": "fill",
+                      "level": "Tag",
+                      "label": "Charge filling degree, compartment 2",
+                      "unit": "%",
+                      "asset": "MCH-02",
+                      "tag": "fill"
+                    },
+                    {
+                      "name": "wear",
+                      "level": "Tag",
+                      "label": "Media wear rate",
+                      "unit": "g/t cement",
+                      "asset": "MCH-02",
+                      "tag": "wear"
+                    },
+                    {
+                      "name": "ear",
+                      "level": "Tag",
+                      "label": "Mill ear sound level, compartment 2",
+                      "unit": "dB",
+                      "asset": "MCH-02",
+                      "tag": "ear"
+                    },
+                    {
+                      "name": "kwh_t",
+                      "level": "Tag",
+                      "label": "Mill specific power",
+                      "unit": "kWh/t",
+                      "asset": "MCH-02",
+                      "tag": "kwh_t"
+                    },
+                    {
+                      "name": "ball_mass",
+                      "level": "Tag",
+                      "label": "Media in compartment 2 (estimate)",
+                      "unit": "t",
+                      "asset": "MCH-02",
+                      "tag": "ball_mass"
+                    }
+                  ]
                 }
               ]
             }
@@ -432,6 +800,38 @@
                       "unit": "kg",
                       "asset": "PK-02",
                       "tag": "weight_sd"
+                    }
+                  ]
+                },
+                {
+                  "name": "bcam-01",
+                  "level": "Work unit",
+                  "label": "Packer and truck loader camera",
+                  "asset": "BCAM-01",
+                  "children": [
+                    {
+                      "name": "bursts",
+                      "level": "Tag",
+                      "label": "Burst bags",
+                      "unit": "per 1,000",
+                      "asset": "BCAM-01",
+                      "tag": "bursts"
+                    },
+                    {
+                      "name": "spill",
+                      "level": "Tag",
+                      "label": "Spillage at the truck loader",
+                      "unit": "kg/h",
+                      "asset": "BCAM-01",
+                      "tag": "spill"
+                    },
+                    {
+                      "name": "ppe_viol",
+                      "level": "Tag",
+                      "label": "PPE misses at loading",
+                      "unit": "per shift",
+                      "asset": "BCAM-01",
+                      "tag": "ppe_viol"
                     }
                   ]
                 }

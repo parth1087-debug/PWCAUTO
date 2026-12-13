@@ -1,0 +1,2402 @@
+{
+  "name": "sahyadri-airports",
+  "level": "Enterprise",
+  "label": "Sahyadri Airports",
+  "children": [
+    {
+      "name": "terminal-1",
+      "level": "Site",
+      "label": "Terminal 1",
+      "children": [
+        {
+          "name": "hvac",
+          "level": "Area",
+          "label": "Central HVAC plant",
+          "children": [
+            {
+              "name": "chillers",
+              "level": "Work center",
+              "label": "Chillers",
+              "children": [
+                {
+                  "name": "ch-01",
+                  "level": "Work unit",
+                  "label": "Chiller 1 · 1,200 TR",
+                  "asset": "CH-01",
+                  "children": [
+                    {
+                      "name": "kwtr",
+                      "level": "Tag",
+                      "label": "Chiller efficiency",
+                      "unit": "kW/TR",
+                      "asset": "CH-01",
+                      "tag": "kwtr"
+                    },
+                    {
+                      "name": "chws",
+                      "level": "Tag",
+                      "label": "Chilled water supply",
+                      "unit": "°C",
+                      "asset": "CH-01",
+                      "tag": "chws"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Chiller load",
+                      "unit": "%",
+                      "asset": "CH-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "CH-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Chiller power",
+                      "unit": "kW",
+                      "asset": "CH-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ch-02",
+                  "level": "Work unit",
+                  "label": "Chiller 2 · 1,200 TR",
+                  "asset": "CH-02",
+                  "children": [
+                    {
+                      "name": "kwtr",
+                      "level": "Tag",
+                      "label": "Chiller efficiency",
+                      "unit": "kW/TR",
+                      "asset": "CH-02",
+                      "tag": "kwtr"
+                    },
+                    {
+                      "name": "chws",
+                      "level": "Tag",
+                      "label": "Chilled water supply",
+                      "unit": "°C",
+                      "asset": "CH-02",
+                      "tag": "chws"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Chiller load",
+                      "unit": "%",
+                      "asset": "CH-02",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "CH-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Chiller power",
+                      "unit": "kW",
+                      "asset": "CH-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ch-03",
+                  "level": "Work unit",
+                  "label": "Chiller 3 · 1,200 TR",
+                  "asset": "CH-03",
+                  "children": [
+                    {
+                      "name": "kwtr",
+                      "level": "Tag",
+                      "label": "Chiller efficiency",
+                      "unit": "kW/TR",
+                      "asset": "CH-03",
+                      "tag": "kwtr"
+                    },
+                    {
+                      "name": "chws",
+                      "level": "Tag",
+                      "label": "Chilled water supply",
+                      "unit": "°C",
+                      "asset": "CH-03",
+                      "tag": "chws"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Chiller load",
+                      "unit": "%",
+                      "asset": "CH-03",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "CH-03",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Chiller power",
+                      "unit": "kW",
+                      "asset": "CH-03",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "ch-04",
+                  "level": "Work unit",
+                  "label": "Chiller 4 · 1,200 TR (standby)",
+                  "asset": "CH-04",
+                  "children": [
+                    {
+                      "name": "kwtr",
+                      "level": "Tag",
+                      "label": "Chiller efficiency",
+                      "unit": "kW/TR",
+                      "asset": "CH-04",
+                      "tag": "kwtr"
+                    },
+                    {
+                      "name": "chws",
+                      "level": "Tag",
+                      "label": "Chilled water supply",
+                      "unit": "°C",
+                      "asset": "CH-04",
+                      "tag": "chws"
+                    },
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Chiller load",
+                      "unit": "%",
+                      "asset": "CH-04",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "CH-04",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Chiller power",
+                      "unit": "kW",
+                      "asset": "CH-04",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "towers",
+              "level": "Work center",
+              "label": "Cooling towers",
+              "children": [
+                {
+                  "name": "ct-01",
+                  "level": "Work unit",
+                  "label": "Cooling tower cell 1",
+                  "asset": "CT-01",
+                  "children": [
+                    {
+                      "name": "approach",
+                      "level": "Tag",
+                      "label": "Cooling tower approach",
+                      "unit": "°C",
+                      "asset": "CT-01",
+                      "tag": "approach"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "CT-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "fan",
+                      "level": "Tag",
+                      "label": "Fan speed",
+                      "unit": "%",
+                      "asset": "CT-01",
+                      "tag": "fan"
+                    }
+                  ]
+                },
+                {
+                  "name": "ct-02",
+                  "level": "Work unit",
+                  "label": "Cooling tower cell 2",
+                  "asset": "CT-02",
+                  "children": [
+                    {
+                      "name": "approach",
+                      "level": "Tag",
+                      "label": "Cooling tower approach",
+                      "unit": "°C",
+                      "asset": "CT-02",
+                      "tag": "approach"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "CT-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "fan",
+                      "level": "Tag",
+                      "label": "Fan speed",
+                      "unit": "%",
+                      "asset": "CT-02",
+                      "tag": "fan"
+                    }
+                  ]
+                },
+                {
+                  "name": "ct-03",
+                  "level": "Work unit",
+                  "label": "Cooling tower cell 3",
+                  "asset": "CT-03",
+                  "children": [
+                    {
+                      "name": "approach",
+                      "level": "Tag",
+                      "label": "Cooling tower approach",
+                      "unit": "°C",
+                      "asset": "CT-03",
+                      "tag": "approach"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "CT-03",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "fan",
+                      "level": "Tag",
+                      "label": "Fan speed",
+                      "unit": "%",
+                      "asset": "CT-03",
+                      "tag": "fan"
+                    }
+                  ]
+                },
+                {
+                  "name": "ct-04",
+                  "level": "Work unit",
+                  "label": "Cooling tower cell 4",
+                  "asset": "CT-04",
+                  "children": [
+                    {
+                      "name": "approach",
+                      "level": "Tag",
+                      "label": "Cooling tower approach",
+                      "unit": "°C",
+                      "asset": "CT-04",
+                      "tag": "approach"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "CT-04",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "fan",
+                      "level": "Tag",
+                      "label": "Fan speed",
+                      "unit": "%",
+                      "asset": "CT-04",
+                      "tag": "fan"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "pumps",
+              "level": "Work center",
+              "label": "Chilled water pumps",
+              "children": [
+                {
+                  "name": "chwp-01",
+                  "level": "Work unit",
+                  "label": "Secondary CHW pump 1",
+                  "asset": "CHWP-01",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "CHWP-01",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Differential pressure",
+                      "unit": "bar",
+                      "asset": "CHWP-01",
+                      "tag": "dp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Pump power",
+                      "unit": "kW",
+                      "asset": "CHWP-01",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "chwp-02",
+                  "level": "Work unit",
+                  "label": "Secondary CHW pump 2",
+                  "asset": "CHWP-02",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "CHWP-02",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Differential pressure",
+                      "unit": "bar",
+                      "asset": "CHWP-02",
+                      "tag": "dp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Pump power",
+                      "unit": "kW",
+                      "asset": "CHWP-02",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "chwp-03",
+                  "level": "Work unit",
+                  "label": "Secondary CHW pump 3 (standby)",
+                  "asset": "CHWP-03",
+                  "children": [
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "CHWP-03",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "dp",
+                      "level": "Tag",
+                      "label": "Differential pressure",
+                      "unit": "bar",
+                      "asset": "CHWP-03",
+                      "tag": "dp"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Pump power",
+                      "unit": "kW",
+                      "asset": "CHWP-03",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "air",
+          "level": "Area",
+          "label": "Air side",
+          "children": [
+            {
+              "name": "ahus",
+              "level": "Work center",
+              "label": "AHUs",
+              "children": [
+                {
+                  "name": "ahu-d1",
+                  "level": "Work unit",
+                  "label": "AHU departure hall 1",
+                  "asset": "AHU-D1",
+                  "children": [
+                    {
+                      "name": "sat",
+                      "level": "Tag",
+                      "label": "Supply air temperature",
+                      "unit": "°C",
+                      "asset": "AHU-D1",
+                      "tag": "sat"
+                    },
+                    {
+                      "name": "vfd",
+                      "level": "Tag",
+                      "label": "Fan VFD speed",
+                      "unit": "%",
+                      "asset": "AHU-D1",
+                      "tag": "vfd"
+                    },
+                    {
+                      "name": "filter",
+                      "level": "Tag",
+                      "label": "Filter differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-D1",
+                      "tag": "filter"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "AHU-D1",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "fa",
+                      "level": "Tag",
+                      "label": "Fresh air damper",
+                      "unit": "%",
+                      "asset": "AHU-D1",
+                      "tag": "fa"
+                    }
+                  ]
+                },
+                {
+                  "name": "ahu-d2",
+                  "level": "Work unit",
+                  "label": "AHU departure hall 2",
+                  "asset": "AHU-D2",
+                  "children": [
+                    {
+                      "name": "sat",
+                      "level": "Tag",
+                      "label": "Supply air temperature",
+                      "unit": "°C",
+                      "asset": "AHU-D2",
+                      "tag": "sat"
+                    },
+                    {
+                      "name": "vfd",
+                      "level": "Tag",
+                      "label": "Fan VFD speed",
+                      "unit": "%",
+                      "asset": "AHU-D2",
+                      "tag": "vfd"
+                    },
+                    {
+                      "name": "filter",
+                      "level": "Tag",
+                      "label": "Filter differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-D2",
+                      "tag": "filter"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "AHU-D2",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "fa",
+                      "level": "Tag",
+                      "label": "Fresh air damper",
+                      "unit": "%",
+                      "asset": "AHU-D2",
+                      "tag": "fa"
+                    }
+                  ]
+                },
+                {
+                  "name": "ahu-d3",
+                  "level": "Work unit",
+                  "label": "AHU departure hall 3",
+                  "asset": "AHU-D3",
+                  "children": [
+                    {
+                      "name": "sat",
+                      "level": "Tag",
+                      "label": "Supply air temperature",
+                      "unit": "°C",
+                      "asset": "AHU-D3",
+                      "tag": "sat"
+                    },
+                    {
+                      "name": "vfd",
+                      "level": "Tag",
+                      "label": "Fan VFD speed",
+                      "unit": "%",
+                      "asset": "AHU-D3",
+                      "tag": "vfd"
+                    },
+                    {
+                      "name": "filter",
+                      "level": "Tag",
+                      "label": "Filter differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-D3",
+                      "tag": "filter"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "AHU-D3",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "fa",
+                      "level": "Tag",
+                      "label": "Fresh air damper",
+                      "unit": "%",
+                      "asset": "AHU-D3",
+                      "tag": "fa"
+                    }
+                  ]
+                },
+                {
+                  "name": "ahu-s1",
+                  "level": "Work unit",
+                  "label": "AHU security hold",
+                  "asset": "AHU-S1",
+                  "children": [
+                    {
+                      "name": "sat",
+                      "level": "Tag",
+                      "label": "Supply air temperature",
+                      "unit": "°C",
+                      "asset": "AHU-S1",
+                      "tag": "sat"
+                    },
+                    {
+                      "name": "vfd",
+                      "level": "Tag",
+                      "label": "Fan VFD speed",
+                      "unit": "%",
+                      "asset": "AHU-S1",
+                      "tag": "vfd"
+                    },
+                    {
+                      "name": "filter",
+                      "level": "Tag",
+                      "label": "Filter differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-S1",
+                      "tag": "filter"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "AHU-S1",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "fa",
+                      "level": "Tag",
+                      "label": "Fresh air damper",
+                      "unit": "%",
+                      "asset": "AHU-S1",
+                      "tag": "fa"
+                    }
+                  ]
+                },
+                {
+                  "name": "ahu-g1",
+                  "level": "Work unit",
+                  "label": "AHU gates pier",
+                  "asset": "AHU-G1",
+                  "children": [
+                    {
+                      "name": "sat",
+                      "level": "Tag",
+                      "label": "Supply air temperature",
+                      "unit": "°C",
+                      "asset": "AHU-G1",
+                      "tag": "sat"
+                    },
+                    {
+                      "name": "vfd",
+                      "level": "Tag",
+                      "label": "Fan VFD speed",
+                      "unit": "%",
+                      "asset": "AHU-G1",
+                      "tag": "vfd"
+                    },
+                    {
+                      "name": "filter",
+                      "level": "Tag",
+                      "label": "Filter differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-G1",
+                      "tag": "filter"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "AHU-G1",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "fa",
+                      "level": "Tag",
+                      "label": "Fresh air damper",
+                      "unit": "%",
+                      "asset": "AHU-G1",
+                      "tag": "fa"
+                    }
+                  ]
+                },
+                {
+                  "name": "ahu-a1",
+                  "level": "Work unit",
+                  "label": "AHU arrival and reclaim 1",
+                  "asset": "AHU-A1",
+                  "children": [
+                    {
+                      "name": "sat",
+                      "level": "Tag",
+                      "label": "Supply air temperature",
+                      "unit": "°C",
+                      "asset": "AHU-A1",
+                      "tag": "sat"
+                    },
+                    {
+                      "name": "vfd",
+                      "level": "Tag",
+                      "label": "Fan VFD speed",
+                      "unit": "%",
+                      "asset": "AHU-A1",
+                      "tag": "vfd"
+                    },
+                    {
+                      "name": "filter",
+                      "level": "Tag",
+                      "label": "Filter differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-A1",
+                      "tag": "filter"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "AHU-A1",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "fa",
+                      "level": "Tag",
+                      "label": "Fresh air damper",
+                      "unit": "%",
+                      "asset": "AHU-A1",
+                      "tag": "fa"
+                    }
+                  ]
+                },
+                {
+                  "name": "ahu-a2",
+                  "level": "Work unit",
+                  "label": "AHU arrival and reclaim 2",
+                  "asset": "AHU-A2",
+                  "children": [
+                    {
+                      "name": "sat",
+                      "level": "Tag",
+                      "label": "Supply air temperature",
+                      "unit": "°C",
+                      "asset": "AHU-A2",
+                      "tag": "sat"
+                    },
+                    {
+                      "name": "vfd",
+                      "level": "Tag",
+                      "label": "Fan VFD speed",
+                      "unit": "%",
+                      "asset": "AHU-A2",
+                      "tag": "vfd"
+                    },
+                    {
+                      "name": "filter",
+                      "level": "Tag",
+                      "label": "Filter differential pressure",
+                      "unit": "Pa",
+                      "asset": "AHU-A2",
+                      "tag": "filter"
+                    },
+                    {
+                      "name": "vel",
+                      "level": "Tag",
+                      "label": "Fan or compressor vibration, RMS",
+                      "unit": "mm/s",
+                      "asset": "AHU-A2",
+                      "tag": "vel"
+                    },
+                    {
+                      "name": "fa",
+                      "level": "Tag",
+                      "label": "Fresh air damper",
+                      "unit": "%",
+                      "asset": "AHU-A2",
+                      "tag": "fa"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "dx",
+              "level": "Work center",
+              "label": "VRF and standalone ACs",
+              "children": [
+                {
+                  "name": "vrf-01",
+                  "level": "Work unit",
+                  "label": "VRF · admin and airline offices",
+                  "asset": "VRF-01",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "VRF power",
+                      "unit": "kW",
+                      "asset": "VRF-01",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "faults",
+                      "level": "Tag",
+                      "label": "Indoor units in fault",
+                      "unit": "count",
+                      "asset": "VRF-01",
+                      "tag": "faults"
+                    },
+                    {
+                      "name": "afterh",
+                      "level": "Tag",
+                      "label": "Indoor units on after hours",
+                      "unit": "count",
+                      "asset": "VRF-01",
+                      "tag": "afterh"
+                    }
+                  ]
+                },
+                {
+                  "name": "vrf-02",
+                  "level": "Work unit",
+                  "label": "VRF · lounges and retail",
+                  "asset": "VRF-02",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "VRF power",
+                      "unit": "kW",
+                      "asset": "VRF-02",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "faults",
+                      "level": "Tag",
+                      "label": "Indoor units in fault",
+                      "unit": "count",
+                      "asset": "VRF-02",
+                      "tag": "faults"
+                    },
+                    {
+                      "name": "afterh",
+                      "level": "Tag",
+                      "label": "Indoor units on after hours",
+                      "unit": "count",
+                      "asset": "VRF-02",
+                      "tag": "afterh"
+                    }
+                  ]
+                },
+                {
+                  "name": "sac-f",
+                  "level": "Work unit",
+                  "label": "Standalone ACs · 180 split and package units",
+                  "asset": "SAC-F",
+                  "children": [
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Fleet power",
+                      "unit": "kW",
+                      "asset": "SAC-F",
+                      "tag": "kw"
+                    },
+                    {
+                      "name": "afterh",
+                      "level": "Tag",
+                      "label": "Units on after hours",
+                      "unit": "count",
+                      "asset": "SAC-F",
+                      "tag": "afterh"
+                    },
+                    {
+                      "name": "faults",
+                      "level": "Tag",
+                      "label": "Units in fault",
+                      "unit": "count",
+                      "asset": "SAC-F",
+                      "tag": "faults"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "vt",
+          "level": "Area",
+          "label": "Vertical transport",
+          "children": [
+            {
+              "name": "lifts",
+              "level": "Work center",
+              "label": "Lifts",
+              "children": [
+                {
+                  "name": "lft-01",
+                  "level": "Work unit",
+                  "label": "Lift 1 · check-in to departures",
+                  "asset": "LFT-01",
+                  "children": [
+                    {
+                      "name": "avail",
+                      "level": "Tag",
+                      "label": "Availability, 7 days",
+                      "unit": "%",
+                      "asset": "LFT-01",
+                      "tag": "avail"
+                    },
+                    {
+                      "name": "door",
+                      "level": "Tag",
+                      "label": "Door faults today",
+                      "unit": "count",
+                      "asset": "LFT-01",
+                      "tag": "door"
+                    },
+                    {
+                      "name": "trips",
+                      "level": "Tag",
+                      "label": "Trips per hour",
+                      "unit": "count",
+                      "asset": "LFT-01",
+                      "tag": "trips"
+                    },
+                    {
+                      "name": "mtemp",
+                      "level": "Tag",
+                      "label": "Motor temperature",
+                      "unit": "°C",
+                      "asset": "LFT-01",
+                      "tag": "mtemp"
+                    }
+                  ]
+                },
+                {
+                  "name": "lft-02",
+                  "level": "Work unit",
+                  "label": "Lift 2 · check-in to departures",
+                  "asset": "LFT-02",
+                  "children": [
+                    {
+                      "name": "avail",
+                      "level": "Tag",
+                      "label": "Availability, 7 days",
+                      "unit": "%",
+                      "asset": "LFT-02",
+                      "tag": "avail"
+                    },
+                    {
+                      "name": "door",
+                      "level": "Tag",
+                      "label": "Door faults today",
+                      "unit": "count",
+                      "asset": "LFT-02",
+                      "tag": "door"
+                    },
+                    {
+                      "name": "trips",
+                      "level": "Tag",
+                      "label": "Trips per hour",
+                      "unit": "count",
+                      "asset": "LFT-02",
+                      "tag": "trips"
+                    },
+                    {
+                      "name": "mtemp",
+                      "level": "Tag",
+                      "label": "Motor temperature",
+                      "unit": "°C",
+                      "asset": "LFT-02",
+                      "tag": "mtemp"
+                    }
+                  ]
+                },
+                {
+                  "name": "lft-03",
+                  "level": "Work unit",
+                  "label": "Lift 3 · arrivals",
+                  "asset": "LFT-03",
+                  "children": [
+                    {
+                      "name": "avail",
+                      "level": "Tag",
+                      "label": "Availability, 7 days",
+                      "unit": "%",
+                      "asset": "LFT-03",
+                      "tag": "avail"
+                    },
+                    {
+                      "name": "door",
+                      "level": "Tag",
+                      "label": "Door faults today",
+                      "unit": "count",
+                      "asset": "LFT-03",
+                      "tag": "door"
+                    },
+                    {
+                      "name": "trips",
+                      "level": "Tag",
+                      "label": "Trips per hour",
+                      "unit": "count",
+                      "asset": "LFT-03",
+                      "tag": "trips"
+                    },
+                    {
+                      "name": "mtemp",
+                      "level": "Tag",
+                      "label": "Motor temperature",
+                      "unit": "°C",
+                      "asset": "LFT-03",
+                      "tag": "mtemp"
+                    }
+                  ]
+                },
+                {
+                  "name": "lft-04",
+                  "level": "Work unit",
+                  "label": "Lift 4 · gates pier",
+                  "asset": "LFT-04",
+                  "children": [
+                    {
+                      "name": "avail",
+                      "level": "Tag",
+                      "label": "Availability, 7 days",
+                      "unit": "%",
+                      "asset": "LFT-04",
+                      "tag": "avail"
+                    },
+                    {
+                      "name": "door",
+                      "level": "Tag",
+                      "label": "Door faults today",
+                      "unit": "count",
+                      "asset": "LFT-04",
+                      "tag": "door"
+                    },
+                    {
+                      "name": "trips",
+                      "level": "Tag",
+                      "label": "Trips per hour",
+                      "unit": "count",
+                      "asset": "LFT-04",
+                      "tag": "trips"
+                    },
+                    {
+                      "name": "mtemp",
+                      "level": "Tag",
+                      "label": "Motor temperature",
+                      "unit": "°C",
+                      "asset": "LFT-04",
+                      "tag": "mtemp"
+                    }
+                  ]
+                },
+                {
+                  "name": "lft-05",
+                  "level": "Work unit",
+                  "label": "Lift 5 · car park link",
+                  "asset": "LFT-05",
+                  "children": [
+                    {
+                      "name": "avail",
+                      "level": "Tag",
+                      "label": "Availability, 7 days",
+                      "unit": "%",
+                      "asset": "LFT-05",
+                      "tag": "avail"
+                    },
+                    {
+                      "name": "door",
+                      "level": "Tag",
+                      "label": "Door faults today",
+                      "unit": "count",
+                      "asset": "LFT-05",
+                      "tag": "door"
+                    },
+                    {
+                      "name": "trips",
+                      "level": "Tag",
+                      "label": "Trips per hour",
+                      "unit": "count",
+                      "asset": "LFT-05",
+                      "tag": "trips"
+                    },
+                    {
+                      "name": "mtemp",
+                      "level": "Tag",
+                      "label": "Motor temperature",
+                      "unit": "°C",
+                      "asset": "LFT-05",
+                      "tag": "mtemp"
+                    }
+                  ]
+                },
+                {
+                  "name": "lft-06",
+                  "level": "Work unit",
+                  "label": "Service lift",
+                  "asset": "LFT-06",
+                  "children": [
+                    {
+                      "name": "avail",
+                      "level": "Tag",
+                      "label": "Availability, 7 days",
+                      "unit": "%",
+                      "asset": "LFT-06",
+                      "tag": "avail"
+                    },
+                    {
+                      "name": "door",
+                      "level": "Tag",
+                      "label": "Door faults today",
+                      "unit": "count",
+                      "asset": "LFT-06",
+                      "tag": "door"
+                    },
+                    {
+                      "name": "trips",
+                      "level": "Tag",
+                      "label": "Trips per hour",
+                      "unit": "count",
+                      "asset": "LFT-06",
+                      "tag": "trips"
+                    },
+                    {
+                      "name": "mtemp",
+                      "level": "Tag",
+                      "label": "Motor temperature",
+                      "unit": "°C",
+                      "asset": "LFT-06",
+                      "tag": "mtemp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "esc",
+              "level": "Work center",
+              "label": "Escalators and travelators",
+              "children": [
+                {
+                  "name": "esc-01",
+                  "level": "Work unit",
+                  "label": "Escalator 1 · departures up",
+                  "asset": "ESC-01",
+                  "children": [
+                    {
+                      "name": "avail",
+                      "level": "Tag",
+                      "label": "Availability, 7 days",
+                      "unit": "%",
+                      "asset": "ESC-01",
+                      "tag": "avail"
+                    },
+                    {
+                      "name": "hr",
+                      "level": "Tag",
+                      "label": "Handrail speed deviation",
+                      "unit": "%",
+                      "asset": "ESC-01",
+                      "tag": "hr"
+                    },
+                    {
+                      "name": "mtemp",
+                      "level": "Tag",
+                      "label": "Motor temperature",
+                      "unit": "°C",
+                      "asset": "ESC-01",
+                      "tag": "mtemp"
+                    }
+                  ]
+                },
+                {
+                  "name": "esc-02",
+                  "level": "Work unit",
+                  "label": "Escalator 2 · departures down",
+                  "asset": "ESC-02",
+                  "children": [
+                    {
+                      "name": "avail",
+                      "level": "Tag",
+                      "label": "Availability, 7 days",
+                      "unit": "%",
+                      "asset": "ESC-02",
+                      "tag": "avail"
+                    },
+                    {
+                      "name": "hr",
+                      "level": "Tag",
+                      "label": "Handrail speed deviation",
+                      "unit": "%",
+                      "asset": "ESC-02",
+                      "tag": "hr"
+                    },
+                    {
+                      "name": "mtemp",
+                      "level": "Tag",
+                      "label": "Motor temperature",
+                      "unit": "°C",
+                      "asset": "ESC-02",
+                      "tag": "mtemp"
+                    }
+                  ]
+                },
+                {
+                  "name": "esc-03",
+                  "level": "Work unit",
+                  "label": "Escalator 3 · arrivals down",
+                  "asset": "ESC-03",
+                  "children": [
+                    {
+                      "name": "avail",
+                      "level": "Tag",
+                      "label": "Availability, 7 days",
+                      "unit": "%",
+                      "asset": "ESC-03",
+                      "tag": "avail"
+                    },
+                    {
+                      "name": "hr",
+                      "level": "Tag",
+                      "label": "Handrail speed deviation",
+                      "unit": "%",
+                      "asset": "ESC-03",
+                      "tag": "hr"
+                    },
+                    {
+                      "name": "mtemp",
+                      "level": "Tag",
+                      "label": "Motor temperature",
+                      "unit": "°C",
+                      "asset": "ESC-03",
+                      "tag": "mtemp"
+                    }
+                  ]
+                },
+                {
+                  "name": "esc-04",
+                  "level": "Work unit",
+                  "label": "Escalator 4 · gates pier",
+                  "asset": "ESC-04",
+                  "children": [
+                    {
+                      "name": "avail",
+                      "level": "Tag",
+                      "label": "Availability, 7 days",
+                      "unit": "%",
+                      "asset": "ESC-04",
+                      "tag": "avail"
+                    },
+                    {
+                      "name": "hr",
+                      "level": "Tag",
+                      "label": "Handrail speed deviation",
+                      "unit": "%",
+                      "asset": "ESC-04",
+                      "tag": "hr"
+                    },
+                    {
+                      "name": "mtemp",
+                      "level": "Tag",
+                      "label": "Motor temperature",
+                      "unit": "°C",
+                      "asset": "ESC-04",
+                      "tag": "mtemp"
+                    }
+                  ]
+                },
+                {
+                  "name": "trv-01",
+                  "level": "Work unit",
+                  "label": "Travelator 1 · pier",
+                  "asset": "TRV-01",
+                  "children": [
+                    {
+                      "name": "avail",
+                      "level": "Tag",
+                      "label": "Availability, 7 days",
+                      "unit": "%",
+                      "asset": "TRV-01",
+                      "tag": "avail"
+                    },
+                    {
+                      "name": "hr",
+                      "level": "Tag",
+                      "label": "Handrail speed deviation",
+                      "unit": "%",
+                      "asset": "TRV-01",
+                      "tag": "hr"
+                    },
+                    {
+                      "name": "mtemp",
+                      "level": "Tag",
+                      "label": "Motor temperature",
+                      "unit": "°C",
+                      "asset": "TRV-01",
+                      "tag": "mtemp"
+                    }
+                  ]
+                },
+                {
+                  "name": "trv-02",
+                  "level": "Work unit",
+                  "label": "Travelator 2 · pier",
+                  "asset": "TRV-02",
+                  "children": [
+                    {
+                      "name": "avail",
+                      "level": "Tag",
+                      "label": "Availability, 7 days",
+                      "unit": "%",
+                      "asset": "TRV-02",
+                      "tag": "avail"
+                    },
+                    {
+                      "name": "hr",
+                      "level": "Tag",
+                      "label": "Handrail speed deviation",
+                      "unit": "%",
+                      "asset": "TRV-02",
+                      "tag": "hr"
+                    },
+                    {
+                      "name": "mtemp",
+                      "level": "Tag",
+                      "label": "Motor temperature",
+                      "unit": "°C",
+                      "asset": "TRV-02",
+                      "tag": "mtemp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "power",
+          "level": "Area",
+          "label": "Power",
+          "children": [
+            {
+              "name": "supply",
+              "level": "Work center",
+              "label": "Grid and DG",
+              "children": [
+                {
+                  "name": "pcc-01",
+                  "level": "Work unit",
+                  "label": "Main 33 kV incomer",
+                  "asset": "PCC-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "Terminal power",
+                      "unit": "MW",
+                      "asset": "PCC-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "pf",
+                      "level": "Tag",
+                      "label": "Power factor",
+                      "unit": "",
+                      "asset": "PCC-01",
+                      "tag": "pf"
+                    }
+                  ]
+                },
+                {
+                  "name": "dg-01",
+                  "level": "Work unit",
+                  "label": "DG set 1 · 2,000 kVA",
+                  "asset": "DG-01",
+                  "children": [
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "Fuel in day tank",
+                      "unit": "%",
+                      "asset": "DG-01",
+                      "tag": "fuel"
+                    },
+                    {
+                      "name": "batt",
+                      "level": "Tag",
+                      "label": "Starting battery voltage",
+                      "unit": "V",
+                      "asset": "DG-01",
+                      "tag": "batt"
+                    },
+                    {
+                      "name": "coolant",
+                      "level": "Tag",
+                      "label": "Coolant temperature (standby heater)",
+                      "unit": "°C",
+                      "asset": "DG-01",
+                      "tag": "coolant"
+                    },
+                    {
+                      "name": "hrs",
+                      "level": "Tag",
+                      "label": "Days since test run",
+                      "unit": "d",
+                      "asset": "DG-01",
+                      "tag": "hrs"
+                    }
+                  ]
+                },
+                {
+                  "name": "dg-02",
+                  "level": "Work unit",
+                  "label": "DG set 2 · 2,000 kVA",
+                  "asset": "DG-02",
+                  "children": [
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "Fuel in day tank",
+                      "unit": "%",
+                      "asset": "DG-02",
+                      "tag": "fuel"
+                    },
+                    {
+                      "name": "batt",
+                      "level": "Tag",
+                      "label": "Starting battery voltage",
+                      "unit": "V",
+                      "asset": "DG-02",
+                      "tag": "batt"
+                    },
+                    {
+                      "name": "coolant",
+                      "level": "Tag",
+                      "label": "Coolant temperature (standby heater)",
+                      "unit": "°C",
+                      "asset": "DG-02",
+                      "tag": "coolant"
+                    },
+                    {
+                      "name": "hrs",
+                      "level": "Tag",
+                      "label": "Days since test run",
+                      "unit": "d",
+                      "asset": "DG-02",
+                      "tag": "hrs"
+                    }
+                  ]
+                },
+                {
+                  "name": "dg-03",
+                  "level": "Work unit",
+                  "label": "DG set 3 · 2,000 kVA",
+                  "asset": "DG-03",
+                  "children": [
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "Fuel in day tank",
+                      "unit": "%",
+                      "asset": "DG-03",
+                      "tag": "fuel"
+                    },
+                    {
+                      "name": "batt",
+                      "level": "Tag",
+                      "label": "Starting battery voltage",
+                      "unit": "V",
+                      "asset": "DG-03",
+                      "tag": "batt"
+                    },
+                    {
+                      "name": "coolant",
+                      "level": "Tag",
+                      "label": "Coolant temperature (standby heater)",
+                      "unit": "°C",
+                      "asset": "DG-03",
+                      "tag": "coolant"
+                    },
+                    {
+                      "name": "hrs",
+                      "level": "Tag",
+                      "label": "Days since test run",
+                      "unit": "d",
+                      "asset": "DG-03",
+                      "tag": "hrs"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "dist",
+              "level": "Work center",
+              "label": "Bus ducts and UPS",
+              "children": [
+                {
+                  "name": "bd-01",
+                  "level": "Work unit",
+                  "label": "Bus duct · HVAC plant room",
+                  "asset": "BD-01",
+                  "children": [
+                    {
+                      "name": "tr",
+                      "level": "Tag",
+                      "label": "Joint temperature, R phase",
+                      "unit": "°C",
+                      "asset": "BD-01",
+                      "tag": "tr"
+                    },
+                    {
+                      "name": "ty",
+                      "level": "Tag",
+                      "label": "Joint temperature, Y phase",
+                      "unit": "°C",
+                      "asset": "BD-01",
+                      "tag": "ty"
+                    },
+                    {
+                      "name": "tb",
+                      "level": "Tag",
+                      "label": "Joint temperature, B phase",
+                      "unit": "°C",
+                      "asset": "BD-01",
+                      "tag": "tb"
+                    },
+                    {
+                      "name": "amps",
+                      "level": "Tag",
+                      "label": "Load current",
+                      "unit": "A",
+                      "asset": "BD-01",
+                      "tag": "amps"
+                    }
+                  ]
+                },
+                {
+                  "name": "bd-02",
+                  "level": "Work unit",
+                  "label": "Bus duct · baggage handling",
+                  "asset": "BD-02",
+                  "children": [
+                    {
+                      "name": "tr",
+                      "level": "Tag",
+                      "label": "Joint temperature, R phase",
+                      "unit": "°C",
+                      "asset": "BD-02",
+                      "tag": "tr"
+                    },
+                    {
+                      "name": "ty",
+                      "level": "Tag",
+                      "label": "Joint temperature, Y phase",
+                      "unit": "°C",
+                      "asset": "BD-02",
+                      "tag": "ty"
+                    },
+                    {
+                      "name": "tb",
+                      "level": "Tag",
+                      "label": "Joint temperature, B phase",
+                      "unit": "°C",
+                      "asset": "BD-02",
+                      "tag": "tb"
+                    },
+                    {
+                      "name": "amps",
+                      "level": "Tag",
+                      "label": "Load current",
+                      "unit": "A",
+                      "asset": "BD-02",
+                      "tag": "amps"
+                    }
+                  ]
+                },
+                {
+                  "name": "bd-03",
+                  "level": "Work unit",
+                  "label": "Bus duct · terminal rising main",
+                  "asset": "BD-03",
+                  "children": [
+                    {
+                      "name": "tr",
+                      "level": "Tag",
+                      "label": "Joint temperature, R phase",
+                      "unit": "°C",
+                      "asset": "BD-03",
+                      "tag": "tr"
+                    },
+                    {
+                      "name": "ty",
+                      "level": "Tag",
+                      "label": "Joint temperature, Y phase",
+                      "unit": "°C",
+                      "asset": "BD-03",
+                      "tag": "ty"
+                    },
+                    {
+                      "name": "tb",
+                      "level": "Tag",
+                      "label": "Joint temperature, B phase",
+                      "unit": "°C",
+                      "asset": "BD-03",
+                      "tag": "tb"
+                    },
+                    {
+                      "name": "amps",
+                      "level": "Tag",
+                      "label": "Load current",
+                      "unit": "A",
+                      "asset": "BD-03",
+                      "tag": "amps"
+                    }
+                  ]
+                },
+                {
+                  "name": "ups-01",
+                  "level": "Work unit",
+                  "label": "UPS · IT and network core",
+                  "asset": "UPS-01",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "UPS load",
+                      "unit": "%",
+                      "asset": "UPS-01",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "backup",
+                      "level": "Tag",
+                      "label": "Backup time at this load",
+                      "unit": "min",
+                      "asset": "UPS-01",
+                      "tag": "backup"
+                    },
+                    {
+                      "name": "btemp",
+                      "level": "Tag",
+                      "label": "Battery room temperature",
+                      "unit": "°C",
+                      "asset": "UPS-01",
+                      "tag": "btemp"
+                    },
+                    {
+                      "name": "vin",
+                      "level": "Tag",
+                      "label": "Input voltage",
+                      "unit": "V",
+                      "asset": "UPS-01",
+                      "tag": "vin"
+                    }
+                  ]
+                },
+                {
+                  "name": "ups-02",
+                  "level": "Work unit",
+                  "label": "UPS · check-in and boarding systems",
+                  "asset": "UPS-02",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "UPS load",
+                      "unit": "%",
+                      "asset": "UPS-02",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "backup",
+                      "level": "Tag",
+                      "label": "Backup time at this load",
+                      "unit": "min",
+                      "asset": "UPS-02",
+                      "tag": "backup"
+                    },
+                    {
+                      "name": "btemp",
+                      "level": "Tag",
+                      "label": "Battery room temperature",
+                      "unit": "°C",
+                      "asset": "UPS-02",
+                      "tag": "btemp"
+                    },
+                    {
+                      "name": "vin",
+                      "level": "Tag",
+                      "label": "Input voltage",
+                      "unit": "V",
+                      "asset": "UPS-02",
+                      "tag": "vin"
+                    }
+                  ]
+                },
+                {
+                  "name": "ups-03",
+                  "level": "Work unit",
+                  "label": "UPS · baggage handling controls",
+                  "asset": "UPS-03",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "UPS load",
+                      "unit": "%",
+                      "asset": "UPS-03",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "backup",
+                      "level": "Tag",
+                      "label": "Backup time at this load",
+                      "unit": "min",
+                      "asset": "UPS-03",
+                      "tag": "backup"
+                    },
+                    {
+                      "name": "btemp",
+                      "level": "Tag",
+                      "label": "Battery room temperature",
+                      "unit": "°C",
+                      "asset": "UPS-03",
+                      "tag": "btemp"
+                    },
+                    {
+                      "name": "vin",
+                      "level": "Tag",
+                      "label": "Input voltage",
+                      "unit": "V",
+                      "asset": "UPS-03",
+                      "tag": "vin"
+                    }
+                  ]
+                },
+                {
+                  "name": "ups-04",
+                  "level": "Work unit",
+                  "label": "UPS · CCTV and access control",
+                  "asset": "UPS-04",
+                  "children": [
+                    {
+                      "name": "load",
+                      "level": "Tag",
+                      "label": "UPS load",
+                      "unit": "%",
+                      "asset": "UPS-04",
+                      "tag": "load"
+                    },
+                    {
+                      "name": "backup",
+                      "level": "Tag",
+                      "label": "Backup time at this load",
+                      "unit": "min",
+                      "asset": "UPS-04",
+                      "tag": "backup"
+                    },
+                    {
+                      "name": "btemp",
+                      "level": "Tag",
+                      "label": "Battery room temperature",
+                      "unit": "°C",
+                      "asset": "UPS-04",
+                      "tag": "btemp"
+                    },
+                    {
+                      "name": "vin",
+                      "level": "Tag",
+                      "label": "Input voltage",
+                      "unit": "V",
+                      "asset": "UPS-04",
+                      "tag": "vin"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "lighting",
+              "level": "Work center",
+              "label": "Lighting control",
+              "children": [
+                {
+                  "name": "lgt-t1",
+                  "level": "Work unit",
+                  "label": "Terminal hall lighting",
+                  "asset": "LGT-T1",
+                  "children": [
+                    {
+                      "name": "lux",
+                      "level": "Tag",
+                      "label": "Average illuminance",
+                      "unit": "lux",
+                      "asset": "LGT-T1",
+                      "tag": "lux"
+                    },
+                    {
+                      "name": "on",
+                      "level": "Tag",
+                      "label": "Circuits on",
+                      "unit": "%",
+                      "asset": "LGT-T1",
+                      "tag": "on"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Lighting power",
+                      "unit": "kW",
+                      "asset": "LGT-T1",
+                      "tag": "kw"
+                    }
+                  ]
+                },
+                {
+                  "name": "lgt-ap",
+                  "level": "Work unit",
+                  "label": "Apron and forecourt lighting",
+                  "asset": "LGT-AP",
+                  "children": [
+                    {
+                      "name": "lux",
+                      "level": "Tag",
+                      "label": "Average illuminance",
+                      "unit": "lux",
+                      "asset": "LGT-AP",
+                      "tag": "lux"
+                    },
+                    {
+                      "name": "on",
+                      "level": "Tag",
+                      "label": "Circuits on",
+                      "unit": "%",
+                      "asset": "LGT-AP",
+                      "tag": "on"
+                    },
+                    {
+                      "name": "kw",
+                      "level": "Tag",
+                      "label": "Lighting power",
+                      "unit": "kW",
+                      "asset": "LGT-AP",
+                      "tag": "kw"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "water-fire",
+          "level": "Area",
+          "label": "Water and fire",
+          "children": [
+            {
+              "name": "water",
+              "level": "Work center",
+              "label": "Water",
+              "children": [
+                {
+                  "name": "ugt-01",
+                  "level": "Work unit",
+                  "label": "Underground raw water tank · 2,000 m³",
+                  "asset": "UGT-01",
+                  "children": [
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Tank level",
+                      "unit": "%",
+                      "asset": "UGT-01",
+                      "tag": "level"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Outflow",
+                      "unit": "m³/h",
+                      "asset": "UGT-01",
+                      "tag": "flow"
+                    }
+                  ]
+                },
+                {
+                  "name": "wtp-01",
+                  "level": "Work unit",
+                  "label": "Water treatment and RO plant",
+                  "asset": "WTP-01",
+                  "children": [
+                    {
+                      "name": "ph",
+                      "level": "Tag",
+                      "label": "pH, treated water",
+                      "unit": "",
+                      "asset": "WTP-01",
+                      "tag": "ph"
+                    },
+                    {
+                      "name": "tds",
+                      "level": "Tag",
+                      "label": "TDS, treated water",
+                      "unit": "ppm",
+                      "asset": "WTP-01",
+                      "tag": "tds"
+                    },
+                    {
+                      "name": "turb",
+                      "level": "Tag",
+                      "label": "Turbidity",
+                      "unit": "NTU",
+                      "asset": "WTP-01",
+                      "tag": "turb"
+                    },
+                    {
+                      "name": "cl",
+                      "level": "Tag",
+                      "label": "Free chlorine",
+                      "unit": "ppm",
+                      "asset": "WTP-01",
+                      "tag": "cl"
+                    }
+                  ]
+                },
+                {
+                  "name": "oht-01",
+                  "level": "Work unit",
+                  "label": "Overhead domestic water tank · 400 m³",
+                  "asset": "OHT-01",
+                  "children": [
+                    {
+                      "name": "level",
+                      "level": "Tag",
+                      "label": "Tank level",
+                      "unit": "%",
+                      "asset": "OHT-01",
+                      "tag": "level"
+                    },
+                    {
+                      "name": "flow",
+                      "level": "Tag",
+                      "label": "Outflow",
+                      "unit": "m³/h",
+                      "asset": "OHT-01",
+                      "tag": "flow"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "fire",
+              "level": "Work center",
+              "label": "Fire",
+              "children": [
+                {
+                  "name": "fp-01",
+                  "level": "Work unit",
+                  "label": "Fire pump house",
+                  "asset": "FP-01",
+                  "children": [
+                    {
+                      "name": "hdr",
+                      "level": "Tag",
+                      "label": "Hydrant ring main pressure",
+                      "unit": "bar",
+                      "asset": "FP-01",
+                      "tag": "hdr"
+                    },
+                    {
+                      "name": "jockey",
+                      "level": "Tag",
+                      "label": "Jockey pump starts today",
+                      "unit": "count",
+                      "asset": "FP-01",
+                      "tag": "jockey"
+                    },
+                    {
+                      "name": "fuel",
+                      "level": "Tag",
+                      "label": "Diesel fire pump fuel",
+                      "unit": "%",
+                      "asset": "FP-01",
+                      "tag": "fuel"
+                    },
+                    {
+                      "name": "tank",
+                      "level": "Tag",
+                      "label": "Fire water tank",
+                      "unit": "%",
+                      "asset": "FP-01",
+                      "tag": "tank"
+                    }
+                  ]
+                },
+                {
+                  "name": "fap-01",
+                  "level": "Work unit",
+                  "label": "Fire alarm panel · terminal",
+                  "asset": "FAP-01",
+                  "children": [
+                    {
+                      "name": "faults",
+                      "level": "Tag",
+                      "label": "Devices in fault",
+                      "unit": "count",
+                      "asset": "FAP-01",
+                      "tag": "faults"
+                    },
+                    {
+                      "name": "isolated",
+                      "level": "Tag",
+                      "label": "Zones isolated",
+                      "unit": "count",
+                      "asset": "FAP-01",
+                      "tag": "isolated"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "terminal",
+          "level": "Area",
+          "label": "Terminal spaces",
+          "children": [
+            {
+              "name": "iaq",
+              "level": "Work center",
+              "label": "Ambient sensors",
+              "children": [
+                {
+                  "name": "iaq-ck",
+                  "level": "Work unit",
+                  "label": "Check-in hall sensors (42)",
+                  "asset": "IAQ-CK",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Air temperature",
+                      "unit": "°C",
+                      "asset": "IAQ-CK",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Relative humidity",
+                      "unit": "%",
+                      "asset": "IAQ-CK",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "co2",
+                      "level": "Tag",
+                      "label": "CO₂",
+                      "unit": "ppm",
+                      "asset": "IAQ-CK",
+                      "tag": "co2"
+                    }
+                  ]
+                },
+                {
+                  "name": "iaq-sh",
+                  "level": "Work unit",
+                  "label": "Security hold sensors (36)",
+                  "asset": "IAQ-SH",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Air temperature",
+                      "unit": "°C",
+                      "asset": "IAQ-SH",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Relative humidity",
+                      "unit": "%",
+                      "asset": "IAQ-SH",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "co2",
+                      "level": "Tag",
+                      "label": "CO₂",
+                      "unit": "ppm",
+                      "asset": "IAQ-SH",
+                      "tag": "co2"
+                    }
+                  ]
+                },
+                {
+                  "name": "iaq-dp",
+                  "level": "Work unit",
+                  "label": "Departure lounge sensors (64)",
+                  "asset": "IAQ-DP",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Air temperature",
+                      "unit": "°C",
+                      "asset": "IAQ-DP",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Relative humidity",
+                      "unit": "%",
+                      "asset": "IAQ-DP",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "co2",
+                      "level": "Tag",
+                      "label": "CO₂",
+                      "unit": "ppm",
+                      "asset": "IAQ-DP",
+                      "tag": "co2"
+                    }
+                  ]
+                },
+                {
+                  "name": "iaq-gt",
+                  "level": "Work unit",
+                  "label": "Gates pier sensors (58)",
+                  "asset": "IAQ-GT",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Air temperature",
+                      "unit": "°C",
+                      "asset": "IAQ-GT",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Relative humidity",
+                      "unit": "%",
+                      "asset": "IAQ-GT",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "co2",
+                      "level": "Tag",
+                      "label": "CO₂",
+                      "unit": "ppm",
+                      "asset": "IAQ-GT",
+                      "tag": "co2"
+                    }
+                  ]
+                },
+                {
+                  "name": "iaq-ar",
+                  "level": "Work unit",
+                  "label": "Arrival and reclaim sensors (48)",
+                  "asset": "IAQ-AR",
+                  "children": [
+                    {
+                      "name": "temp",
+                      "level": "Tag",
+                      "label": "Air temperature",
+                      "unit": "°C",
+                      "asset": "IAQ-AR",
+                      "tag": "temp"
+                    },
+                    {
+                      "name": "rh",
+                      "level": "Tag",
+                      "label": "Relative humidity",
+                      "unit": "%",
+                      "asset": "IAQ-AR",
+                      "tag": "rh"
+                    },
+                    {
+                      "name": "co2",
+                      "level": "Tag",
+                      "label": "CO₂",
+                      "unit": "ppm",
+                      "asset": "IAQ-AR",
+                      "tag": "co2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "vision",
+              "level": "Work center",
+              "label": "Vision",
+              "children": [
+                {
+                  "name": "bag-01",
+                  "level": "Work unit",
+                  "label": "Check-in collector belt camera",
+                  "asset": "BAG-01",
+                  "children": [
+                    {
+                      "name": "bph",
+                      "level": "Tag",
+                      "label": "Bags counted per hour",
+                      "unit": "count",
+                      "asset": "BAG-01",
+                      "tag": "bph"
+                    },
+                    {
+                      "name": "jams",
+                      "level": "Tag",
+                      "label": "Jams per hour",
+                      "unit": "count",
+                      "asset": "BAG-01",
+                      "tag": "jams"
+                    }
+                  ]
+                },
+                {
+                  "name": "bag-02",
+                  "level": "Work unit",
+                  "label": "Reclaim belt 2 camera",
+                  "asset": "BAG-02",
+                  "children": [
+                    {
+                      "name": "bph",
+                      "level": "Tag",
+                      "label": "Bags counted per hour",
+                      "unit": "count",
+                      "asset": "BAG-02",
+                      "tag": "bph"
+                    },
+                    {
+                      "name": "jams",
+                      "level": "Tag",
+                      "label": "Jams per hour",
+                      "unit": "count",
+                      "asset": "BAG-02",
+                      "tag": "jams"
+                    }
+                  ]
+                },
+                {
+                  "name": "bag-03",
+                  "level": "Work unit",
+                  "label": "Reclaim belt 3 camera",
+                  "asset": "BAG-03",
+                  "children": [
+                    {
+                      "name": "bph",
+                      "level": "Tag",
+                      "label": "Bags counted per hour",
+                      "unit": "count",
+                      "asset": "BAG-03",
+                      "tag": "bph"
+                    },
+                    {
+                      "name": "jams",
+                      "level": "Tag",
+                      "label": "Jams per hour",
+                      "unit": "count",
+                      "asset": "BAG-03",
+                      "tag": "jams"
+                    }
+                  ]
+                },
+                {
+                  "name": "pax-ck",
+                  "level": "Work unit",
+                  "label": "Check-in hall passenger count",
+                  "asset": "PAX-CK",
+                  "children": [
+                    {
+                      "name": "pph",
+                      "level": "Tag",
+                      "label": "Passengers per hour",
+                      "unit": "count",
+                      "asset": "PAX-CK",
+                      "tag": "pph"
+                    },
+                    {
+                      "name": "queue",
+                      "level": "Tag",
+                      "label": "Queue time",
+                      "unit": "min",
+                      "asset": "PAX-CK",
+                      "tag": "queue"
+                    },
+                    {
+                      "name": "density",
+                      "level": "Tag",
+                      "label": "Crowd density",
+                      "unit": "pax/m²",
+                      "asset": "PAX-CK",
+                      "tag": "density"
+                    }
+                  ]
+                },
+                {
+                  "name": "pax-sec",
+                  "level": "Work unit",
+                  "label": "Security screening queue",
+                  "asset": "PAX-SEC",
+                  "children": [
+                    {
+                      "name": "pph",
+                      "level": "Tag",
+                      "label": "Passengers per hour",
+                      "unit": "count",
+                      "asset": "PAX-SEC",
+                      "tag": "pph"
+                    },
+                    {
+                      "name": "queue",
+                      "level": "Tag",
+                      "label": "Queue time",
+                      "unit": "min",
+                      "asset": "PAX-SEC",
+                      "tag": "queue"
+                    },
+                    {
+                      "name": "density",
+                      "level": "Tag",
+                      "label": "Crowd density",
+                      "unit": "pax/m²",
+                      "asset": "PAX-SEC",
+                      "tag": "density"
+                    }
+                  ]
+                },
+                {
+                  "name": "pax-gt",
+                  "level": "Work unit",
+                  "label": "Gates pier passenger count",
+                  "asset": "PAX-GT",
+                  "children": [
+                    {
+                      "name": "pph",
+                      "level": "Tag",
+                      "label": "Passengers per hour",
+                      "unit": "count",
+                      "asset": "PAX-GT",
+                      "tag": "pph"
+                    },
+                    {
+                      "name": "queue",
+                      "level": "Tag",
+                      "label": "Queue time",
+                      "unit": "min",
+                      "asset": "PAX-GT",
+                      "tag": "queue"
+                    },
+                    {
+                      "name": "density",
+                      "level": "Tag",
+                      "label": "Crowd density",
+                      "unit": "pax/m²",
+                      "asset": "PAX-GT",
+                      "tag": "density"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

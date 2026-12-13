@@ -1,0 +1,344 @@
+{
+  "demo": "chips",
+  "workspace": "ws_ikiYk5zP3q",
+  "relations": [
+    {
+      "from": "STR-01",
+      "relation": "flows",
+      "to": "PIN-01",
+      "note": "potatoes"
+    },
+    {
+      "from": "STR-02",
+      "relation": "flows",
+      "to": "PIN-01",
+      "note": "potatoes"
+    },
+    {
+      "from": "PIN-01",
+      "relation": "flows",
+      "to": "PL-1",
+      "note": "washed and sorted potatoes"
+    },
+    {
+      "from": "PIN-01",
+      "relation": "flows",
+      "to": "PL-2",
+      "note": "washed and sorted potatoes"
+    },
+    {
+      "from": "PL-1",
+      "relation": "flows",
+      "to": "SL-1",
+      "note": "peeled potatoes"
+    },
+    {
+      "from": "SL-1",
+      "relation": "flows",
+      "to": "FR-1",
+      "note": "slices"
+    },
+    {
+      "from": "FR-1",
+      "relation": "flows",
+      "to": "VIS-1",
+      "note": "fried chips"
+    },
+    {
+      "from": "VIS-1",
+      "relation": "flows",
+      "to": "SEA-1",
+      "note": "sorted chips"
+    },
+    {
+      "from": "SEA-1",
+      "relation": "flows",
+      "to": "PK-11",
+      "note": "seasoned chips"
+    },
+    {
+      "from": "SEA-1",
+      "relation": "flows",
+      "to": "PK-12",
+      "note": "seasoned chips"
+    },
+    {
+      "from": "SEA-1",
+      "relation": "flows",
+      "to": "PK-13",
+      "note": "seasoned chips"
+    },
+    {
+      "from": "PK-11",
+      "relation": "flows",
+      "to": "CW-1",
+      "note": "packs"
+    },
+    {
+      "from": "PK-12",
+      "relation": "flows",
+      "to": "CW-1",
+      "note": "packs"
+    },
+    {
+      "from": "PK-13",
+      "relation": "flows",
+      "to": "CW-1",
+      "note": "packs"
+    },
+    {
+      "from": "NIR-1",
+      "relation": "inspects",
+      "to": "FR-1",
+      "note": "moisture, oil and predicted acrylamide"
+    },
+    {
+      "from": "VIS-1",
+      "relation": "inspects",
+      "to": "FR-1",
+      "note": "chip colour and defects"
+    },
+    {
+      "from": "TFH-1",
+      "relation": "supplies",
+      "to": "FR-1",
+      "note": "thermic fluid to the fryer oil heater"
+    },
+    {
+      "from": "N2-01",
+      "relation": "supplies",
+      "to": "PK-11",
+      "note": "nitrogen flush"
+    },
+    {
+      "from": "N2-01",
+      "relation": "supplies",
+      "to": "PK-12",
+      "note": "nitrogen flush"
+    },
+    {
+      "from": "N2-01",
+      "relation": "supplies",
+      "to": "PK-13",
+      "note": "nitrogen flush"
+    },
+    {
+      "from": "PL-2",
+      "relation": "flows",
+      "to": "SL-2",
+      "note": "peeled potatoes"
+    },
+    {
+      "from": "SL-2",
+      "relation": "flows",
+      "to": "FR-2",
+      "note": "slices"
+    },
+    {
+      "from": "FR-2",
+      "relation": "flows",
+      "to": "VIS-2",
+      "note": "fried chips"
+    },
+    {
+      "from": "VIS-2",
+      "relation": "flows",
+      "to": "SEA-2",
+      "note": "sorted chips"
+    },
+    {
+      "from": "SEA-2",
+      "relation": "flows",
+      "to": "PK-21",
+      "note": "seasoned chips"
+    },
+    {
+      "from": "SEA-2",
+      "relation": "flows",
+      "to": "PK-22",
+      "note": "seasoned chips"
+    },
+    {
+      "from": "SEA-2",
+      "relation": "flows",
+      "to": "PK-23",
+      "note": "seasoned chips"
+    },
+    {
+      "from": "PK-21",
+      "relation": "flows",
+      "to": "CW-2",
+      "note": "packs"
+    },
+    {
+      "from": "PK-22",
+      "relation": "flows",
+      "to": "CW-2",
+      "note": "packs"
+    },
+    {
+      "from": "PK-23",
+      "relation": "flows",
+      "to": "CW-2",
+      "note": "packs"
+    },
+    {
+      "from": "NIR-2",
+      "relation": "inspects",
+      "to": "FR-2",
+      "note": "moisture, oil and predicted acrylamide"
+    },
+    {
+      "from": "VIS-2",
+      "relation": "inspects",
+      "to": "FR-2",
+      "note": "chip colour and defects"
+    },
+    {
+      "from": "TFH-2",
+      "relation": "supplies",
+      "to": "FR-2",
+      "note": "thermic fluid to the fryer oil heater"
+    },
+    {
+      "from": "N2-01",
+      "relation": "supplies",
+      "to": "PK-21",
+      "note": "nitrogen flush"
+    },
+    {
+      "from": "N2-01",
+      "relation": "supplies",
+      "to": "PK-22",
+      "note": "nitrogen flush"
+    },
+    {
+      "from": "N2-01",
+      "relation": "supplies",
+      "to": "PK-23",
+      "note": "nitrogen flush"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "PIN-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "PL-1"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "PL-2"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "SL-1"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "SL-2"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "FR-1"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "FR-2"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "N2-01"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "TFH-1"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "TFH-2"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "PK-11"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "PK-12"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "PK-13"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "PK-21"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "PK-22"
+    },
+    {
+      "from": "PCC-01",
+      "relation": "feeds",
+      "to": "PK-23"
+    },
+    {
+      "from": "STR-02",
+      "relation": "causes",
+      "to": "NIR-2",
+      "note": "sweetened potatoes: predicted acrylamide 690 ppb"
+    },
+    {
+      "from": "FR-2",
+      "relation": "causes",
+      "to": "NIR-2",
+      "note": "slow oil turnover: FFA 0.42 %"
+    },
+    {
+      "from": "SL-1",
+      "relation": "causes",
+      "to": "FR-1",
+      "note": "thick, uneven slices from chipped knives"
+    },
+    {
+      "from": "N2-01",
+      "relation": "causes",
+      "to": "PK-22",
+      "note": "weak flush on the left side: residual O₂ 2.8 %"
+    },
+    {
+      "from": "PK-21",
+      "relation": "causes",
+      "to": "CW-2",
+      "note": "sticky buckets: give-away 1.85 g"
+    },
+    {
+      "from": "SEA-1",
+      "relation": "causes",
+      "to": "PK-11",
+      "note": "bridging hopper: coverage 86 %"
+    },
+    {
+      "from": "TFH-1",
+      "relation": "causes",
+      "to": "FR-1",
+      "note": "damper drifted open: efficiency 80.4 %"
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "demo": "chips",
+  "live": {
+    "copilot": "6b16bba688c0b2586e381607",
+    "uns": "ws_ikiYk5zP3q"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "chips"
+    }
+  },
+  "agents": [
+    {
+      "id": "chips.fryer",
+      "name": "Fryer & Oil Agent",
+      "version": "1.3.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch fryer temperatures, oil quality and turnover, slice thickness and the NIR moisture and oil content. Warn before oil, colour or moisture drift, say which setting to change and write the fryer shift report.",
+      "skills": [
+        "fryer-oil"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "lims.get_results",
+        "scada.read_setpoints"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "FFA, TPC, thickness or moisture alarm"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02"
+      ],
+      "data_scope": {
+        "demo": "chips",
+        "uns": "himgiri-snacks/kapurthala/#"
+      },
+      "domain": "production"
+    },
+    {
+      "id": "chips.quality",
+      "name": "Quality & Food Safety Agent",
+      "version": "1.1.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Link NIR, cameras and lab results to lot, line and shift. Predict acrylamide, find the cause of off-spec chips and keep HACCP records audit-ready.",
+      "skills": [
+        "acrylamide"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "lims.get_results",
+        "sap_qm.create_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "acrylamide, colour or coverage alarm"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02",
+        "P-05"
+      ],
+      "data_scope": {
+        "demo": "chips",
+        "uns": "himgiri-snacks/kapurthala/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "chips.packing",
+      "name": "Packing Line Agent",
+      "version": "2.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Tie every pack weight, stop and O₂ reading to its packer. Flag give-away, micro-stops, weak nitrogen flush and seal rejects, and send the top ten packers to fix each morning.",
+      "skills": [
+        "giveaway",
+        "shelf-life"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "packers.get_weights",
+        "sap_qm.create_hold"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "O₂, give-away or OEE alarm"
+        },
+        {
+          "type": "schedule",
+          "cron": "30 7 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-05"
+      ],
+      "data_scope": {
+        "demo": "chips",
+        "uns": "himgiri-snacks/kapurthala/#"
+      },
+      "domain": "production"
+    },
+    {
+      "id": "chips.raw",
+      "name": "Raw Material Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Grade every potato lot from the intake camera and lab, watch the cold stores for sweetening and raise supplier claims with evidence.",
+      "skills": [],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "lims.get_results",
+        "sap_mm.get_lots"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "intake defects > 4 %"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "chips",
+        "uns": "himgiri-snacks/kapurthala/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "chips.energy",
+      "name": "Energy & Utilities Agent",
+      "version": "1.2.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Show PNG, power and nitrogen per kg of chips by line and SKU; find excess air, idle running and leaks.",
+      "skills": [
+        "heater"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "plantdb.get_energy"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "chips",
+        "uns": "himgiri-snacks/kapurthala/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "chips.report",
+      "name": "Plant Performance Agent",
+      "version": "1.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write the morning MIS: yield, oil content, give-away, OEE and energy per kg, benchmarked line against line.",
+      "skills": [],
+      "tools": [
+        "plantdb.get_kpis",
+        "plantdb.get_production",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 8 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06"
+      ],
+      "data_scope": {
+        "demo": "chips",
+        "uns": "himgiri-snacks/kapurthala/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

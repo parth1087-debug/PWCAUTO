@@ -1,0 +1,299 @@
+{
+  "demo": "ems",
+  "live": {
+    "copilot": "6b099042bee99942f628ddd9",
+    "uns": "ws_qFAh35wBgB"
+  },
+  "connector": {
+    "name": "plantdb",
+    "transport": "stdio",
+    "command": "node mcp/server.mjs",
+    "env": {
+      "PLANTDB_DEMOS": "ems"
+    }
+  },
+  "agents": [
+    {
+      "id": "ems.energy-optimizer",
+      "name": "Energy Optimisation Agent",
+      "version": "3.0.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track specific energy and the efficiency of every utility (air, chilled water, DG, solar). Find drift at the same load and weather, cost it in kWh and ₹, and propose setpoint changes for approval.",
+      "skills": [
+        "utility-efficiency",
+        "demand-control"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "weather.get_forecast"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 6 * * *"
+        }
+      ],
+      "can_call": [
+        "ems.utility-health"
+      ],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-02"
+      ],
+      "data_scope": {
+        "demo": "ems",
+        "uns": "meridian/campus-1/#"
+      },
+      "domain": "energy"
+    },
+    {
+      "id": "ems.power-quality",
+      "name": "Power Quality Agent",
+      "version": "1.9.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch PF, THD, unbalance, voltage and frequency from the incomer to the MCCs. Link each excursion to the load or filter that changed and estimate stress on transformers and capacitors.",
+      "skills": [
+        "power-quality"
+      ],
+      "tools": [
+        "plantdb.get_quality",
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "plantdb.get_energy"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "thd_i > limit or pf < 0.97"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "ems",
+        "uns": "meridian/campus-1/#"
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "ems.utility-health",
+      "name": "Utility Asset Health Agent",
+      "version": "1.6.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Watch busbar joints, transformers, UPS, DG sets and drives. Grade health, estimate remaining life and draft SAP PM work orders and shutdown windows for approval.",
+      "skills": [
+        "electrical-health"
+      ],
+      "tools": [
+        "plantdb.uns_browse",
+        "plantdb.uns_search",
+        "plantdb.get_tag_history",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health",
+        "plantdb.diagnose_asset",
+        "plantdb.get_production",
+        "plantdb.get_oee_losses",
+        "plantdb.get_energy",
+        "plantdb.get_quality",
+        "plantdb.list_messages",
+        "plantdb.search_docs",
+        "sap_pm.create_notification",
+        "sap_pm.create_order"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "health < 50"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act_with_approval",
+      "policies": [
+        "P-01",
+        "P-03",
+        "P-04"
+      ],
+      "data_scope": {
+        "demo": "ems",
+        "uns": "meridian/campus-1/#"
+      },
+      "domain": "maintenance"
+    },
+    {
+      "id": "ems.demand-tariff",
+      "name": "Demand & Tariff Agent",
+      "version": "1.4.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Guard maximum demand, track ToD use, PF incentive and green tariff, and reconcile the monthly bill against metered kWh, kVAh and demand.",
+      "skills": [
+        "demand-control"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_kpis",
+        "plantdb.get_kpi_trend",
+        "tariff.get_bill",
+        "sap_co.get_actuals"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "event",
+          "on": "projected_kva > 7600"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "ems",
+        "uns": "meridian/campus-1/#"
+      },
+      "domain": "cost"
+    },
+    {
+      "id": "ems.thermal",
+      "name": "Steam & Thermal Agent",
+      "version": "1.4.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Track boiler efficiency, stack O₂, steam per unit, condensate recovery, trap losses and gas use. Cost every loss and propose combustion and trap actions.",
+      "skills": [
+        "steam-trap-loss",
+        "utility-efficiency"
+      ],
+      "tools": [
+        "plantdb.get_tag_history",
+        "plantdb.diagnose_asset",
+        "plantdb.get_kpi_trend",
+        "plantdb.get_asset_health"
+      ],
+      "triggers": [
+        {
+          "type": "prompt"
+        },
+        {
+          "type": "schedule",
+          "cron": "0 7 * * *"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "advise",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "ems",
+        "uns": "meridian/campus-1/#"
+      },
+      "domain": "process"
+    },
+    {
+      "id": "ems.daily-report",
+      "name": "Daily Energy Report Agent",
+      "version": "1.2.0",
+      "status": "active",
+      "model": {
+        "primary": "frontier-llm",
+        "fallback": "local-llm",
+        "confidential_route": "local-llm"
+      },
+      "instructions": "Write the daily energy and utilities report: energy, SEC and cost against target, MD and PF, top drifts with ₹ impact, and open alerts.",
+      "skills": [
+        "daily-energy-report"
+      ],
+      "tools": [
+        "plantdb.get_energy",
+        "plantdb.get_kpis",
+        "plantdb.get_production",
+        "plantdb.list_messages",
+        "msg.send_email"
+      ],
+      "triggers": [
+        {
+          "type": "schedule",
+          "cron": "0 8 * * *"
+        },
+        {
+          "type": "prompt"
+        }
+      ],
+      "can_call": [],
+      "autonomy": "act",
+      "policies": [
+        "P-01",
+        "P-06",
+        "P-07",
+        "P-10"
+      ],
+      "data_scope": {
+        "demo": "ems",
+        "uns": "meridian/campus-1/#"
+      },
+      "domain": "reports"
+    }
+  ]
+}

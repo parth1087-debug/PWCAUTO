@@ -1,0 +1,160 @@
+{
+  "demo": "pulp-fibre",
+  "workspace": "ws_cToiG6MMoR",
+  "relations": [
+    {
+      "from": "DIG-01",
+      "relation": "flows",
+      "to": "BL-01",
+      "note": "unbleached dissolving pulp"
+    },
+    {
+      "from": "BL-01",
+      "relation": "flows",
+      "to": "PM-01",
+      "note": "bleached pulp"
+    },
+    {
+      "from": "PM-01",
+      "relation": "flows",
+      "to": "VP-01",
+      "note": "pulp sheets"
+    },
+    {
+      "from": "VP-01",
+      "relation": "flows",
+      "to": "SP-01",
+      "note": "viscose dope"
+    },
+    {
+      "from": "VP-01",
+      "relation": "flows",
+      "to": "SP-02",
+      "note": "viscose dope"
+    },
+    {
+      "from": "SP-01",
+      "relation": "flows",
+      "to": "AT-01",
+      "note": "tow"
+    },
+    {
+      "from": "SP-02",
+      "relation": "flows",
+      "to": "AT-01",
+      "note": "tow"
+    },
+    {
+      "from": "AT-01",
+      "relation": "flows",
+      "to": "DRY-01",
+      "note": "cut fibre"
+    },
+    {
+      "from": "SP-01",
+      "relation": "flows",
+      "to": "CS2-01",
+      "note": "CS₂ and H₂S in exhaust"
+    },
+    {
+      "from": "SP-02",
+      "relation": "flows",
+      "to": "CS2-01",
+      "note": "CS₂ and H₂S in exhaust"
+    },
+    {
+      "from": "CS2-01",
+      "relation": "flows",
+      "to": "VP-01",
+      "note": "recovered CS₂ for xanthation"
+    },
+    {
+      "from": "SP-01",
+      "relation": "flows",
+      "to": "ACID-01",
+      "note": "spent spin bath"
+    },
+    {
+      "from": "SP-02",
+      "relation": "flows",
+      "to": "ACID-01",
+      "note": "spent spin bath"
+    },
+    {
+      "from": "ACID-01",
+      "relation": "supplies",
+      "to": "SP-01",
+      "note": "spin bath acid"
+    },
+    {
+      "from": "ACID-01",
+      "relation": "supplies",
+      "to": "SP-02",
+      "note": "spin bath acid"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "DIG-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "PM-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "VP-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "SP-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "SP-02"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "AT-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "DRY-01"
+    },
+    {
+      "from": "GRID-01",
+      "relation": "feeds",
+      "to": "CS2-01"
+    },
+    {
+      "from": "PM-01",
+      "relation": "causes",
+      "to": "VP-01",
+      "note": "pulp lot P-2611-14: gel and undissolved fibre, Kw 470"
+    },
+    {
+      "from": "VP-01",
+      "relation": "causes",
+      "to": "SP-02",
+      "note": "poor filterability: filament breaks on side B"
+    },
+    {
+      "from": "ACID-01",
+      "relation": "causes",
+      "to": "SP-01",
+      "note": "spin bath acid 116.5 g/l: tenacity falling"
+    },
+    {
+      "from": "CS2-01",
+      "relation": "causes",
+      "to": "VP-01",
+      "note": "carbon bed 3 not regenerating: less CS₂ recovered"
+    }
+  ]
+}

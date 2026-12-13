@@ -1,0 +1,340 @@
+{
+  "demo": "biscuits",
+  "workspace": "ws_HwqzW63Y8I",
+  "relations": [
+    {
+      "from": "SIL-01",
+      "relation": "flows",
+      "to": "MIX-01",
+      "note": "maida"
+    },
+    {
+      "from": "SIL-01",
+      "relation": "flows",
+      "to": "MIX-02",
+      "note": "maida"
+    },
+    {
+      "from": "SIL-02",
+      "relation": "flows",
+      "to": "MIX-03",
+      "note": "atta blend"
+    },
+    {
+      "from": "SIV-01",
+      "relation": "inspects",
+      "to": "SIL-01",
+      "note": "foreign matter after the sifter"
+    },
+    {
+      "from": "SIV-01",
+      "relation": "inspects",
+      "to": "SIL-02",
+      "note": "foreign matter after the sifter"
+    },
+    {
+      "from": "MIX-01",
+      "relation": "flows",
+      "to": "MLD-L1",
+      "note": "glucose dough"
+    },
+    {
+      "from": "MLD-L1",
+      "relation": "flows",
+      "to": "OVN-L1",
+      "note": "moulded pieces"
+    },
+    {
+      "from": "OVN-L1",
+      "relation": "flows",
+      "to": "VIS-L1",
+      "note": "baked biscuits"
+    },
+    {
+      "from": "VIS-L1",
+      "relation": "flows",
+      "to": "COOL-L1"
+    },
+    {
+      "from": "COOL-L1",
+      "relation": "flows",
+      "to": "PK-L1",
+      "note": "cooled biscuits"
+    },
+    {
+      "from": "PK-L1",
+      "relation": "flows",
+      "to": "CW-L1",
+      "note": "packs"
+    },
+    {
+      "from": "CW-L1",
+      "relation": "flows",
+      "to": "CP-L1",
+      "note": "checked packs"
+    },
+    {
+      "from": "MIX-02",
+      "relation": "flows",
+      "to": "SHT-L2",
+      "note": "cream line dough"
+    },
+    {
+      "from": "SHT-L2",
+      "relation": "flows",
+      "to": "OVN-L2",
+      "note": "cut shells"
+    },
+    {
+      "from": "OVN-L2",
+      "relation": "flows",
+      "to": "VIS-L2",
+      "note": "baked shells"
+    },
+    {
+      "from": "VIS-L2",
+      "relation": "flows",
+      "to": "SW-L2",
+      "note": "shells"
+    },
+    {
+      "from": "CRM-01",
+      "relation": "flows",
+      "to": "SW-L2",
+      "note": "cream"
+    },
+    {
+      "from": "SW-L2",
+      "relation": "flows",
+      "to": "PK-L2",
+      "note": "sandwiches"
+    },
+    {
+      "from": "PK-L2",
+      "relation": "flows",
+      "to": "CW-L2",
+      "note": "packs"
+    },
+    {
+      "from": "CW-L2",
+      "relation": "flows",
+      "to": "XR-L2",
+      "note": "packs"
+    },
+    {
+      "from": "XR-L2",
+      "relation": "flows",
+      "to": "CP-L2",
+      "note": "cleared packs"
+    },
+    {
+      "from": "MIX-03",
+      "relation": "flows",
+      "to": "SHT-L3",
+      "note": "laminated cracker dough"
+    },
+    {
+      "from": "SHT-L3",
+      "relation": "flows",
+      "to": "OVN-L3",
+      "note": "cut crackers"
+    },
+    {
+      "from": "OVN-L3",
+      "relation": "flows",
+      "to": "VIS-L3",
+      "note": "baked crackers"
+    },
+    {
+      "from": "VIS-L3",
+      "relation": "flows",
+      "to": "PK-L3"
+    },
+    {
+      "from": "PK-L3",
+      "relation": "flows",
+      "to": "CP-L3",
+      "note": "packs"
+    },
+    {
+      "from": "VIS-L1",
+      "relation": "inspects",
+      "to": "OVN-L1",
+      "note": "colour, size and moisture (NIR)"
+    },
+    {
+      "from": "VIS-L2",
+      "relation": "inspects",
+      "to": "OVN-L2",
+      "note": "colour, size and moisture (NIR)"
+    },
+    {
+      "from": "VIS-L3",
+      "relation": "inspects",
+      "to": "OVN-L3",
+      "note": "colour, size and moisture (NIR)"
+    },
+    {
+      "from": "OCR-01",
+      "relation": "inspects",
+      "to": "CP-L1",
+      "note": "date code, label and count"
+    },
+    {
+      "from": "OCR-01",
+      "relation": "inspects",
+      "to": "CP-L2",
+      "note": "date code, label and count"
+    },
+    {
+      "from": "HYG-01",
+      "relation": "inspects",
+      "to": "PK-L2",
+      "note": "hygiene and PPE in the packing hall"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "MIX-01",
+      "note": "dough jacket water"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "MIX-02",
+      "note": "dough jacket water"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "MIX-03",
+      "note": "dough jacket water"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "CRM-01",
+      "note": "cream room cooling"
+    },
+    {
+      "from": "CH-01",
+      "relation": "supplies",
+      "to": "COOL-L1",
+      "note": "cooling tunnel air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "PK-L1",
+      "note": "packer air"
+    },
+    {
+      "from": "AC-01",
+      "relation": "supplies",
+      "to": "PK-L2",
+      "note": "packer air"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "PK-L3",
+      "note": "packer air"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "CW-L1",
+      "note": "reject air"
+    },
+    {
+      "from": "AC-02",
+      "relation": "supplies",
+      "to": "CW-L2",
+      "note": "reject air"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "MIX-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "MIX-02"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "MIX-03"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "OVN-L1"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "OVN-L2"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "OVN-L3"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "PK-L1"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "PK-L2"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "PK-L3"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "CH-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "AC-01"
+    },
+    {
+      "from": "MDB-01",
+      "relation": "feeds",
+      "to": "AC-02"
+    },
+    {
+      "from": "OVN-L2",
+      "relation": "causes",
+      "to": "VIS-L2",
+      "note": "zone 2 at 228 °C: pale, high-moisture shells"
+    },
+    {
+      "from": "CH-01",
+      "relation": "causes",
+      "to": "MIX-02",
+      "note": "jacket water short: dough 32.6 °C"
+    },
+    {
+      "from": "MIX-02",
+      "relation": "causes",
+      "to": "PK-L2",
+      "note": "warm dough: shell breakage and packer rejects 2.6 %"
+    },
+    {
+      "from": "CW-L1",
+      "relation": "causes",
+      "to": "PK-L1",
+      "note": "pack weight 80.1 g on 75 g: give-away"
+    }
+  ]
+}

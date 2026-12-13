@@ -1,0 +1,311 @@
+{
+  "demo": "sheet-vision",
+  "workspace": "ws_sBELOxPM4v",
+  "relations": [
+    {
+      "from": "ALCM-01",
+      "relation": "flows",
+      "to": "ALTR-01",
+      "note": "cold rolled strip"
+    },
+    {
+      "from": "ALTR-01",
+      "relation": "flows",
+      "to": "ALBR-02",
+      "note": "trimmed coil"
+    },
+    {
+      "from": "ALBR-02",
+      "relation": "flows",
+      "to": "ALTL-01",
+      "note": "strip under tension"
+    },
+    {
+      "from": "ALTL-01",
+      "relation": "flows",
+      "to": "ALSIS-01",
+      "note": "levelled strip"
+    },
+    {
+      "from": "ALCAM-T",
+      "relation": "inspects",
+      "to": "ALTL-01",
+      "note": "top surface"
+    },
+    {
+      "from": "ALCAM-B",
+      "relation": "inspects",
+      "to": "ALTL-01",
+      "note": "bottom surface"
+    },
+    {
+      "from": "ALCAM-T",
+      "relation": "supplies",
+      "to": "ALSIS-01",
+      "note": "images"
+    },
+    {
+      "from": "ALCAM-B",
+      "relation": "supplies",
+      "to": "ALSIS-01",
+      "note": "images"
+    },
+    {
+      "from": "ALSIS-01",
+      "relation": "supplies",
+      "to": "AL-GPU",
+      "note": "defect images for classification"
+    },
+    {
+      "from": "AL-INC",
+      "relation": "feeds",
+      "to": "ALCM-01"
+    },
+    {
+      "from": "AL-INC",
+      "relation": "feeds",
+      "to": "ALTL-01"
+    },
+    {
+      "from": "AL-INC",
+      "relation": "feeds",
+      "to": "AL-GPU"
+    },
+    {
+      "from": "CRM-S1",
+      "relation": "flows",
+      "to": "CRM-S2",
+      "note": "strip"
+    },
+    {
+      "from": "CRM-S2",
+      "relation": "flows",
+      "to": "CRM-S3",
+      "note": "strip"
+    },
+    {
+      "from": "CRM-S3",
+      "relation": "flows",
+      "to": "CRM-S4",
+      "note": "strip"
+    },
+    {
+      "from": "CRM-S4",
+      "relation": "flows",
+      "to": "CRM-S5",
+      "note": "strip"
+    },
+    {
+      "from": "CRM-S5",
+      "relation": "flows",
+      "to": "CRM-EX",
+      "note": "finished strip"
+    },
+    {
+      "from": "CRM-EX",
+      "relation": "flows",
+      "to": "CRSIS-01",
+      "note": "strip at the mill exit"
+    },
+    {
+      "from": "CREM-01",
+      "relation": "supplies",
+      "to": "CRM-S1",
+      "note": "roll emulsion"
+    },
+    {
+      "from": "CREM-01",
+      "relation": "supplies",
+      "to": "CRM-S2",
+      "note": "roll emulsion"
+    },
+    {
+      "from": "CREM-01",
+      "relation": "supplies",
+      "to": "CRM-S3",
+      "note": "roll emulsion"
+    },
+    {
+      "from": "CREM-01",
+      "relation": "supplies",
+      "to": "CRM-S4",
+      "note": "roll emulsion"
+    },
+    {
+      "from": "CREM-01",
+      "relation": "supplies",
+      "to": "CRM-S5",
+      "note": "roll emulsion"
+    },
+    {
+      "from": "CRCAM-T",
+      "relation": "inspects",
+      "to": "CRM-EX",
+      "note": "top surface"
+    },
+    {
+      "from": "CRCAM-B",
+      "relation": "inspects",
+      "to": "CRM-EX",
+      "note": "bottom surface"
+    },
+    {
+      "from": "CRCAM-T",
+      "relation": "supplies",
+      "to": "CRSIS-01",
+      "note": "images"
+    },
+    {
+      "from": "CRCAM-B",
+      "relation": "supplies",
+      "to": "CRSIS-01",
+      "note": "images"
+    },
+    {
+      "from": "CRSIS-01",
+      "relation": "supplies",
+      "to": "CR-GPU",
+      "note": "defect images for classification"
+    },
+    {
+      "from": "CR-INC",
+      "relation": "feeds",
+      "to": "CRM-S1"
+    },
+    {
+      "from": "CR-INC",
+      "relation": "feeds",
+      "to": "CRM-S2"
+    },
+    {
+      "from": "CR-INC",
+      "relation": "feeds",
+      "to": "CRM-S3"
+    },
+    {
+      "from": "CR-INC",
+      "relation": "feeds",
+      "to": "CRM-S4"
+    },
+    {
+      "from": "CR-INC",
+      "relation": "feeds",
+      "to": "CRM-S5"
+    },
+    {
+      "from": "CR-INC",
+      "relation": "feeds",
+      "to": "CR-GPU"
+    },
+    {
+      "from": "CCCL-01",
+      "relation": "flows",
+      "to": "CCFC-01",
+      "note": "pretreated strip"
+    },
+    {
+      "from": "CCFC-01",
+      "relation": "flows",
+      "to": "CCOV-02",
+      "note": "wet top coat"
+    },
+    {
+      "from": "CCOV-02",
+      "relation": "flows",
+      "to": "CCSP-01",
+      "note": "cured strip"
+    },
+    {
+      "from": "CCSP-01",
+      "relation": "flows",
+      "to": "CCEX-01"
+    },
+    {
+      "from": "CCEX-01",
+      "relation": "flows",
+      "to": "CCSIS-01",
+      "note": "strip at the exit"
+    },
+    {
+      "from": "CCSP-01",
+      "relation": "inspects",
+      "to": "CCFC-01",
+      "note": "colour ΔE and film thickness"
+    },
+    {
+      "from": "CCCAM-T",
+      "relation": "inspects",
+      "to": "CCEX-01",
+      "note": "top surface"
+    },
+    {
+      "from": "CCCAM-B",
+      "relation": "inspects",
+      "to": "CCEX-01",
+      "note": "bottom surface"
+    },
+    {
+      "from": "CCCAM-T",
+      "relation": "supplies",
+      "to": "CCSIS-01",
+      "note": "images"
+    },
+    {
+      "from": "CCCAM-B",
+      "relation": "supplies",
+      "to": "CCSIS-01",
+      "note": "images"
+    },
+    {
+      "from": "CCSIS-01",
+      "relation": "supplies",
+      "to": "CC-GPU",
+      "note": "defect images for classification"
+    },
+    {
+      "from": "CC-INC",
+      "relation": "feeds",
+      "to": "CCOV-02"
+    },
+    {
+      "from": "CC-INC",
+      "relation": "feeds",
+      "to": "CCFC-01"
+    },
+    {
+      "from": "CC-INC",
+      "relation": "feeds",
+      "to": "CC-GPU"
+    },
+    {
+      "from": "CRM-S5",
+      "relation": "causes",
+      "to": "CRSIS-01",
+      "note": "periodic roll mark every 1,319 mm"
+    },
+    {
+      "from": "CCFC-01",
+      "relation": "causes",
+      "to": "CCSP-01",
+      "note": "shade drift ΔE 1.34 on RAL 9003"
+    },
+    {
+      "from": "ALBR-02",
+      "relation": "causes",
+      "to": "ALSIS-01",
+      "note": "bridle slip 1.35 %: long scratches on the bottom face"
+    },
+    {
+      "from": "CRCAM-B",
+      "relation": "causes",
+      "to": "CRSIS-01",
+      "note": "lens contamination 34 %: confidence down to 86 %"
+    },
+    {
+      "from": "ALTR-01",
+      "relation": "causes",
+      "to": "ALSIS-01",
+      "note": "edge cracks 4.6 per 100 m on AA5052"
+    }
+  ]
+}
