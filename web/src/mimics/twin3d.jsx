@@ -54,7 +54,7 @@ function TwinView({ c, B }) {
   const VIEWS = S.views;
   const [view, setView] = useState('all');
   const [mode, setMode] = useState('process');
-  const [cut, setCut] = useState(false);
+  const [cut, setCut] = useState(!!B.cutaway);
   const [spin, setSpin] = useState(() => !reduced() && B.spin !== false);
   const [panel, setPanel] = usePersist('twinpanel', true);
   const [full, setFull] = useState(false);
@@ -136,7 +136,9 @@ function TwinView({ c, B }) {
     if (l.a && l.a === m.sel) base = mixc(base, TINT.sel, 0.35);
     items.push({ line: pts, w: Math.max(0.6, FOC * l.w / z), z, col: rgb(base, l.glow ? 1 : hover && l.a === hover ? 1.08 : 0.92), a: l.a, u: l.u, flow: l.flow, op: l.frame ? 0.55 * Math.max(0.12, Math.min(1, (k.dist - 10) / 45)) : l.op, dash: l.dash });
   }
-  B.marks && B.marks(V, t, cut, motion.current).forEach(mk => { const q = P(mk.p); if (q[2] > near) items.push({ mark: mk, q, z: q[2] - (mk.kind === 'glow' ? (cut ? 4 : 1) : mk.kind === 'steam' ? 0 : 1.5) }); });
+  const scaleR = 60 / Math.max(20, k.dist);
+  /* a mark with near shows only when the camera is close enough (name tags of small parts) */
+  B.marks && B.marks(V, t, cut, motion.current).forEach(mk => { if (mk.near && scaleR < mk.near) return; const q = P(mk.p); if (q[2] > near) items.push({ mark: mk, q, z: q[2] - (mk.kind === 'glow' ? (cut ? 4 : 1) : mk.kind === 'steam' ? 0 : 1.5) }); });
   items.sort((x, y) => y.z - x.z);
 
   const [gx0, gy0, gx1, gy1] = S.ground;
@@ -197,7 +199,6 @@ function TwinView({ c, B }) {
   const tags = view === 'all' ? Object.entries(B.tags || {}).map(([u, label]) => { const v = VIEWS[u]; const b = v && v.assets ? unionBox(S.bb, v.assets) : null; if (!b) return null;
     const q = P([(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2, b[1][2] + 1.5]); if (!inView(q)) return null; const w = label.length * 6.4 + 22;
     return <g key={u} data-u={u} style={{ cursor: 'pointer' }}><rect x={q[0] - w / 2} y={q[1] - 22} width={w} height={20} rx="10" style={{ fill: 'var(--m-text)', opacity: 0.88 }} /><text x={q[0]} y={q[1] - 8} textAnchor="middle" style={T(10.5, 650, 'var(--bg)', { letterSpacing: '.03em' })}>{label}</text><line x1={q[0]} y1={q[1] - 2} x2={q[0]} y2={q[1] + 8} style={{ stroke: 'var(--m-text)', opacity: 0.6 }} /></g>; }).filter(Boolean) : [];
-  const scaleR = 60 / Math.max(20, k.dist);
   const markEl = (mk, q, i) => (mk.kind === 'dot'
     ? <g key={'mk' + i} data-a={mk.a} style={{ cursor: 'pointer' }}><circle cx={q[0]} cy={q[1]} r={mk.r || 4} style={{ fill: rgb(mk.col), stroke: '#fff', strokeWidth: 1.2 }} />{mk.label && <text x={q[0]} y={q[1] - 8} textAnchor="middle" style={{ ...T(9.5, 700, 'var(--m-text)'), ...NUM }}>{mk.label}</text>}</g>
     : mk.kind === 'steam' ? <circle key={'mk' + i} cx={q[0]} cy={q[1]} r={mk.r * scaleR} style={{ fill: '#f4f6f8', opacity: mk.o, pointerEvents: 'none' }} />
