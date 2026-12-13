@@ -207,7 +207,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .sugg button:hover { border-color: var(--brand); color: var(--brand); }
 .composer { display: flex; gap: 8px; align-items: flex-end; border: 1px solid var(--line-2); border-radius: 12px; padding: 6px 6px 6px 12px; background: var(--bg); }
 .composer:focus-within { border-color: var(--brand); }
-.composer textarea { flex: 1; border: 0; outline: 0; resize: none; background: transparent; height: 24px; max-height: 120px; padding: 4px 0; }
+.composer textarea { flex: 1; border: 0; outline: 0; resize: none; background: transparent; min-height: 24px; max-height: 50vh; overflow-y: auto; padding: 4px 0; line-height: 1.45; }
 .send { width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #fff; display: grid; place-items: center; }
 .send:disabled { opacity: .4; }
 .typing { display: inline-flex; gap: 3px; } .typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
@@ -233,6 +233,11 @@ table.t { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 @keyframes slidein { from { transform: translateX(30px); opacity: 0; } }
 .panel-h { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .panel .chat-body, .panel .chat-foot { padding-left: 16px; padding-right: 16px; }
+.panel { transition: width .2s ease; }
+.panel.wide { width: min(1080px, calc(100vw - 72px)); }
+.panel.wide .chat-body, .panel.wide .chat-foot { padding-left: max(24px, calc((100% - 820px)/2)); padding-right: max(24px, calc((100% - 820px)/2)); }
+.panel-scrim { position: fixed; inset: 0; background: rgba(20,20,18,.22); z-index: 59; animation: fadein .18s ease; }
+@keyframes fadein { from { opacity: 0; } }
 .ctx { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
 
 /* ---------- overlays ---------- */
@@ -477,7 +482,7 @@ table.t { font-size: 13px; }
   .chat-body { padding: 16px 12px; } .chat-foot { padding: 8px 12px 12px; }
   .kpi .v { font-size: 20px; }
   .brief { grid-template-columns: 1fr 1fr; }
-  .panel { width: 100vw; }
+  .panel, .panel.wide { width: 100vw; } .panel-expand { display: none; }
   .auth { grid-template-columns: 1fr; } .auth-l { padding: 28px 22px; min-height: 0; } .auth-l h1 { font-size: 28px; margin-top: 28px; } .auth-feats { grid-template-columns: 1fr; } .auth-foot { display: none; }
   .brief2 { grid-template-columns: 1fr 1fr; } .prompts { grid-template-columns: 1fr; } .hello2 h2 { font-size: 24px; }
   .av-bar { padding: 8px 12px; flex-wrap: wrap; } .av-body { padding: 14px 12px 40px; }
