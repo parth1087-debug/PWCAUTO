@@ -1,6 +1,7 @@
 /* KPI board against benchmark: each KPI with its baseline, target and benchmark. No ₹ value tracking.
    Who: promoters and the plant head. Questions: where do we stand against the benchmark, how far to target, what moved. */
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { DetailDrawer, DrawerStyle, useDrawer, stepper } from '../../components/DetailDrawer.jsx';
 import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ReferenceLine, Cell, LabelList } from 'recharts';
 import { useApp } from '../../App.jsx';
 import { Card } from '../../components/ui.jsx';
@@ -24,16 +25,38 @@ export default function KpisIg({ c, R, sel }) {
   const onTrack = all.filter(x => x.status === 'On track' || x.status === 'On target').length;
   const improved = all.filter(x => x.improvePct > 0).length;
   const far = [...withB].sort((a, b) => a.idx - b.idx);
-  const k = all.find(x => x.id === sel) || far[0] || all[0];
-  const series = rolling(c.db.kpiDaily(k.id), 7);
-  const select = id => { nav(`artefactory/${c.demo.id}-kpis/${id}`); setTimeout(() => drill.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); };
+  const dr = useDrawer(c.demo);
+  const [open, setOpen] = useState(dr ? sel || null : null);
+  useEffect(() => { if (dr && sel) setOpen(sel); }, [dr, sel]);
+  const k = (!dr && all.find(x => x.id === sel)) || far[0] || all[0];
+  const ko = dr ? all.find(x => x.id === open) : null;
+  const on = id => (dr ? id === open : id === k.id);
+  const select = id => { if (dr) { setOpen(id); return; } nav(`artefactory/${c.demo.id}-kpis/${id}`); setTimeout(() => drill.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); };
   const avgIdx = withB.reduce((n, x) => n + Math.min(x.idx, 110), 0) / (withB.length || 1);
   const radar = withB.map(x => ({ name: x.name.length > 15 ? x.name.slice(0, 14) + '…' : x.name, now: Math.min(110, Math.round(x.idx)), base: Math.min(110, Math.round(x.idx0)), bench: 100 }));
   const byProg = [...all].sort((a, b) => b.pct - a.pct);
   const counts = STATUS_ORDER.map(s => [s, all.filter(x => x.status === s).length]);
   const axisW = 150;
 
+  const drillCard = (k, inDrawer) => {
+    const series = rolling(c.db.kpiDaily(k.id), 7);
+    return (
+      <Card title={inDrawer ? `Trend · ${R.label}` : <span className="row" style={{ gap: 8, flexWrap: 'wrap' }}>{k.name} <StatusTag s={k.status} /></span>} sub={`Daily and 7-day mean · owner ${k.owner}`}
+        ask={{ kind: 'card', title: k.name, summary: [`${k.name} averaged ${fmtNum(k.value, k.dec)} ${k.unit} over ${R.label}; baseline ${k.base}, target ${k.target}, benchmark ${k.bench ?? 'not set'}, status ${k.status}.`] }}
+        csv={{ name: k.id, rows: () => series.map(x => ({ date: new Date(x.t).toISOString().slice(0, 10), value: x.v, mean_7d: x.avg })) }}>
+        <div className="kb-4">
+          <div><i>Baseline</i><b>{fmtNum(k.base, k.dec)}</b></div>
+          <div><i>Now · {R.label}</i><b style={{ color: 'var(--brand)' }}>{fmtNum(k.value, k.dec)} <small>{k.unit}</small></b></div>
+          <div><i>Target</i><b>{fmtNum(k.target, k.dec)}</b></div>
+          <div><i>Benchmark</i><b>{k.bench != null ? fmtNum(k.bench, k.dec) : '—'}</b></div>
+        </div>
+        <KpiTrend data={series} k={k} bench={k.bench} goLive={c.db.goLive} baseFrom={c.db.baselineFrom} baseTo={c.db.baselineTo} from={R.from} to={R.to} height={250} />
+      </Card>
+    );
+  };
+
   return <>
+    {dr && <DrawerStyle />}
     <div className="kpis" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
       <div className="kpi"><div className="l">At benchmark</div><div className="v">{atB}<small>of {withB.length} KPIs</small></div></div>
       <div className="kpi"><div className="l">Average index</div><div className="v">{fmtNum(avgIdx, 0)}<small>benchmark = 100</small></div></div>
@@ -89,7 +112,7 @@ export default function KpisIg({ c, R, sel }) {
     </div>
 
     <div className="kb-grid mt">
-      {all.map(x => <button key={x.id} className={`kb ${x.id === k.id ? 'on' : ''}`} onClick={() => select(x.id)} title={`${x.name} · owner ${x.owner}`}>
+      {all.map(x => <button key={x.id} className={`kb ${on(x.id) ? 'on' : ''}`} onClick={() => select(x.id)} title={`${x.name} · owner ${x.owner}`}>
         <div className="row" style={{ gap: 8 }}><span className="kb-n grow">{x.name}</span><StatusTag s={x.status} /></div>
         <div className="row" style={{ alignItems: 'baseline', gap: 8 }}><div className="kb-v grow">{fmtNum(x.value, x.dec)}<small>{x.unit}</small></div>
           <span className={x.improvePct >= 0 ? 'up-good' : 'up-bad'} style={{ fontSize: 12 }}>{x.better === 'up' ? (x.improvePct >= 0 ? '▲' : '▼') : (x.improvePct >= 0 ? '▼' : '▲')} {Math.abs(x.improvePct)} %</span></div>
@@ -100,29 +123,24 @@ export default function KpisIg({ c, R, sel }) {
     </div>
 
     <div ref={drill} style={{ scrollMarginTop: 80 }} className="mt">
-      <Card title={<span className="row" style={{ gap: 8, flexWrap: 'wrap' }}>{k.name} <StatusTag s={k.status} /></span>} sub={`Daily and 7-day mean · owner ${k.owner}`}
-        ask={{ kind: 'card', title: k.name, summary: [`${k.name} averaged ${fmtNum(k.value, k.dec)} ${k.unit} over ${R.label}; baseline ${k.base}, target ${k.target}, benchmark ${k.bench ?? 'not set'}, status ${k.status}.`] }}
-        csv={{ name: k.id, rows: () => series.map(x => ({ date: new Date(x.t).toISOString().slice(0, 10), value: x.v, mean_7d: x.avg })) }}>
-        <div className="kb-4">
-          <div><i>Baseline</i><b>{fmtNum(k.base, k.dec)}</b></div>
-          <div><i>Now · {R.label}</i><b style={{ color: 'var(--brand)' }}>{fmtNum(k.value, k.dec)} <small>{k.unit}</small></b></div>
-          <div><i>Target</i><b>{fmtNum(k.target, k.dec)}</b></div>
-          <div><i>Benchmark</i><b>{k.bench != null ? fmtNum(k.bench, k.dec) : '—'}</b></div>
-        </div>
-        <KpiTrend data={series} k={k} bench={k.bench} goLive={c.db.goLive} baseFrom={c.db.baselineFrom} baseTo={c.db.baselineTo} from={R.from} to={R.to} height={250} />
-      </Card>
+      {drillCard(k)}
     </div>
 
     <Card title="Scorecard" flush className="mt"
       csv={{ name: 'kpis', rows: () => all.map(x => ({ kpi: x.name, unit: x.unit, owner: x.owner, baseline: x.base, value: x.value, target: x.target, benchmark: x.bench, index_vs_benchmark: x.idx != null ? Math.round(x.idx) : '', progress_pct: x.pct, status: x.status })) }}>
-      <div className="scroll-x"><table className="t"><thead><tr><th>KPI</th><th className="r">Baseline</th><th className="r">Now</th><th className="r">Target</th><th className="r">Benchmark</th><th className="r">Index</th><th>Status</th><th>Owner</th></tr></thead>
-        <tbody>{all.map(x => <tr key={x.id} className={`click ${x.id === k.id ? 'on' : ''}`} onClick={() => select(x.id)}>
+      <div className="scroll-x"><table className={`t ${dr ? 'dd-rows' : ''}`}><thead><tr><th>KPI</th><th className="r">Baseline</th><th className="r">Now</th><th className="r">Target</th><th className="r">Benchmark</th><th className="r">Index</th><th>Status</th><th>Owner</th></tr></thead>
+        <tbody>{all.map(x => <tr key={x.id} className={`click ${on(x.id) ? 'on' : ''}`} onClick={() => select(x.id)}>
           <td className="b">{x.name} <span className="muted" style={{ fontWeight: 400 }}>{x.unit}</span></td>
           <td className="r num muted">{fmtNum(x.base, x.dec)}</td><td className="r num b">{fmtNum(x.value, x.dec)}</td><td className="r num">{fmtNum(x.target, x.dec)}</td>
           <td className="r num">{x.bench != null ? fmtNum(x.bench, x.dec) : '—'}</td>
           <td className="r num b" style={{ color: x.idx >= 99.5 ? 'var(--good)' : undefined }}>{x.idx != null ? fmtNum(x.idx, 0) : '—'}</td>
           <td><StatusTag s={x.status} /></td><td className="muted" style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}>{x.owner}</td></tr>)}</tbody></table></div>
     </Card>
+    {dr && <DetailDrawer open={!!ko} wide onClose={() => setOpen(null)} {...stepper(all.map(x => x.id), open, setOpen)}
+      title={ko && `${ko.name}: ${fmtNum(ko.value, ko.dec)} ${ko.unit}`} badge={ko && <StatusTag s={ko.status} />}
+      sub={ko && `owner ${ko.owner} · average over ${R.label}`}>
+      {ko && drillCard(ko, true)}
+    </DetailDrawer>}
     {c.demo.benchNote && <div className="muted" style={{ fontSize: 11.5, marginTop: 8 }}>{c.demo.benchNote}</div>}
   </>;
 }

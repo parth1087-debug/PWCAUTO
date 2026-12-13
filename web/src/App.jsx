@@ -223,7 +223,7 @@ export default function App() {
   );
 }
 
-const SEC_ICON = { decision: Lightbulb, monitoring: MonitorDot, overview: LayoutDashboard, production: Activity, quality: Target, maintenance: Wrench, utility: Zap };
+const SEC_ICON = { twins: Box, decision: Lightbulb, monitoring: MonitorDot, overview: LayoutDashboard, production: Activity, quality: Target, maintenance: Wrench, utility: Zap };
 
 function Sidebar({ section, sub, sub2, signOut }) {
   const { user, users, setUserId, isAdmin, account, unread, pins, arts, nav, actions, theme, setTheme, ctx, dbState } = useApp();
