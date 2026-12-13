@@ -3,3 +3,6 @@
 **/dist-single
 legacy
 .git
+bruce
+README.md
+**/*.test.*
