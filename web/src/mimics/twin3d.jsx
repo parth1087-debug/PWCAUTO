@@ -113,12 +113,13 @@ function TwinView({ c, B }) {
   const items = [];
   for (const f of faces) {
     if (f.onlyCut && !cut) continue;
+    if (f.shell && cut) continue; // roofs: gone in cutaway
     const facing = dot(f.n, sub(eye, f.c)) > 0; let inner = false;
     if (cut && f.cut) { if (facing) continue; inner = true; } else if (!facing && !f.two) continue;
     const pts = f.p.map(P); if (pts.some(q => q[2] < near)) continue;
     const nn = inner || !facing ? mul(f.n, -1) : f.n; const lam = 0.7 * Math.max(0, dot(nn, LIGHT)) + 0.35 * Math.abs(dot(nn, norm(sub(eye, f.c)))); let col;
     if (f.glow) col = rgb(f.heat && (thermal || cut) ? iron(f.heat(V) / (B.tmax || TMAX)) : f.col, 0.9 + 0.12 * Math.sin(t * 7 + f.c[0]));
-    else if (inner) col = rgb(iron((f.heat ? f.heat(V) : 120) / (B.tmax || TMAX)), 0.55 + 0.5 * lam);
+    else if (inner && !f.plain) col = rgb(iron((f.heat ? f.heat(V) : 120) / (B.tmax || TMAX)), 0.55 + 0.5 * lam);
     else if (thermal && f.heat) col = rgb(iron(f.heat(V) / (B.tmax || TMAX)), 0.62 + 0.45 * lam);
     else {
       let base = thermal ? mixc(f.col, [196, 200, 206], 0.6) : f.col; const st = f.a ? stOf(f.a) : 'good';
