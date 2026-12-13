@@ -420,6 +420,165 @@
               ]
             },
             {
+              "name": "coke-ovens",
+              "level": "Work center",
+              "label": "Coke ovens",
+              "children": [
+                {
+                  "name": "cob-01",
+                  "level": "Work unit",
+                  "label": "Coke oven battery · 48 ovens",
+                  "asset": "COB-01",
+                  "children": [
+                    {
+                      "name": "flue_temp",
+                      "level": "Tag",
+                      "label": "Heating flue temp (mean)",
+                      "unit": "°C",
+                      "asset": "COB-01",
+                      "tag": "flue_temp"
+                    },
+                    {
+                      "name": "coking_time",
+                      "level": "Tag",
+                      "label": "Gross coking time",
+                      "unit": "h",
+                      "asset": "COB-01",
+                      "tag": "coking_time"
+                    },
+                    {
+                      "name": "cm_press",
+                      "level": "Tag",
+                      "label": "Collecting main pressure",
+                      "unit": "mmWC",
+                      "asset": "COB-01",
+                      "tag": "cm_press"
+                    },
+                    {
+                      "name": "ug_gas",
+                      "level": "Tag",
+                      "label": "Underfiring gas",
+                      "unit": "Nm³/h",
+                      "asset": "COB-01",
+                      "tag": "ug_gas"
+                    },
+                    {
+                      "name": "pushes",
+                      "level": "Tag",
+                      "label": "Pushes today",
+                      "unit": "count",
+                      "asset": "COB-01",
+                      "tag": "pushes"
+                    }
+                  ]
+                },
+                {
+                  "name": "pm-01",
+                  "level": "Work unit",
+                  "label": "Pusher machine",
+                  "asset": "PM-01",
+                  "children": [
+                    {
+                      "name": "push_force",
+                      "level": "Tag",
+                      "label": "Peak pushing force",
+                      "unit": "t",
+                      "asset": "PM-01",
+                      "tag": "push_force"
+                    },
+                    {
+                      "name": "ram_current",
+                      "level": "Tag",
+                      "label": "Ram motor current",
+                      "unit": "A",
+                      "asset": "PM-01",
+                      "tag": "ram_current"
+                    },
+                    {
+                      "name": "travel_speed",
+                      "level": "Tag",
+                      "label": "Travel speed",
+                      "unit": "m/min",
+                      "asset": "PM-01",
+                      "tag": "travel_speed"
+                    }
+                  ]
+                },
+                {
+                  "name": "qt-01",
+                  "level": "Work unit",
+                  "label": "Wet quench tower",
+                  "asset": "QT-01",
+                  "children": [
+                    {
+                      "name": "coke_moist",
+                      "level": "Tag",
+                      "label": "Coke moisture after quench",
+                      "unit": "%",
+                      "asset": "QT-01",
+                      "tag": "coke_moist"
+                    },
+                    {
+                      "name": "quench_water",
+                      "level": "Tag",
+                      "label": "Quench water per push",
+                      "unit": "m³",
+                      "asset": "QT-01",
+                      "tag": "quench_water"
+                    },
+                    {
+                      "name": "wharf_temp",
+                      "level": "Tag",
+                      "label": "Coke temp on the wharf",
+                      "unit": "°C",
+                      "asset": "QT-01",
+                      "tag": "wharf_temp"
+                    }
+                  ]
+                },
+                {
+                  "name": "bpp-01",
+                  "level": "Work unit",
+                  "label": "By-product plant · gas cleaning",
+                  "asset": "BPP-01",
+                  "children": [
+                    {
+                      "name": "cog_flow",
+                      "level": "Tag",
+                      "label": "Coke oven gas make",
+                      "unit": "Nm³/h",
+                      "asset": "BPP-01",
+                      "tag": "cog_flow"
+                    },
+                    {
+                      "name": "cog_cv",
+                      "level": "Tag",
+                      "label": "COG calorific value",
+                      "unit": "kcal/Nm³",
+                      "asset": "BPP-01",
+                      "tag": "cog_cv"
+                    },
+                    {
+                      "name": "pc_out",
+                      "level": "Tag",
+                      "label": "Primary cooler gas outlet temp",
+                      "unit": "°C",
+                      "asset": "BPP-01",
+                      "tag": "pc_out"
+                    },
+                    {
+                      "name": "holder",
+                      "level": "Tag",
+                      "label": "Gas holder level",
+                      "unit": "%",
+                      "asset": "BPP-01",
+                      "tag": "holder"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "name": "blast-furnace",
               "level": "Work center",
               "label": "Mini blast furnace",
