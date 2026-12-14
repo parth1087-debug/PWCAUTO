@@ -3,6 +3,7 @@
    the wall gauges and the EMS; every part opens its asset. */
 import { twinBoards } from './twin3d.jsx';
 import { C, mkLine, tube, box, quad, lathe, cyl } from './twin-geo.js';
+import { building, stripe, rack, bundle, forklift, tree, truck, car, WALL, BAND, GLASS } from './twin-site.js';
 import { extrusionLine, extrusionLineDyn, imm, immDyn, cpdSet, chiller, compressor, transformer, switchgear, coolingTower, coolingTowerDyn, pipeRack, tank, conveyor, stackLight, pump } from './twin-kit.js';
 
 /* ---------------- layout ---------------- */
@@ -13,58 +14,6 @@ const IMMS = [['IMM-14', 4, 1.0], ['IMM-22', 16, 0.85], ['IMM-31', 28, 1.15]];
 const IMM_Y = 36;
 const CPD = [['CPD-03', -17, 3], ['CPD-04', -17, 12]];
 const UX = 62;
-
-/* ---------------- buildings and site, solid (no frame lines) ----------------
-   In cutaway the walls drop to a low dado and the roof goes, so the machines inside show; with cutaway off
-   the plant is a closed set of buildings. */
-const WALL = [232, 235, 238], DADO = [150, 158, 168], BAND = [38, 92, 168], ROOF = [196, 202, 208], FLOOR = [188, 200, 196], GLASS = [150, 186, 210];
-function building(F, L, { x0, y0, x1, y1, h, u, floor = FLOOR, win = true, door, roof = ROOF }) {
-  const t = 0.3; const w = x1 - x0, d = y1 - y0; const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  box(F, { c: [cx, cy, -0.06], s: [w, d, 0.06], col: floor, u, bias: -500 });
-  /* cutaway lowers every wall to its dado, like a model with the walls cut: the full wall and roof show only with cutaway off */
-  const W = { shell: true, u };
-  const wall = (c, s) => { box(F, { c, s: [s[0], s[1], 1.2], col: DADO, u }); box(F, { c: [c[0], c[1], 1.2], s: [s[0], s[1], h - 2.1], col: WALL, ...W }); box(F, { c: [c[0], c[1], h - 0.9], s: [s[0], s[1], 0.9], col: BAND, ...W }); };
-  wall([cx, y0 + t / 2, 0], [w, t]); wall([cx, y1 - t / 2, 0], [w, t]); wall([x0 + t / 2, cy, 0], [t, d - 2 * t]); wall([x1 - t / 2, cy, 0], [t, d - 2 * t]);
-  if (win) [y0 - 0.02, y1 + 0.02].forEach(y => { const n = Math.max(2, Math.round(w / 6)); for (let k = 0; k < n; k++) { const xa = x0 + 1 + k * (w - 2) / n, xb = xa + (w - 2) / n - 1.2; quad(F, [[xa, y, h * 0.55], [xb, y, h * 0.55], [xb, y, h - 1.3], [xa, y, h - 1.3]], { col: GLASS, ...W }); } });
-  if (door) { const [dx, dw, dh] = door; quad(F, [[dx - dw / 2, y0 - 0.03, 0], [dx + dw / 2, y0 - 0.03, 0], [dx + dw / 2, y0 - 0.03, dh], [dx - dw / 2, y0 - 0.03, dh]], { col: [124, 132, 142], ...W }); }
-  /* low-pitch roof, gone in cutaway */
-  const r = h + Math.min(1.6, d * 0.06);
-  quad(F, [[x0 - 0.3, y0 - 0.3, h], [x1 + 0.3, y0 - 0.3, h], [x1 + 0.3, cy, r], [x0 - 0.3, cy, r]], { col: roof, u, shell: true });
-  quad(F, [[x1 + 0.3, y1 + 0.3, h], [x0 - 0.3, y1 + 0.3, h], [x0 - 0.3, cy, r], [x1 + 0.3, cy, r]], { col: mixRoof(roof), u, shell: true });
-}
-const mixRoof = c => c.map(v => v * 0.92);
-/** Floor marking: painted walkway strip. */
-const stripe = (F, x0, y0, x1, y1, u, col = [226, 190, 60]) => quad(F, [[x0, y0, 0.02], [x1, y0, 0.02], [x1, y1, 0.02], [x0, y1, 0.02]], { col, u, bias: -400 });
-/** Solid pipe rack: steel posts and cross beams with the pipes on top. */
-function rack(F, L, { from, to, h = 6, pipes, u }) {
-  const dx = to[0] - from[0]; const n = Math.max(1, Math.round(Math.abs(dx) / 7));
-  for (let i = 0; i <= n; i++) { const x = from[0] + dx * i / n; [-0.7, 0.7].forEach(o => box(F, { c: [x, from[1] + o, 0], s: [0.3, 0.3, h], col: [120, 132, 146], u })); box(F, { c: [x, from[1], h - 0.3], s: [0.3, 1.8, 0.3], col: [120, 132, 146], u }); }
-  pipes.forEach(([r, col, flow], i) => mkLine(L)([[from[0], from[1] - 0.45 + i * 0.45, h + r], [to[0], from[1] - 0.45 + i * 0.45, h + r]], r * 2, col, { u, flow }));
-}
-/** Bundle of finished pipe on a pallet: strapped block with the pipe colour, ends showing. */
-function bundle(F, { at, len = 5.6, w = 1.1, hh = 0.8, col, u, a }) {
-  const [x, y, z] = at; box(F, { c: [x, y, z], s: [len * 0.9, w + 0.1, 0.14], col: C.wood, u, a });
-  box(F, { c: [x, y, z + 0.14], s: [len, w, hh], col, u, a });
-  [-len * 0.3, len * 0.3].forEach(o => box(F, { c: [x + o, y, z + 0.13], s: [0.12, w + 0.04, hh + 0.03], col: [60, 66, 76], u, a }));
-  [-1, 1].forEach(sx => { for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) quad(F, [[x + sx * (len / 2 + 0.01), y - w / 2 + 0.06 + i * w / 4, z + 0.2 + j * hh / 3], [x + sx * (len / 2 + 0.01), y - w / 2 + 0.06 + i * w / 4 + w / 4 - 0.1, z + 0.2 + j * hh / 3], [x + sx * (len / 2 + 0.01), y - w / 2 + 0.06 + i * w / 4 + w / 4 - 0.1, z + 0.14 + (j + 1) * hh / 3], [x + sx * (len / 2 + 0.01), y - w / 2 + 0.06 + i * w / 4, z + 0.14 + (j + 1) * hh / 3]], { col: col.map(v => v * 0.55), u, a }); });
-}
-function forklift(F, { at, rot = 0, u }) {
-  const [x, y] = at; const cs = Math.cos(rot), sn = Math.sin(rot); const P = (a, b) => [x + a * cs - b * sn, y + a * sn + b * cs];
-  box(F, { c: [...P(0, 0), 0.25], s: [2.2, 1.2, 0.9], rot, col: [232, 140, 40], u });
-  box(F, { c: [...P(-0.6, 0), 1.15], s: [1.0, 1.1, 0.15], rot, col: [60, 64, 70], u });
-  [[-0.1, -0.5], [-0.1, 0.5], [-1.0, -0.5], [-1.0, 0.5]].forEach(([a, b]) => box(F, { c: [...P(a, b), 1.15], s: [0.08, 0.08, 1.0], rot, col: [60, 64, 70], u }));
-  box(F, { c: [...P(1.2, 0), 0], s: [0.15, 1.0, 2.6], rot, col: [70, 74, 80], u });
-  [-0.35, 0.35].forEach(b => box(F, { c: [...P(1.9, b), 0.1], s: [1.3, 0.14, 0.06], rot, col: [70, 74, 80], u }));
-  [[0.7, -0.62], [0.7, 0.62], [-0.7, -0.62], [-0.7, 0.62]].forEach(([a, b]) => { const q = P(a, b); cyl(F, [q[0] - 0.01 * sn, q[1], 0.32], [q[0], q[1] + (b > 0 ? 0.2 : -0.2), 0.32], 0.32, { col: C.black, u }, 8); });
-}
-function tree(F, { at, h = 6, u }) { const [x, y] = at; cyl(F, [x, y, 0], [x, y, h * 0.35], 0.22, { col: [120, 92, 64], u }, 5); lathe(F, { o: [x, y, h * 0.28], prof: [[h * 0.26, 0], [h * 0.22, h * 0.4], [0.05, h * 0.72]], seg: 7, cap0: true, col: [92, 146, 96], u }); }
-function truck(F, { at, col = [40, 90, 160], load, u }) {
-  const [x, y] = at; box(F, { c: [x, y, 0.5], s: [11, 2.4, 0.4], col: [70, 74, 80], u }); box(F, { c: [x - 6.4, y, 0.5], s: [2.2, 2.4, 2.4], col, u });
-  quad(F, [[x - 7.52, y - 1, 1.7], [x - 7.52, y + 1, 1.7], [x - 7.52, y + 1, 2.6], [x - 7.52, y - 1, 2.6]], { col: GLASS, u });
-  [-6.2, -1.5, 3.5].forEach(o => [-1.1, 1.1].forEach(b => cyl(F, [x + o, y + b, 0.5], [x + o, y + b * 1.2, 0.5], 0.5, { col: C.black, u }, 8)));
-  if (load) load.forEach(([dx, dy, dz, c]) => bundle(F, { at: [x + dx, y + dy, 0.9 + dz], len: 4.8, w: 1.0, hh: 0.7, col: c, u }));
-}
-function car(F, { at, col, u }) { const [x, y] = at; box(F, { c: [x, y, 0.25], s: [1.8, 4.2, 0.7], col, u }); box(F, { c: [x, y - 0.2, 0.95], s: [1.6, 2.2, 0.55], col: GLASS, u }); }
 
 /* ---------------- scenes ---------------- */
 function sceneExtrusion(F, L) {

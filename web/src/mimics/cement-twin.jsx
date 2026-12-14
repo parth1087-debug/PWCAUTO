@@ -4,15 +4,31 @@
    live fill), separators and bag filters, cement silos, rotary packers and truck loading with the bag camera. */
 import { twinBoards } from './twin3d.jsx';
 import { C, box, cyl, lathe, mkLine, frac, quad, add, place } from './twin-geo.js';
-import { shed, tank, conveyor, camera, motor } from './twin-kit.js';
-import { structure, chimney, fan, bowlMill, esp } from './twin-energy.js';
+import { tank, conveyor, camera, motor } from './twin-kit.js';
+import { chimney, fan, bowlMill, esp } from './twin-energy.js';
+import { building, office, lawn, pad, road, treeRow, tree, parking, gate, truck, tanker, stockpile, tower, pallet, forklift } from './twin-site.js';
 
 const KA = [9, 0, 11], KB = [66, 0, 6.4], KR = 2.3;
 const kpt = s => [KA[0] + (KB[0] - KA[0]) * s, KA[1], KA[2] + (KB[2] - KA[2]) * s];
 const cyclone = (F, L, { at, r = 2.2, a, u, heat }) => { lathe(F, { o: at, prof: [[0.4, -r * 2.2], [r, -0.2], [r, r * 1.3], [r * 0.5, r * 1.6]], seg: 16, cap1: true, col: [196, 190, 180], a, u, heat }); cyl(F, add(at, [0, 0, r * 1.6]), add(at, [0, 0, r * 2.2]), r * 0.4, { col: [170, 166, 160], a, u }, 10); };
 const STG = [[1, 54, 330], [2, 44, 520], [3, 34, 680], [4, 24, 800], [5, 14, 880]];
 
+/* pyro site: lawns, roads, limestone and coal stockpiles with dumpers, central control room, trees */
+function sitePyro(F, L) {
+  const u = 'site';
+  lawn(F, { x0: -66, y0: -34, x1: 132, y1: 52, u });
+  road(F, { from: [-66, -28], to: [132, -28], w: 6, u }); road(F, { from: [-60, -34], to: [-60, 52], w: 5, u }); road(F, { from: [126, -34], to: [126, 52], w: 5, u });
+  pad(F, { x0: -50, y0: -24, x1: 122, y1: 44, u });
+  stockpile(F, { at: [-40, 30], len: 26, w: 11, h: 6, col: [204, 198, 182], u: 'raw' });
+  stockpile(F, { at: [84, 34], len: 20, w: 9, h: 5, col: [70, 70, 74], u: 'coal' });
+  truck(F, { at: [-22, 40], col: [232, 160, 40], body: [[186, 180, 166], 1.6], u: 'raw' });
+  office(F, { x0: 92, y0: -22, x1: 112, y1: -12, h: 7.5, u });
+  parking(F, { x: 92, y: -32.5, n: 7, u }); gate(F, { at: [-56, -32], u });
+  treeRow(F, { from: [-64, -32], to: [130, -32], step: 18, u }); treeRow(F, { from: [-64, 49], to: [130, 49], step: 18, u });
+  [[-50, 44], [-50, -20], [116, 44], [118, 0]].forEach(at => tree(F, { at, u }));
+}
 function scenePyro(F, L) {
+  sitePyro(F, L);
   const p = mkLine(L);
   /* raw mill and homogenising silo */
   bowlMill(F, L, { at: [-44, -16, 0], a: 'RM-01', u: 'raw' }); box(F, { c: [-44, -16, 5.4], s: [3, 3, 3], col: [150, 156, 164], a: 'RM-01', u: 'raw' });
@@ -20,8 +36,10 @@ function scenePyro(F, L) {
   tank(F, L, { at: [-30, 4, 0], r: 6, h: 26, roof: 1.6, col: [214, 210, 200], u: 'raw' });
   p([[-44, -16, 8.4], [-44, -16, 14], [-30, -4, 26]], 0.4, C.steel, { a: 'RM-01', u: 'raw', flow: 'product' });
   p([[-24, 4, 2], [-12, 4, 2], [-12, 4, 58], [-3, 3, 58]], 0.5, [150, 156, 164], { u: 'ph', flow: 'product' });
+  box(F, { c: [-13.3, 4, 0], s: [1.6, 2.4, 60], col: [176, 182, 190], u: 'ph' }); box(F, { c: [-13.3, 4, 60], s: [2.4, 3, 1.8], col: [150, 158, 168], u: 'ph' }); // bucket elevator casing
   /* preheater tower */
-  structure(F, L, { x0: -7, y0: -7, x1: 7, y1: 7, h: 60, floor: 10, u: 'ph', a: 'PH-01' });
+  tower(F, { x0: -7.5, y0: -7.5, x1: 7.5, y1: 7.5, h: 64, floor: 10, u: 'ph' });
+  box(F, { c: [-9.6, 4.5, 0], s: [3.2, 3.2, 66], col: [180, 178, 172], u: 'ph' }); box(F, { c: [-9.6, 4.5, 66], s: [3.6, 3.6, 0.6], col: [38, 92, 168], u: 'ph' });
   STG.forEach(([n, z, T]) => { const ys = n === 1 ? [-3, 3] : [0]; ys.forEach(y => cyclone(F, L, { at: [n % 2 ? -2.5 : 2.5, y, z], r: n === 1 ? 1.8 : 2.4, a: 'PH-01', u: 'ph', heat: V => n === 5 ? V.r('PH-01', 'c5_outlet_temp', T) : n === 4 ? V.r('PH-01', 'c4_cone', T) : T })); });
   for (let k = 0; k < 4; k++) p([[k % 2 ? 2.5 : -2.5, 0, STG[k + 1][1] + 4], [k % 2 ? -2.5 : 2.5, 0, STG[k][1] - 4]], 1.2, [186, 180, 170], { a: 'PH-01', u: 'ph', flow: 'gasf' });
   cyl(F, [5.5, -4.5, 10], [5.5, -4.5, 38], 2.0, { col: [190, 184, 174], a: 'PH-01', u: 'ph', heat: () => 900 }, 16);
@@ -66,7 +84,7 @@ const marksPyro = (V, t, cut, motion) => { const out = []; const fl = V.r('KCAM-
   return out; };
 const pyro = {
   title: '3D twin · kiln line 1 · raw mill, preheater, kiln, cooler and coal mill · live', note: '3D model from the pyro layout; values from the DCS, kiln shell scanner, cameras, CEMS and WHR. Kiln turns live; Thermal shows the shell scan.',
-  build: scenePyro, dyn: dynPyro, marks: marksPyro, yaw: -0.5, pitch: 0.4, tmax: 1450,
+  build: scenePyro, dyn: dynPyro, marks: marksPyro, yaw: -0.5, pitch: 0.4, tmax: 1450, cutaway: true,
   views: { all: { label: 'Kiln line', distK: 0.85 }, ph: { label: 'Preheater', assets: ['PH-01', 'ID-01', 'CEMS-01', 'AFR-01'], distK: 1.15 }, kiln: { label: 'Kiln', assets: ['KL-01', 'KCAM-01'], distK: 1.1 }, cooler: { label: 'Cooler', assets: ['CL-01', 'CCAM-01'], distK: 1.5, yaw: -0.9 }, coal: { label: 'Coal mill', assets: ['CML-01'], distK: 1.3 }, raw: { label: 'Raw mill', assets: ['RM-01', 'RMF-01'], distK: 1.3 }, whr: { label: 'WHR', assets: ['WHR-01'], distK: 1.4 } },
   tags: { ph: 'Preheater 5-stage with calciner', kiln: 'Rotary kiln', cooler: 'Grate cooler', coal: 'Coal mill', raw: 'Raw mill', whr: 'WHR 12 MW' },
   calls: { all: [['PH-01', 'c4_draft', 'C4 draft'], ['KL-01', 'shell_temp', 'Kiln shell max'], ['KL-01', 'free_lime', 'Free lime'], ['CL-01', 'clinker_temp', 'Clinker out'], ['CML-01', 'co_ppm', 'Coal mill CO'], ['CCAM-01', 'red_river', 'Red river']],
@@ -84,12 +102,23 @@ const pyro = {
 
 /* ---------------- grinding unit ---------------- */
 const MILLS = [['CM-01', 'MCH-01', -6], ['CM-02', 'MCH-02', 8]];
+function siteGrind(F, L) {
+  const u = 'site';
+  lawn(F, { x0: -66, y0: -30, x1: 108, y1: 34, u });
+  road(F, { from: [-66, -22], to: [108, -22], w: 6, u }); road(F, { from: [102, -30], to: [102, 34], w: 6, u });
+  pad(F, { x0: -56, y0: -18, x1: 98, y1: 20, u });
+  stockpile(F, { at: [-46, 26], len: 16, w: 7, h: 4, col: [70, 66, 64], u: 'feed' });
+  office(F, { x0: 30, y0: 22, x1: 48, y1: 30, h: 7, u }); parking(F, { x: 52, y: 26, n: 6, u });
+  tanker(F, { at: [70, -25], u }); tanker(F, { at: [84, -25], cab: [40, 90, 160], u });
+  treeRow(F, { from: [-64, -28], to: [106, -28], step: 17, u }); treeRow(F, { from: [-64, 32], to: [26, 32], step: 15, u });
+}
 function sceneGrind(F, L) {
+  siteGrind(F, L);
   const p = mkLine(L);
   tank(F, L, { at: [-46, 0, 0], r: 8, h: 24, roof: 1.8, col: [200, 196, 188], u: 'feed' });
   [[-30, -6, 'Clinker'], [-30, 0, 'Gypsum'], [-30, 6, 'Fly ash']].forEach(([x, y]) => tank(F, L, { at: [x, y, 8], r: 2, h: 6, cone: 3, roof: 0.3, col: [180, 184, 190], u: 'feed' }));
   conveyor(F, L, { from: [-40, 0, 2], to: [-30, 0, 18], w: 1.2, u: 'feed', flow: 'product' });
-  shed(F, L, { x0: -24, y0: -12, x1: 30, y1: 16, h: 16, ridge: 2, bay: 9, u: 'mills', crane: true });
+  building(F, L, { x0: -24, y0: -12, x1: 22.5, y1: 16, h: 15, u: 'mills', door: [-18, 5, 6] });
   MILLS.forEach(([id, ch, y]) => {
     [-15, 15].forEach(x => box(F, { c: [x, y, 0], s: [3, 6, 3.2], col: C.concrete, u: 'mills' }));
     box(F, { c: [-15, y, 3.2], s: [2.2, 2.4, 1.6], col: [120, 128, 140], a: id, u: 'mills', heat: V => V.r(id, 'bearing_temp', 65) });
@@ -102,10 +131,17 @@ function sceneGrind(F, L) {
   });
   [[48, -6], [48, 8]].forEach(([x, y]) => tank(F, L, { at: [x, y, 0], r: 5, h: 26, roof: 1.2, col: [214, 210, 202], u: 'pack' }));
   p([[27, -4, 14], [40, -4, 26], [46, -6, 26]], 0.6, [160, 166, 174], { u: 'pack', flow: 'product' }); p([[27, 10, 14], [40, 10, 26], [46, 8, 26]], 0.6, [160, 166, 174], { u: 'pack', flow: 'product' });
-  shed(F, L, { x0: 56, y0: -14, x1: 82, y1: 14, h: 12, ridge: 1.2, bay: 8.5, u: 'pack' });
+  building(F, L, { x0: 56, y0: -14, x1: 82, y1: 14, h: 11, u: 'pack', door: [74, 6, 5] });
+  /* bagged cement on pallets, a forklift, bulk tanker loading under the silos */
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) pallet(F, { at: [70 + i * 1.6, -11.5 + j * 1.4], col: [214, 200, 170], u: 'pack' });
+  forklift(F, { at: [75, -9], rot: Math.PI, u: 'pack' });
+  tanker(F, { at: [49, 1], u: 'pack' });
   [['PK-01', 62, -6], ['PK-02', 62, 8]].forEach(([id, x, y]) => { tank(F, L, { at: [x, y, 6], r: 1.4, h: 3, cone: 1.4, roof: 0.3, col: C.steel, u: 'pack' }); box(F, { c: [x, y, 0], s: [3, 3, 1.2], col: C.dark, a: id, u: 'pack' }); conveyor(F, L, { from: [x + 2.6, y, 1.2], to: [80, y, 1.2], w: 1.0, a: id, u: 'pack' }); });
-  [[88, -6], [88, 8]].forEach(([x, y]) => { box(F, { c: [x, y, 0.6], s: [10, 3, 0.6], col: C.dark, u: 'pack' }); box(F, { c: [x - 5.8, y, 0.6], s: [2.2, 2.8, 2.6], col: [200, 70, 60], u: 'pack' }); box(F, { c: [x + 0.5, y, 1.2], s: [8, 2.6, 0.2], col: C.wood, u: 'pack' }); });
-  mkLine(L)([[84, -12, 0], [84, -12, 9], [84, 1, 9]], 0.16, C.struct, { a: 'BCAM-01', u: 'pack' });
+  [[90.5, -6], [90.5, 8]].forEach(([x, y]) => { truck(F, { at: [x, y], col: [200, 70, 60], u: 'pack' }); box(F, { c: [x + 1.5, y, 0.9], s: [6, 2.2, 0.6], col: [214, 200, 170], u: 'pack' }); });
+  /* truck loading canopy and the bag camera mast */
+  [[84, -12], [97, -12], [84, 14], [97, 14]].forEach(([x, y]) => box(F, { c: [x, y, 0], s: [0.5, 0.5, 7], col: [150, 158, 168], u: 'pack' }));
+  quad(F, [[83.5, -12.5, 7], [97.5, -12.5, 7], [97.5, 14.5, 7.6], [83.5, 14.5, 7.6]], { col: [196, 202, 208], u: 'pack', shell: true });
+  box(F, { c: [84, 1.6, 0], s: [0.3, 0.3, 8.8], col: [150, 158, 168], a: 'BCAM-01', u: 'pack' });
   camera(F, L, { p: [84, 1, 8.8], look: [88, 1, 1.2], a: 'BCAM-01', u: 'pack', fov: 0.9, size: 1.4 });
 }
 const dynGrind = (F, L, t, V, motion) => {
@@ -119,7 +155,7 @@ const dynGrind = (F, L, t, V, motion) => {
 };
 const grind = {
   title: '3D twin · grinding unit · cement mills, silos and packing · live', note: '3D model from the grinding unit layout; values from the mill DCS, the mill charge model, packer PLCs and the bag camera. Mills turn live; Cutaway shows the media charge at the live fill.',
-  build: sceneGrind, dyn: dynGrind, yaw: -0.5, pitch: 0.48, tmax: 150,
+  build: sceneGrind, dyn: dynGrind, yaw: -0.5, pitch: 0.48, tmax: 150, cutaway: true,
   views: { all: { label: 'Grinding unit', distK: 0.72 }, mills: { label: 'Cement mills', assets: ['CM-01', 'CM-02', 'MCH-01', 'MCH-02'], distK: 1.1 }, pack: { label: 'Packing', assets: ['PK-01', 'PK-02', 'BCAM-01'], distK: 1.1 } },
   tags: { mills: 'Cement mills 1 and 2', pack: 'Packing and truck loading' },
   calls: { all: [['CM-02', 'bearing_temp', 'CM-2 bearing'], ['CM-01', 'feed', 'CM-1 feed'], ['MCH-01', 'kwh_t', 'CM-1 kWh/t'], ['BCAM-01', 'bursts', 'Bag bursts'], ['PK-01', 'bags', 'Packer 1']],

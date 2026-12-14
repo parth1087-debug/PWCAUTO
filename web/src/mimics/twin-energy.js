@@ -45,8 +45,8 @@ export function switchyard(F, L, { at, w = 18, d = 12, bays = 3, a, ptr, u, s = 
   box(F, { c: [x, y, 0], s: [w, d, 0.12], col: [176, 172, 162], u });
   if (ptr !== null) transformer(F, L, { at: [x - w / 2 + 4, y, 0.12], a: ptr, u, s });
   for (let b = 0; b < bays; b++) { const bx = x - w / 2 + 9 + b * ((w - 10) / Math.max(1, bays - 1 || 1));
-    [y - d / 2 + 1.5, y + d / 2 - 1.5].forEach(yy => ln([[bx, yy, 0], [bx, yy, 8]], 0.22, C.steel, { a, u }));
-    ln([[bx, y - d / 2 + 1.5, 8], [bx, y + d / 2 - 1.5, 8]], 0.18, C.steel, { a, u });
+    [y - d / 2 + 1.5, y + d / 2 - 1.5].forEach(yy => box(F, { c: [bx, yy, 0], s: [0.45, 0.45, 8], col: [150, 158, 168], a, u }));
+    box(F, { c: [bx, y, 7.7], s: [0.4, d - 2.6, 0.45], col: [150, 158, 168], a, u });
     [-2, 0, 2].forEach(o => { cyl(F, [bx, y + o, 0], [bx, y + o, 2.6], 0.14, { col: [200, 170, 140], a, u }, 8); box(F, { c: [bx + 1.6, y + o, 0], s: [0.3, 0.3, 2.4], col: C.steel, a, u }); });
   }
   [-1.6, 0, 1.6].forEach(o => ln([[x - w / 2 + 4, y + o, 6.5], [x + w / 2 - 1, y + o, 6.5]], 0.06, [90, 90, 96], { a, u }));
@@ -127,7 +127,7 @@ export function gallery(F, L, { from, to, w = 2.2, a, u, flow = 'coal' }) {
   const A = [from[0] + px, from[1] + py, from[2]], B = [to[0] + px, to[1] + py, to[2]], Cc = [to[0] - px, to[1] - py, to[2]], D = [from[0] - px, from[1] - py, from[2]];
   const up = p => add(p, [0, 0, 1.8]);
   quad(F, [up(A), up(B), up(Cc), up(D)], { col: [168, 176, 184], a, u }); quad(F, [A, B, up(B), up(A)], { col: [190, 196, 202], a, u }); quad(F, [D, Cc, up(Cc), up(D)], { col: [190, 196, 202], a, u });
-  const n = Math.max(1, Math.round(len / 8)); for (let i = 0; i <= n; i++) { const p = [from[0] + d[0] * i / n, from[1] + d[1] * i / n, from[2] + (to[2] - from[2]) * i / n]; if (p[2] > 1) mkLine(L)([[p[0], p[1], 0], [p[0], p[1], p[2]]], 0.25, C.struct, { a, u }); }
+  const n = Math.max(1, Math.round(len / 8)); for (let i = 0; i <= n; i++) { const p = [from[0] + d[0] * i / n, from[1] + d[1] * i / n, from[2] + (to[2] - from[2]) * i / n]; if (p[2] > 1) [-1, 1].forEach(sd => box(F, { c: [p[0] + sd * px * 0.8, p[1] + sd * py * 0.8, 0], s: [0.45, 0.45, p[2]], col: [150, 158, 168], a, u })); }
   mkLine(L)([add(from, [0, 0, 0.6]), add(to, [0, 0, 0.6])], 0.3, C.coal, { a, u, flow });
 }
 /** Steam turbine-generator on its pedestal: HP, IP, LP casings and generator along +x. */

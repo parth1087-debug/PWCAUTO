@@ -118,7 +118,7 @@ export function conveyor(F, L, { from, to, w = 0.8, a, u, col = C.dark, legsTo =
   const d = [to[0] - from[0], to[1] - from[1], to[2] - from[2]]; const len = Math.hypot(d[0], d[1]); const px = -d[1] / len * w / 2, py = d[0] / len * w / 2;
   quad(F, [[from[0] + px, from[1] + py, from[2]], [to[0] + px, to[1] + py, to[2]], [to[0] - px, to[1] - py, to[2]], [from[0] - px, from[1] - py, from[2]]], { col, a, u });
   const ln = mkLine(L); [1, -1].forEach(sg => ln([[from[0] + px * sg * 1.1, from[1] + py * sg * 1.1, from[2] - 0.05], [to[0] + px * sg * 1.1, to[1] + py * sg * 1.1, to[2] - 0.05]], 0.12, C.struct, { a, u }));
-  if (legsTo) { const n = Math.max(1, Math.round(len / 3)); for (let i = 0; i <= n; i++) { const p = [from[0] + d[0] * i / n, from[1] + d[1] * i / n, from[2] + d[2] * i / n]; if (p[2] > 0.3) ln([[p[0], p[1], 0], [p[0], p[1], p[2] - 0.05]], 0.1, C.struct, { a, u }); } }
+  if (legsTo) { const n = Math.max(1, Math.round(len / 3)); for (let i = 0; i <= n; i++) { const p = [from[0] + d[0] * i / n, from[1] + d[1] * i / n, from[2] + d[2] * i / n]; if (p[2] > 2.5) { if (i % 2 === 0 || i === n) box(F, { c: [p[0], p[1], 0], s: [0.4, 0.4, p[2] - 0.05], col: [150, 158, 168], a, u }); } else if (p[2] > 0.3) ln([[p[0], p[1], 0], [p[0], p[1], p[2] - 0.05]], 0.1, C.struct, { a, u }); } }
   if (flow) ln([[from[0], from[1], from[2] + 0.04], [to[0], to[1], to[2] + 0.04]], w * 0.4, col, { a, u, flow });
 }
 /** Control panel or MCC cabinet. */

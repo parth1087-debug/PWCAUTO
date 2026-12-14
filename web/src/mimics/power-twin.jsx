@@ -10,6 +10,7 @@ import { twinBoards } from './twin3d.jsx';
 import { C, box, cyl, lathe, quad, tube, mkLine, frac } from './twin-geo.js';
 import { coolingTower, coolingTowerDyn, transformer, switchgear, pump } from './twin-kit.js';
 import { bowlMill, coalPile, gallery, hVessel, fan, chimney, ashSilo, switchyard } from './twin-energy.js';
+import { building, office, lawn, pad, road, rail, wagon, treeRow, tree, parking, gate, tanker, stripe } from './twin-site.js';
 
 /* ---------------- layout ---------------- */
 const MILLS = [['MILL-A', -14, 11], ['MILL-B', -7, 13.5], ['MILL-C', 0, 16], ['MILL-D', 7, 18.5], ['MILL-E', 14, 21]];
@@ -192,7 +193,35 @@ function coolingAndPower(F, L) {
   p([[14.4, -48, 5.6], [26, -58, 8]], 0.12, [90, 90, 96], { a: 'GT-01', u: 'elec', flow: 'power' });
 }
 
-function scene(F, L) { coal(F, L); boilerHouse(F, L); airAndGas(F, L); turbineIsland(F, L); feedCycle(F, L); coolingAndPower(F, L); }
+/* site: lawns, roads, the turbine hall (walls drop in cutaway), control and admin block, coal rake on the siding, trees */
+function site(F, L) {
+  const u = 'site';
+  lawn(F, { x0: -126, y0: -92, x1: 74, y1: 42, u });
+  road(F, { from: [-126, -80], to: [74, -80], w: 6, u }); road(F, { from: [-126, 34], to: [74, 34], w: 5, u });
+  road(F, { from: [-114, -92], to: [-114, 42], w: 5, u }); road(F, { from: [66, -92], to: [66, 42], w: 5, u });
+  road(F, { from: [-70, -77], to: [-70, -69], w: 4, u, dash: false });
+  /* paved plant areas around the boiler, flue gas train and turbine hall */
+  pad(F, { x0: -60, y0: -14, x1: 56, y1: 28, u: 'flue' });
+  pad(F, { x0: 10, y0: -70, x1: 58, y1: -42, u: 'elec' });
+  /* turbine hall over the TG, heaters, BFPs and the 6.6 kV board */
+  building(F, L, { x0: -68, y0: -70, x1: 9, y1: -27, h: 30, u: 'tg', door: [-60, 6, 7] });
+  [-48, -24].forEach(x => stripe(F, x, -69.5, x + 0.3, -28, 'tg'));
+  /* central control and admin block, parking and the gate */
+  office(F, { x0: -106, y0: -66, x1: -84, y1: -54, h: 8, u });
+  parking(F, { x: -105, y: -73.5, n: 8, u });
+  gate(F, { at: [-110, -84], u });
+  /* coal siding: a rake of loaded wagons behind the coal yard */
+  rail(F, { x0: -126, x1: -66, y: -18, u: 'coal' });
+  box(F, { c: [-120, -18, 0.2], s: [7, 2.8, 3.4], col: [220, 170, 40], u: 'coal' });
+  for (let k = 0; k < 5; k++) wagon(F, { at: [-108.5 + k * 10.6, -18], u: 'coal', a: 'CHP-01' });
+  /* fly ash tanker at the ash silo */
+  tanker(F, { at: [24, 28.5], u: 'ash' });
+  /* trees along the boundary roads */
+  treeRow(F, { from: [-122, -88], to: [70, -88], step: 22, u }); treeRow(F, { from: [-122, 39], to: [70, 39], step: 22, u });
+  treeRow(F, { from: [-120, -72], to: [-120, 30], step: 22, u }); treeRow(F, { from: [71, -72], to: [71, 30], step: 22, u });
+  [[-78, -62], [-78, -52], [-92, -44], [-100, -44]].forEach(at => tree(F, { at, u }));
+}
+function scene(F, L) { site(F, L); coal(F, L); boilerHouse(F, L); airAndGas(F, L); turbineIsland(F, L); feedCycle(F, L); coolingAndPower(F, L); }
 const dyn = (F, L, t, V, motion) => CTF.forEach((id, i) => coolingTowerDyn(F, L, motion ? t + i * 0.7 : i, { at: [CTX + i * 4.4, CTY, 0], cells: 1, a: id, u: 'cw', rpm: V.r(id, 'kw', 50) > 5 ? 3 : 0 }));
 
 /* name tags: shown in close views (near) or always (major plant) */
@@ -217,7 +246,7 @@ const marks = (V, t, cut, motion) => {
 };
 
 const views = {
-  all: { label: 'Unit', distK: 0.66, pitch: 0.44 },
+  all: { label: 'Unit', distK: 0.78, pitch: 0.46 },
   boiler: { label: 'Boiler', assets: ['BLR-01', 'FUR-01', 'WW-01', 'SH-01', 'RH-01', 'ECO-01', 'ATT-01'], distK: 1.45, yaw: 2.2, pitch: 0.24 },
   flue: { label: 'Air & gas', assets: ['APH-01', 'FD-A', 'FD-B', 'PA-A', 'PA-B', 'ESP-01', 'ID-A', 'ID-B'], distK: 1.1, yaw: 1.95, pitch: 0.4 },
   coal: { label: 'Coal', assets: ['CHP-01', 'MILL-A', 'MILL-B', 'MILL-C', 'MILL-D', 'MILL-E'], distK: 0.8, yaw: -0.6 },

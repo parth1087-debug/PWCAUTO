@@ -13,6 +13,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Mimic, useMimic } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, GOOD, NUM, MONO, LINE, BRAND, Panel, LiveTile, Btn, HBar, Para, nf, EventCard } from './cables-ui.jsx';
 import { usePersist } from '../lib/store.js';
+import { building, office, lawn, pad, road, treeRow, tree, parking, gate, stockpile, truck } from './twin-site.js';
 
 /* ---------------- vectors ---------------- */
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -237,11 +238,8 @@ function sceneEAF(F, L) {
   disc(F, [LADLE[0], LADLE[1], 4.0], 1.85, 18, { col: [255, 140, 40], glow: true, a: 'LIR-01', ...mf, heat: V => V.lf });
   box(F, { c: [LADLE[0], LADLE[1], 0], s: [4.6, 4.2, 1], col: C.dark, a: 'LIR-01', ...mf });
   lathe(F, { o: [BUCKET[0], BUCKET[1], 0], prof: [[1.4, 0.3], [1.9, 3.2]], cap0: true, cap1: true, seg: 16, col: C.rust, a: 'SCAM-01', ...mf });
-  const bx = [-40, -6], by = [-34, -8], bz = 22, eave = 18;
-  for (let x = bx[0]; x <= bx[1] + 0.1; x += 8.5) { by.forEach(y => line([[x, y, 0], [x, y, eave]], 0.35, C.struct, { u: 'eaf', frame: true })); line([[x, by[0], eave], [x, (by[0] + by[1]) / 2, bz], [x, by[1], eave]], 0.3, C.struct, { u: 'eaf', frame: true }); }
-  by.forEach(y => line([[bx[0], y, eave], [bx[1], y, eave]], 0.3, C.struct, { u: 'eaf', frame: true }));
-  line([[bx[0], (by[0] + by[1]) / 2, bz], [bx[1], (by[0] + by[1]) / 2, bz]], 0.3, C.struct, { u: 'eaf', frame: true });
-  [by[0] + 1.5, by[1] - 1.5].forEach(y => line([[bx[0], y, 15], [bx[1], y, 15]], 0.45, C.yellow, { u: 'eaf', frame: true }));
+  /* melt shop building: walls drop to the dado in cutaway, so the furnace, LF and ladles show from any side */
+  building(F, L, { x0: -40, y0: -34, x1: -6, y1: -8, h: 18, u: 'eaf', door: [-14, 6, 8], band: [150, 70, 52], floor: [176, 176, 170] });
 }
 /* sponge iron conveyor into the melt shop, for the EAF board on its own */
 const sceneEAFfeed = (F, L) => mkLine(L)([[-24.5, 2, 17.2], [-24.5, -12, 17.2]], 1.3, C.yellow, { a: 'EAF-01', u: 'eaf', flow: 'dri' });
@@ -276,6 +274,52 @@ function sceneCoke(F, L) {
   [46, 51].forEach(x => lathe(F, { o: [x, -22, 0], prof: [[2, 0], [2, 4]], cap1: true, seg: 14, col: C.dark, a: 'BPP-01', ...bp }));
   lathe(F, { o: [66, -14, 0], prof: [[7, 0], [7, 18], [5, 20.5], [1, 21.5]], cap1: true, seg: 24, col: C.struct, a: 'BPP-01', ...bp });
   line([[52, -12.6, 12], [56, -9, 4], [60, -11, 4], [60.5, -12.5, 4]], 0.8, C.steel, { a: 'BPP-01', ...bp, flow: 'gas' });
+}
+
+/* ---------------- site: lawns, roads, trees, offices, scrap and ore yards (solid, no frame lines) ---------------- */
+function siteRoute(F, L) {
+  const u = 'site';
+  lawn(F, { x0: -88, y0: -62, x1: 72, y1: 60, u });
+  road(F, { from: [-88, -55], to: [72, -55], w: 6, u }); road(F, { from: [62, -62], to: [62, 60], w: 5, u }); road(F, { from: [-84, -62], to: [-84, 60], w: 5, u });
+  pad(F, { x0: -66, y0: -48, x1: 56, y1: 46, u });
+  office(F, { x0: -78, y0: -50, x1: -62, y1: -42, h: 7, u, band: [150, 70, 52] }); parking(F, { x: -77, y: -40, n: 6, u }); gate(F, { at: [-80, -58.5], u });
+  stockpile(F, { at: [-58, 0], len: 14, w: 7, h: 4, col: [128, 86, 62], u: 'eaf' });
+  truck(F, { at: [-52, -44], col: [232, 160, 40], body: [[146, 104, 76], 1.4], u: 'eaf' });
+  treeRow(F, { from: [-86, 57], to: [70, 57], step: 16, u }); treeRow(F, { from: [-86, -59], to: [70, -59], step: 16, u });
+  treeRow(F, { from: [-88, -48], to: [-88, 50], step: 16, u }); treeRow(F, { from: [68, -48], to: [68, 50], step: 16, u });
+}
+function sitePellet(F, L) {
+  const u = 'site';
+  lawn(F, { x0: -78, y0: 4, x1: 38, y1: 80, u });
+  road(F, { from: [-78, 72], to: [38, 72], w: 5, u }); road(F, { from: [32, 4], to: [32, 80], w: 5, u });
+  pad(F, { x0: -66, y0: 10, x1: 28, y1: 68, u });
+  stockpile(F, { at: [-60, 46], len: 12, w: 7, h: 4, col: [128, 86, 62], u: 'pellet' });
+  treeRow(F, { from: [-76, 77], to: [36, 77], step: 14, u }); treeRow(F, { from: [-74, 8], to: [-74, 68], step: 14, u });
+}
+function siteCoke(F, L) {
+  const u = 'site';
+  lawn(F, { x0: -54, y0: -40, x1: 86, y1: 36, u });
+  road(F, { from: [-54, -34], to: [86, -34], w: 6, u }); road(F, { from: [80, -40], to: [80, 36], w: 5, u });
+  pad(F, { x0: -48, y0: -28, x1: 76, y1: 28, u });
+  stockpile(F, { at: [-35, 27], len: 14, w: 6, h: 3.6, col: [60, 60, 64], u: 'battery' });
+  treeRow(F, { from: [-52, 33], to: [76, 33], step: 15, u }); treeRow(F, { from: [-52, -38], to: [84, -38], step: 15, u });
+}
+function siteBF(F, L) {
+  const u = 'site';
+  lawn(F, { x0: -28, y0: -56, x1: 64, y1: 28, u });
+  road(F, { from: [-28, -50], to: [64, -50], w: 6, u }); road(F, { from: [56, -56], to: [56, 28], w: 5, u });
+  pad(F, { x0: -20, y0: -45, x1: 52, y1: 20, u });
+  stockpile(F, { at: [2, 14], len: 14, w: 7, h: 4, col: [128, 86, 62], u: 'furnace' });
+  treeRow(F, { from: [-26, 25], to: [52, 25], step: 13, u }); treeRow(F, { from: [-26, -54], to: [62, -54], step: 13, u }); treeRow(F, { from: [-25, -44], to: [-25, 18], step: 13, u });
+}
+function siteEAF(F, L) {
+  const u = 'site';
+  lawn(F, { x0: -70, y0: -54, x1: 12, y1: 14, u });
+  road(F, { from: [-70, -46], to: [12, -46], w: 6, u }); road(F, { from: [4, -54], to: [4, 14], w: 5, u });
+  pad(F, { x0: -62, y0: -42, x1: 0, y1: 8, u });
+  stockpile(F, { at: [-52, 2], len: 14, w: 7, h: 4, col: [128, 86, 62], u: 'eaf' });
+  truck(F, { at: [-46, -40], col: [232, 160, 40], body: [[146, 104, 76], 1.4], u: 'eaf' });
+  treeRow(F, { from: [-68, 11], to: [0, 11], step: 12, u }); treeRow(F, { from: [-68, -51], to: [10, -51], step: 12, u }); treeRow(F, { from: [-67, -40], to: [-67, 6], step: 12, u });
 }
 
 /* ---------------- moving parts (rebuilt each frame) ---------------- */
@@ -347,7 +391,7 @@ const sh = (x, y, rx, ry = rx) => [x, y, rx, ry];
 const BOARDS = {
   'iron-twin-3d': {
     title: '3D digital twin · DRI kiln, blast furnace and EAF · live', note: '3D model from the plant layout; values from PLC, L2 and EMS',
-    scenes: [sceneDRI, sceneDRItoEAF, sceneBF, sceneEAF], dyn: [dynKiln, dynCar], marks: [marksKiln, marksArc], ground: [-78, -52, 62, 50],
+    scenes: [siteRoute, sceneDRI, sceneDRItoEAF, sceneBF, sceneEAF], cutaway: true, dyn: [dynKiln, dynCar], marks: [marksKiln, marksArc], ground: [-78, -52, 62, 50],
     shadows: [sh(-31, 28, 27, 4.2), sh(-43, 19, 14, 3), sh(BF[0], BF[1], 5.5), ...STOVES.map(([x, y]) => sh(x, y, 3.4)), sh(EAF[0], EAF[1], 6), sh(11, 28, 5, 6)],
     units: { 'DRK-01': 'dri', 'DRT-01': 'dri', 'RC-01': 'dri', 'WHB-01': 'dri', 'BF-01': 'bf', 'BFT-01': 'bf', 'BFH-01': 'bf', 'STV-01': 'bf', 'STV-02': 'bf', 'STV-03': 'bf', 'PCI-01': 'bf', 'EAF-01': 'eaf', 'LF-01': 'eaf', 'LIR-01': 'eaf', 'FES-01': 'eaf', 'SCAM-01': 'eaf' },
     flows: [['Ore and coal', 'ore'], ['Sponge iron to the EAF', 'dri'], ['BF gas', 'gas']], flowNote: 'Hot metal car: BF cast house → melt shop',
@@ -361,7 +405,7 @@ const BOARDS = {
   },
   'twin-pellet-dri': {
     title: '3D twin · pellet plant and DRI kiln · live', note: '3D model from the plant layout; values from PLC, L2 and LIMS',
-    scenes: [scenePellet, sceneDRI], dyn: [dynPellet, dynKiln], marks: [marksKiln, marksPellet], ground: [-70, 10, 30, 70],
+    scenes: [sitePellet, scenePellet, sceneDRI], cutaway: true, dyn: [dynPellet, dynKiln], marks: [marksKiln, marksPellet], ground: [-70, 10, 30, 70],
     shadows: [sh(-31, 28, 27, 4.2), sh(-43, 19, 14, 3), sh(11, 28, 5, 6), sh((GX0 + GX1) / 2, GY, (GX1 - GX0) / 2 + 1, 3.4), sh(-28, 46, 4.5, 4)],
     units: { 'BD-01': 'pellet', 'IND-01': 'pellet', 'IND-02': 'pellet', 'PF-01': 'pellet', 'PF-02': 'pellet', 'PF-03': 'pellet', 'DRK-01': 'dri', 'DRT-01': 'dri', 'RC-01': 'dri', 'WHB-01': 'dri' },
     flows: [['Ore and coal', 'ore'], ['Green balls', 'green'], ['Fired pellets to the kiln', 'pellet'], ['Process gas', 'gas']],
@@ -375,7 +419,7 @@ const BOARDS = {
   },
   'twin-coke-oven': {
     title: '3D twin · coke oven battery and by-product plant · live', note: '3D model from the battery layout; values from PLC, L2 and LIMS',
-    scenes: [sceneCoke], dyn: [dynCoke], marks: [marksCoke], ground: [-46, -30, 76, 28],
+    scenes: [siteCoke, sceneCoke], cutaway: true, dyn: [dynCoke], marks: [marksCoke], ground: [-46, -30, 76, 28],
     shadows: [sh(0, 0, 31, 8), sh(QTX, CSY, 4.2), sh(66, -14, 7.5), sh(-35, 0, 4.5, 5)],
     units: { 'COB-01': 'battery', 'PM-01': 'battery', 'QT-01': 'quench', 'BPP-01': 'bpp' },
     flows: [['Coal', 'ore'], ['Coke to the BF', 'coke'], ['Coke oven gas', 'gas']], flowNote: 'Pusher and quench car follow the pushing schedule',
@@ -389,7 +433,7 @@ const BOARDS = {
   },
   'twin-blast-furnace': {
     title: '3D twin · mini blast furnace · live', note: '3D model from the plant layout; values from PLC, L2 and LIMS',
-    scenes: [sceneBF], dyn: [dynCar], marks: [], ground: [-20, -46, 56, 20],
+    scenes: [siteBF, sceneBF], cutaway: true, dyn: [dynCar], marks: [], ground: [-20, -46, 56, 20],
     shadows: [sh(BF[0], BF[1], 5.5), ...STOVES.map(([x, y]) => sh(x, y, 3.4)), sh(38, -20, 3), sh(13, -4, 2.2)],
     units: { 'BF-01': 'furnace', 'BFH-01': 'furnace', 'BFT-01': 'top', 'STV-01': 'stoves', 'STV-02': 'stoves', 'STV-03': 'stoves', 'PCI-01': 'furnace' },
     flows: [['Burden', 'ore'], ['BF gas', 'gas']], flowNote: 'Hot metal car: cast house → melt shop',
@@ -403,7 +447,7 @@ const BOARDS = {
   },
   'twin-eaf': {
     title: '3D twin · EAF melt shop · live', note: '3D model from the melt shop layout; values from PLC, L2, EMS and cameras',
-    scenes: [sceneEAF, sceneEAFfeed], dyn: [], marks: [marksArc], ground: [-60, -44, 2, 4],
+    scenes: [siteEAF, sceneEAF, sceneEAFfeed], cutaway: true, dyn: [], marks: [marksArc], ground: [-60, -44, 2, 4],
     shadows: [sh(EAF[0], EAF[1], 6), sh(-49, -24, 4.5, 6.5), sh(LFC[0], LFC[1], 2.6), sh(LADLE[0], LADLE[1], 2.4)],
     units: { 'EAF-01': 'eaf', 'SCAM-01': 'eaf', 'LF-01': 'ladles', 'LIR-01': 'ladles', 'FES-01': 'fume' },
     flows: [['Sponge iron', 'dri']], flowNote: 'Fume: 4th-hole duct → bag house → stack',
@@ -484,7 +528,7 @@ function TwinView({ c, id }) {
   const B = BOARDS[id]; const VIEWS = B.views; const m = useMimic();
   const [view, setView] = useState('all');
   const [mode, setMode] = useState('process');
-  const [cut, setCut] = useState(false);
+  const [cut, setCut] = useState(!!B.cutaway);
   const [spin, setSpin] = useState(() => !reduced());
   const [panel, setPanel] = usePersist('twinpanel', true);
   const [full, setFull] = useState(false);
@@ -542,13 +586,14 @@ function TwinView({ c, id }) {
   const items = [];
   for (const f of faces) {
     if (f.onlyCut && !cut) continue;
+    if (f.shell && cut) continue; // building walls above the dado and roofs: gone in cutaway
     const facing = dot(f.n, sub(eye, f.c)) > 0; let inner = false;
     if (cut && f.cut) { if (facing) continue; inner = true; } else if (!facing && !f.two) continue;
     const pts = f.p.map(P); if (pts.some(q => q[2] < 0.5)) continue;
     /* key light from the south-west plus a soft headlight, so every side reads */
     const nn = inner || !facing ? mul(f.n, -1) : f.n; const lam = 0.7 * Math.max(0, dot(nn, LIGHT)) + 0.35 * Math.abs(dot(nn, norm(sub(eye, f.c)))); let col;
     if (f.glow) col = rgb(f.heat && (thermal || cut) ? iron(f.heat(V) / TMAX) : f.col, 0.9 + 0.12 * Math.sin(t * 7 + f.c[0]));
-    else if (inner) col = rgb(iron((f.heat ? f.heat(V) : 600) / TMAX), 0.55 + 0.5 * lam);
+    else if (inner && !f.plain) col = rgb(iron((f.heat ? f.heat(V) : 600) / TMAX), 0.55 + 0.5 * lam);
     else if (thermal && f.heat) col = rgb(iron(f.heat(V) / TMAX), 0.62 + 0.45 * lam);
     else {
       let base = thermal ? mixc(f.col, [196, 200, 206], 0.6) : f.col; const st = f.a ? stOf(f.a) : 'good';
@@ -556,7 +601,7 @@ function TwinView({ c, id }) {
       if (f.a && f.a === m.sel) base = mixc(base, TINT.sel, 0.35);
       col = rgb(base, (0.5 + 0.6 * lam) * (hover && f.a === hover ? 1.12 : 1));
     }
-    items.push({ d: 'M' + pts.map(q => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('L') + 'Z', z: pts.reduce((n, q) => n + q[2], 0) / pts.length, col, a: f.a, u: f.u });
+    items.push({ d: 'M' + pts.map(q => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('L') + 'Z', z: pts.reduce((n, q) => n + q[2], 0) / pts.length - (f.bias || 0), col, a: f.a, u: f.u });
   }
   for (const l of S.L) {
     const pts = l.pts.map(P); if (pts.some(q => q[2] < 0.5)) continue;
