@@ -38,7 +38,7 @@ const labels = [
 ];
 
 const views = {
-  all: { label: 'Carbon black works', distK: 0.86, pitch: 0.6, yaw: -0.25 },
+  all: { label: 'Carbon black works', tgt: [-4, -8, 4], distK: 0.9, pitch: 0.62, yaw: -0.18 },
   feed: { label: 'Tank farm', assets: ['TK-01', 'TK-02', 'TK-03'], distK: 1.0, yaw: -0.4, pitch: 0.55 },
   rx: { label: 'Reactors', assets: ['RX-01', 'RX-02', 'RX-03', 'RX-04', 'APH-01', 'APH-02', 'APH-03', 'APH-04'], distK: 1.35, yaw: -0.6, pitch: 0.62 },
   muf: { label: 'Bag filters', assets: ['MUF-01', 'MUF-02', 'MUF-03', 'MUF-04'], distK: 1.0, yaw: -0.35, pitch: 0.62 },
