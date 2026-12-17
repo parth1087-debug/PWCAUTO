@@ -147,7 +147,7 @@ const plant = {
   title: '3D twin · Prince Pipes plant · compounding to finished pipe and fittings · live', note: '3D model of the plant (Blender); values from PLCs, gauges and EMS. Cutaway (on) opens the buildings, extruders, tanks, IMMs and mixers.',
   yaw: -0.6, pitch: 0.6, spin: true,
   views: { all: { label: 'Overview', distK: 0.85 }, cpd: { label: 'CPD bay', assets: ['CPD-03', 'CPD-04'], distK: 1.3 }, hall: { label: 'Extrusion', assets: [...lineIds(3), ...lineIds(5), ...lineIds(7)], distK: 0.95 }, imm: { label: 'IMM cell', assets: IMMS.map(x => x[0]) }, util: { label: 'Utilities', assets: UTIL } },
-  labels: [[[-29, 8, 16.4], 'Resin silos', null, 1], ...LINES.map(([n, y]) => [[-0.3, y, 2.4], `L0${n}`, `EXT-L0${n}`, 1]), [[UX + 16.2, -1, 6.9], 'Cooling tower', null, 1], [[UX + 15, 15, 4.4], 'Transformer', 'MDB-01', 1], [[8, -21, 8.6], 'Admin block', null, 1]],
+  labels: [[[-29, 8, 16.4], 'Resin silos', null, 1], ...LINES.map(([n, y]) => [[-0.3, y, 2.4], `L0${n}`, `EXT-L0${n}`, 1]), [[UX + 16.2, -1, 6.9], 'Cooling tower', null, 1], [[UX + 15, 15, 4.4], 'Transformer', 'MDB-01', 1]],
   tags: { cpd: 'CPD bay', hall: 'Extrusion hall', imm: 'IMM cell B', util: 'Utilities' },
   calls: { all: [['EXT-L03', 'melt_pressure', 'L03 melt pressure'], ['UTG-L05', 'weight_m', 'L05 weight per metre'], ['IMM-14', 'cycle_time', 'IMM 14 cycle'], ['CPD-03', 'hot_temp', 'CPD 3 hot mixer'], ['CH-02', 'supply_temp', 'Chiller 2 supply'], ['MDB-01', 'load', 'Plant load']],
     cpd: [['CPD-03', 'hot_temp', 'Set 3 hot mixer'], ['CPD-04', 'hot_temp', 'Set 4 hot mixer'], ['CPD-03', 'cool_temp', 'Set 3 cooler'], ['CPD-04', 'cool_temp', 'Set 4 cooler']],

@@ -1045,15 +1045,6 @@ def tree(at, s=1.0, alt=False):
         emit(g_icosphere((x + 0.6 * s, y - 0.4 * s, 4.6 * s), 1.15 * s, 1, 1.1), 'foliage' if alt else 'foliage2')
 
 
-def car(at, rot, mat):
-    with xf((at[0], at[1], 0), rot):
-        box((0, 0, 0.25), (4.2, 1.8, 0.75), mat, bevel=0.2, segs=2)
-        box((-0.2, 0, 1.0), (2.3, 1.6, 0.6), 'glass', bevel=0.15)
-        for dx in (-1.35, 1.35):
-            for dy in (-0.82, 0.82):
-                cyl((dx, dy, 0.33), (dx, dy * 1.12, 0.33), 0.33, 'dark', seg=10)
-
-
 def truck(at, rot):
     with ctx(unit='site', asset=None), xf((at[0], at[1], 0), rot):
         box((0, 0, 0.6), (11, 2.4, 0.4), 'dark', bevel=0.04)
@@ -1073,51 +1064,19 @@ def truck(at, rot):
 
 
 def site():
+    """Minimal site (round 2): one ground pad, paving under the buildings, the road stub that the finished-pipe truck
+    stands on, and a few trees at the corners."""
     with ctx(unit='site', asset=None):
-        emit(g_box((26, 14, -0.3), (164, 104, 0.3), 0), 'lawn')
-        for (x0, y0, x1, y1) in ((-46, -13, 98, -8), (-46, 24.5, 98, 28.5), (-36, -26, -32, 58), (88, -26, 92, 58), (24, -26, 28, -13)):
-            emit(g_box(((x0 + x1) / 2, (y0 + y1) / 2, 0), (x1 - x0, y1 - y0, 0.06), 0), 'asphalt')
-        for x in range(-44, 96, 6):
-            emit(g_box((x + 1.5, -10.5, 0.06), (3, 0.18, 0.01), 0), 'marking')
-            emit(g_box((x + 1.5, 26.5, 0.06), (3, 0.18, 0.01), 0), 'marking')
+        emit(g_box((27, 17, -0.3), (138, 72, 0.3), 0), 'lawn')
         # paved plant areas around the buildings
         for (x0, y0, x1, y1) in ((-31.5, -7.5, 57.5, 24), (-6, 28.8, 40, 44.5), (-32, -7.5, -25, 18), (56, -7, 88, 24)):
             emit(g_box(((x0 + x1) / 2, (y0 + y1) / 2, 0), (x1 - x0, y1 - y0, 0.04), 0), 'paving')
-        # admin block with glazing and entrance canopy
-        box((8, -21, 0), (22, 9, 7.5), 'wall', bevel=0.08)
-        box((8, -21, 7.5), (22.4, 9.4, 0.5), 'band', bevel=0.05)
-        for z in (1.2, 4.2):
-            box((8, -25.52, z), (21, 0.06, 2.0), 'glass', bevel=0)
-            box((8, -16.48, z), (21, 0.06, 2.0), 'glass', bevel=0)
-        box((8, -26.6, 3.0), (5, 2.4, 0.25), 'band', bevel=0.03)
-        for dx in (-2.2, 2.2):
-            cyl((8 + dx, -27.5, 0), (8 + dx, -27.5, 3.0), 0.1, 'steel', seg=8)
-        # gate, security cabin and boundary wall along the road
-        box((-30, -11.4, 0), (2.6, 2.2, 2.6), 'wall', bevel=0.05)
-        box((-30, -11.4, 2.6), (3.0, 2.6, 0.25), 'band', bevel=0.03)
-        box((-34, -13.6, 1.0), (6, 0.12, 0.12), 'red', bevel=0)
-        box((-34, -13.6, 0), (0.2, 0.2, 1.1), 'steel', bevel=0)
-        for (x0, x1) in ((-55, -36.5), (-31.5, 24), (28.5, 108)):
-            box(((x0 + x1) / 2, -27.6, 0), (x1 - x0, 0.25, 1.8), 'concrete', bevel=0.02)
-        # parking with cars
-        emit(g_box((30, -21, 0.0), (30, 8, 0.07), 0), 'asphalt')
-        mats_ = ['white', 'blue', 'steel', 'red', 'white', 'dark', 'steel', 'white', 'teal', 'white']
-        for k in range(10):
-            box((17.3 + k * 2.6, -21, 0.07), (0.1, 5, 0.01), 'marking', bevel=0)
-            if k % 4 != 3:
-                car((18.6 + k * 2.6, -21), PI / 2, mats_[k])
-        # truck loading pipes at the finished goods door
+        # road stub to the finished goods door, with the truck loading pipes
+        emit(g_box((52, -12.5, 0), (24, 5, 0.06), 0), 'asphalt')
         truck((50, -10.5), 0)
-        # lamp posts
-        for k in range(10):
-            x = -40 + k * 14
-            cyl((x, -14.2, 0), (x, -14.2, 8), 0.1, 'steel', seg=6)
-            box((x, -13.6, 7.9), (0.35, 1.4, 0.15), 'steel', bevel=0)
         # trees
-        spots = [(-44, -20), (-40, -4), (-40, 10), (-40, 22), (-40, 36), (-40, 50), (-20, 50), (-6, 50), (10, 50), (26, 50), (44, 50), (60, 50), (76, 50),
-                 (94, 40), (94, 26), (94, 10), (94, -4), (96, -20), (80, -20), (66, -20), (-16, -20), (-6, -20), (40, -21), (46, 38), (52, 44), (68, 32), (80, 32)]
-        for i, at in enumerate(spots):
-            tree(at, 0.9 + 0.25 * ((i * 7) % 3) / 2, i % 2 == 1)
+        for i, at in enumerate(((-38, 46), (-38, -14), (92, 46), (92, -14))):
+            tree(at, 1.0, i % 2 == 1)
 
 
 def build():
@@ -1131,7 +1090,7 @@ def build():
 
 # ---------------------------------------------------------------- export and preview renders
 VIEWS = {
-    'overview': ((-60, -95, 85), (28, 16, 0), 32),
+    'overview': ((-50, -80, 70), (28, 16, 0), 32),
     'line': ((-6, -16, 9), (8, 2, 1.5), 34),
     'barrel': ((4.2, -2.8, 3.3), (5.4, 0, 1.15), 34),
     'hall': ((-14, -30, 30), (22, 8, 1), 32),
