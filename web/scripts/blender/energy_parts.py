@@ -139,7 +139,7 @@ def transformer(at, s=1.0, rot=0.0, heat=None, fans=False, firewall=False, cover
                     box((0, sy * 1.85, z), (4.3, 1.0, 0.1), 'xfmr', bevel=0)
                 if fans:
                     for k in (-1.1, 1.1):
-                        lathe((k, sy * 2.45, 1.0), [(0.0, 0), (0.5, 0), (0.5, 0.18)], 'dark', ax=(0, sy, 0), seg=16)
+                        lathe((k, sy * 1.85, 0.25), [(0.0, 0.0), (0.42, 0.0), (0.42, 0.22), (0.0, 0.22)], 'dark', seg=16)
         cyl((-1.9, 0.95, 4.9), (1.0, 0.95, 4.9), 0.4, 'xfmr', seg=18)                   # conservator
         for dx in (-1.6, 0.6):
             box((dx, 0.95, 3.88), (0.12, 0.12, 0.7), 'struct', bevel=0)
@@ -500,3 +500,82 @@ def run(build, views, default_out, collection='Plant'):
             sc.render.resolution_x, sc.render.resolution_y = 640, 400
         render._setup = small
         render.previews(objs, renders, args)
+
+
+# ---------------------------------------------------------------- buildings
+def shed(x0, y0, x1, y1, h, ridge=1.2, bay=6.0, door=None, unit=None, dado=1.2, windows=True, roof_cover=True):
+    """Steel portal frame shed: slab, columns, block dado wall, cladding above it and a pitched roof.
+    In cutaway the roof goes and each cladding wall hides when it faces the camera (cover with outward n), so the far
+    walls stay as the inside of the building. door: (x centre, width, height) of a roller shutter on the -y side."""
+    kw = {'unit': unit} if unit else {}
+    with ctx(asset=None, **kw):
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        W, D = x1 - x0, y1 - y0
+        box((cx, cy, -0.05), (W + 0.6, D + 0.6, 0.2), 'floor', bevel=0.03)
+        for (c, s, n) in (((cx, y0, 0), (W, 0.25, h), (0, -1, 0)), ((cx, y1, 0), (W, 0.25, h), (0, 1, 0)),
+                          ((x0, cy, 0), (0.25, D, h), (-1, 0, 0)), ((x1, cy, 0), (0.25, D, h), (1, 0, 0))):
+            box((c[0], c[1], 0.15), (s[0], s[1], dado - 0.15), 'concrete2', bevel=0.02)
+            with ctx(cut='cover', panel=new_panel(), n=n):
+                box((c[0], c[1], dado), (s[0], s[1], h - dado), 'wall', bevel=0.04)
+                along = abs(n[1]) > 0.5
+                L = W if along else D
+                k = max(1, int(L / bay))
+                for i in range(k + 1):
+                    t = (x0 if along else y0) + i * L / k
+                    p = (t, c[1] + n[1] * 0.17, 0) if along else (c[0] + n[0] * 0.17, t, 0)
+                    box(p, (0.3, 0.12, h) if along else (0.12, 0.3, h), 'struct', bevel=0)
+                if windows:
+                    if along:
+                        box((cx, c[1] + n[1] * 0.14, h - 1.6), (W - 2, 0.06, 0.9), 'glass', bevel=0)
+                    else:
+                        box((c[0] + n[0] * 0.14, cy, h - 1.6), (0.06, D - 2, 0.9), 'glass', bevel=0)
+                if door and n[1] < 0:
+                    box((door[0], y0 - 0.16, 0.0), (door[1], 0.08, door[2]), 'louvre', bevel=0)
+                    box((door[0], y0 - 0.35, door[2]), (door[1] + 0.4, 0.5, 0.3), 'coping', bevel=0.02)
+        rk = dict(cut='cover', panel=new_panel()) if roof_cover else {}
+        with ctx(**rk):
+            ov = 0.4
+            emit(([V((x0 - ov, y0 - ov, h)), V((x1 + ov, y0 - ov, h)), V((x1 + ov, cy, h + ridge)), V((x0 - ov, cy, h + ridge))], [(0, 1, 2, 3)], None), 'roof')
+            emit(([V((x1 + ov, y1 + ov, h)), V((x0 - ov, y1 + ov, h)), V((x0 - ov, cy, h + ridge)), V((x1 + ov, cy, h + ridge))], [(0, 1, 2, 3)], None), 'roof')
+            emit(([V((x0 - ov, y0 - ov, h - 0.02)), V((x0 - ov, y1 + ov, h - 0.02)), V((x1 + ov, y1 + ov, h - 0.02)), V((x1 + ov, y0 - ov, h - 0.02))], [(0, 1, 2, 3)], None), 'roof')
+            emit(([V((x0, y0, h)), V((x0, cy, h + ridge)), V((x0, y1, h))], [(0, 1, 2)], None), 'wall')
+            emit(([V((x1, y1, h)), V((x1, cy, h + ridge)), V((x1, y0, h))], [(0, 1, 2)], None), 'wall')
+            k = max(1, int(W / 8))
+            for i in range(k):
+                box((x0 + (i + 0.5) * W / k, cy, h + ridge - 0.1), (1.2, 1.2, 0.7), 'coping', bevel=0.05)
+
+
+def dg_set(asset, x, y, rot=0.0, s=1.0, heat='dg', unit=None):
+    """Containerised DG set: plinth, acoustic enclosure with louvres, radiator end, roof silencer and stack."""
+    kw = {'unit': unit} if unit else {}
+    with xf((x, y, 0), rot, s), ctx(asset=asset, **kw):
+        box((0, 0, 0), (3.6, 9.0, 0.3), 'concrete', bevel=0.04)
+        box((0, 0, 0.3), (2.9, 8.2, 2.8), 'cabinet', bevel=0.05, heat=heat)
+        box((0, 0, 3.08), (3.0, 8.3, 0.1), 'cabinet', bevel=0.02)
+        box((0, 0, 0.3), (2.94, 8.24, 0.3), 'blue', bevel=0)
+        for sx in (-1, 1):
+            for k in range(6):
+                box((sx * 1.47, -3.6 + k * 1.44, 0.6), (0.04, 0.1, 2.4), 'cabinet', bevel=0)
+            box((sx * 1.48, -2.0, 1.0), (0.05, 1.8, 1.4), 'louvre', bevel=0)
+        box((0, 4.12, 0.6), (2.5, 0.06, 2.2), 'louvre', bevel=0)
+        box((0, -4.12, 0.8), (1.4, 0.06, 1.4), 'louvre', bevel=0)
+        lathe((0, -2.4, 3.6), [(0.0, -0.1), (0.42, 0.0), (0.44, 0.1), (0.44, 3.4), (0.42, 3.5), (0.0, 3.6)], 'steel', ax=(0, 1, 0), seg=16)
+        pipe([(0, 1.0, 3.6), (0, 1.4, 3.6), (0, 1.4, 6.2)], 0.18, 'steel', seg=12, bend=0.3)
+        for dy in (-1.8, 0.6):
+            box((0, dy, 3.18), (0.8, 0.22, 0.3), 'struct', bevel=0)
+
+
+def hut_cover(x0, y0, x1, y1, h, mat='wall', unit=None):
+    """Small plant room whose walls and roof all hide in cutaway (n per wall), with a door on -y."""
+    kw = {'unit': unit} if unit else {}
+    with ctx(asset=None, **kw):
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        box((cx, cy, 0), (x1 - x0 + 0.4, y1 - y0 + 0.4, 0.2), 'concrete', bevel=0.03)
+        for (c, s, n) in (((cx, y0, 0.2), (x1 - x0, 0.2, h), (0, -1, 0)), ((cx, y1, 0.2), (x1 - x0, 0.2, h), (0, 1, 0)),
+                          ((x0, cy, 0.2), (0.2, y1 - y0, h), (-1, 0, 0)), ((x1, cy, 0.2), (0.2, y1 - y0, h), (1, 0, 0))):
+            with ctx(cut='cover', panel=new_panel(), n=n):
+                box(c, s, mat, bevel=0.03)
+                if n[1] < 0:
+                    box((x0 + 1.2, y0 - 0.12, 0.2), (1.0, 0.06, 2.2), 'cabdark', bevel=0)
+        with ctx(cut='cover', panel=new_panel()):
+            box((cx, cy, h + 0.2), (x1 - x0 + 0.3, y1 - y0 + 0.3, 0.25), 'coping', bevel=0.03)
