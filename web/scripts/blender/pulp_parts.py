@@ -22,7 +22,7 @@ def sheet_path(x0, s):
             (x0 + 52 * s, 4.0), (x0 + 56 * s, 4.0), (x0 + 58 * s, 3.4)]
 
 
-def paper_machine(at, ln, w, pm, dry, wnd, unit, sheet='paper', building=True, n_dry=8, tag='PM'):
+def paper_machine(at, ln, w, pm, dry, wnd, unit, sheet='paper', building=True, n_dry=8, tag='PM', end='reel'):
     """Paper (or pulp drying) machine along +x: headbox, wire, press section, hooded dryer section with the
     cylinders inside (cutaway), size press, calender, reel and winder. The sheet carries the 'sheet' flow."""
     x0, y0 = at
@@ -83,6 +83,22 @@ def paper_machine(at, ln, w, pm, dry, wnd, unit, sheet='paper', building=True, n
             roll(x0 + 51 * s, y0, 3.6, 0.4, w + 0.3, spin=True, name=f'{tag}.size1', rate=-2.0)
             for i, z in enumerate((3.4, 4.2, 5.0)):
                 roll(x0 + 55 * s, y0, z, 0.38, w + 0.3, mat='dark' if i % 2 else 'roll', spin=True, name=f'{tag}.cal{i}', rate=2.0 if i % 2 else -2.0)
+        if end == 'bale':     # pulp drying machine: cutter, layboy, bale press and wrapping line
+            with ctx(asset=wnd):
+                box((x0 + 59.5 * s, y0, 0.6), (3.0, w + 1.2, 3.0), 'blue', bevel=0.08)
+                box((x0 + 59.5 * s + 3.2, y0, 0.6), (3.0, w + 0.6, 1.4), 'struct', bevel=0.05)
+                for j in range(5):
+                    box((x0 + 59.5 * s + 3.2, y0, 2.0 + j * 0.12), (2.0, w * 0.7, 0.1), sheet, bevel=0)
+                box((x0 + 59.5 * s + 7.0, y0, 0.6), (2.6, 2.6, 4.2), 'green', bevel=0.08)
+                belt([(x0 + 59.5 * s + 8.5, y0, 0.0), (x0 + 59.5 * s + 13.5, y0, 0.0)], 1.6, 'pulp')
+                for k in range(3):
+                    box((x0 + 59.5 * s + 10.0 + k * 2.2, y0, 0.75), (1.5, 1.5, 1.2), sheet, bevel=0.05)
+            P = sheet_path(x0, s)
+            with ctx(asset=pm, flow='sheet'):
+                duct([(px, y0, pz + 0.04) for (px, pz) in P[:-1]] + [(x0 + 59.5 * s - 1.4, y0, 3.2)], w - 0.2, 0.04, sheet, bend=0.6)
+            if building:
+                hall(x0 - 7, y0 - w / 2 - 6, x0 + ln + 14, y0 + w / 2 + 6, 13.0, unit, crane=True)
+            return
         with ctx(asset=wnd):
             for s_ in (-1, 1):
                 box((x0 + 59.5 * s, y0 + s_ * (w / 2 + 0.5), 0.6), (1.6, 0.6, 3.8), 'blue', bevel=0.05)
