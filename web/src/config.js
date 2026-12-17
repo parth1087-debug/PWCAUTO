@@ -42,4 +42,6 @@ export const DEFAULT_USERS = [
   { id: 'sodaash', name: 'Smart Soda Ash · Solvay process', role: 'Demo · Sagarkhar Alkalis, Jafrabad', demos: ['sodaash'], color: '#4f8fa8' },
   { id: 'sugar', name: 'Smart Sugar · mill, cogeneration and distillery', role: 'Demo · Krishnamai Sugars & Bioenergy, Kurundwad', demos: ['sugar'], color: '#8c6d1f' },
   { id: 'dairy', name: 'Smart Dairy · milk and milk products', role: 'Demo · Tapiganga Milk Union, Vyara', demos: ['dairy'], color: '#3f7fa6' },
+  { id: 'coalmine', name: 'Smart Coal Mine · opencast mine and CHP', role: 'Demo · Brahmani Coal Mining, Nandira OCP', demos: ['coalmine'], color: '#3d4148' },
+  { id: 'water', name: 'Smart Water · WTP, STP and CETP', role: 'Demo · Indrayani Jal Seva, Talegaon', demos: ['water'], color: '#2a7fa8' },
 ];
