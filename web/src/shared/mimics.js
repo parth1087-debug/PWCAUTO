@@ -680,6 +680,7 @@ export const MIMICS = {
     { id: 'filter-performance', name: 'Filter performance · run length and backwash', level: 'L2', board: true, desc: 'Run length of each filter, clean-bed head loss and filtered turbidity by filter and backwash water by month.' },
     { id: 'nrw-pumping', name: 'NRW and pumping · leaks and pump efficiency', level: 'L2', board: true, desc: 'Non-revenue water by month, night flow by DMA, pump operating points and leaks fixed.' },
     { id: 'zld-membranes', name: 'ZLD and membranes · RO fouling and MEE', level: 'L2', board: true, desc: 'RO-1 differential pressure and permeate flow, ΔP by stage, the water balance and cleans by month.' },
+    { id: 'twin-site', name: 'Water complex · WTP, STP and CETP', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'River intake, chemical house, clariflocculators, the filter house with eight sand filters, clear water reservoir and distribution pumps, the STP with screens, SBR basins, blowers, UF and sludge, and the CETP with equalisation, DAF, MBR, RO and the evaporator in one 3D twin' },
   ],
   bess: [
     { id: 'bess-site', name: 'BESS site · 40 containers, 20 PCS skids and the 220 kV connection', level: 'L1', desc: 'Every container with hottest cell, SoC or power limit, every PCS skid with available power, the 33 kV bus, power transformers and POI with MW and frequency, the assets to watch and the open dispatch alert.' },
