@@ -21,41 +21,12 @@ import bpy  # noqa: F401  (loads bmesh for lib)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import V, box, cyl, lathe, pipe, emit, ctx, xf, beam, g_box, g_lathe  # noqa: E402
-from shop_parts import (PI, cover, quad2, handrail, motor, pump_h, ground, shed, cabinet, stack_light, camera,  # noqa: E402
+from shop_parts import (PI, cover, furnace_box, machine_guard, g_coil, quad2, handrail, motor, pump_h, ground, shed, cabinet, stack_light, camera,  # noqa: E402
                         gantry, mast, belt_conveyor, tank_v, bin_, pallet, compressor, chiller, ct_cells, transformer,
                         switchgear, dg_set, run, walkway)
 
 
 # ---------------------------------------------------------------- shared shop pieces
-def furnace_box(c, s, casing='furnace', lining='refractory', heat_shell='shell', heat_in='zone', t=0.28, open_sides='sxyz'):
-    """Insulated furnace chamber on base point c (x, y, z bottom), size s. Each wall is a cutaway cover: the steel
-    casing outside and the refractory lining inside; walls facing the camera hide, the far ones show the lining.
-    Corner angles and the hearth always stay."""
-    x, y, z = c
-    w, d, h = s
-    faces = [((x, y - d / 2, z), (w, 0.08, h), (0, -1, 0)), ((x, y + d / 2, z), (w, 0.08, h), (0, 1, 0)),
-             ((x - w / 2, y, z), (0.08, d, h), (-1, 0, 0)), ((x + w / 2, y, z), (0.08, d, h), (1, 0, 0))]
-    for (cc, ss, n) in faces:
-        with cover(n):
-            box((cc[0] - n[0] * 0.04, cc[1] - n[1] * 0.04, cc[2]), (max(ss[0] - 0.02, 0.08), max(ss[1] - 0.02, 0.08), ss[2]), casing, bevel=0.02, heat=heat_shell)
-            li = (cc[0] - n[0] * (t / 2 + 0.08), cc[1] - n[1] * (t / 2 + 0.08), cc[2] + t * 0.5)
-            ls = (ss[0] - 2 * t if n[0] == 0 else t, ss[1] - 2 * t if n[1] == 0 else t, ss[2] - t)
-            box(li, ls, lining, bevel=0, heat=heat_in)
-            # stiffener ribs on the casing
-            k = int((w if n[0] == 0 else d) / 0.9)
-            for i in range(1, k):
-                o = -((w if n[0] == 0 else d) / 2) + i * (w if n[0] == 0 else d) / k
-                if n[0] == 0:
-                    box((x + o, cc[1] + n[1] * 0.03, z), (0.08, 0.08, h), casing, bevel=0, heat=heat_shell)
-                else:
-                    box((cc[0] + n[0] * 0.03, y + o, z), (0.08, 0.08, h), casing, bevel=0, heat=heat_shell)
-    with cover((0, 0, 1)):
-        box((x, y, z + h), (w + 0.1, d + 0.1, 0.12), casing, bevel=0.03, heat=heat_shell)
-        box((x, y, z + h - t * 0.8), (w - 2 * t, d - 2 * t, t * 0.8), lining, bevel=0, heat=heat_in)
-    box((x, y, z), (w - 0.1, d - 0.1, t), 'firebrick', bevel=0, heat=heat_in)
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            box((x + sx * (w / 2), y + sy * (d / 2), z), (0.16, 0.16, h + 0.1), 'struct', bevel=0.01)
 
 
 def load_tray(at, n=(3, 3), mat='hot', heat='zone', s=0.3, h=0.35, inner=True):
@@ -68,14 +39,6 @@ def load_tray(at, n=(3, 3), mat='hot', heat='zone', s=0.3, h=0.35, inner=True):
             cyl((x + (i - (n[0] - 1) / 2) * s, y + (j - (n[1] - 1) / 2) * s, z + 0.06), (x + (i - (n[0] - 1) / 2) * s, y + (j - (n[1] - 1) / 2) * s, z + 0.06 + h), s * 0.38, mat, seg=10, heat=heat, **kw)
 
 
-def machine_guard(x0, x1, y0, y1, h, z=0.0, n_front=(0, -1, 0)):
-    """Mesh guard with posts: the operator-side panel is a cutaway cover."""
-    for (xx, yy) in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
-        box((xx, yy, z), (0.06, 0.06, h), 'yellow', bevel=0)
-    with cover(n_front):
-        box(((x0 + x1) / 2, y0, z + 0.2), (x1 - x0 - 0.06, 0.02, h - 0.3), 'glass', bevel=0)
-        box(((x0 + x1) / 2, y0, z + h - 0.05), (x1 - x0, 0.05, 0.05), 'yellow', bevel=0)
-    box(((x0 + x1) / 2, y1, z + 0.2), (x1 - x0 - 0.06, 0.02, h - 0.3), 'glass', bevel=0)
 
 
 def gear_disc(c, r, w, teeth=24, mat='steel', ax=(0, 0, 1), **kw):
@@ -554,16 +517,6 @@ def billet_heater():
         cyl((9.5, 0, 1.2), (10.1, 0, 1.25), 0.12, 'hot', seg=12, heat='billet')
 
 
-def g_coil(x0, x1, z, r, turns, seg=10):
-    """Copper induction coil: a helix of square tube along x."""
-    from lib import g_sweep
-    pts = []
-    n = turns * 16
-    for i in range(n + 1):
-        t = i / n
-        th = t * turns * 2 * PI
-        pts.append((x0 + (x1 - x0) * t, math.cos(th) * r, z + math.sin(th) * r))
-    return g_sweep(pts, 0.035, 6, bend=0.0, caps=True)
 
 
 def forge_press(x, h, mat, name, big):
