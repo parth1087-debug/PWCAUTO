@@ -69,6 +69,17 @@ const DEFAULTS = {
   refinery: { id: '6b16bbd988c0b2586e38162b', name: 'Faclon Refinery · Plant Copilot' },
   lgb: { id: '6b1a9b3824238907674115a4', name: 'Faclon LGB · Plant Copilot' },
   tyre: { id: '6b1a9b3924238907674115a8', name: 'Faclon Tyres · Plant Copilot' },
+  bess: { id: '6b23acd12b3183b86af5ff9f', name: 'Faclon BESS · Plant Copilot' },
+  datacenter: { id: '6b23acd22b3183b86af5ffa3', name: 'Faclon Data Centre · Plant Copilot' },
+  sugar: { id: '6b23acd22b3183b86af5ffa7', name: 'Faclon Sugar & Ethanol · Plant Copilot' },
+  dairy: { id: '6b23acd32b3183b86af5ffab', name: 'Faclon Dairy · Plant Copilot' },
+  bottling: { id: '6b23acf42b3183b86af5ffaf', name: 'Faclon Bottling · Plant Copilot' },
+  glass: { id: '6b23acf42b3183b86af5ffb3', name: 'Faclon Glass · Plant Copilot' },
+  coalmine: { id: '6b23acf52b3183b86af5ffb7', name: 'Faclon Coal Mining · Plant Copilot' },
+  water: { id: '6b23acf62b3183b86af5ffbb', name: 'Faclon Water Treatment · Plant Copilot' },
+  carbon: { id: '6b23ad102b3183b86af5ffbf', name: 'Faclon Carbon Black · Plant Copilot' },
+  sodaash: { id: '6b23ad112b3183b86af5ffc3', name: 'Faclon Soda Ash · Plant Copilot' },
+  battery: { id: '6b23ad122b3183b86af5ffc7', name: 'Faclon Battery Cells · Plant Copilot' },
 };
 export const COPILOTS = Object.fromEntries(Object.entries(DEFAULTS).map(([demo, a]) => [demo, {
   id: process.env[`BRUCE_AGENT_${demo.toUpperCase().replace(/-/g, '_')}`] || a.id,
