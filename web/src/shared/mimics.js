@@ -630,6 +630,7 @@ export const MIMICS = {
     { id: 'pellet-quality', name: 'Pellet quality · hardness, fines and binder', level: 'L2', board: true, desc: 'Hardness and fines on pelletiser 4, fines by pelletiser, hardness against binder and pellet defects by type.' },
     { id: 'power-export', name: 'Tail gas power · boiler efficiency and export', level: 'L2', board: true, desc: 'Boiler 1 flue gas exit and export for 7 days, boiler efficiency, where the turbine power goes and export by month.' },
     { id: 'reactor-health', name: 'Reactor health · shell hot spots and linings', level: 'L2', board: true, desc: 'Shell hottest point by reactor, lining age, reactor stops by cause and the shell temperature map of reactor 2.' },
+    { id: 'twin-site', name: 'Carbon black works · reactors to pellets', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'CBFS tank farm, the four furnace reactors with air preheaters, the main unit bag filters, pelletisers and rotary dryers, grade silos and bag packer, and the tail gas boilers, turbine and stack in one 3D twin' },
   ],
   sodaash: [
     { id: 'tower-bank', name: 'Carbonation towers · scale, making hours and wash plan', level: 'L1', desc: 'The eight carbonation towers with scale on the cooling section, hours in making, pressure drop, outlet temperature and utilisation, and the 72-hour wash plan with the early wash of tower 4.' },
