@@ -241,6 +241,22 @@ export const EXTRA = {
       { type: 'table', of: 'tags', tag: 'kw', assets: ['BFP-A', 'BFP-B', 'CWP-A', 'CWP-B', 'ID-A', 'ID-B', 'PA-A', 'PA-B', 'FD-A', 'FD-B', 'MILL-A', 'MILL-B', 'MILL-C', 'MILL-D', 'ESP-01'], limit: 8 },
       { type: 'tag_trend', asset: 'BFP-A', tag: 'recirc_flow' }, { type: 'energy' }, { type: 'alerts', assets: ['BFP-A', 'BFP-B', 'ID-A', 'ID-B', 'CT-01', 'UAT-01'] }]),
   ],
+  coalmine: [
+    /* Mine manager, shift meeting: shovels, dumpers, walls and tyres in the pit. */
+    B('d-pit', 'Pit shift board', [{ type: 'kpis', ids: ['coal', 'ob', 'avail', 'util', 'fuel'] }, { type: 'tag_trend', asset: 'SH-03', tag: 'queue' }, { type: 'tag_trend', asset: 'SSR-01', tag: 'vel' },
+      { type: 'tag_trend', asset: 'DT-114', tag: 'tyre_temp' }, { type: 'live', assets: ['SH-01', 'SH-03', 'SH-04', 'SH-02', 'SH-05', 'DL-01'] }, { type: 'asset_health' }, { type: 'alerts' }]),
+    /* CHP manager: belts, silos, rakes and coal grade. */
+    B('d-chp', 'CHP and dispatch watch', [{ type: 'headline', ids: ['rake', 'demurrage', 'slip', 'coal'] }, { type: 'tag_trend', asset: 'CV-02', tag: 'drift' }, { type: 'tag_trend', asset: 'SILO-02', tag: 'level' },
+      { type: 'tag_trend', asset: 'COA-01', tag: 'ash' }, { type: 'tag_trend', asset: 'RLS-01', tag: 'load_time' }, { type: 'table', of: 'tags', tag: 'level', span: 'half' }, { type: 'pareto', source: 'defects' }]),
+  ],
+  water: [
+    /* WTP head: dosing, filters, treated water and distribution. */
+    B('d-wtp', 'WTP shift board', [{ type: 'kpis', ids: ['supply', 'turb_ok', 'chem', 'kwh_wtp', 'nrw'] }, { type: 'tag_trend', asset: 'DOS-01', tag: 'alum' }, { type: 'tag_trend', asset: 'RWQ-01', tag: 'turb' },
+      { type: 'tag_trend', asset: 'RSF-06', tag: 'run' }, { type: 'tag_trend', asset: 'CWR-01', tag: 'rc' }, { type: 'table', of: 'tags', tag: 'run', span: 'half' }, { type: 'alerts' }]),
+    /* STP and CETP head: outlet compliance, aeration energy and membranes. */
+    B('d-stp', 'STP and CETP watch', [{ type: 'headline', ids: ['stp_comp', 'etp_comp', 'kwh_stp', 'reuse'] }, { type: 'tag_trend', asset: 'ETP-OUT', tag: 'cod' }, { type: 'tag_trend', asset: 'SBR-02', tag: 'do' },
+      { type: 'tag_trend', asset: 'BL-02', tag: 'kw' }, { type: 'tag_trend', asset: 'RO-01', tag: 'dp' }, { type: 'live', assets: ['SBR-01', 'SBR-02', 'SBR-03', 'SBR-04', 'STP-OUT', 'ETP-OUT'] }, { type: 'asset_health' }]),
+  ],
 };
 
 export function seedAll(DEMOS, now = Date.now()) {

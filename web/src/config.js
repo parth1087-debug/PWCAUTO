@@ -35,4 +35,6 @@ export const DEFAULT_USERS = [
   { id: 'chips', name: 'FMCG · Potato chips', role: 'Demo · Himgiri Snack Foods, Kapurthala', demos: ['chips'], color: '#d9a21b' },
   { id: 'airport', name: 'Smart Airport · terminal O&M and control', role: 'Demo · Sahyadri Airports, Terminal 1', demos: ['airport'], color: '#2b7bb9' },
   { id: 'fertilizers', name: 'Smart Fertilizers · ammonia, urea, NPK and bagging', role: 'Demo · Dhanvarsha Fertilisers, Haldia', demos: ['fertilizers'], color: '#7a8f2e' },
+  { id: 'coalmine', name: 'Smart Coal Mine · opencast mine and CHP', role: 'Demo · Brahmani Coal Mining, Nandira OCP', demos: ['coalmine'], color: '#3d4148' },
+  { id: 'water', name: 'Smart Water · WTP, STP and CETP', role: 'Demo · Indrayani Jal Seva, Talegaon', demos: ['water'], color: '#2a7fa8' },
 ];
