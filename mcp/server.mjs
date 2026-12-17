@@ -40,7 +40,7 @@ import { DEMOS, DEMO_LIST, createDB, createTools, TOOL_SPECS, POLICIES } from '.
 
 /* ---------- the web app (built into web/dist), served at / ---------- */
 const DIST = process.env.WEB_DIST || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../web/dist');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm' };
 const MCP_KEY = (process.env.PLANTDB_MCP_KEY || '').trim();
 const PUBLIC_URL = (process.env.PUBLIC_URL || 'https://plant-copilot.us.iosense.io').replace(/\/$/, '') + '/';
 let shotsCache = null;
@@ -189,6 +189,14 @@ function serveApp(req, res) {
   if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(DIST, 'index.html');
   if (!fs.existsSync(file)) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Web app not built'); return; }
   const isAsset = file.includes(`${path.sep}assets${path.sep}`);
+  /* 3D models are big and change rarely: revalidate by ETag instead of sending them again */
+  if (path.extname(file) === '.glb') {
+    const st = fs.statSync(file); const tag = `"${st.size.toString(36)}-${Math.round(st.mtimeMs).toString(36)}"`;
+    if (req.headers['if-none-match'] === tag) { res.writeHead(304, { ETag: tag, 'Cache-Control': 'no-cache' }).end(); return; }
+    res.writeHead(200, { 'Content-Type': TYPES['.glb'], 'Content-Length': st.size, ETag: tag, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+    if (req.method === 'HEAD') { res.end(); return; }
+    fs.createReadStream(file).pipe(res); return;
+  }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': isAsset ? 'public, max-age=31536000, immutable' : 'no-cache', 'X-Content-Type-Options': 'nosniff' });
   if (req.method === 'HEAD') { res.end(); return; }
   fs.createReadStream(file).pipe(res);
