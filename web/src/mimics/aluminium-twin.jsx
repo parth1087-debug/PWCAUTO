@@ -36,7 +36,6 @@ const board = {
   title: '3D twin · aluminium smelter · power to cast metal · live',
   note: '3D model of the smelter (Blender; each drawn pot stands for four, busbars and ducts simplified); values from the pot controllers, the ACD gateways, the rectifiers and the cast house PLC. Cutaway (on) opens the potrooms and pot hoods, the baking furnace and the holding furnaces; watched pots take their alert colour.',
   labels, heat, yaw: -0.5, pitch: 0.5, tmax: 1200, cutaway: true,
-  glows: [[80, -15, 3.4], [80, -4, 3.4]], glowSize: 5,
   plumes: [[[2, 34, 50], 4, 2.6], [[36, 52, 30], 3, 1.6]],
   views: {
     all: { label: 'Smelter', distK: 0.8, pitch: 0.5 },

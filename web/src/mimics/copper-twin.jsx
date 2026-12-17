@@ -39,7 +39,6 @@ const board = {
   title: '3D twin · copper smelter and refinery · concentrate to rod · live',
   note: '3D model of the complex (Blender; pipe and gas routes simplified); values from the DCS, the rectifiers, the crane thermal cameras and the CCR PLC. The casting wheel turns at its anode rate; Cutaway (on) opens the furnaces, converters and the cell house.',
   labels, heat, spinOn, yaw: -0.5, pitch: 0.5, tmax: 1300, cutaway: true,
-  glows: [[-100, 0, 9], [-86, 22, 3.4], [-78, 22, 3.4], [-58, 22, 3], [-51, 22, 3]], glowSize: 6,
   plumes: [[[-39, -26, 46], 3, 2], [[-71, 1, 24.5], 2, 1.2]],
   views: {
     all: { label: 'Complex', distK: 0.95, pitch: 0.5 },

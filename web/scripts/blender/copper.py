@@ -192,7 +192,7 @@ def acid_plant():
     x, y = -56.0, -26.0
     with ctx(unit='acid', asset='ACP-01'):
         box((x, y, 0), (10, 10, 0.5), 'concrete', bevel=0.04)
-        quarters((x, y, 0.5), [(4.4, 0), (4.4, 15.5), (2.4, 17.6), (0.6, 18.2)], 'ss_like', seg=36, dirs=[(0, -1, 0), (-1, 0, 0)],
+        quarters((x, y, 0.5), [(4.4, 0), (4.4, 15.5), (2.4, 17.6), (0.6, 18.2)], 'ss_like', seg=36, dirs=[(0, -1, 0), (0, 1, 0)],
                  lining=([(4.2, 0.2), (4.2, 15.5)], 'refractory', 'bed'), heat='bed_sh')
         for z in (4.0, 8.0, 12.0):
             lathe((x, y, z), [(4.42, 0), (4.6, 0), (4.6, 0.3), (4.42, 0.3)], 'struct', seg=36)
@@ -279,7 +279,7 @@ def ccr():
     x, y = 68.0, 18.0
     with ctx(unit='rod', asset='ROD-01'):
         box((x + 16, y, 0), (48, 10, 0.3), 'concrete', bevel=0.04)
-        quarters((x, y, 0.3), [(2.3, 0), (2.3, 13.0), (1.6, 14.2), (0.6, 14.6)], 'casing', seg=32, dirs=[(0, -1, 0), (-1, 0, 0)],
+        quarters((x, y, 0.3), [(2.3, 0), (2.3, 13.0), (1.6, 14.2), (0.6, 14.6)], 'casing', seg=32, dirs=[(0, -1, 0), (0, 1, 0)],
                  lining=([(2.0, 0), (2.0, 13.0)], 'refractory', 'shaft_ccr'), heat='shaft_ccr')
         with ctx(cut='inner', heat='shaft_ccr'):
             for k in range(8):
