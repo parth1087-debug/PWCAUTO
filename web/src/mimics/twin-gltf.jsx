@@ -81,6 +81,10 @@ function buildScene(gltf, B) {
   scene.add(new THREE.HemisphereLight(0xeef3fa, 0x8a8f86, 1.1));
   const sun = new THREE.DirectionalLight(0xfff6ea, 2.6); const sp = to3([-90, -140, 170]); sun.position.copy(sp); sun.target.position.set(-25, 0, 20);
   sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); const sc = sun.shadow.camera; sc.left = -150; sc.right = 150; sc.top = 150; sc.bottom = -150; sc.near = 10; sc.far = 520; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6;
+  /* large sites: move the shadow box to the site centre and widen it, so the far ends keep their shadows */
+  if (!all.isEmpty()) { const c = all.getCenter(new THREE.Vector3()); const R = all.getSize(new THREE.Vector3()).length() / 2 + 10;
+    if (R > 150) { const off = sp.clone().sub(sun.target.position); sun.target.position.copy(c); sun.position.copy(c).add(off.multiplyScalar(Math.max(1, R / 150)));
+      sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.far = 520 * Math.max(1, R / 150) + R; sc.updateProjectionMatrix(); } }
   scene.add(sun, sun.target);
   /* furnace flame and plumes */
   const fx = { glows: [], plumes: [] };
