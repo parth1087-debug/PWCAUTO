@@ -665,9 +665,16 @@ def switchboard(n=5, w=0.8, d=0.8, h=2.2, mat='machine', inner=None, heat=None):
     for i in range(n):
         x = i * w
         box((x, 0, 0), (w - 0.02, d, 0.1), 'dark', bevel=0)
+        if inner:
+            # cubicle frame stays (back, sides, roof); the door and its fittings open in cutaway
+            box((x, d / 2 - 0.03, 0.1), (w - 0.02, 0.06, h - 0.1), mat, bevel=0.01)
+            for sx in (-1, 1):
+                box((x + sx * (w / 2 - 0.03), 0, 0.1), (0.04, d, h - 0.1), mat, bevel=0.005)
+            box((x, 0, h - 0.05), (w - 0.02, d, 0.05), mat, bevel=0.01)
         with cover((0, -1, 0)) if inner else ctx():
-            box((x, 0, 0.1), (w - 0.02, d, h - 0.1), mat, bevel=0.02)
-            box((x, -d / 2 - 0.005, 0.2), (w - 0.12, 0.01, h - 0.4), mat, bevel=0)
+            if not inner:
+                box((x, 0, 0.1), (w - 0.02, d, h - 0.1), mat, bevel=0.02)
+            box((x, -d / 2 - 0.005, 0.2) if not inner else (x, -d / 2 + 0.02, 0.1), (w - 0.12, 0.01, h - 0.4) if not inner else (w - 0.04, 0.04, h - 0.15), mat, bevel=0)
             box((x + w * 0.3, -d / 2 - 0.02, h * 0.5), (0.03, 0.03, 0.15), 'dark', bevel=0)
             box((x - w * 0.15, -d / 2 - 0.01, h * 0.72), (0.18, 0.01, 0.14), 'screen', bevel=0)
             for k in range(3):
@@ -678,7 +685,9 @@ def switchboard(n=5, w=0.8, d=0.8, h=2.2, mat='machine', inner=None, heat=None):
             for k, hk in enumerate(inner):
                 box(((x0 + x1) / 2, -0.15 + k * 0.15, h * 0.78), (x1 - x0, 0.05, 0.12), 'copper', bevel=0, heat=hk)
             for i in range(n):
-                box((i * w, 0.15, 0.2), (w - 0.2, 0.3, h * 0.5), 'dark', bevel=0.02)
+                for k in range(3):
+                    box((i * w, 0.1, 0.25 + k * 0.45), (w - 0.25, 0.35, 0.32), 'machine2', bevel=0.02)
+                    box((i * w - 0.05, -0.08, 0.35 + k * 0.45), (0.08, 0.02, 0.1), 'dark', bevel=0)
 
 
 def chiller_ac(s=1.0, fans=3, name='CH'):
