@@ -1018,31 +1018,18 @@ def cpp():
 
 # ---------------------------------------------------------------- site
 def site():
+    """Minimal site: one paved pad under the units and tank farm, one access road stub, the control room."""
     with ctx(unit='site', asset=None):
-        emit(g_box((-8, -2, -0.3), (204, 104, 0.3), 0), 'lawn')
-        # plant paving and roads
-        for (x0, y0, x1, y1) in ((-62, -18, 72, 36), (-24, -40, 74, -18)):
-            emit(g_box(((x0 + x1) / 2, (y0 + y1) / 2, 0), (x1 - x0, y1 - y0, 0.07), 0), 'paving')
-        for (p0, p1, w) in (((-104, -46), (88, -46), 7), ((-104, 44), (88, 44), 6), ((-104, -46), (-104, 44), 6), ((88, -46), (88, 44), 6),
-                            ((-62, -21), (74, -21), 6), ((-62, 38.5), (74, 38.5), 5), ((-60, -46), (-60, 44), 6), ((76, -46), (76, 44), 5)):
-            cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-            emit(g_box((cx, cy, 0), (max(w, abs(p1[0] - p0[0]) + w), max(w, abs(p1[1] - p0[1]) + w), 0.09), 0), 'asphalt')
-        # road markings on the main road
-        for k in range(36):
-            box((-100 + k * 5.2, -46, 0.09), (2.4, 0.15, 0.01), 'white', bevel=0)
-    # buildings: control room (blast resistant), substation, lab, fire station, admin
+        emit(g_box((-10, -2, 0), (176, 84, 0.07), 0), 'paving')
+        emit(g_box((-40, -48, 0), (7, 8, 0.09), 0), 'asphalt')
+        for k in range(2):
+            box((-40, -50.5 + k * 3.6, 0.09), (0.15, 2.0, 0.01), 'white', bevel=0)
+    # blast-resistant control room by the crude unit
     pp.building(-43, 24.5, -29, 32.5, 4.8, 'site', mat='casing')
     with ctx(unit='site'):
         box((-36, 28.5, 4.8 + 0.5), (6, 4, 1.2), 'steel', bevel=0.05)
         for k in range(4):
             box((-41 + k * 3.4, 24.1, 1.4), (2.0, 0.08, 1.0), 'glass', bevel=0)
-    pp.building(-24, 26, -12, 34, 6.0, 'site', mat='wall')
-    pp.building(-58, 26.5, -48, 33.5, 5.0, 'site', mat='wall')
-    pp.building(54, -42, 70, -33, 7.0, 'site', mat='wall')
-    with ctx(unit='site'):
-        for k in range(3):
-            box((56 + k * 4.6, -42.2, 0), (3.6, 0.1, 4.6), 'redband', bevel=0)
-    pp.building(-90, 36, -70, 42, 6.0, 'site', mat='wall')
     # cooling water tower (utility) south of the FCC
     with ctx(unit='site'):
         for k in range(3):
@@ -1061,22 +1048,11 @@ def site():
         box((13, -38.4, 0), (27, 3.2, 1.0), 'concrete2', bevel=0.04)
         for k in range(4):
             pp.pump_v((2 + k * 4.0, -38.4, 1.0), s=0.8)
-    # parking and cars by the admin gate
-    with ctx(unit='site'):
-        emit(g_box((-80, -38, 0), (24, 8, 0.1), 0), 'asphalt')
-    cols = ['white', 'blue', 'steel', 'redband', 'white', 'dark', 'steel', 'white']
-    for k in range(8):
-        pp.car((-89 + k * 2.6, -38), PI / 2, cols[k])
     # sleeper pipeway along y = 30 (product to the diesel tank) and the tank farm feed line
     with ctx(unit='site'):
         for x in range(-62, 26, 6):
             box((x, 30.6, 0), (0.5, 3.4, 0.5), 'concrete', bevel=0.03)
-    # trees
-    pp.tree_row((-100, -42), (84, -42), 10)
-    pp.tree_row((-100, 40.5), (84, 40.5), 10)
-    pp.tree_row((-101, -36), (-101, 36), 10)
-    pp.tree_row((85, -36), (85, 36), 10)
-    for at in ((-84, -32), (-74, -32), (-46, 36), (-28, 36), (40, -38), (46, -38), (-56, -36), (-48, -36), (-40, -36), (-32, -36)):
+    for at in ((-97, 36), (74, 36), (-97, -40)):
         pp.tree(at)
 
 
