@@ -76,7 +76,10 @@ def mats():
     material('waste', '#cfcabb', 0.0, 0.7)            # distiller waste solids
     material('liquor', '#9fb7b0', 0.15, 0.1)
     material('tube', '#8a8f94', 0.6, 0.4)
-    material('scale', '#e8e2cf', 0.0, 0.9)            # bicarbonate scale
+    material('scale', '#f3eee0', 0.0, 0.95)           # bicarbonate scale crust (off-white)
+    material('liner', '#c9ced2', 0.1, 0.6)            # inside face of tower and column shells (cutaway)
+    material('tray', '#d3d8dc', 0.35, 0.35)           # light steel trays
+    material('copper', '#c27a4e', 0.55, 0.35)         # copper-tone cooling tubes
     material('pipe_b', '#5f9fb3', 0.3, 0.45)          # brine
     material('pipe_n', '#7d6aa3', 0.3, 0.45)          # ammonia, ammoniated brine
     material('pipe_g', '#9aa3ab', 0.45, 0.45)         # CO2 gas
@@ -141,11 +144,14 @@ def rail_ring(o, r, z, a0=0.0, a1=2 * PI):
     lathe((o[0], o[1], z + 0.5), [(r, 0), (r, 0.04)], 'yellow', seg=36, a0=a0, a1=a1)
 
 
-def column(x, y, z0, r, h, mat='shell', heat=None, seg=32, rings=4.0):
-    """Vertical column shell as four covers with stiffening rings, a dished top and a platform ring."""
+def column(x, y, z0, r, h, mat='shell', heat=None, seg=32, rings=4.0, liner=None):
+    """Vertical column shell as four covers with stiffening rings, a dished top and a platform ring.
+    liner: a light inside face, so the far quarters read as a bright backdrop to the internals in cutaway."""
     for a0, a1, n in quarters():
         with ctx(cut='cover', panel=new_panel(), n=n):
             lathe((x, y, z0), [(r, 0), (r, h), (r * 0.55, h + r * 0.45), (0.0, h + r * 0.55)], mat, seg=seg, a0=a0, a1=a1, heat=heat)
+            if liner:
+                lathe((x, y, z0 + 0.05), [(r - 0.06, h - 0.05), (r - 0.06, 0)], liner, seg=seg, a0=a0, a1=a1)
             k = 1
             while k * rings < h - 0.5:
                 lathe((x, y, z0 + k * rings), [(r + 0.05, 0), (r + 0.05, 0.25)], 'steel', seg=seg, a0=a0, a1=a1)
@@ -337,13 +343,13 @@ def carbonation():
         # ammonia absorbers
         for a, x in ABS:
             with ctx(asset=a):
-                column(x, CY, 0.4, 2.4, 26.0, 'ss', heat='abs')
+                column(x, CY, 0.4, 2.4, 26.0, 'ss', heat='abs', liner='liner')
                 with ctx(cut='inner'):
                     for k in range(8):
-                        lathe((x, CY, 2.0 + k * 3.0), [(0.0, 0), (2.25, 0), (2.25, 0.12), (0.0, 0.12)], 'steel', seg=20)
+                        lathe((x, CY, 2.0 + k * 3.0), [(0.0, 0), (2.25, 0), (2.25, 0.12), (0.0, 0.12)], 'tray', seg=20)
                     lathe((x, CY, 0.5), [(0.0, 0), (2.25, 0), (2.25, 10.0), (0.0, 10.0)], 'brine', seg=20)
                     for k in range(5):
-                        cyl((x - 1.6 + k * 0.8, CY - 1.4, 3.0), (x - 1.6 + k * 0.8, CY - 1.4, 9.0), 0.1, 'tube', seg=6)
+                        cyl((x - 1.6 + k * 0.8, CY - 1.4, 3.0), (x - 1.6 + k * 0.8, CY - 1.4, 9.0), 0.1, 'copper', seg=6)
                 rail_ring((x, CY), 2.4, 27.6)
                 pipe([(x, CY, 28.4), (x, CY, 30.0), (x + 4.0, CY, 30.0)], 0.2, 'pipe_n', seg=8, bend=0.6)
         with ctx(asset='ABS-01'):
@@ -356,15 +362,18 @@ def carbonation():
             scale = a == 'CAR-04'
             with ctx(asset=a):
                 box((x, CY, 0), (4.4, 4.4, 1.0), 'concrete', bevel=0.04)
-                column(x, CY, 1.0, 1.8, 30.0, 'iron', heat='tower', rings=1.8)
+                column(x, CY, 1.0, 1.8, 30.0, 'iron', heat='tower', rings=1.8, liner='liner')
                 with ctx(cut='inner'):
                     lathe((x, CY, 1.2), [(0.0, 0), (1.7, 0), (1.7, 1.0), (0.0, 1.0)], 'slurry', seg=20)
                     lathe((x, CY, 28.0), [(0.0, 0), (1.7, 0)], 'slurry', seg=20)
                     for k in range(9):
-                        lathe((x, CY, 15.0 + k * 1.6), [(1.7, 0), (1.7, 0.1), (0.3, 0.5), (0.0, 0.5)], 'steel', seg=16)   # bubble trays
+                        lathe((x, CY, 15.0 + k * 1.6), [(1.7, 0), (1.7, 0.1), (0.3, 0.5), (0.0, 0.5)], 'tray', seg=16)   # bubble trays
                     for j in range(5):                    # cooling tubes in the lower section
                         for k in range(3):
-                            cyl((x - 1.4, CY - 1.0 + k * 1.0, 2.5 + j * 2.4), (x + 1.4, CY - 1.0 + k * 1.0, 2.5 + j * 2.4), 0.22 if scale else 0.12, 'scale' if scale else 'tube', seg=6)
+                            p0, p1 = (x - 1.4, CY - 1.0 + k * 1.0, 2.5 + j * 2.4), (x + 1.4, CY - 1.0 + k * 1.0, 2.5 + j * 2.4)
+                            cyl(p0, p1, 0.12, 'copper', seg=8)
+                            if scale:                     # bicarbonate crust on the middle of each tube, copper ends showing
+                                cyl((x - 1.0, p0[1], p0[2]), (x + 1.0, p0[1], p0[2]), 0.24, 'scale', seg=8)
                 for j in range(5):                        # cooling water boxes on the shell
                     box((x + 2.0, CY, 2.2 + j * 2.4), (0.5, 1.4, 0.7), 'pipe_w', bevel=0.04)
                 rail_ring((x, CY), 1.8, 31.5)
