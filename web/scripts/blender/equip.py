@@ -688,11 +688,15 @@ def drum(p0, p1, r, mat='shell', tyres=2, heat=None, spin=None, name=None, gear=
     o = (p0 + p1) / 2
     sp = dict(spin=f'x:{rate}', origin=tuple(o), name=name) if spin else {}
     with ctx(heat=heat):
+        if cut_inside:       # shell halves stay still (they open towards the camera); the lifters inside turn
+            quarters(tuple(p0), [(r, 0), (r, L)], mat, ax=tuple(ax), seg=36, dirs=[(0, -1, 0), (0, 1, 0)], lining=([(r - 0.15, 0), (r - 0.15, L)], 'refractory', heat))
+            with ctx(cut='inner', **sp):
+                for k in range(8):
+                    t = k * math.pi / 4
+                    off = V((0, math.cos(t), math.sin(t))) * (r - 0.45)
+                    beam(tuple(p0 + ax * 0.4 + off), tuple(p1 - ax * 0.4 + off), 0.3, 'steel')
         with ctx(**sp):
-            if cut_inside:
-                quarters(tuple(p0), [(r, 0), (r, L)], mat, ax=tuple(ax), seg=36, dirs=[(0, -1, 0), (0, 0, 1)], lining=([(r - 0.15, 0), (r - 0.15, L)], 'refractory', heat))
-                lathe(tuple(p0), [(r, 0), (r, L)], mat, ax=tuple(ax), seg=36, a0=math.pi * 0.0, a1=math.pi * 0.01)
-            else:
+            if not cut_inside:
                 lathe(tuple(p0), [(r * 0.55, -0.4), (r, 0), (r, L), (r * 0.55, L + 0.4)], mat, ax=tuple(ax), seg=36, cap0=True, cap1=True)
             for k in range(tyres):
                 t = (k + 0.5) / tyres
