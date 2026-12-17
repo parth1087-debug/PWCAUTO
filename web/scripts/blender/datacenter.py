@@ -415,7 +415,7 @@ def plant_room():
         pipe([(-79.6, -1.5, 0.9), (-71.0, -1.5, 0.9), (-71.0, -1.5, 3.0)], 0.38, 'pipe_cw', seg=16, bend=0.8, flow='water')
         pipe([(-72.0, 1.5, 3.0), (-79.0, 1.5, 3.0), (-79.0, 1.5, 7.0), (-80.6, 1.5, 7.0)], 0.38, 'pipe_cw', seg=16, bend=0.8, flow='cwr')
         pipe([(-80.6, -25.0, 7.0), (-80.6, 24.0, 7.0)], 0.3, 'pipe_cw', seg=14, flow='cwr', bend=0)
-        # pipe bridge over the service road
+        # pipe bridge between the plant room and the data hall building
         for x in (-51.5, -47.0, -42.5):
             for y in (-2.2, 2.2):
                 box((x, y, 0), (0.35, 0.35, 5.4), 'struct', bevel=0)
@@ -681,22 +681,6 @@ def tree(at, s=1.0, alt=False):
         emit(g_icosphere((x + 0.6 * s, y - 0.4 * s, 4.8 * s), 1.2 * s, 1, 1.1), 'foliage2' if not alt else 'foliage')
 
 
-def tree_row(p0, p1, step):
-    n = int(math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / step)
-    for i in range(n + 1):
-        t = i / max(1, n)
-        tree((p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t), 1.0 + 0.15 * math.sin(i * 2.1), i % 2 == 1)
-
-
-def car(at, rot, col):
-    with xf((at[0], at[1], 0), rot):
-        box((0, 0, 0.25), (4.2, 1.8, 0.75), col, bevel=0.2, segs=2)
-        box((-0.2, 0, 1.0), (2.3, 1.6, 0.6), 'glass', bevel=0.15)
-        for dx in (-1.35, 1.35):
-            for dy in (-0.82, 0.82):
-                cyl((dx, dy, 0.33), (dx, dy * 1.12, 0.33), 0.33, 'dark', seg=10)
-
-
 def office():
     """Office and NOC (campus metering, PUE): two storeys, curtain wall, roof plant."""
     x0, y0, x1, y1, h = 58.0, 12.0, 71.0, 28.0, 8.4
@@ -723,23 +707,15 @@ def office():
 
 
 def site():
+    """Minimal site: one ground pad, the paved aprons round the buildings, the tanker unloading bay at the fuel farm
+    (the story's late diesel delivery) and the access stubs to the two transformers; a few trees."""
     with ctx(unit='site', asset=None):
-        emit(g_box((-8.0, -9.0, -0.3), (190.0, 128.0, 0.3), 0), 'lawn')
-        for i, (p0, p1, w) in enumerate((((-103, 31.5), (87, 31.5), 7), ((79.5, -73), (79.5, 31.5), 7), ((-50, -30.5), (79.5, -30.5), 6),
-                            ((-47.5, -30.5), (-47.5, 31.5), 6), ((-103, -30.5), (-50, -30.5), 6), ((-12.0, -45.0), (-12.0, -30.5), 4), ((12.0, -45.0), (12.0, -30.5), 4))):
-            cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-            emit(g_box((cx, cy, 0), (max(w, abs(p1[0] - p0[0]) + w), max(w, abs(p1[1] - p0[1]) + w), 0.06 + 0.006 * i), 0), 'asphalt')
-        # paving round the buildings, aprons
+        emit(g_box((-7.5, -9.0, -0.3), (175.0, 126.0, 0.3), 0), 'lawn')
         for (x0, y0, x1, y1) in ((-43, -28.5, 43, 28.5), (41, -26, 59, 26), (-77, -29, -51, 28), (-92, -30, -76, 29), (56, 10, 73, 30)):
             emit(g_box(((x0 + x1) / 2, (y0 + y1) / 2, 0), (x1 - x0, y1 - y0, 0.03), 0), 'paving')
-        # parking with cars
-        emit(g_box((60.0, -40.0, 0), (30.0, 12.0, 0.08), 0), 'asphalt')
-        cols = ['white', 'blue', 'steel', 'redband', 'white', 'dark', 'steel', 'white', 'blue', 'white']
-        for k in range(10):
-            car((47.0 + k * 2.8, -43.0), math.pi / 2, cols[k])
-            box((45.6 + k * 2.8, -43.0, 0.08), (0.1, 5.0, 0.02), 'white', bevel=0)
-        for k in range(6):
-            car((50.0 + k * 3.6, -37.0), -math.pi / 2, cols[(k + 3) % 10])
+        for i, (p0, p1, w) in enumerate((((44.0, 31.5), (70.0, 31.5), 7), ((-12.0, -45.0), (-12.0, -30.5), 4), ((12.0, -45.0), (12.0, -30.5), 4))):
+            cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+            emit(g_box((cx, cy, 0), (max(w, abs(p1[0] - p0[0]) + w), max(w, abs(p1[1] - p0[1]) + w), 0.06 + 0.006 * i), 0), 'asphalt')
         # diesel tanker at the unloading bay
         with xf((55.0, 31.5, 0), 0.0):
             box((0, 0, 0.5), (11, 2.4, 0.4), 'dark', bevel=0.04)
@@ -747,23 +723,7 @@ def site():
             lathe((-4.6, 0, 2.2), [(0.0, -0.3), (1.15, 0), (1.15, 7.2), (0.0, 7.5)], 'white', ax=(1, 0, 0), seg=20)
             for dx in (-4, -2.8, 3.8):
                 cyl((dx, -1.1, 0.5), (dx, 1.1, 0.5), 0.5, 'dark', seg=12)
-        # gatehouse and boom barrier
-        box((79.5 - 5.5, -66.0, 0), (3.0, 3.0, 3.0), 'wall', bevel=0.06)
-        box((79.5 - 5.5, -66.0, 3.0), (3.6, 3.6, 0.3), 'coping', bevel=0.04)
-        box((79.5, -64.0, 1.0), (7.0, 0.12, 0.12), 'redband', bevel=0)
-        # perimeter fence
-        for (p0, p1) in (((-103, -73), (87, -73)), ((-103, 55), (87, 55)), ((-103, -73), (-103, 55)), ((87, -73), (87, 55))):
-            box(((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, 0), (max(0.06, abs(p1[0] - p0[0])), max(0.06, abs(p1[1] - p0[1])), 2.4), 'struct', bevel=0)
-        # lamp posts on the main road
-        for k in range(9):
-            x = -95 + k * 21
-            cyl((x, 27.6, 0), (x, 27.6, 8.5), 0.11, 'steel', seg=6)
-            box((x, 28.3, 8.4), (0.35, 1.6, 0.18), 'steel', bevel=0)
-        tree_row((-99, -70), (83, -70), 10)
-        tree_row((-99, 51.5), (83, 51.5), 10)
-        tree_row((-99, -64), (-99, 46), 10)
-        tree_row((84, -64), (84, 46), 10)
-        for at in ((-30, -36), (-38, -38), (-30, -46), (30, -40), (38, -36), (66, 8), (72, 8), (66, -22), (66, -12), (72, -2), (-94, 36), (-64, 38)):
+        for at in ((-30, -38), (30, -40), (68, 6), (-66, 38)):
             tree(at)
 
 
