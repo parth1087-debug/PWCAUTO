@@ -18,7 +18,7 @@ const DEMO = {
   copper: ['copper', 'copper-twin'], aluminium: ['aluminium', 'aluminium-twin'], refinery: ['refinery', 'refinery-twin'], automobile: ['automobile', 'automobile-twin'], 'pulp-fibre': ['pulp-fibre', 'pulp-fibre-twin'], 'pulp-paper': ['pulp-paper', 'pulp-paper-twin'],
   fertilizers: ['fertilizers', 'fertilizers-twin'], solar: ['solar-twin'], wind: ['wind-twin'], ems: ['ems-twin'], power: ['power-twin'], safety: ['safety-twin'], conveyor: ['conveyor-twin'], chemicals: ['chemicals-twin'], 'sheet-vision': ['sheet-vision-twin'], 'pharma-formulation': ['pharma-formulation', 'pharma-formulation-twin'], cement: ['cement-plus', 'cement-pyro', 'cement-twin', 'cement-ai', 'cement-uc'], steel: ['steel-plus', 'steel-twin'], auto: ['auto-plus', 'auto-twin'], 'pharma-api': ['pharma-api-plus', 'pharma-api-twin'],
   battery: ['battery', 'battery-twin'],
-  bottling: ['bottling', 'bottling-twin'], glass: ['glass'],
+  bottling: ['bottling', 'bottling-twin'], glass: ['glass', 'glass-twin'],
   carbon: ['carbon'], sodaash: ['sodaash'],
   sugar: ['sugar', 'sugar-twin'], dairy: ['dairy', 'dairy-twin'],
   coalmine: ['coalmine'], water: ['water'],

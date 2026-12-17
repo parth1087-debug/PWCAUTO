@@ -616,6 +616,7 @@ export const MIMICS = {
     { id: 'tin-quality', name: 'Tin bath and tin defects', level: 'L2', board: true, desc: 'Bath O₂ and tin specks for 48 hours, O₂ by bay on the north side, tin defects by surface and by month.' },
     { id: 'lehr-breakage', name: 'Lehr and breakage at cutting', level: 'L2', board: true, desc: 'Breakage against the zone B difference, breaks by type and side, and lehr zone temperatures on both edges.' },
     { id: 'batch-cullet', name: 'Batch and cullet · recipe, moisture and cullet ratio', level: 'L2', board: true, desc: 'Cullet in batch and cullet return for 5 days, the batch recipe, batch moisture by day and cullet in batch by month.' },
+    { id: 'twin-site', name: 'Float line · whole site', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Batch house silos, weighing and mixer, the cross-fired melter with both regenerators, refiner and canal, the tin bath with its top rollers and N₂/H₂ plant, the lehr, scanner, cutting and stacking, the cullet return, stack and 66 kV incomer in one 3D twin' },
   ],
   carbon: [
     { id: 'reactor-line', name: 'Reactor 3 · burner, choke, quench and smoke temperature', level: 'L1', desc: 'Side view of reactor 3 coloured by smoke temperature, the oil, air, gas and quench values, the temperature profile along the reactor against normal, and grade values of all four reactors.' },
