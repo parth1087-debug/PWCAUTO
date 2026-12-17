@@ -634,6 +634,7 @@ export const MIMICS = {
     { id: 'pellet-quality', name: 'Pellet quality · hardness, fines and binder', level: 'L2', board: true, desc: 'Hardness and fines on pelletiser 4, fines by pelletiser, hardness against binder and pellet defects by type.' },
     { id: 'power-export', name: 'Tail gas power · boiler efficiency and export', level: 'L2', board: true, desc: 'Boiler 1 flue gas exit and export for 7 days, boiler efficiency, where the turbine power goes and export by month.' },
     { id: 'reactor-health', name: 'Reactor health · shell hot spots and linings', level: 'L2', board: true, desc: 'Shell hottest point by reactor, lining age, reactor stops by cause and the shell temperature map of reactor 2.' },
+    { id: 'twin-site', name: 'Carbon black works · reactors to pellets', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'CBFS tank farm, the four furnace reactors with air preheaters, the main unit bag filters, pelletisers and rotary dryers, grade silos and bag packer, and the tail gas boilers, turbine and stack in one 3D twin' },
   ],
   sodaash: [
     { id: 'tower-bank', name: 'Carbonation towers · scale, making hours and wash plan', level: 'L1', desc: 'The eight carbonation towers with scale on the cooling section, hours in making, pressure drop, outlet temperature and utilisation, and the 72-hour wash plan with the early wash of tower 4.' },
@@ -651,6 +652,7 @@ export const MIMICS = {
     { id: 'steam-energy', name: 'Steam and energy · calciners, filters and cooling', level: 'L2', board: true, desc: 'Calciner 2 steam and filter 2 cake moisture, steam by area, cooling tower approach and power per tonne by month.' },
     { id: 'product-quality', name: 'Product quality · bulk density, purity and complaints', level: 'L2', board: true, desc: 'Bulk density by unit, bulk density against hydrator temperature, customer complaints and light and dense ash made.' },
     { id: 'production-cost', name: 'Production and cost · output, cash cost and losses', level: 'L1', board: true, desc: 'Production against plan for 30 days, cash cost by element, loss by cause and production by month.' },
+    { id: 'twin-site', name: 'Soda ash works · Solvay process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Brine purification, lime kilns and slaker, CO₂ compressors, absorbers and the eight carbonation towers, vacuum filters, calciners, densification and silos, distillers and waste ponds, and the boilers, turbine and cooling towers in one 3D twin' },
   ],
   coalmine: [
     { id: 'mine-map', name: 'Pit map · shovels, dumpers, haul roads and the CHP', level: 'L1', desc: 'Plan of the pit with benches, the five shovels and the dragline, dumpers on both haul ramps, the queue at SH-03, the in-pit crushers, the CHP, silos and the rake, the east wall radar area, and the shovel table.' },
@@ -667,6 +669,7 @@ export const MIMICS = {
     { id: 'rake-demurrage', name: 'Rake loading and demurrage', level: 'L2', board: true, desc: 'Loading time of each rake, silo level at placement against loading time, demurrage by month and why rakes were late.' },
     { id: 'coal-quality', name: 'Coal quality and grade slippage', level: 'L1', board: true, desc: 'Ash and GCV on the silo feed, ash at each face, rakes by billed grade and the analyser against CIMFR samples.' },
     { id: 'safety-environment', name: 'Safety and environment · walls, PM10 and HEMM safety', level: 'L2', board: true, desc: 'East wall velocity and rain, PM10 at both stations, safety events this month and radar areas by velocity.' },
+    { id: 'twin-site', name: 'Opencast mine and CHP · whole site', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'The pit with its benches, drills, shovels, the dragline and dumpers on both haul ramps, the in-pit feeder breakers and the sump, the slope radars on the east wall, the CHP crushers and conveyors, the silos, the rapid loading system and the rake in one 3D twin' },
   ],
   water: [
     { id: 'complex-flow', name: 'Water complex · WTP, STP and CETP', level: 'L1', desc: 'The three plants on one screen: intake to distribution, sewage to reuse and industrial effluent to zero liquid discharge, with the key values and the open alert.' },
@@ -683,6 +686,7 @@ export const MIMICS = {
     { id: 'filter-performance', name: 'Filter performance · run length and backwash', level: 'L2', board: true, desc: 'Run length of each filter, clean-bed head loss and filtered turbidity by filter and backwash water by month.' },
     { id: 'nrw-pumping', name: 'NRW and pumping · leaks and pump efficiency', level: 'L2', board: true, desc: 'Non-revenue water by month, night flow by DMA, pump operating points and leaks fixed.' },
     { id: 'zld-membranes', name: 'ZLD and membranes · RO fouling and MEE', level: 'L2', board: true, desc: 'RO-1 differential pressure and permeate flow, ΔP by stage, the water balance and cleans by month.' },
+    { id: 'twin-site', name: 'Water complex · WTP, STP and CETP', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'River intake, chemical house, clariflocculators, the filter house with eight sand filters, clear water reservoir and distribution pumps, the STP with screens, SBR basins, blowers, UF and sludge, and the CETP with equalisation, DAF, MBR, RO and the evaporator in one 3D twin' },
   ],
   bess: [
     { id: 'bess-site', name: 'BESS site · 40 containers, 20 PCS skids and the 220 kV connection', level: 'L1', desc: 'Every container with hottest cell, SoC or power limit, every PCS skid with available power, the 33 kV bus, power transformers and POI with MW and frequency, the assets to watch and the open dispatch alert.' },

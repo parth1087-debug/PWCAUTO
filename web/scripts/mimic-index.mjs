@@ -19,9 +19,9 @@ const DEMO = {
   fertilizers: ['fertilizers', 'fertilizers-twin'], solar: ['solar-twin'], wind: ['wind-twin'], ems: ['ems-twin'], power: ['power-twin'], safety: ['safety-twin'], conveyor: ['conveyor-twin'], chemicals: ['chemicals-twin'], 'sheet-vision': ['sheet-vision-twin'], 'pharma-formulation': ['pharma-formulation', 'pharma-formulation-twin'], cement: ['cement-plus', 'cement-pyro', 'cement-twin', 'cement-ai', 'cement-uc'], steel: ['steel-plus', 'steel-twin'], auto: ['auto-plus', 'auto-twin'], 'pharma-api': ['pharma-api-plus', 'pharma-api-twin'],
   battery: ['battery', 'battery-twin'],
   bottling: ['bottling', 'bottling-twin'], glass: ['glass', 'glass-twin'],
-  carbon: ['carbon'], sodaash: ['sodaash'],
+  carbon: ['carbon', 'carbon-twin'], sodaash: ['sodaash', 'sodaash-twin'],
   sugar: ['sugar', 'sugar-twin'], dairy: ['dairy', 'dairy-twin'],
-  coalmine: ['coalmine'], water: ['water'],
+  coalmine: ['coalmine', 'coalmine-twin'], water: ['water', 'water-twin'],
   bess: ['bess', 'bess-twin'], datacenter: ['datacenter', 'datacenter-twin'],
 };
 const files = [...new Set([...SHARED, ...Object.values(DEMO).flat()])];
