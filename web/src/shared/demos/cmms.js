@@ -16,7 +16,7 @@ const I = (amp, rated) => [
   ['load_pct', 'Motor load (current ÷ rated)', '%', Math.round((amp / rated) * 100), 1.2, 3, 0, 98, 'ems']];
 
 export default {
-  id: 'cmms', name: 'Plant Maintenance · Smart CMMS', industry: 'Smart CMMS · complete plant asset maintenance: mechanical, electrical and utilities, with condition monitoring, TPM and digital logbooks',
+  id: 'cmms', name: 'Plant Maintenance · CMMS', industry: 'Smart CMMS · complete plant asset maintenance: mechanical, electrical and utilities, with condition monitoring, TPM and digital logbooks',
   company: 'Aravali Polymers & Engineering', companySlug: 'aravali-polymers', site: 'Halol works', siteSlug: 'halol', location: 'Halol GIDC, Panchmahal, Gujarat',
   production: { unit: 't', planPerDay: 120, label: 'Polymer compounds, moulded parts and heat-shrink cable accessories', massUnit: 't' },
   sources: {

@@ -5,7 +5,7 @@ import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 const UNS = 'sagartat-refining/dahej';
 
 export default {
-  id: 'refinery', name: 'Smart Refinery · crude to products', industry: 'Petroleum refining · 12 MMTPA crude and vacuum units, FCC, diesel hydrotreater, sulphur recovery and offsites',
+  id: 'refinery', name: 'Refinery · crude to products', industry: 'Petroleum refining · 12 MMTPA crude and vacuum units, FCC, diesel hydrotreater, sulphur recovery and offsites',
   company: 'Sagartat Refining', companySlug: 'sagartat-refining', site: 'Dahej refinery', siteSlug: 'dahej', location: 'Dahej, Gujarat',
   production: { unit: 'kbbl', planPerDay: 240, label: 'Crude processed: LPG, petrol, ATF, diesel, fuel oil and sulphur', massUnit: 'kbbl' },
   sources: {

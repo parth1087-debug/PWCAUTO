@@ -5,7 +5,7 @@ import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 const UNS = 'vindhya-aluminium/bargarh';
 
 export default {
-  id: 'aluminium', name: 'Smart Aluminium · potline and anode current', industry: 'Primary aluminium · 400 kA prebake potline, carbon plant, fume treatment and cast house',
+  id: 'aluminium', name: 'Aluminium · potline and anode current', industry: 'Primary aluminium · 400 kA prebake potline, carbon plant, fume treatment and cast house',
   company: 'Vindhya Aluminium', companySlug: 'vindhya-aluminium', site: 'Bargarh smelter', siteSlug: 'bargarh', location: 'Bargarh, Odisha',
   production: { unit: 't', planPerDay: 1680, label: 'Primary aluminium: ingots, billets and wire rod', massUnit: 't' },
   sources: {
