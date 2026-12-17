@@ -22,7 +22,7 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import (V, box, cyl, lathe, pipe, duct, emit, ctx, xf, new_panel, beam, material, MATS,  # noqa: E402
                  g_box, g_prism, g_frustum_rect, g_icosphere, g_lathe, g_sweep, build_objects)
-from power_plant import (mats as power_mats, motor, transformer, tree, tree_row, car, fan_centrifugal,  # noqa: E402
+from power_plant import (mats as power_mats, motor, transformer, tree, fan_centrifugal,  # noqa: E402
                          pump_v, _fanblade)
 
 PI = math.pi
@@ -265,23 +265,6 @@ def hall(x0, y0, x1, y1, h, unit, door=None, crane_x=None, band='concrete2', far
                 box((crane_x, cy + D * 0.15, h - 3.3), (2.6, 3.2, 1.2), 'yellow', bevel=0.06)
 
 
-def office(x0, y0, x1, y1, h, unit='site'):
-    with ctx(unit=unit, asset=None):
-        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        box((cx, cy, 0), (x1 - x0, y1 - y0, h), 'white', bevel=0.12)
-        box((cx, cy, h), (x1 - x0 + 0.5, y1 - y0 + 0.5, 0.45), 'roof', bevel=0.06)
-        z = 1.2
-        while z < h - 1:
-            for yy, s in ((y0, -1), (y1, 1)):
-                box((cx, yy + s * 0.03, z), (x1 - x0 - 1.6, 0.08, 1.6), 'glass', bevel=0)
-            for xx, s in ((x0, -1), (x1, 1)):
-                box((xx + s * 0.03, cy, z), (0.08, y1 - y0 - 1.6, 1.6), 'glass', bevel=0)
-            z += 3.4
-        box((cx, y0 - 1.2, 0), (5, 2.4, 0.2), 'concrete', bevel=0.03)
-        box((cx, y0 - 1.2, 3.2), (6, 3, 0.25), 'roof', bevel=0.03)
-
-
-# ================================================================ DRI kiln, cooler, WHRB
 def rotary(name, p0, p1):
     """Local frame for a rotating drum from p0 to p1: local +x along the axis, origin at the middle."""
     d = (p1 - p0)
@@ -290,6 +273,7 @@ def rotary(name, p0, p1):
     return d.length
 
 
+# ================================================================ DRI kiln, cooler, WHRB
 def dri():
     with ctx(unit='dri'):
         KL = rotary('DRK-01.shell', KF, KD)
@@ -890,8 +874,6 @@ def melt_shop():
             box((-62, -10, 9.4), (2.4, 2.4, 1.6), 'yellow', bevel=0.05)
             cyl((-62, -10, 9.4), (-62, -10, 4.2), 0.05, 'dark', seg=6)
             cyl((-62, -10, 4.2), (-62, -10, 3.8), 0.8, 'dark', seg=16)
-        with ctx(unit='eaf'):
-            truck_((-54, -36), PI / 2, 'orange')
 
 
 def ladle(x, y, z0, heat_shell, heat_steel, r=2.0, h=3.4, trunnion=True):
@@ -908,17 +890,6 @@ def ladle(x, y, z0, heat_shell, heat_steel, r=2.0, h=3.4, trunnion=True):
         for s in (-1, 1):
             cyl((x + s * r * 1.04, y, z0 + h * 0.66), (x + s * (r * 1.04 + 0.45), y, z0 + h * 0.66), 0.28, 'steel', seg=12)
             box((x + s * r * 1.03, y, z0 + h * 0.5), (0.25, 0.9, 1.0), 'shell', bevel=0.03)
-
-
-def truck_(at, rot, col):
-    with xf((at[0], at[1], 0), rot):
-        box((0, 0, 0.5), (9.0, 2.5, 0.4), 'dark', bevel=0.04)
-        box((3.6, 0, 0.9), (2.0, 2.5, 2.3), col, bevel=0.15)
-        box((4.4, 0, 2.2), (0.06, 2.1, 0.8), 'glass', bevel=0)
-        emit(g_frustum_rect((-1.0, 0, 0.9), (6.0, 2.2), (6.6, 2.5), 1.6), 'struct')
-        emit(g_prism([(-3.9, -1.0, 2.5), (1.9, -1.0, 2.5), (1.9, 1.0, 2.5), (-3.9, 1.0, 2.5)], 0.5), 'scrap')
-        for dx in (-3.2, -2.0, 3.6):
-            cyl((dx, -1.1, 0.5), (dx, 1.1, 0.5), 0.5, 'dark', seg=12)
 
 
 # ================================================================ induction furnace bay (IF-01, IFC-01)
@@ -1263,38 +1234,16 @@ def utilities():
 
 # ================================================================ site
 def site():
+    """Minimal site: one ground pad, the raw material yard the route starts from, the scrap road stub, a few trees."""
     with ctx(unit='site', asset=None):
-        emit(g_box((-2, 9, -0.3), (206, 250, 0.3), 0), 'lawn')
-        roads = (((-96, -106), (92, -106), 7), ((-96, 70), (92, 70), 6), ((-96, -106), (-96, 128), 6), ((92, -106), (92, 128), 6),
-                 ((-96, 5), (92, 5), 5), ((-96, 128), (92, 128), 5))
-        for i, (p0, p1, w) in enumerate(roads):
-            cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-            emit(g_box((cx, cy, 0), (max(w, abs(p1[0] - p0[0]) + w), max(w, abs(p1[1] - p0[1]) + w), 0.12 + 0.01 * i), 0), 'asphalt')
-        for i, (x0, y0, x1, y1) in enumerate(((-46, -84, 88, -62), (-80, -60, 0, 1), (0, -32, 56, 26), (-66, 8, 30, 66), (-50, 74, 68, 126), (4, -102, 66, -85))):
-            emit(g_box(((x0 + x1) / 2, (y0 + y1) / 2, 0), (x1 - x0, y1 - y0, 0.04 + 0.008 * i), 0), 'paving')
+        emit(g_box((-6, 9, -0.3), (196, 236, 0.3), 0), 'paving')
+        emit(g_box((-75, -36, 0), (44, 6, 0.12), 0), 'asphalt')          # scrap truck road (stub)
         # raw material yard by the pellet plant and DRI kiln
         emit(g_box((-80, 40, 0), (24, 44, 0.07), 0), 'gravel')
         pile(-80, 54, 18, 8, 4.4, 'ore', 0.2)
         pile(-80, 42, 18, 8, 4.0, 'coal', 0.9)
         pile(-80, 30, 18, 8, 3.8, 'ore', 1.7)
-        # admin block, parking, gate
-        office(64, -50, 86, -36, 10)
-        emit(g_box((76, -26, 0), (24, 10, 0.08), 0), 'asphalt')
-        cols = ['white', 'housing', 'steel', 'redband', 'white', 'dark', 'steel', 'white', 'housing']
-        for k in range(9):
-            car((66 + k * 2.6, -26), PI / 2, cols[k])
-        box((92, -18, 0), (2.4, 2.4, 3), 'wall', bevel=0.06)
-        box((92, -18, 3), (3.0, 3.0, 0.3), 'roof', bevel=0.04)
-        # lamp posts along the main road
-        for k in range(9):
-            x = -88 + k * 22
-            cyl((x, -101.6, 0), (x, -101.6, 9), 0.12, 'steel', seg=6)
-            box((x, -102.4, 8.9), (0.4, 1.8, 0.2), 'steel', bevel=0)
-        tree_row((-100, -113), (96, -113), 11)
-        tree_row((-100, 132), (96, 132), 11)
-        tree_row((-102, -102), (-102, 124), 11)
-        tree_row((98, -102), (98, 124), 11)
-        for at in ((66, -56), (74, -56), (82, -56), (86, -44), (70, 12), (78, 12), (86, 12), (72, 60), (80, 48), (86, 30), (76, 36), (-88, -80), (-88, -70), (-80, -92), (-70, -92), (-88, 12), (-80, 12)):
+        for at in ((80, -56), (86, 12), (-88, -80), (-88, 12)):
             tree(at)
 
 
