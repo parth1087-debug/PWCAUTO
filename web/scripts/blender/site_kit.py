@@ -87,7 +87,11 @@ def mats():
     material('aircraft', '#eef0f2', 0.3, 0.35)
     material('food', '#d9a55b', 0.0, 0.7)            # biscuits, dough, chips
     material('dough', '#e6d3a8', 0.0, 0.8)
+    material('powder', '#e2dccb', 0.0, 0.8)
     material('oil', '#c7962e', 0.2, 0.12, alpha=0.8)
+    material('liquor', '#c39a5a', 0.0, 0.18, alpha=0.55)
+    material('glr', '#294f7a', 0.15, 0.08)           # glass-lined vessels (deep blue enamel)
+    material('jacket', '#5d7896', 0.3, 0.45)
     material('flame', '#ff9a3c', 0.0, 0.5, emit=('#ff7a1a', 4.0))
     material('pharma', '#eef1f3', 0.1, 0.35)         # clean-room panels
 
@@ -672,8 +676,8 @@ def dish(r, d, k=6):
     return [(r * math.cos(t), d * math.sin(t)) for t in (i / k * PI / 2 for i in range(k + 1))]
 
 
-def reactor(at, r, h, name, mat='ss', jacket='steel', liquid='oil', fill=0.6, rate=2.0, motor_mat='blue', heat=None,
-            legs=True, nozzles=True):
+def reactor(at, r, h, name, mat='ss', jacket='steel', liquid='liquor', fill=0.6, rate=2.0, motor_mat='blue', heat=None,
+            legs=True, nozzles=True, liquid_heat=None):
     """Jacketed agitated vessel standing on a floor at at (z = floor level, bottom head hangs below): dished heads,
     jacket, body flange, top drive (motor and gearbox), brackets. The shell is a cover (hides in cutaway); the liquid
     and the turning agitator (shaft, impellers, own object) show inside, with baffles."""
@@ -689,7 +693,8 @@ def reactor(at, r, h, name, mat='ss', jacket='steel', liquid='oil', fill=0.6, ra
                 lathe((x, y, 0), [(r + 0.06, zb - d * 0.5), (r + 0.12, zb), (r + 0.12, zb + h * 0.8), (r + 0.06, zb + h * 0.82)], jacket, seg=32)
         lathe((x, y, 0), [(r + 0.16, zb + h), (r + 0.16, zb + h + 0.12)], 'steel', seg=32)
     with ctx(cut='inner'):
-        lathe((x, y, 0), [(0.0, zb - d + 0.05), (r * 0.7, zb - d * 0.7), (r - 0.04, zb - 0.02), (r - 0.04, zb + h * fill), (0.0, zb + h * fill)], liquid, seg=28)
+        lathe((x, y, 0), [(0.0, zb - d + 0.05), (r * 0.7, zb - d * 0.7), (r - 0.04, zb - 0.02), (r - 0.04, zb + h * fill), (0.0, zb + h * fill)], liquid, seg=28,
+              heat=liquid_heat)
         for k in range(4):
             th = PI / 4 + k * PI / 2
             box((x + math.cos(th) * (r - 0.15), y + math.sin(th) * (r - 0.15), zb), (0.06, 0.18, h * 0.9), 'ss_dull', bevel=0, rotz=th)
