@@ -36,4 +36,6 @@ export const DEFAULT_USERS = [
   { id: 'airport', name: 'Smart Airport · terminal O&M and control', role: 'Demo · Sahyadri Airports, Terminal 1', demos: ['airport'], color: '#2b7bb9' },
   { id: 'fertilizers', name: 'Smart Fertilizers · ammonia, urea, NPK and bagging', role: 'Demo · Dhanvarsha Fertilisers, Haldia', demos: ['fertilizers'], color: '#7a8f2e' },
   { id: 'battery', name: 'Smart Battery Cells · LFP gigafactory and pack line', role: 'Demo · Urjavan Cell Technologies, Hosur (fictional)', demos: ['battery'], color: '#3f7f6a' },
+  { id: 'bottling', name: 'Smart Bottling · cola bottling plant', role: 'Demo · Deccan Springs Beverages, Pashamylaram (fictional)', demos: ['bottling'], color: '#a3302a' },
+  { id: 'glass', name: 'Smart Float Glass · batch to cut sheet', role: 'Demo · Nirmal Float Glass, Bhachau (fictional)', demos: ['glass'], color: '#3d7f8c' },
 ];

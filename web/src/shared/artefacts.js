@@ -249,6 +249,22 @@ export const EXTRA = {
     B('d-formation', 'Formation, dry room and module line', [{ type: 'headline', ids: ['cells', 'formch', 'formkwh', 'dew'] }, { type: 'tag_trend', asset: 'FORM-B3', tag: 'ch_fail' }, { type: 'tag_trend', asset: 'DR-1', tag: 'dew' },
       { type: 'tag_trend', asset: 'LWM-01', tag: 'spatter' }, { type: 'table', of: 'tags', tag: 'ch_fail', span: 'half' }, { type: 'asset_health' }, { type: 'alerts' }]),
   ],
+  bottling: [
+    /* Line manager: OEE, fill, carbonation and rejects on the three lines. */
+    B('d-lines', 'Lines shift board', [{ type: 'kpis', ids: ['oee', 'fill', 'inspec', 'mtbf'] }, { type: 'tag_trend', asset: 'FIL-P1', tag: 'under' }, { type: 'tag_trend', asset: 'CRB-P1', tag: 'co2' },
+      { type: 'tag_trend', asset: 'BLW-P1', tag: 'thin' }, { type: 'live', assets: ['FIL-P1', 'BLW-P1', 'CRB-P1', 'BW-R2', 'FIL-R2', 'FIL-C3'] }, { type: 'alerts' }]),
+    /* Utilities head: water, air, cold and ETP. */
+    B('d-utilities', 'Utilities watch', [{ type: 'headline', ids: ['wur', 'kwh', 'co2use', 'sugar_loss'] }, { type: 'tag_trend', asset: 'WTR-01', tag: 'wur' }, { type: 'tag_trend', asset: 'HPC-01', tag: 'leak' },
+      { type: 'tag_trend', asset: 'CH-02', tag: 'sup' }, { type: 'tag_trend', asset: 'BW-R2', tag: 'naoh' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
+  glass: [
+    /* Furnace head: crown, regenerators, gas and batch. */
+    B('d-hotend', 'Hot end watch', [{ type: 'kpis', ids: ['sec', 'pull', 'cullet', 'nox'] }, { type: 'tag_trend', asset: 'FUR-01', tag: 'crown_max' }, { type: 'tag_trend', asset: 'REG-R', tag: 'dp' },
+      { type: 'tag_trend', asset: 'TB-01', tag: 'o2' }, { type: 'live', assets: ['FUR-01', 'REG-L', 'REG-R', 'TB-01', 'MIX-01', 'CUL-01'] }, { type: 'alerts' }]),
+    /* Cold end and QA head: defects, breakage and first quality. */
+    B('d-coldend', 'Cold end and quality board', [{ type: 'headline', ids: ['yield', 'first', 'seeds', 'brk'] }, { type: 'tag_trend', asset: 'SCN-01', tag: 'seeds' }, { type: 'tag_trend', asset: 'LEH-01', tag: 'dt' },
+      { type: 'tag_trend', asset: 'CUT-01', tag: 'brk' }, { type: 'tag_trend', asset: 'SCN-01', tag: 'tin' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
 };
 
 export function seedAll(DEMOS, now = Date.now()) {
