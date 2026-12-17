@@ -891,41 +891,12 @@ def hall(x0, y0, x1, y1, h, unit, door=None):
             box((-61, cy - 4, h - 4.3), (2.4, 3.0, 1.2), 'yellow', bevel=0.06)
 
 
-def building(x0, y0, x1, y1, h, unit, mat='wall', windows=True):
-    with ctx(unit=unit, asset=None):
-        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        box((cx, cy, 0), (x1 - x0, y1 - y0, h), mat, bevel=0.1)
-        box((cx, cy, h), (x1 - x0 + 0.4, y1 - y0 + 0.4, 0.5), 'roof', bevel=0.06)
-        if windows:
-            z = 1.4
-            while z < h - 1:
-                box((cx, y0 - 0.03, z), (x1 - x0 - 2, 0.08, 1.3), 'glass', bevel=0)
-                box((cx, y1 + 0.03, z), (x1 - x0 - 2, 0.08, 1.3), 'glass', bevel=0)
-                z += 3.4
-
-
 def tree(at, s=1.0, alt=False):
     x, y = at
     with ctx(unit='site', asset=None):
         cyl((x, y, 0), (x, y, 2.2 * s), 0.22 * s, 'trunk', seg=6)
         emit(g_icosphere((x, y, 3.6 * s), 1.9 * s, 1, 1.15), 'foliage2' if alt else 'foliage')
         emit(g_icosphere((x + 0.6 * s, y - 0.4 * s, 4.8 * s), 1.2 * s, 1, 1.1), 'foliage2' if not alt else 'foliage')
-
-
-def tree_row(p0, p1, step):
-    n = int(math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / step)
-    for i in range(n + 1):
-        t = i / max(1, n)
-        tree((p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t), 1.0 + 0.15 * math.sin(i * 2.1), i % 2 == 1)
-
-
-def car(at, rot, col):
-    with xf((at[0], at[1], 0), rot):
-        box((0, 0, 0.25), (4.2, 1.8, 0.75), col, bevel=0.2, segs=2)
-        box((-0.2, 0, 1.0), (2.3, 1.6, 0.6), 'glass', bevel=0.15)
-        for dx in (-1.35, 1.35):
-            for dy in (-0.82, 0.82):
-                cyl((dx, dy, 0.33), (dx, dy * 1.12, 0.33), 0.33, 'dark', seg=10)
 
 
 def wagon(at):
@@ -940,14 +911,10 @@ def wagon(at):
 
 def site():
     with ctx(unit='site', asset=None):
-        emit(g_box((-26, -25, -0.3), (200, 134, 0.3), 0), 'lawn')
-        # roads
-        for (p0, p1, w) in (((-126, -80), (74, -80), 7), ((-126, 34), (74, 34), 6), ((-114, -92), (-114, 42), 6), ((66, -92), (66, 42), 6), ((-70, -80), (-70, -70), 5), ((24, 34), (24, 27), 5)):
-            cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-            emit(g_box((cx, cy, 0), (max(w, abs(p1[0] - p0[0]) + w), max(w, abs(p1[1] - p0[1]) + w), 0.06), 0), 'asphalt')
-        # paved plant areas
-        for (x0, y0, x1, y1) in ((-60, -14, 58, 28), (8, -70, 58, -40), (-82, -10, -64, 10), (-72, -72, 12, -25)):
-            emit(g_box(((x0 + x1) / 2, (y0 + y1) / 2, 0), (x1 - x0, y1 - y0, 0.09), 0), 'paving')
+        # one ground pad under the plant (no roads, paving or lawn: minimal site)
+        emit(g_box((-28, -19, -0.3), (196, 116, 0.3), 0), 'concrete')
+        # the one road the story needs: the ash truck stub to the fly ash silo
+        emit(g_box((24, 33, 0), (6, 12, 0.06), 0), 'asphalt')
         # coal yard ground
         emit(g_box((-94, -6, 0), (40, 30, 0.07), 0), 'gravel')
         # rail siding with a rake of wagons and a loco
@@ -972,24 +939,13 @@ def site():
                 for dy in (-2.8, 2.8):
                     box((-74 + dx, -18 + dy, 0), (0.4, 0.4, 7), 'struct', bevel=0)
             box((-74, -18, 7), (12.4, 6.4, 0.3), 'roof', bevel=0.04)
-        # admin and control block, workshop, DM plant
-        building(-106, -66, -84, -54, 9, 'site')
-        building(-80, 14, -64, 26, 8, 'site')
+        # DM plant
         with ctx(unit='feed', asset='DM-01'):
             box((-96, -40, 0), (10, 7, 5), 'wall', bevel=0.08)
             box((-96, -40, 5), (10.4, 7.4, 0.3), 'roof', bevel=0.04)
             for k in range(3):
                 lathe((-103 + k * 0.0, -44 + k * 4, 0), [(1.1, 0), (1.1, 4.2), (0.8, 4.8), (0.2, 5.0)], 'clad', seg=20, cap1=True)
             lathe((-89, -45, 0), [(2.6, 0), (2.6, 6), (0.0, 6.3)], 'white', seg=32, cap1=True)
-        # parking with cars, gate
-        emit(g_box((-95, -73.5, 0), (22, 7, 0.08), 0), 'asphalt')
-        cols = ['white', 'blue', 'steel', 'redband', 'white', 'dark', 'steel', 'white']
-        for k in range(8):
-            car((-104 + k * 2.6, -73.5), math.pi / 2, cols[k])
-            box((-105.3 + k * 2.6, -73.5, 0.08), (0.1, 5, 0.02), 'white', bevel=0)
-        box((-110, -84.5, 0), (2.4, 2.4, 3), 'wall', bevel=0.06)
-        box((-110, -84.5, 3), (3.0, 3.0, 0.3), 'roof', bevel=0.04)
-        box((-114, -84, 1.1), (6, 0.15, 0.15), 'redband', bevel=0)
         # fly ash tanker at the silo
         with ctx(unit='ash'):
             with xf((22.5, 27.5, 0), math.pi / 2):
@@ -998,17 +954,8 @@ def site():
                 lathe((-4.6, 0, 2.2), [(0.0, -0.3), (1.15, 0), (1.15, 7.2), (0.0, 7.5)], 'white', ax=(1, 0, 0), seg=20)
                 for dx in (-4, -2.8, 3.8):
                     cyl((dx, -1.1, 0.5), (dx, 1.1, 0.5), 0.5, 'dark', seg=12)
-        # lamp posts along the main road
-        for k in range(9):
-            x = -110 + k * 22
-            cyl((x, -76.6, 0), (x, -76.6, 9), 0.12, 'steel', seg=6)
-            box((x, -77.4, 8.9), (0.4, 1.8, 0.2), 'steel', bevel=0)
-        # trees
-        tree_row((-122, -88), (70, -88), 11)
-        tree_row((-122, 39.5), (70, 39.5), 11)
-        tree_row((-121, -72), (-121, 30), 11)
-        tree_row((71, -72), (71, 30), 11)
-        for at in ((-80, -62), (-80, -54), (-90, -48), (-100, -48), (-108, -48), (-86, -30), (-104, -30), (-60, 30), (-52, 30), (-44, 30), (60, 0), (60, 10), (60, 20)):
+        # a few trees by the DM plant
+        for at in ((-108, -48), (-100, -50), (-86, -30), (-104, -30)):
             tree(at)
 
 
