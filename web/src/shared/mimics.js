@@ -648,6 +648,7 @@ export const MIMICS = {
     { id: 'steam-energy', name: 'Steam and energy · calciners, filters and cooling', level: 'L2', board: true, desc: 'Calciner 2 steam and filter 2 cake moisture, steam by area, cooling tower approach and power per tonne by month.' },
     { id: 'product-quality', name: 'Product quality · bulk density, purity and complaints', level: 'L2', board: true, desc: 'Bulk density by unit, bulk density against hydrator temperature, customer complaints and light and dense ash made.' },
     { id: 'production-cost', name: 'Production and cost · output, cash cost and losses', level: 'L1', board: true, desc: 'Production against plan for 30 days, cash cost by element, loss by cause and production by month.' },
+    { id: 'twin-site', name: 'Soda ash works · Solvay process', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Brine purification, lime kilns and slaker, CO₂ compressors, absorbers and the eight carbonation towers, vacuum filters, calciners, densification and silos, distillers and waste ponds, and the boilers, turbine and cooling towers in one 3D twin' },
   ],
   coalmine: [
     { id: 'mine-map', name: 'Pit map · shovels, dumpers, haul roads and the CHP', level: 'L1', desc: 'Plan of the pit with benches, the five shovels and the dragline, dumpers on both haul ramps, the queue at SH-03, the in-pit crushers, the CHP, silos and the rake, the east wall radar area, and the shovel table.' },
