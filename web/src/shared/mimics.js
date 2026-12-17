@@ -599,6 +599,7 @@ export const MIMICS = {
     { id: 'water-use', name: 'Water use ratio · users, rinser and trend', level: 'L2', board: true, desc: 'Water use ratio for 30 days, water by user, rinser flow with the line running and stopped, and the ratio by month.' },
     { id: 'energy-air', name: 'Energy and compressed air · kWh per 1,000 bottles and leaks', level: 'L2', board: true, desc: 'HP compressor load and leak share for 30 days, the power split, leaks by place and kWh per 1,000 bottles by month.' },
     { id: 'syrup-washer', name: 'Syrup, sugar and bottle washer', level: 'L2', board: true, desc: 'Washer caustic online and by titration, the sugar balance, syrup yield by batch and CIP cycles by circuit.' },
+    { id: 'twin-site', name: 'Bottling plant · whole site', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Water treatment, syrup room and CO₂ tank, PET line 1 from the blow moulder to the palletiser, the returnable glass line with the bottle washer, the can line, the warehouse and dispatch, air compressors, glycol chillers and the ETP in one 3D twin' },
   ],
   glass: [
     { id: 'furnace-crown', name: 'Furnace crown and regenerators · 14 thermocouples and 7 port pairs', level: 'L1', desc: 'Plan view of the float furnace with the firing side, crown temperature at every port on both sides, checker pressure loss of each regenerator chamber, the hottest crown points and the crown profile along the furnace.' },
