@@ -319,7 +319,7 @@ function GltfView({ c, B }) {
       return <g key={u} data-u={u} style={{ cursor: 'pointer' }}><rect x={q[0] - w / 2} y={q[1] - 22} width={w} height={20} rx="10" style={{ fill: 'var(--m-text)', opacity: 0.88 }} /><text x={q[0]} y={q[1] - 8} textAnchor="middle" style={T(10.5, 650, 'var(--bg)', { letterSpacing: '.03em' })}>{label}</text><line x1={q[0]} y1={q[1] - 2} x2={q[0]} y2={q[1] + 8} style={{ stroke: 'var(--m-text)', opacity: 0.6 }} /></g>; }).filter(Boolean);
     const scaleR = 60 / Math.max(20, k.dist);
     const inUnit = view === 'all' || !VIEWS[view].assets ? null : VIEWS[view].assets;
-    marks = (B.labels || []).map(([p, label, a, nearOnly, cutOnly], i) => { if (nearOnly && scaleR < 0.62) return null; if (cutOnly && !cut) return null; if (inUnit && !inUnit.includes(a)) return null; const q = P(p); if (!inView(q)) return null;
+    marks = (B.labels || []).map(([p, label, a, nearOnly, cutOnly], i) => { if (nearOnly && (scaleR < 0.62 || (VIEWS.all && k.dist > VIEWS.all.dist * 0.7))) return null; if (cutOnly && !cut) return null; if (inUnit && !inUnit.includes(a)) return null; const q = P(p); if (!inView(q)) return null;
       return <g key={'lb' + i} data-a={a} style={{ cursor: 'pointer' }}><circle cx={q[0]} cy={q[1]} r={3} style={{ fill: 'var(--m-text)', stroke: 'var(--bg)', strokeWidth: 1.2, opacity: 0.85 }} /><text x={q[0]} y={q[1] - 7} textAnchor="middle" style={{ ...T(9.5, 700, 'var(--m-text)'), paintOrder: 'stroke', stroke: 'var(--bg)', strokeWidth: 3, strokeOpacity: 0.7 }}>{label}</text></g>; }).filter(Boolean);
   }
 
@@ -347,7 +347,7 @@ function GltfView({ c, B }) {
 
     {vKeys.map((v, i) => btn(VX + 12 + i * (vbw + 6), VY + 12, vbw, VIEWS ? VIEWS[v].label : (B.views[v].label || v), view === v, () => fly(v)))}
     {btn(VX + VW - 12 - 4 * 86 - 3 * 6, VY + 12, 86, 'Process', mode === 'process', () => setMode('process'))}
-    {btn(VX + VW - 12 - 3 * 86 - 2 * 6, VY + 12, 86, 'Thermal', mode === 'thermal', () => setMode('thermal'))}
+    {btn(VX + VW - 12 - 3 * 86 - 2 * 6, VY + 12, 86, 'Thermal', mode === 'thermal', () => { if (mode !== 'thermal' && B.thermalCut !== false) setCut(true); setMode('thermal'); })}
     {btn(VX + VW - 12 - 2 * 86 - 6, VY + 12, 86, 'Cutaway', cut, () => setCut(x => !x))}
     {btn(VX + VW - 12 - 86, VY + 12, 86, spin ? 'Orbit on' : 'Orbit off', spin, () => { setSpin(x => !x); goal.current = null; })}
     {btn(VX + VW - 12 - 2 * 110 - 6, VY + 44, 110, panel ? 'Hide panel ›' : '‹ Show panel', false, () => setPanel(p => !p))}
