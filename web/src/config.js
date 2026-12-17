@@ -40,4 +40,6 @@ export const DEFAULT_USERS = [
   { id: 'glass', name: 'Smart Float Glass · batch to cut sheet', role: 'Demo · Nirmal Float Glass, Bhachau (fictional)', demos: ['glass'], color: '#3d7f8c' },
   { id: 'carbon', name: 'Smart Carbon Black · furnace reactors to pellets', role: 'Demo · Shyamal Carbon, Dahej', demos: ['carbon'], color: '#3c3f44' },
   { id: 'sodaash', name: 'Smart Soda Ash · Solvay process', role: 'Demo · Sagarkhar Alkalis, Jafrabad', demos: ['sodaash'], color: '#4f8fa8' },
+  { id: 'sugar', name: 'Smart Sugar · mill, cogeneration and distillery', role: 'Demo · Krishnamai Sugars & Bioenergy, Kurundwad', demos: ['sugar'], color: '#8c6d1f' },
+  { id: 'dairy', name: 'Smart Dairy · milk and milk products', role: 'Demo · Tapiganga Milk Union, Vyara', demos: ['dairy'], color: '#3f7fa6' },
 ];

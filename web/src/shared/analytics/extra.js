@@ -24,6 +24,8 @@ import { BOTTLING_CQ, BOTTLING_LOSS_META, BOTTLING_ECON } from './bottling.js';
 import { GLASS_CQ, GLASS_LOSS_META, GLASS_ECON } from './glass.js';
 import { CARBON_CQ, CARBON_LOSS_META, CARBON_ECON } from './carbon.js';
 import { SODAASH_CQ, SODAASH_LOSS_META, SODAASH_ECON } from './sodaash.js';
+import { SUGAR_CQ, SUGAR_LOSS_META, SUGAR_ECON } from './sugar.js';
+import { DAIRY_CQ, DAIRY_LOSS_META, DAIRY_ECON } from './dairy.js';
 
 export const EXTRA = {
   logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
@@ -50,4 +52,6 @@ export const EXTRA = {
   glass: { cq: GLASS_CQ, loss: GLASS_LOSS_META, econ: GLASS_ECON },
   carbon: { cq: CARBON_CQ, loss: CARBON_LOSS_META, econ: CARBON_ECON },
   sodaash: { cq: SODAASH_CQ, loss: SODAASH_LOSS_META, econ: SODAASH_ECON },
+  sugar: { cq: SUGAR_CQ, loss: SUGAR_LOSS_META, econ: SUGAR_ECON },
+  dairy: { cq: DAIRY_CQ, loss: DAIRY_LOSS_META, econ: DAIRY_ECON },
 };

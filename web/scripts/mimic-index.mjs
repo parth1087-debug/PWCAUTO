@@ -20,6 +20,7 @@ const DEMO = {
   battery: ['battery', 'battery-twin'],
   bottling: ['bottling'], glass: ['glass'],
   carbon: ['carbon'], sodaash: ['sodaash'],
+  sugar: ['sugar'], dairy: ['dairy'],
 };
 const files = [...new Set([...SHARED, ...Object.values(DEMO).flat()])];
 const v = f => 'm_' + f.replace(/-/g, '_');
