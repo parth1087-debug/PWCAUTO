@@ -26,7 +26,7 @@ async function signIn(username, password) {
     const r = await fetch(base + '/api/login', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) });
     const b = await r.json().catch(() => ({}));
     if (!r.ok) return b.error || `Server answered ${r.status}`;
-    try { localStorage.setItem(KEY, JSON.stringify({ token: b.token, account: b.account, at: Date.now() })); } catch { /* storage blocked */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ token: b.token, account: b.account, at: Date.now() })); } catch { return 'wait'; /* storage blocked: the app's own sign-in handles it */ }
     return null;
   } catch { return 'The server did not answer. Check the connection and try again.'; }
 }
@@ -44,10 +44,12 @@ function Boot() {
   const [signedIn, setSignedIn] = useState(() => !!read(KEY));
   const [failed, setFailed] = useState(false);
   useEffect(() => { appReady.then(m => setApp(() => m.default)).catch(() => setFailed(true)); }, []);
+  /* Keep this sign-in on screen until the user is signed in, even when the app has arrived:
+     swapping it for the app's own sign-in would clear what the user is typing. */
+  if (!signedIn && base) return <Login onLogin={async (u, p) => { const msg = await signIn(u, p); if (msg === 'wait' || !msg) { setSignedIn(true); return null; } return msg; }} />;
   if (App) return <App />;
   if (failed) return <Splash text="The app could not load. Check the connection and reload the page." />;
-  if (signedIn) return <Splash text="Loading your plant…" />;
-  return <Login onLogin={async (u, p) => { const msg = await signIn(u, p); if (msg === 'wait') { setSignedIn(true); return null; } if (!msg) setSignedIn(true); return msg; }} />;
+  return <Splash text={signedIn ? 'Loading your plant…' : 'Loading…'} />;
 }
 
 createRoot(document.getElementById('root')).render(<Boot />);
