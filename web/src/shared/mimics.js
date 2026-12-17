@@ -546,6 +546,7 @@ export const MIMICS = {
     { id: 'distillery-performance', name: 'Distillery performance · fermentation, yield and ethanol', level: 'L2', board: true, desc: 'Alcohol in each fermenter, acidity and bacteria in fermenter 3, ethanol yield per tonne of molasses and the OMC supply plan.' },
     { id: 'zld-compliance', name: 'ZLD and compliance · spent wash balance and OCEMS', level: 'L2', board: true, desc: 'Spent wash made, evaporated and fired, buffer tank days, MEE steam economy and stack particulate against the consent.' },
     { id: 'cane-supply', name: 'Cane supply · arrivals, cane age, trash and recovery', level: 'L2', board: true, desc: 'Cane arrivals and crush rate, cane age against recovery, trash by circle and the yard queue by hour.' },
+    { id: 'twin-site', name: 'Sugar complex · whole site', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Cane yard and unloaders, carrier, shredder and fibrizer, the six-mill tandem, boiling house and sugar house, bagasse boilers and the 30 MW turbine, export bay, molasses tank, fermenters, distillation and the ZLD in one 3D twin' },
   ],
   dairy: [
     { id: 'htst-pasteuriser', name: 'HTST pasteuriser 2 · holding tube, FDV and diversions', level: 'L1', desc: 'Balance tank, regeneration, heating and cooling sections, the holding tube and the flow diversion valve of PAST-2, the temperature trace and every diversion this shift.' },
