@@ -19,6 +19,7 @@ import { FERT_CQ, FERT_LOSS_META, FERT_ECON } from './fertilizers.js';
 import { PDM_CQ, PDM_LOSS_META, PDM_ECON } from './pdm.js';
 import { CHIPS_CQ, CHIPS_LOSS_META, CHIPS_ECON } from './chips.js';
 import { AIRPORT_CQ, AIRPORT_LOSS_META, AIRPORT_ECON } from './airport.js';
+import { BATTERY_CQ, BATTERY_LOSS_META, BATTERY_ECON } from './battery.js';
 
 export const EXTRA = {
   logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
@@ -40,4 +41,5 @@ export const EXTRA = {
   pdm: { cq: PDM_CQ, loss: PDM_LOSS_META, econ: PDM_ECON },
   chips: { cq: CHIPS_CQ, loss: CHIPS_LOSS_META, econ: CHIPS_ECON },
   airport: { cq: AIRPORT_CQ, loss: AIRPORT_LOSS_META, econ: AIRPORT_ECON },
+  battery: { cq: BATTERY_CQ, loss: BATTERY_LOSS_META, econ: BATTERY_ECON },
 };

@@ -241,6 +241,14 @@ export const EXTRA = {
       { type: 'table', of: 'tags', tag: 'kw', assets: ['BFP-A', 'BFP-B', 'CWP-A', 'CWP-B', 'ID-A', 'ID-B', 'PA-A', 'PA-B', 'FD-A', 'FD-B', 'MILL-A', 'MILL-B', 'MILL-C', 'MILL-D', 'ESP-01'], limit: 8 },
       { type: 'tag_trend', asset: 'BFP-A', tag: 'recirc_flow' }, { type: 'energy' }, { type: 'alerts', assets: ['BFP-A', 'BFP-B', 'ID-A', 'ID-B', 'CT-01', 'UAT-01'] }]),
   ],
+  battery: [
+    /* Electrode head: coating loading, burrs and the K-value results they lead to. */
+    B('d-electrode', 'Electrode shop watch', [{ type: 'kpis', ids: ['cpk', 'yield', 'fpy', 'scrap'] }, { type: 'tag_trend', asset: 'COAT-02', tag: 'load_e' }, { type: 'tag_trend', asset: 'SLT-01', tag: 'burr' },
+      { type: 'tag_trend', asset: 'GRD-01', tag: 'kfail' }, { type: 'live', assets: ['MIX-C1', 'COAT-01', 'COAT-02', 'CAL-01', 'SLT-01', 'NMP-01'] }, { type: 'pareto', source: 'defects' }, { type: 'alerts' }]),
+    /* Formation head: channels, dry room and module line. */
+    B('d-formation', 'Formation, dry room and module line', [{ type: 'headline', ids: ['cells', 'formch', 'formkwh', 'dew'] }, { type: 'tag_trend', asset: 'FORM-B3', tag: 'ch_fail' }, { type: 'tag_trend', asset: 'DR-1', tag: 'dew' },
+      { type: 'tag_trend', asset: 'LWM-01', tag: 'spatter' }, { type: 'table', of: 'tags', tag: 'ch_fail', span: 'half' }, { type: 'asset_health' }, { type: 'alerts' }]),
+  ],
 };
 
 export function seedAll(DEMOS, now = Date.now()) {
