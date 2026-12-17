@@ -19,6 +19,8 @@ import { FERT_CQ, FERT_LOSS_META, FERT_ECON } from './fertilizers.js';
 import { PDM_CQ, PDM_LOSS_META, PDM_ECON } from './pdm.js';
 import { CHIPS_CQ, CHIPS_LOSS_META, CHIPS_ECON } from './chips.js';
 import { AIRPORT_CQ, AIRPORT_LOSS_META, AIRPORT_ECON } from './airport.js';
+import { BOTTLING_CQ, BOTTLING_LOSS_META, BOTTLING_ECON } from './bottling.js';
+import { GLASS_CQ, GLASS_LOSS_META, GLASS_ECON } from './glass.js';
 
 export const EXTRA = {
   logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
@@ -40,4 +42,6 @@ export const EXTRA = {
   pdm: { cq: PDM_CQ, loss: PDM_LOSS_META, econ: PDM_ECON },
   chips: { cq: CHIPS_CQ, loss: CHIPS_LOSS_META, econ: CHIPS_ECON },
   airport: { cq: AIRPORT_CQ, loss: AIRPORT_LOSS_META, econ: AIRPORT_ECON },
+  bottling: { cq: BOTTLING_CQ, loss: BOTTLING_LOSS_META, econ: BOTTLING_ECON },
+  glass: { cq: GLASS_CQ, loss: GLASS_LOSS_META, econ: GLASS_ECON },
 };
