@@ -7,7 +7,7 @@ Same block and asset ids as the old procedural twin (demos/chemicals.js): CAC do
 floor feed the glass-lined reactors R-201/202; the batch goes to the wash and distillation pot R-203 with column DC-201,
 condenser, receiver and the vacuum skid VP-201; crystalliser CR-201 drops to the centrifuge CF-201 and the two paddle
 dryers RVD-201/202. Brine, cooling water, steam, nitrogen, power and the QC lab sit in the utility yard; the solvent
-tank farm is site detail.
+tank farm with its tanker bay and the vent scrubber are the only site detail (one paved pad, no roads or other buildings).
 
 Cutaway: each vessel is four quarter covers (outer shell, jacket, lining, the section through wall and jacket, and the
 liquid), so the quarters facing the camera open and show the jacket space, the lining, the liquid at its live
@@ -928,31 +928,13 @@ def tree(at, s=1.0, alt=False):
         emit(g_icosphere((x + 0.5 * s, y - 0.4 * s, 4.4 * s), 1.1 * s, 1, 1.1), 'foliage2' if not alt else 'foliage')
 
 
-def tree_row(p0, p1, step):
-    n = int(math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / step)
-    for i in range(n + 1):
-        t = i / max(1, n)
-        tree((p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t), 0.9 + 0.15 * math.sin(i * 2.1), i % 2 == 1)
-
-
-def car(at, rot, col):
-    with xf((at[0], at[1], 0), rot):
-        box((0, 0, 0.25), (4.2, 1.8, 0.75), col, bevel=0.2, segs=2)
-        box((-0.2, 0, 1.0), (2.3, 1.6, 0.6), 'glass', bevel=0.15)
-        for dx in (-1.35, 1.35):
-            for dy in (-0.82, 0.82):
-                cyl((dx, dy, 0.33), (dx, dy * 1.12, 0.33), 0.33, 'rubber', seg=10)
-
-
 def site():
+    """Minimal site: one paved pad with a lawn edge, the solvent tank farm with its tanker bay and a short road stub,
+    the vent scrubber and three trees. No perimeter roads, parking, gate, lamps or non-process buildings."""
     with ctx(unit='site', asset=None):
-        emit(g_box((5, 2, -0.3), (150, 110, 0.3), 0), 'lawn')
-        for (p0, p1, w) in (((-62, -28), (72, -28), 7), ((-62, 30), (72, 30), 6), ((-52, -40), (-52, 46), 6), ((62, -40), (62, 46), 6)):
-            cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-            emit(g_box((cx, cy, 0), (max(w, abs(p1[0] - p0[0]) + w), max(w, abs(p1[1] - p0[1]) + w), 0.06), 0), 'asphalt')
-        emit(g_box((5, 1, 0), (100, 48, 0.08), 0), 'paving')
-        for x in range(-40, 50, 4):        # centre line on the main road
-            box((x, -28, 0.06), (2.0, 0.15, 0.01), 'white', bevel=0)
+        emit(g_box((8, -2, -0.3), (116, 68, 0.3), 0), 'lawn')
+        emit(g_box((8, -2, 0), (100, 52, 0.08), 0), 'paving')
+        emit(g_box((61, -25, 0), (10, 6, 0.09), 0), 'asphalt')           # road stub to the tanker bay
         # solvent tank farm in a bund: toluene, recovered toluene, CAC, xylidine
         box((42, -16, 0), (24, 13, 0.1), 'concrete2', bevel=0)
         for (c, s) in (((42, -22.5, 0.1), (24, 0.3, 1.0)), ((42, -9.5, 0.1), (24, 0.3, 1.0)), ((30, -16, 0.1), (0.3, 13, 1.0)), ((54, -16, 0.1), (0.3, 13, 1.0))):
@@ -985,33 +967,7 @@ def site():
         lathe((33.0, -5.0, 0.2), [(0.0, 0), (0.7, 0), (0.7, 6.5), (0.4, 7.0), (0.15, 7.2), (0.15, 8.5)], 'frp', seg=24)
         box((33.0, -5.0, 0), (2.2, 2.2, 0.2), 'concrete', bevel=0.02)
         pump((34.6, -5.0, 0.2), math.pi / 2, 0.7)
-        # admin block, workshop and warehouse
-        for (x0, y0, x1, y1, h, m) in ((-48, -24, -36, -16, 7, 'wall'), (-48, 14, -36, 24, 6, 'wall2'), (36, 8, 56, 22, 9, 'wall')):
-            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-            box((cx, cy, 0), (x1 - x0, y1 - y0, h), m, bevel=0.1)
-            box((cx, cy, h), (x1 - x0 + 0.4, y1 - y0 + 0.4, 0.4), 'roof', bevel=0.05)
-            z = 1.4
-            while z < h - 1:
-                box((cx, y0 - 0.03, z), (x1 - x0 - 2, 0.08, 1.2), 'glass', bevel=0)
-                z += 3.0
-        box((46, 7.96, 0), (5, 0.1, 4.5), 'wall2', bevel=0)               # warehouse dock door
-        # parking and gate
-        emit(g_box((-28, -24, 0), (20, 6, 0.08), 0), 'asphalt')
-        cols = ['white', 'blue', 'steel', 'red', 'white', 'dark', 'steel']
-        for k in range(7):
-            car((-36 + k * 2.6, -24), math.pi / 2, cols[k])
-        box((-58, -26, 0), (2.4, 2.4, 3), 'wall', bevel=0.06)
-        box((-58, -26, 3), (3.0, 3.0, 0.3), 'roof', bevel=0.04)
-        # lamp posts
-        for k in range(7):
-            x = -40 + k * 16
-            cyl((x, -24.2, 0), (x, -24.2, 8), 0.1, 'steel', seg=6)
-            box((x, -24.8, 7.9), (0.35, 1.5, 0.18), 'steel', bevel=0)
-        tree_row((-60, -34), (70, -34), 10)
-        tree_row((-60, 36), (70, 36), 10)
-        tree_row((-58, -20), (-58, 30), 10)
-        tree_row((68, -20), (68, 30), 10)
-        for at in ((-46, -12), (-44, 4), (-46, 10), (24, -18), (20, -24), (12, -24), (58, 2), (58, -8)):
+        for at in ((-40, -18), (24, -20), (56, 14)):
             tree(at)
 
 
