@@ -663,6 +663,7 @@ export const MIMICS = {
     { id: 'rake-demurrage', name: 'Rake loading and demurrage', level: 'L2', board: true, desc: 'Loading time of each rake, silo level at placement against loading time, demurrage by month and why rakes were late.' },
     { id: 'coal-quality', name: 'Coal quality and grade slippage', level: 'L1', board: true, desc: 'Ash and GCV on the silo feed, ash at each face, rakes by billed grade and the analyser against CIMFR samples.' },
     { id: 'safety-environment', name: 'Safety and environment · walls, PM10 and HEMM safety', level: 'L2', board: true, desc: 'East wall velocity and rain, PM10 at both stations, safety events this month and radar areas by velocity.' },
+    { id: 'twin-site', name: 'Opencast mine and CHP · whole site', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'The pit with its benches, drills, shovels, the dragline and dumpers on both haul ramps, the in-pit feeder breakers and the sump, the slope radars on the east wall, the CHP crushers and conveyors, the silos, the rapid loading system and the rake in one 3D twin' },
   ],
   water: [
     { id: 'complex-flow', name: 'Water complex · WTP, STP and CETP', level: 'L1', desc: 'The three plants on one screen: intake to distribution, sewage to reuse and industrial effluent to zero liquid discharge, with the key values and the open alert.' },

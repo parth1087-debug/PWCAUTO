@@ -21,7 +21,7 @@ const DEMO = {
   bottling: ['bottling'], glass: ['glass'],
   carbon: ['carbon'], sodaash: ['sodaash'],
   sugar: ['sugar'], dairy: ['dairy'],
-  coalmine: ['coalmine'], water: ['water'],
+  coalmine: ['coalmine', 'coalmine-twin'], water: ['water'],
   bess: ['bess', 'bess-twin'], datacenter: ['datacenter', 'datacenter-twin'],
 };
 const files = [...new Set([...SHARED, ...Object.values(DEMO).flat()])];
