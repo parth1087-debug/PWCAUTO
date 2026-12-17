@@ -22,6 +22,8 @@ import { AIRPORT_CQ, AIRPORT_LOSS_META, AIRPORT_ECON } from './airport.js';
 import { BATTERY_CQ, BATTERY_LOSS_META, BATTERY_ECON } from './battery.js';
 import { BOTTLING_CQ, BOTTLING_LOSS_META, BOTTLING_ECON } from './bottling.js';
 import { GLASS_CQ, GLASS_LOSS_META, GLASS_ECON } from './glass.js';
+import { CARBON_CQ, CARBON_LOSS_META, CARBON_ECON } from './carbon.js';
+import { SODAASH_CQ, SODAASH_LOSS_META, SODAASH_ECON } from './sodaash.js';
 
 export const EXTRA = {
   logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
@@ -46,4 +48,6 @@ export const EXTRA = {
   battery: { cq: BATTERY_CQ, loss: BATTERY_LOSS_META, econ: BATTERY_ECON },
   bottling: { cq: BOTTLING_CQ, loss: BOTTLING_LOSS_META, econ: BOTTLING_ECON },
   glass: { cq: GLASS_CQ, loss: GLASS_LOSS_META, econ: GLASS_ECON },
+  carbon: { cq: CARBON_CQ, loss: CARBON_LOSS_META, econ: CARBON_ECON },
+  sodaash: { cq: SODAASH_CQ, loss: SODAASH_LOSS_META, econ: SODAASH_ECON },
 };

@@ -265,6 +265,22 @@ export const EXTRA = {
     B('d-coldend', 'Cold end and quality board', [{ type: 'headline', ids: ['yield', 'first', 'seeds', 'brk'] }, { type: 'tag_trend', asset: 'SCN-01', tag: 'seeds' }, { type: 'tag_trend', asset: 'LEH-01', tag: 'dt' },
       { type: 'tag_trend', asset: 'CUT-01', tag: 'brk' }, { type: 'tag_trend', asset: 'SCN-01', tag: 'tin' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
   ],
+  carbon: [
+    /* Production head: grade, yield and reactor health shift by shift. */
+    B('d-reactors', 'Reactor shift board', [{ type: 'kpis', ids: ['yield', 'oil', 'iodine_ok', 'offgrade', 'avail'] }, { type: 'tag_trend', asset: 'RX-03', tag: 'iodine' }, { type: 'tag_trend', asset: 'RX-01', tag: 'yield' },
+      { type: 'live', assets: ['RX-01', 'RX-02', 'RX-03', 'RX-04', 'TK-01', 'TK-02'] }, { type: 'table', of: 'tags', tag: 'iodine', span: 'half' }, { type: 'alerts' }]),
+    /* Finishing and utilities head: filters, pellets, stack and power export. */
+    B('d-finishing', 'Filters, pellets and power watch', [{ type: 'headline', ids: ['offgrade', 'export', 'pm', 'kwht'] }, { type: 'tag_trend', asset: 'MUF-02', tag: 'bbd' }, { type: 'tag_trend', asset: 'STK-01', tag: 'pm' },
+      { type: 'tag_trend', asset: 'PEL-04', tag: 'fines' }, { type: 'tag_trend', asset: 'STG-01', tag: 'export' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
+  sodaash: [
+    /* Production head: towers, kilns and ammonia shift by shift. */
+    B('d-process', 'Process shift board', [{ type: 'kpis', ids: ['prod', 'nacl_util', 'nh3loss', 'coke', 'bd_ok'] }, { type: 'tag_trend', asset: 'CAR-04', tag: 'dp' }, { type: 'tag_trend', asset: 'LK-02', tag: 'co2' },
+      { type: 'live', assets: ['CAR-01', 'CAR-02', 'CAR-03', 'CAR-04', 'CAR-05', 'CAR-06', 'CAR-07'] }, { type: 'table', of: 'tags', tag: 'dp', span: 'half' }, { type: 'alerts' }]),
+    /* Energy manager: steam, cooling water and the outfall. */
+    B('d-utilities', 'Steam, cooling and outfall watch', [{ type: 'headline', ids: ['steam', 'kwht', 'nh3loss', 'avail'] }, { type: 'tag_trend', asset: 'CAL-02', tag: 'steam_sp' }, { type: 'tag_trend', asset: 'CTW-02', tag: 'approach' },
+      { type: 'tag_trend', asset: 'DS-03', tag: 'nh3_waste' }, { type: 'tag_trend', asset: 'DW-01', tag: 'nh3n' }, { type: 'asset_health' }, { type: 'pareto', source: 'losses' }]),
+  ],
 };
 
 export function seedAll(DEMOS, now = Date.now()) {

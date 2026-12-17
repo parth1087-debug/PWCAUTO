@@ -38,4 +38,6 @@ export const DEFAULT_USERS = [
   { id: 'battery', name: 'Smart Battery Cells · LFP gigafactory and pack line', role: 'Demo · Urjavan Cell Technologies, Hosur (fictional)', demos: ['battery'], color: '#3f7f6a' },
   { id: 'bottling', name: 'Smart Bottling · cola bottling plant', role: 'Demo · Deccan Springs Beverages, Pashamylaram (fictional)', demos: ['bottling'], color: '#a3302a' },
   { id: 'glass', name: 'Smart Float Glass · batch to cut sheet', role: 'Demo · Nirmal Float Glass, Bhachau (fictional)', demos: ['glass'], color: '#3d7f8c' },
+  { id: 'carbon', name: 'Smart Carbon Black · furnace reactors to pellets', role: 'Demo · Shyamal Carbon, Dahej', demos: ['carbon'], color: '#3c3f44' },
+  { id: 'sodaash', name: 'Smart Soda Ash · Solvay process', role: 'Demo · Sagarkhar Alkalis, Jafrabad', demos: ['sodaash'], color: '#4f8fa8' },
 ];
