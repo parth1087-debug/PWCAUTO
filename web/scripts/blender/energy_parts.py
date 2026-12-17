@@ -82,10 +82,16 @@ def pad(x0, y0, x1, y1, mat='gravel', h=0.06, **kw):
     emit(g_box(((x0 + x1) / 2, (y0 + y1) / 2, 0), (x1 - x0, y1 - y0, h), 0), mat, **kw)
 
 
+_road_n = [0]
+
+
 def road(p0, p1, w, mat='asphalt', z=0.04):
+    """Straight road or track stub (axis aligned). Each one sits a few mm higher than the last, so crossings
+    do not flicker."""
+    _road_n[0] += 1
     with ctx(unit='site', asset=None):
         (x0, y0), (x1, y1) = p0, p1
-        emit(g_box(((x0 + x1) / 2, (y0 + y1) / 2, 0), (max(w, abs(x1 - x0) + w), max(w, abs(y1 - y0) + w), z), 0), mat)
+        emit(g_box(((x0 + x1) / 2, (y0 + y1) / 2, 0), (max(w, abs(x1 - x0) + w), max(w, abs(y1 - y0) + w), z + 0.008 * _road_n[0]), 0), mat)
 
 
 def tree(at, s=1.0):
@@ -479,7 +485,7 @@ def run(build, views, default_out, collection='Plant'):
         import subprocess
         raw = os.path.abspath(out) + '.raw.glb'
         shutil.move(os.path.abspath(out), raw)
-        subprocess.run(['npx', '--yes', 'gltfpack@0.25.0', '-i', raw, '-o', os.path.abspath(out), '-cc', '-kn', '-ke', '-km'], check=True)
+        subprocess.run(['npx', '--yes', 'gltfpack@0.25.0', '-i', raw, '-o', os.path.abspath(out), '-cc', '-kn', '-ke', '-km', '-vp', '16'], check=True)
         os.remove(raw)
     print('wrote', out, os.path.getsize(out) // 1024, 'KB')
     if renders:
