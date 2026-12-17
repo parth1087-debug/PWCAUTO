@@ -546,6 +546,7 @@ export const MIMICS = {
     { id: 'distillery-performance', name: 'Distillery performance · fermentation, yield and ethanol', level: 'L2', board: true, desc: 'Alcohol in each fermenter, acidity and bacteria in fermenter 3, ethanol yield per tonne of molasses and the OMC supply plan.' },
     { id: 'zld-compliance', name: 'ZLD and compliance · spent wash balance and OCEMS', level: 'L2', board: true, desc: 'Spent wash made, evaporated and fired, buffer tank days, MEE steam economy and stack particulate against the consent.' },
     { id: 'cane-supply', name: 'Cane supply · arrivals, cane age, trash and recovery', level: 'L2', board: true, desc: 'Cane arrivals and crush rate, cane age against recovery, trash by circle and the yard queue by hour.' },
+    { id: 'twin-site', name: 'Sugar complex · whole site', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Cane yard and unloaders, carrier, shredder and fibrizer, the six-mill tandem, boiling house and sugar house, bagasse boilers and the 30 MW turbine, export bay, molasses tank, fermenters, distillation and the ZLD in one 3D twin' },
   ],
   dairy: [
     { id: 'htst-pasteuriser', name: 'HTST pasteuriser 2 · holding tube, FDV and diversions', level: 'L1', desc: 'Balance tank, regeneration, heating and cooling sections, the holding tube and the flow diversion valve of PAST-2, the temperature trace and every diversion this shift.' },
@@ -562,6 +563,7 @@ export const MIMICS = {
     { id: 'refrigeration-energy', name: 'Refrigeration and energy · kW per TR, cold rooms and kWh per kL', level: 'L2', board: true, desc: 'kW per TR of each compressor, cold room temperatures, electricity per kL for 30 days and the plant energy split.' },
     { id: 'powder-products', name: 'Powder and products · moisture, yields and holds', level: 'L2', board: true, desc: 'Powder moisture for 48 hours, product yields against standard, lots on hold and output by product.' },
     { id: 'procurement-quality', name: 'Procurement quality · routes, BMCs and farmer milk', level: 'L2', board: true, desc: 'Sour loads by route, BMC temperature on route 14, fat and SNF by route and power cuts at societies.' },
+    { id: 'twin-site', name: 'Dairy · whole plant', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Reception dock and silos, HTST pasteurisers, separators and homogeniser, pouch, UHT and curd packing, cold rooms and dispatch, butter, ghee and cheese, the evaporator and spray dryer, ammonia refrigeration, boiler and ETP in one 3D twin' },
   ],
   battery: [
     { id: 'formation-banks', name: 'Formation banks · state of all 15,360 channels', level: 'L1', desc: 'Every channel of the six formation banks by state (forming, idle, fault, pin check), channels out by bank, the racks of bank B3 with the failed power module and worn pins, cells lost per day and the open alert.' },
@@ -597,6 +599,7 @@ export const MIMICS = {
     { id: 'water-use', name: 'Water use ratio · users, rinser and trend', level: 'L2', board: true, desc: 'Water use ratio for 30 days, water by user, rinser flow with the line running and stopped, and the ratio by month.' },
     { id: 'energy-air', name: 'Energy and compressed air · kWh per 1,000 bottles and leaks', level: 'L2', board: true, desc: 'HP compressor load and leak share for 30 days, the power split, leaks by place and kWh per 1,000 bottles by month.' },
     { id: 'syrup-washer', name: 'Syrup, sugar and bottle washer', level: 'L2', board: true, desc: 'Washer caustic online and by titration, the sugar balance, syrup yield by batch and CIP cycles by circuit.' },
+    { id: 'twin-site', name: 'Bottling plant · whole site', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Water treatment, syrup room and CO₂ tank, PET line 1 from the blow moulder to the palletiser, the returnable glass line with the bottle washer, the can line, the warehouse and dispatch, air compressors, glycol chillers and the ETP in one 3D twin' },
   ],
   glass: [
     { id: 'furnace-crown', name: 'Furnace crown and regenerators · 14 thermocouples and 7 port pairs', level: 'L1', desc: 'Plan view of the float furnace with the firing side, crown temperature at every port on both sides, checker pressure loss of each regenerator chamber, the hottest crown points and the crown profile along the furnace.' },
@@ -613,6 +616,7 @@ export const MIMICS = {
     { id: 'tin-quality', name: 'Tin bath and tin defects', level: 'L2', board: true, desc: 'Bath O₂ and tin specks for 48 hours, O₂ by bay on the north side, tin defects by surface and by month.' },
     { id: 'lehr-breakage', name: 'Lehr and breakage at cutting', level: 'L2', board: true, desc: 'Breakage against the zone B difference, breaks by type and side, and lehr zone temperatures on both edges.' },
     { id: 'batch-cullet', name: 'Batch and cullet · recipe, moisture and cullet ratio', level: 'L2', board: true, desc: 'Cullet in batch and cullet return for 5 days, the batch recipe, batch moisture by day and cullet in batch by month.' },
+    { id: 'twin-site', name: 'Float line · whole site', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Batch house silos, weighing and mixer, the cross-fired melter with both regenerators, refiner and canal, the tin bath with its top rollers and N₂/H₂ plant, the lehr, scanner, cutting and stacking, the cullet return, stack and 66 kV incomer in one 3D twin' },
   ],
   carbon: [
     { id: 'reactor-line', name: 'Reactor 3 · burner, choke, quench and smoke temperature', level: 'L1', desc: 'Side view of reactor 3 coloured by smoke temperature, the oil, air, gas and quench values, the temperature profile along the reactor against normal, and grade values of all four reactors.' },
