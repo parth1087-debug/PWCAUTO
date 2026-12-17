@@ -405,7 +405,7 @@ def tower_cell(asset, x, y, w=7.0, d=7.0, h=5.5, heat='ct', spin=2.0, unit=None,
         r = min(w, d) * 0.42
         lathe((x, y, 1.15 + h), [(r, 0.0), (r, 0.3), (r * 0.93, 0.7), (r * 0.95, 1.8), (r * 1.03, 2.3)], 'white', seg=36)
         box((x + r * 0.75, y + r * 0.85, 1.15 + h), (0.9, 0.7, 0.7), 'blue', bevel=0.04)
-        with ctx(spin=f'y:{spin}', origin=(x, y, h + 2.4), name=f'{asset}.fan'):
+        with ctx(spin=f'y:{spin}', origin=(x, y, h + 2.4), name=f'{asset}.fan.{x:g}.{y:g}'):
             cyl((x, y, h + 2.2), (x, y, h + 2.6), 0.4, 'dark', seg=14)
             for b in range(6):
                 emit(fanblade((x, y, h + 2.4), b * 2 * math.pi / 6, 0.4, r * 0.9, 0.5), 'steel')
