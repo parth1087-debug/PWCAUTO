@@ -26,7 +26,7 @@ from lib import V, box, cyl, lathe, pipe, duct, emit, ctx, xf, new_panel, beam, 
 from lib import g_box, g_prism, g_frustum_rect, g_icosphere  # noqa: E402
 from cement_parts import (mats, quarters, g_bed, g_gear, motor, fan_centrifugal, cyclone, vrm, chimney, silo,  # noqa: E402
                           bag_filter, belt, gallery, bucket_elevator, hall, building, transformer, camera, tree,
-                          tree_row, car, truck)
+                          truck)
 
 # ---------------------------------------------------------------- layout
 KX0, KX1, KZ, KR = -24.0, 40.0, 9.5, 2.4       # kiln inlet / outlet x, axis height, shell radius (64 m x 4.8 m)
@@ -722,41 +722,13 @@ def utilities():
 
 # ---------------------------------------------------------------- site
 def site():
+    """Minimal site: one ground pad, the quarry yard, the dispatch truck yard with its exit stub, a few trees."""
     with ctx(unit='site', asset=None):
-        emit(g_box((-25, -14, -0.3), (302, 232, 0.3), 0), 'lawn')
-        roads = (((-172, -32), (124, -32), 7), ((-172, 92), (-20, 92), 6), ((-168, -126), (-168, 92), 6), ((124, -126), (124, 60), 6),
-                 ((-172, -126), (124, -126), 6), ((-52, -32), (-52, -60), 5), ((20, -32), (20, -40), 5), ((106.5, -32), (106.5, -44), 6),
-                 ((-150, 92), (-150, 60), 6), ((-20, 92), (-20, 60), 5), ((112, -32), (112, -28), 5))
-        for (p0, p1, w) in roads:
-            cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-            emit(g_box((cx, cy, 0), (max(w, abs(p1[0] - p0[0]) + w), max(w, abs(p1[1] - p0[1]) + w), 0.06), 0), 'asphalt')
-        emit(g_box((106.5, -112, 0), (34, 22, 0.07), 0), 'asphalt')       # truck yard
-        for (x0, y0, x1, y1) in ((-130, -28, 92, 60), (28, -80, 122, -38), (-100, -100, -52, -50), (-165, 48, -80, 88)):
-            emit(g_box(((x0 + x1) / 2, (y0 + y1) / 2, 0), (x1 - x0, y1 - y0, 0.09), 0), 'paving')
-        emit(g_box((-152, 82, 0), (40, 34, 0.08), 0), 'gravel')
-        # central control room, admin, workshop, labs, parking, gate
-        building(-16, -56, 4, -44, 9.0, 'site')
-        building(-130, -56, -110, -44, 7.0, 'site')
-        building(-52, 40, -36, 52, 6.0, 'site')
-        emit(g_box((-6, -66, 0), (22, 7, 0.08), 0), 'asphalt')
-        cols = ['white', 'blue', 'steel', 'redband', 'white', 'dark', 'steel', 'white']
-        for k in range(8):
-            car((-15 + k * 2.6, -66), math.pi / 2, cols[k])
-        box((-164, -36, 0), (2.4, 2.4, 3), 'wall', bevel=0.06)
-        box((-164, -36, 3), (3.0, 3.0, 0.3), 'roof', bevel=0.04)
-        box((-168, -35.5, 1.1), (6, 0.15, 0.15), 'redband', bevel=0)
-        for k in range(12):
-            x = -160 + k * 24
-            cyl((x, -36.6, 0), (x, -36.6, 9), 0.12, 'steel', seg=6)
-            box((x, -37.4, 8.9), (0.4, 1.8, 0.2), 'steel', bevel=0)
-        truck((40, -30.0), 0.0, body='bulker', cab='white')
-        truck((-110, -30.0), math.pi, body='flat', cab='blue')
-        tree_row((-174, -130), (122, -130), 12)
-        tree_row((-174, 98), (-10, 98), 12)
-        tree_row((-174, -120), (-174, 80), 12)
-        tree_row((128, -120), (128, 56), 12)
-        for at in ((-40, -40), (-48, -44), (8, -40), (-136, -40), (-120, -40), (-100, -40), (-80, -40), (12, 60), (24, 66),
-                   (0, 70), (-10, 64), (60, 70), (72, 64), (-34, 60), (-30, 70), (-140, -100), (-120, -110), (-90, -116), (60, -110), (40, -116)):
+        emit(g_box((-25, -14, -0.3), (302, 232, 0.3), 0), 'paving')
+        emit(g_box((-152, 82, 0), (40, 34, 0.08), 0), 'gravel')            # quarry yard by the crusher
+        emit(g_box((106.5, -112, 0), (34, 22, 0.07), 0), 'asphalt')       # truck yard under the packers
+        emit(g_box((124, -112, 0), (6, 22, 0.06), 0), 'asphalt')          # dispatch exit (stub)
+        for at in ((-40, -40), (8, -40), (12, 60), (-34, 60), (-140, -100), (60, -110)):
             tree(at)
 
 
