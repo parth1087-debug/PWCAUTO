@@ -538,6 +538,7 @@ def mats_extra():
     material('frp', '#8fa2ab', 0.1, 0.55)
     material('rubber', '#202226', 0.0, 0.8)
     material('panel', '#d3d6d0', 0.15, 0.5)
+    material('chips', '#b08a5a', 0.0, 0.95)
 
 
 def pad(x0, y0, x1, y1, mat='paving'):
