@@ -78,8 +78,8 @@ export const EXTRA = {
   ],
   cement: [
     /* Kiln head: is the kiln stable and efficient, is a stop coming, which setpoint to change? */
-    B('d-kiln', 'Kiln command view', [{ type: 'kpis', ids: ['krf', 'heat', 'fcao', 'udt', 'power', 'cost'] }, { type: 'tag_trend', asset: 'PH-01', tag: 'c4_draft' }, { type: 'tag_trend', asset: 'KL-01', tag: 'free_lime' },
-      { type: 'tag_trend', asset: 'KL-01', tag: 'shell_temp' }, { type: 'live', assets: ['KL-01', 'PH-01', 'ID-01', 'CL-01'] }, { type: 'setpoints' }, { type: 'alerts', assets: ['KL-01', 'PH-01', 'ID-01', 'CL-01'] }]),
+    B('d-kiln', 'Kiln command view', [{ type: 'kpis', ids: ['krf', 'heat', 'tsr', 'fcao', 'udt', 'power'] }, { type: 'tag_trend', asset: 'PH-01', tag: 'jam_index' }, { type: 'tag_trend', asset: 'HB-01', tag: 'sph' },
+      { type: 'tag_trend', asset: 'KL-01', tag: 'fcao_pred' }, { type: 'live', assets: ['KL-01', 'PH-01', 'PC-01', 'CL-01', 'AFR-01'] }, { type: 'setpoints' }, { type: 'alerts', assets: ['KL-01', 'PH-01', 'HB-01', 'CL-01', 'AFR-01'] }]),
   ],
   steel: [
     /* Mill manager: yield and utilisation vs target, cobble and gearbox risk, top losses. */
