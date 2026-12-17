@@ -31,8 +31,10 @@ import { RELATIONS as fertilizers } from './fertilizers.js';
 import { RELATIONS as pdm } from './pdm.js';
 import { RELATIONS as chips } from './chips.js';
 import { RELATIONS as airport } from './airport.js';
+import { RELATIONS as sugar } from './sugar.js';
+import { RELATIONS as dairy } from './dairy.js';
 export { REL_LABEL };
-export const ONTOLOGY = { ems, textiles, pipes, auto, cement, steel, 'pharma-api': pharmaApi, 'pharma-formulation': pharmaFormulation, solar, wind, lgb, tyre, power, chemicals, safety, 'sheet-vision': sheetVision, conveyor, logbook, cables, biscuits, cmms, oee, copper, aluminium, refinery, automobile, 'pulp-fibre': pulpFibre, 'pulp-paper': pulpPaper, fertilizers, pdm, chips, airport };
+export const ONTOLOGY = { ems, textiles, pipes, auto, cement, steel, 'pharma-api': pharmaApi, 'pharma-formulation': pharmaFormulation, solar, wind, lgb, tyre, power, chemicals, safety, 'sheet-vision': sheetVision, conveyor, logbook, cables, biscuits, cmms, oee, copper, aluminium, refinery, automobile, 'pulp-fibre': pulpFibre, 'pulp-paper': pulpPaper, fertilizers, pdm, chips, airport, sugar, dairy };
 /** Relations of one asset: { up: [...], down: [...] } each { asset, rel, note }. */
 export function relationsOf(demoId, assetId) {
   const all = ONTOLOGY[demoId] || [];

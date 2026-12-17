@@ -241,6 +241,22 @@ export const EXTRA = {
       { type: 'table', of: 'tags', tag: 'kw', assets: ['BFP-A', 'BFP-B', 'CWP-A', 'CWP-B', 'ID-A', 'ID-B', 'PA-A', 'PA-B', 'FD-A', 'FD-B', 'MILL-A', 'MILL-B', 'MILL-C', 'MILL-D', 'ESP-01'], limit: 8 },
       { type: 'tag_trend', asset: 'BFP-A', tag: 'recirc_flow' }, { type: 'energy' }, { type: 'alerts', assets: ['BFP-A', 'BFP-B', 'ID-A', 'ID-B', 'CT-01', 'UAT-01'] }]),
   ],
+  sugar: [
+    /* Mill and boiling house in-charge: extraction, steam and the open alerts. */
+    B('d-mill', 'Mill and boiling house shift board', [{ type: 'kpis', ids: ['recovery', 'rme', 'polbag', 'steam', 'mte'] }, { type: 'tag_trend', asset: 'MT-01', tag: 'pol_bag' }, { type: 'tag_trend', asset: 'MILL-4', tag: 'wear' },
+      { type: 'tag_trend', asset: 'EVAP-01', tag: 'steam_cane' }, { type: 'live', assets: ['MILL-1', 'MILL-2', 'MILL-3', 'MILL-4', 'MILL-5', 'MILL-6'] }, { type: 'table', of: 'tags', tag: 'load', span: 'half' }, { type: 'alerts' }]),
+    /* Distillery and cogen heads: fermentation, export and ZLD. */
+    B('d-distillery', 'Cogen, distillery and ZLD watch', [{ type: 'headline', ids: ['export', 'blr_eff', 'fe', 'yield'] }, { type: 'tag_trend', asset: 'GRID-01', tag: 'export' }, { type: 'tag_trend', asset: 'FER-3', tag: 'alc' },
+      { type: 'tag_trend', asset: 'BLR-02', tag: 'eff' }, { type: 'tag_trend', asset: 'IB-01', tag: 'stock' }, { type: 'asset_health' }, { type: 'table', of: 'tags', tag: 'alc', span: 'half' }]),
+  ],
+  dairy: [
+    /* Production and QA shift in-charge: pasteurisers, CIP and packing. */
+    B('d-process', 'Process and food safety shift board', [{ type: 'kpis', ids: ['handled', 'loss', 'complaints', 'cip_time', 'fat_rec'] }, { type: 'tag_trend', asset: 'PAST-2', tag: 'fdv' }, { type: 'tag_trend', asset: 'CIP-3', tag: 'ret' },
+      { type: 'live', assets: ['PAST-1', 'PAST-2', 'PAST-3', 'CIP-1', 'CIP-2', 'CIP-3'] }, { type: 'table', of: 'tags', tag: 'temp', span: 'half' }, { type: 'alerts' }]),
+    /* Engineering manager: refrigeration, cold rooms and powder plant. */
+    B('d-utilities', 'Refrigeration and powder plant watch', [{ type: 'headline', ids: ['kwh', 'steam', 'snf_rec', 'cip_chem'] }, { type: 'tag_trend', asset: 'NH3-2', tag: 'kwtr' }, { type: 'tag_trend', asset: 'CS-2', tag: 'temp' },
+      { type: 'tag_trend', asset: 'SPD-1', tag: 'moist' }, { type: 'tag_trend', asset: 'GHE-1', tag: 'residue' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
 };
 
 export function seedAll(DEMOS, now = Date.now()) {
