@@ -5,6 +5,7 @@
    so every plant gets its own numbers. Style: short sentences, active voice, one idea per sentence. */
 import LGB_HELP from './help-lgb.js';
 import TYRE_HELP from './help-tyre.js';
+import CEMENT_HELP from './help-cement.js';
 import { MIMICS } from './mimics.js';
 import { CATALOGUE } from './sections.js';
 import { dashName } from './artefacts.js';
@@ -1350,6 +1351,11 @@ for (const [k, o] of Object.entries(LGB_HELP)) MIMIC['lgb/' + k] = LG(o);
 const TY = o => AB({ audience: o.audience || 'The COO, the plant heads, the energy head and the quality head.',
   measured: o.measured || 'Process values come from the PLCs of the mixers, extruders, calenders, building machines and presses, energy from the meters and utility controllers, and verdicts from the test, X-ray and camera stations. The cause and the value in rupees are findings of the agent. All values on this board are demo values.', ...o });
 for (const [k, o] of Object.entries(TYRE_HELP)) MIMIC['tyre/' + k] = TY(o);
+/* Aravali Cement boards of the 15 brochure use cases. Entries are in help-cement.js. */
+const CE = o => AB({ audience: o.audience || 'The plant head, the process head and the energy, quality and maintenance heads.',
+  measured: o.measured || 'Process values come from the DCS, the lab (XRF, free lime, Blaine and strength), the cross-belt analyser, the cameras and the energy meters. Predictions, root causes and the value in rupees are model findings. All values on this board are demo values.', ...o });
+for (const [k, o] of Object.entries(CEMENT_HELP.boards)) MIMIC['cement/' + k] = CE(o);
+for (const [k, o] of Object.entries(CEMENT_HELP.views)) MIMIC['cement/' + k] = o;
 
 /* Which assets are on the other drawings (area overviews show the full plant, so they have no list). */
 const ON = {

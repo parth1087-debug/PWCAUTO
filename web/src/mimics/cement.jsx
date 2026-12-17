@@ -7,14 +7,14 @@ function KilnLine({ c }) {
   const cyc = [[70, 60], [175, 120], [70, 190], [175, 255], [70, 325]]; // stage 1 (top) … 5
   return (
     <Mimic c={c} w={1280} h={700}>
-      <Title x={24} y={30}>Kiln line 1 · 6,000 tpd</Title>
+      <Title x={24} y={30}>Kiln line 1 · 7,200 tpd · string 2 of the preheater</Title>
       <Zone x={40} y={40} w={290} h={420} label="5-stage preheater" />
       {/* gas up (flue), meal down (material) */}
       <Pipe d="M300 440 V400 H250 V300 H150 V230 H250 V160 H150 V95 H120 V40 H380" kind="flue" w={10} speed={1.3} />
       <Pipe d="M95 140 V180 M200 205 V245 M95 270 V315 M200 345 V380 M95 410 V470 L380 520" kind="material" w={5} speed={0.7} />
       {cyc.map(([x, y], i) => <g key={i}><Equip a="PH-01" x={x} y={y} w={52} h={88} noId><Cyclone x={x} y={y} w={52} h={88} /></Equip><Lbl x={x + 26} y={y + 50} anchor="middle" size={10} bold>C{i + 1}</Lbl></g>)}
-      <Val a="PH-01" t="c4_draft" x={236} y={258} label="C4 draft" w={92} />
-      <Val a="PH-01" t="c5_outlet_temp" x={128} y={410} label="C5 outlet" w={92} />
+      <Val a="PH-01" t="c4_draft" x={236} y={258} label="S2 C4 draft" w={92} />
+      <Val a="PH-01" t="c5_outlet_temp" x={128} y={410} label="S2 C5 outlet" w={92} />
       <Val a="PH-01" t="ph_o2" x={236} y={60} label="PH outlet O₂" w={92} />
       {/* calciner */}
       <Equip a="PH-01" x={290} y={300} w={40} h={130} label="Calciner"><Vessel x={290} y={300} w={40} h={130} flame /></Equip>
@@ -25,7 +25,7 @@ function KilnLine({ c }) {
       <rect x={548} y={20} width={24} height={44} rx={3} className="m-body" /><rect x={548} y={20} width={24} height={44} rx={3} className="m-edge" /><Lbl x={580} y={44} muted size={10}>to raw mill / bag house</Lbl>
       <Val a="ID-01" t="speed" x={510} y={120} w={92} /><Val a="ID-01" t="power" x={510} y={160} w={92} /><Val a="ID-01" t="vibration" x={510} y={200} w={92} />
       {/* kiln */}
-      <Equip a="KL-01" x={380} y={470} w={560} h={70} label="Rotary kiln 4.75 × 72 m" sub="3 tyres · 3.6 rpm"><Drum x={380} y={470} len={560} dia={70} angle={3.5} on={run} hot /></Equip>
+      <Equip a="KL-01" x={380} y={470} w={560} h={70} label="Rotary kiln 5.0 × 64 m" sub="2 tyres · 3.27 rpm"><Drum x={380} y={470} len={560} dia={70} angle={3.5} on={run} hot tyres={2} /></Equip>
       <Flame x={955} y={540} s={22} />
       <Lbl x={960} y={590} muted size={10}>Main burner · coal + AFR</Lbl>
       <Val a="KL-01" t="feed" x={380} y={590} label="Kiln feed" w={100} big />
@@ -45,8 +45,8 @@ function KilnLine({ c }) {
       <Conveyor x={1240} y={560} len={30} />
       {/* quality strip */}
       <Zone x={980} y={40} w={280} h={190} label="Quality and stability" />
-      <Val a="KL-01" t="free_lime" x={996} y={70} label="Free lime (XRF, hourly)" w={150} big />
-      <BarInd a="KL-01" t="free_lime" x={1170} y={70} h={110} label="Free lime" />
+      <Val a="KL-01" t="fcao_pred" x={996} y={70} label="Free lime (AI, 15 min)" w={150} big />
+      <BarInd a="KL-01" t="fcao_pred" x={1170} y={70} h={110} label="Free lime" />
       <Gauge a="PH-01" t="ph_o2" x={1070} y={190} r={30} min={0} max={8} label="Inlet O₂" />
     </Mimic>
   );

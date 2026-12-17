@@ -1,10 +1,10 @@
 /* Sidebar sections. Decision boards tell a story and prompt a decision (briefings, RCA, recommendations, plans, capex).
    Monitoring is for watching the plant live (live KPI boards, SCADA-like views, networks, trends).
    A curated catalogue per plant sets { section, group, order } on seeded artefacts; other artefacts are classified by type. */
-export const SECTION_LABEL = { decision: 'Decision boards', monitoring: 'Monitoring', overview: 'Overview', production: 'Production', quality: 'Quality', maintenance: 'Maintenance', utility: 'Utility and energy', power: 'Power and utilities', vision: 'Vision quality', process: 'Production and process', energy: 'Energy and utilities', qv: 'Quality and vision', twins: '3D twins' };
+export const SECTION_LABEL = { decision: 'Decision boards', monitoring: 'Monitoring', overview: 'Overview', production: 'Production', quality: 'Quality', maintenance: 'Maintenance', utility: 'Utility and energy', power: 'Power and utilities', vision: 'Vision quality', process: 'Production and process', energy: 'Energy and utilities', qv: 'Quality and vision', twins: '3D twins', 'c-raw': 'Raw side', 'c-pyro': 'Pyro · preheater, kiln, cooler', 'c-mill': 'Cement mill and dispatch', 'c-plant': 'Plant-wide · energy, maintenance, safety' };
 /* A plant can have its own sidebar sections (Prince Pipes: the five heads of the management review). The others use the two default sections. */
 const DEFAULT_SECTIONS = ['twins', 'decision', 'monitoring'];
-export const DEMO_SECTIONS = { pipes: ['twins', 'overview', 'production', 'quality', 'maintenance', 'utility'], lgb: ['twins', 'power', 'vision'], tyre: ['twins', 'process', 'energy', 'qv'], steel: ['twins', 'decision', 'monitoring'] };
+export const DEMO_SECTIONS = { pipes: ['twins', 'overview', 'production', 'quality', 'maintenance', 'utility'], lgb: ['twins', 'power', 'vision'], tyre: ['twins', 'process', 'energy', 'qv'], steel: ['twins', 'decision', 'monitoring'], cement: ['overview', 'c-raw', 'c-pyro', 'c-mill', 'c-plant', 'twins'] };
 export const sectionsFor = demoId => DEMO_SECTIONS[demoId] || DEFAULT_SECTIONS;
 
 /* artefact key (without the '<demo>-' prefix) → [section, group, order, name?] */
@@ -933,6 +933,53 @@ export const CATALOGUE = {
     'form-jar-test': ['monitoring', 'Rounds and checks', 15],
     'form-plant-round': ['monitoring', 'Rounds and checks', 16],
     'form-chlorine-tonner': ['monitoring', 'Rounds and checks', 17],
+  },
+  cement: {
+    'mimic-value-map': ['overview', 'Start here', 1, 'Your plant mapped to value · 15 AI use cases'],
+    'page': ['overview', 'Start here', 2, 'Cement briefing · the plant on one page'],
+    'rca': ['overview', 'Act now', 3, 'Alerts · root cause and action'],
+    'setpoints': ['overview', 'Act now', 4, 'Setpoint advisor · golden band steps'],
+    'd-kiln': ['overview', 'Act now', 5],
+    'overview': ['overview', 'Plant', 6, 'Plant overview · live'],
+    'kpis': ['overview', 'Plant', 7, 'KPI scorecard · value per plant'],
+    'mimic-plant-flow': ['overview', 'Plant', 8],
+    'realtime': ['overview', 'Plant', 9],
+    'cost': ['overview', 'Plant', 10, 'Kiln and mill losses in ₹'],
+    'mimic-raw-mix': ['c-raw', 'Use cases', 1, '01 · Raw mix optimisation'],
+    'mimic-belt-vision': ['c-raw', 'Use cases', 2, '02 · Conveyor belt vision'],
+    'mimic-mill-circuit': ['c-raw', 'Process views', 3],
+    'form-conveyor-safety': ['c-raw', 'Rounds', 4],
+    'mimic-cyclone-jam': ['c-pyro', 'Use cases', 1, '03 · Cyclone jamming prediction'],
+    'mimic-kiln-tsr': ['c-pyro', 'Use cases', 2, '04 · Kiln and TSR optimisation'],
+    'mimic-clinker-quality': ['c-pyro', 'Use cases', 3, '05 · Free lime and C₃S every 15 min'],
+    'mimic-ring-formation': ['c-pyro', 'Use cases', 4, '06 · Ring formation prediction'],
+    'mimic-refractory-life': ['c-pyro', 'Use cases', 5, '07 · Refractory lining life'],
+    'mimic-whrs': ['c-pyro', 'Use cases', 6, '08 · WHRS power optimisation'],
+    'mimic-heat-balance': ['c-pyro', 'Heat, fuel and the shell', 7],
+    'mimic-kiln-scanner': ['c-pyro', 'Heat, fuel and the shell', 8],
+    'mimic-coal-mill': ['c-pyro', 'Heat, fuel and the shell', 9],
+    'mimic-kiln-line': ['c-pyro', 'Process views', 10],
+    'mimic-kiln-stability': ['c-pyro', 'Process views', 11],
+    'form-kiln-shift-log': ['c-pyro', 'Rounds', 12],
+    'form-clinker-sample': ['c-pyro', 'Rounds', 13],
+    'mimic-blaine': ['c-mill', 'Use cases', 1, '09 · Blaine prediction'],
+    'mimic-mill-sec': ['c-mill', 'Use cases', 2, '10 · Cement mill power'],
+    'mimic-strength': ['c-mill', 'Use cases', 3, '11 · Cement strength prediction'],
+    'mimic-ball-media': ['c-mill', 'Cement mills', 4],
+    'mimic-mill-performance': ['c-mill', 'Cement mills', 5],
+    'quality': ['c-mill', 'Cement mills', 6, 'Clinker and cement quality · live'],
+    'mimic-dispatch-packing': ['c-mill', 'Packing and dispatch', 7],
+    'mimic-bag-inspection': ['c-mill', 'Packing and dispatch', 8],
+    'mimic-power-mix': ['c-plant', 'Use cases', 1, '12 · Power mix optimisation'],
+    'mimic-pdm-fleet': ['c-plant', 'Use cases', 2, '13 · Predictive maintenance'],
+    'mimic-ppe-vision': ['c-plant', 'Use cases', 3, '14 · Vision-based safety'],
+    'mimic-cpp-apc': ['c-plant', 'Use cases', 4, '15 · Captive power plant APC and NHR'],
+    'mimic-heat-power': ['c-plant', 'Energy and CO₂', 5],
+    'energy': ['c-plant', 'Energy and CO₂', 6, 'Heat, power and CO₂ · live'],
+    'mimic-emissions-env': ['c-plant', 'Energy and CO₂', 7],
+    'maintenance': ['c-plant', 'Maintenance', 8, 'Asset health and remaining life'],
+    'twin': ['c-plant', 'Maintenance', 9],
+    'mimic-cement-vision': ['c-plant', 'Safety and vision', 10],
   },
 };
 
