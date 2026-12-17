@@ -313,6 +313,22 @@ export const EXTRA = {
     B('d-stp', 'STP and CETP watch', [{ type: 'headline', ids: ['stp_comp', 'etp_comp', 'kwh_stp', 'reuse'] }, { type: 'tag_trend', asset: 'ETP-OUT', tag: 'cod' }, { type: 'tag_trend', asset: 'SBR-02', tag: 'do' },
       { type: 'tag_trend', asset: 'BL-02', tag: 'kw' }, { type: 'tag_trend', asset: 'RO-01', tag: 'dp' }, { type: 'live', assets: ['SBR-01', 'SBR-02', 'SBR-03', 'SBR-04', 'STP-OUT', 'ETP-OUT'] }, { type: 'asset_health' }]),
   ],
+  bess: [
+    /* Dispatch lead: schedule, available power and DSM each day. */
+    B('d-dispatch', 'Dispatch and availability board', [{ type: 'kpis', ids: ['sched', 'dsm', 'avail', 'rte'] }, { type: 'tag_trend', asset: 'PPC-01', tag: 'short' }, { type: 'tag_trend', asset: 'PPC-01', tag: 'avail_mw' },
+      { type: 'tag_trend', asset: 'PCS-11', tag: 'igbt' }, { type: 'live', assets: ['PPC-01', 'POI-01', 'PCS-11', 'A-09', 'B-13', 'C-24'] }, { type: 'alerts' }]),
+    /* O&M head: cell temperature, voltage and SoC balance across the containers. */
+    B('d-cells', 'Battery health watch', [{ type: 'headline', ids: ['tspread', 'fade', 'avail', 'mttr'] }, { type: 'tag_trend', asset: 'C-24', tag: 't_spread' }, { type: 'tag_trend', asset: 'A-09', tag: 'air' },
+      { type: 'tag_trend', asset: 'B-13', tag: 'soc_spread' }, { type: 'tag_trend', asset: 'D-33', tag: 'soh_min' }, { type: 'table', of: 'tags', tag: 't_max', span: 'half' }, { type: 'asset_health' }]),
+  ],
+  datacenter: [
+    /* Shift engineer: rack inlets, CRAH units and SLA in the four halls. */
+    B('d-halls', 'Data hall shift board', [{ type: 'kpis', ids: ['sla', 'pue', 'redund', 'util'] }, { type: 'tag_trend', asset: 'HALL-2', tag: 'cold_max' }, { type: 'tag_trend', asset: 'CRAH-H2-06', tag: 'airflow' },
+      { type: 'tag_trend', asset: 'RPP-H3', tag: 'max_branch' }, { type: 'live', assets: ['HALL-1', 'HALL-2', 'HALL-3', 'HALL-4'] }, { type: 'table', of: 'tags', tag: 'cold_max', span: 'half' }, { type: 'alerts' }]),
+    /* Mechanical lead: chiller plant, towers and night PUE. */
+    B('d-cooling', 'Cooling plant watch', [{ type: 'headline', ids: ['kwtr', 'pue', 'wue', 'carbon'] }, { type: 'tag_trend', asset: 'CHP-01', tag: 'kw_tr' }, { type: 'tag_trend', asset: 'CH-03', tag: 'approach' },
+      { type: 'tag_trend', asset: 'SITE-01', tag: 'pue_night' }, { type: 'tag_trend', asset: 'HALL-4', tag: 'bypass' }, { type: 'asset_health' }, { type: 'pareto', source: 'losses' }]),
+  ],
 };
 
 export function seedAll(DEMOS, now = Date.now()) {

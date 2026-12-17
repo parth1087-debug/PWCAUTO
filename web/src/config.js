@@ -44,4 +44,6 @@ export const DEFAULT_USERS = [
   { id: 'dairy', name: 'Smart Dairy · milk and milk products', role: 'Demo · Tapiganga Milk Union, Vyara', demos: ['dairy'], color: '#3f7fa6' },
   { id: 'coalmine', name: 'Smart Coal Mine · opencast mine and CHP', role: 'Demo · Brahmani Coal Mining, Nandira OCP', demos: ['coalmine'], color: '#3d4148' },
   { id: 'water', name: 'Smart Water · WTP, STP and CETP', role: 'Demo · Indrayani Jal Seva, Talegaon', demos: ['water'], color: '#2a7fa8' },
+  { id: 'bess', name: 'Smart BESS · grid-scale battery storage', role: 'Demo · Marudhar Storage, Bhadla', demos: ['bess'], color: '#3f7f6a' },
+  { id: 'datacenter', name: 'Smart Data Centre · Tier III colocation', role: 'Demo · Konkan DataVault, Navi Mumbai', demos: ['datacenter'], color: '#4b5fa8' },
 ];

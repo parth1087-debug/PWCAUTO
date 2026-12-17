@@ -28,6 +28,8 @@ import { SUGAR_CQ, SUGAR_LOSS_META, SUGAR_ECON } from './sugar.js';
 import { DAIRY_CQ, DAIRY_LOSS_META, DAIRY_ECON } from './dairy.js';
 import { COALMINE_CQ, COALMINE_LOSS_META, COALMINE_ECON } from './coalmine.js';
 import { WATER_CQ, WATER_LOSS_META, WATER_ECON } from './water.js';
+import { BESS_CQ, BESS_LOSS_META, BESS_ECON } from './bess.js';
+import { DC_CQ, DC_LOSS_META, DC_ECON } from './datacenter.js';
 
 export const EXTRA = {
   logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
@@ -58,4 +60,6 @@ export const EXTRA = {
   dairy: { cq: DAIRY_CQ, loss: DAIRY_LOSS_META, econ: DAIRY_ECON },
   coalmine: { cq: COALMINE_CQ, loss: COALMINE_LOSS_META, econ: COALMINE_ECON },
   water: { cq: WATER_CQ, loss: WATER_LOSS_META, econ: WATER_ECON },
+  bess: { cq: BESS_CQ, loss: BESS_LOSS_META, econ: BESS_ECON },
+  datacenter: { cq: DC_CQ, loss: DC_LOSS_META, econ: DC_ECON },
 };

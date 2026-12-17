@@ -24,6 +24,8 @@ import chips from './demos/chips.js';
 import airport from './demos/airport.js';
 import coalmine from './demos/coalmine.js';
 import water from './demos/water.js';
+import bess from './demos/bess.js';
+import datacenter from './demos/datacenter.js';
 import aluminium from './demos/aluminium.js';
 import refinery from './demos/refinery.js';
 import automobile from './demos/automobile.js';
@@ -48,5 +50,5 @@ export { ONTOLOGY, REL_LABEL, relationsOf, trace } from './ontology/index.js';
 export { plantBrief, plantDocs, policiesText, skillSteps } from './knowledge.js';
 
 /** Add a new industry demo by creating shared/demos/<id>.js and listing it here. */
-export const DEMOS = { auto, cement, steel, 'pharma-api': pharmaApi, 'pharma-formulation': pharmaFormulation, solar, wind, pipes, lgb, tyre, ems, power, chemicals, safety, 'sheet-vision': sheetVision, conveyor, logbook, textiles, cables, biscuits, cmms, oee, copper, aluminium, refinery, automobile, 'pulp-fibre': pulpFibre, 'pulp-paper': pulpPaper, fertilizers, pdm, chips, airport, battery, bottling, glass, carbon, sodaash, sugar, dairy, coalmine, water };
+export const DEMOS = { auto, cement, steel, 'pharma-api': pharmaApi, 'pharma-formulation': pharmaFormulation, solar, wind, pipes, lgb, tyre, ems, power, chemicals, safety, 'sheet-vision': sheetVision, conveyor, logbook, textiles, cables, biscuits, cmms, oee, copper, aluminium, refinery, automobile, 'pulp-fibre': pulpFibre, 'pulp-paper': pulpPaper, fertilizers, pdm, chips, airport, battery, bottling, glass, carbon, sodaash, sugar, dairy, coalmine, water, bess, datacenter };
 export const DEMO_LIST = Object.values(DEMOS).map(d => ({ id: d.id, name: d.name, industry: d.industry, company: d.company, site: d.site }));
