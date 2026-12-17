@@ -3,3 +3,4 @@ web/dist/
 web/dist-single/
 .DS_Store
 data/
+.claude/worktrees/
