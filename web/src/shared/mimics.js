@@ -712,6 +712,6 @@ export const MIMICS = {
     { id: 'capacity-sla', name: 'Capacity and SLA · power, space and breaches', level: 'L1', board: true, desc: 'Design, sold and used MW by hall, thermal SLA minutes by month, racks above contract and redundancy held.' },
     { id: 'power-resilience', name: 'Power resilience · UPS batteries, DG sets and fuel', level: 'L2', board: true, desc: 'Worst battery block for 30 days, autonomy by UPS, DG day tanks and start times.' },
     { id: 'carbon-renewables', name: 'Carbon and renewables', level: 'L2', board: true, desc: 'Renewable share by hour, power by source, carbon per MWh of IT energy by month and carbon by customer.' },
-    { id: 'twin-dc-campus', name: 'Data centre campus · halls, power and cooling', level: 'L1', section: 'twins', group: 'Site', order: 1, desc: 'Four data halls with rack rows and CRAH units, the UPS annex, chiller yard and towers, DG yard and fuel farm and the 110 kV substation in one 3D twin; cutaway colours racks by inlet temperature' },
+    { id: 'twin-dc-campus', name: 'Data centre campus · halls, power and cooling', level: 'L1', section: 'twins', group: 'Site', order: 1, desc: 'Four data halls with rack rows and CRAH units, the UPS and battery annex, chiller plant and towers, DG yard and fuel farm and the 110 kV substation in one 3D twin; cutaway opens the halls and UPS rooms, thermal colours racks by inlet temperature' },
   ],
 };
