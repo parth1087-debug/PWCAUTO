@@ -105,9 +105,9 @@ export const MIMICS = {
   wind: [
     { id: 'wind-farm', name: 'Wind farms · turbine layout', level: 'L1', desc: 'Turbines on feeders with power, wind and state.' },
     { id: 'nacelle', name: 'MP-WTG-07 · nacelle twin', level: 'L3', desc: 'Rotor, main bearing, gearbox, generator, converter and yaw with live values.' },
-    { id: 'twin-muppandal', name: 'Muppandal wind farm', level: 'L1', section: 'twins', group: 'Farms', order: 1, desc: 'Five turbines, met mast and pooling substation in 3D with live rotor speed and yaw' },
-    { id: 'twin-jaisalmer', name: 'Jaisalmer wind farm', level: 'L1', section: 'twins', group: 'Farms', order: 2, desc: 'Five turbines, met mast and pooling substation in 3D with live rotor speed and yaw' },
-    { id: 'twin-kutch', name: 'Kutch wind farm', level: 'L1', section: 'twins', group: 'Farms', order: 3, desc: 'Five turbines, met mast and pooling substation in 3D with live rotor speed and yaw' },
+    { id: 'twin-muppandal', name: 'Muppandal wind farm', level: 'L1', section: 'twins', group: 'Farms', order: 1, desc: 'Five turbines, met mast and pooling substation in 3D with live power and wind readings; rotors turn while the turbine runs' },
+    { id: 'twin-jaisalmer', name: 'Jaisalmer wind farm', level: 'L1', section: 'twins', group: 'Farms', order: 2, desc: 'Five turbines, met mast and pooling substation in 3D with live power and wind readings; rotors turn while the turbine runs' },
+    { id: 'twin-kutch', name: 'Kutch wind farm', level: 'L1', section: 'twins', group: 'Farms', order: 3, desc: 'Five turbines, met mast and pooling substation in 3D with live power and wind readings; rotors turn while the turbine runs' },
   ],
   ems: [
     { id: 'energy-flow', name: 'Energy flow · campus overview', level: 'L1', desc: 'Grid, solar and DG to utilities and loads.' },
