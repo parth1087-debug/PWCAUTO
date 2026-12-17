@@ -20,7 +20,7 @@ const DEMO = {
   battery: ['battery', 'battery-twin'],
   bottling: ['bottling'], glass: ['glass'],
   carbon: ['carbon'], sodaash: ['sodaash'],
-  sugar: ['sugar', 'sugar-twin'], dairy: ['dairy'],
+  sugar: ['sugar', 'sugar-twin'], dairy: ['dairy', 'dairy-twin'],
   coalmine: ['coalmine'], water: ['water'],
   bess: ['bess', 'bess-twin'], datacenter: ['datacenter', 'datacenter-twin'],
 };

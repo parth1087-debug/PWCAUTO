@@ -563,6 +563,7 @@ export const MIMICS = {
     { id: 'refrigeration-energy', name: 'Refrigeration and energy · kW per TR, cold rooms and kWh per kL', level: 'L2', board: true, desc: 'kW per TR of each compressor, cold room temperatures, electricity per kL for 30 days and the plant energy split.' },
     { id: 'powder-products', name: 'Powder and products · moisture, yields and holds', level: 'L2', board: true, desc: 'Powder moisture for 48 hours, product yields against standard, lots on hold and output by product.' },
     { id: 'procurement-quality', name: 'Procurement quality · routes, BMCs and farmer milk', level: 'L2', board: true, desc: 'Sour loads by route, BMC temperature on route 14, fat and SNF by route and power cuts at societies.' },
+    { id: 'twin-site', name: 'Dairy · whole plant', level: 'L1', section: 'twins', group: 'Process', order: 1, desc: 'Reception dock and silos, HTST pasteurisers, separators and homogeniser, pouch, UHT and curd packing, cold rooms and dispatch, butter, ghee and cheese, the evaporator and spray dryer, ammonia refrigeration, boiler and ETP in one 3D twin' },
   ],
   battery: [
     { id: 'formation-banks', name: 'Formation banks · state of all 15,360 channels', level: 'L1', desc: 'Every channel of the six formation banks by state (forming, idle, fault, pin check), channels out by bank, the racks of bank B3 with the failed power module and worn pins, cells lost per day and the open alert.' },
