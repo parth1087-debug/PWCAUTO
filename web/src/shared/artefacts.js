@@ -336,6 +336,14 @@ export const EXTRA = {
     B('d-gate', 'Gate and road watch', [{ type: 'headline', ids: ['speed', 'intr', 'far', 'avoided'] }, { type: 'tag_trend', asset: 'CAM-RD-01', tag: 'speed_max' }, { type: 'tag_trend', asset: 'ANPR-G1', tag: 'entries' },
       { type: 'tag_trend', asset: 'ANPR-G2', tag: 'on_site' }, { type: 'tag_trend', asset: 'EDGE-01', tag: 'gpu_util' }, { type: 'asset_health' }]),
   ],
+  newconveyor: [
+    /* Head RMHS: belts, lumps and objects with their clips, shift by shift. */
+    B('d-belts', 'Belt and ore flow shift board', [{ type: 'kpis', ids: ['avail', 'bdt', 'chute', 'mtta'] }, { type: 'tag_trend', asset: 'CAM-BH-01', tag: 'cuts' }, { type: 'tag_trend', asset: 'CAM-LOB-01', tag: 'lumps_h' },
+      { type: 'tag_trend', asset: 'CAM-FOD-01', tag: 'objects' }, { type: 'live', assets: ['BC-101', 'BC-104', 'BC-210', 'CAM-LOB-01', 'CAM-FOD-01', 'CAM-BH-01'] }, { type: 'alerts' }]),
+    /* Sinter and CPP: pan conveyor wheels and lips, coal size. */
+    B('d-vision', 'Pan conveyor and coal size watch', [{ type: 'headline', ids: ['spill', 'coal_spec', 'caught', 'far'] }, { type: 'tag_trend', asset: 'CAM-PC-W', tag: 'wobble' }, { type: 'tag_trend', asset: 'CAM-PC-C', tag: 'lip_def' },
+      { type: 'tag_trend', asset: 'CAM-PSD-01', tag: 'lt10' }, { type: 'tag_trend', asset: 'CR-02', tag: 'hammer_h' }, { type: 'asset_health' }, { type: 'pareto', source: 'defects' }]),
+  ],
 };
 
 export function seedAll(DEMOS, now = Date.now()) {

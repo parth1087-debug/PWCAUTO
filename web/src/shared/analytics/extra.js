@@ -31,6 +31,7 @@ import { WATER_CQ, WATER_LOSS_META, WATER_ECON } from './water.js';
 import { BESS_CQ, BESS_LOSS_META, BESS_ECON } from './bess.js';
 import { DC_CQ, DC_LOSS_META, DC_ECON } from './datacenter.js';
 import { NEWSAFETY_CQ, NEWSAFETY_LOSS_META, NEWSAFETY_ECON } from './newsafety.js';
+import { NEWCONVEYOR_CQ, NEWCONVEYOR_LOSS_META, NEWCONVEYOR_ECON } from './newconveyor.js';
 
 export const EXTRA = {
   logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
@@ -64,4 +65,5 @@ export const EXTRA = {
   bess: { cq: BESS_CQ, loss: BESS_LOSS_META, econ: BESS_ECON },
   datacenter: { cq: DC_CQ, loss: DC_LOSS_META, econ: DC_ECON },
   newsafety: { cq: NEWSAFETY_CQ, loss: NEWSAFETY_LOSS_META, econ: NEWSAFETY_ECON },
+  newconveyor: { cq: NEWCONVEYOR_CQ, loss: NEWCONVEYOR_LOSS_META, econ: NEWCONVEYOR_ECON },
 };

@@ -24,6 +24,7 @@ const DEMO = {
   coalmine: ['coalmine', 'coalmine-twin'], water: ['water', 'water-twin'],
   bess: ['bess', 'bess-twin'], datacenter: ['datacenter', 'datacenter-twin'],
   newsafety: ['newsafety'],
+  newconveyor: ['newconveyor'],
 };
 const files = [...new Set([...SHARED, ...Object.values(DEMO).flat()])];
 const v = f => 'm_' + f.replace(/-/g, '_');
