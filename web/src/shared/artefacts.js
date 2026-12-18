@@ -328,6 +328,13 @@ export const EXTRA = {
     /* Mechanical lead: chiller plant, towers and night PUE. */
     B('d-cooling', 'Cooling plant watch', [{ type: 'headline', ids: ['kwtr', 'pue', 'wue', 'carbon'] }, { type: 'tag_trend', asset: 'CHP-01', tag: 'kw_tr' }, { type: 'tag_trend', asset: 'CH-03', tag: 'approach' },
       { type: 'tag_trend', asset: 'SITE-01', tag: 'pue_night' }, { type: 'tag_trend', asset: 'HALL-4', tag: 'bypass' }, { type: 'asset_health' }, { type: 'pareto', source: 'losses' }]),
+  ],  newsafety: [
+    /* EHS head: compliance, violations and response across the five zones. */
+    B('d-ehs', 'EHS shift board · compliance and response', [{ type: 'kpis', ids: ['ppe', 'vpk', 'mtta', 'intr'] }, { type: 'tag_trend', asset: 'CAM-DF-02', tag: 'compliance' }, { type: 'tag_trend', asset: 'CAM-QC-04', tag: 'intrusions' },
+      { type: 'tag_trend', asset: 'CAM-CR-01', tag: 'unmanned_min' }, { type: 'live', assets: ['ZN-FP', 'ZN-TF', 'ZN-LAB', 'ZN-ADM', 'ZN-GATE'] }, { type: 'table', of: 'tags', tag: 'compliance', span: 'half' }, { type: 'alerts' }]),
+    /* Security head: gates, plant road speed and the vision system. */
+    B('d-gate', 'Gate and road watch', [{ type: 'headline', ids: ['speed', 'intr', 'far', 'avoided'] }, { type: 'tag_trend', asset: 'CAM-RD-01', tag: 'speed_max' }, { type: 'tag_trend', asset: 'ANPR-G1', tag: 'entries' },
+      { type: 'tag_trend', asset: 'ANPR-G2', tag: 'on_site' }, { type: 'tag_trend', asset: 'EDGE-01', tag: 'gpu_util' }, { type: 'asset_health' }]),
   ],
 };
 
