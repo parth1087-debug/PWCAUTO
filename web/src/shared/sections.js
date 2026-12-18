@@ -1046,6 +1046,7 @@ export const CATALOGUE = {
     'form-rack-power-change': ['monitoring', 'Rounds and tests', 17],
   },
   newsafety: {
+    'mimic-ns-video-wall': ['v-monitor', 'Site and cameras', 0],
     'mimic-ns-site-map': ['v-monitor', 'Site and cameras', 1],
     'mimic-ns-camera-health': ['v-monitor', 'Site and cameras', 2],
     'mimic-ns-gate-anpr': ['v-monitor', 'Gates and roads', 3],
@@ -1062,6 +1063,7 @@ export const CATALOGUE = {
     'mimic-ns-avoided-value': ['v-analytics', 'Value', 14],
   },
   newconveyor: {
+    'mimic-nc-video-wall': ['v-monitor', 'Conveyor route', 0],
     'mimic-nc-route': ['v-monitor', 'Conveyor route', 1],
     'mimic-nc-ore-coal-flow': ['v-monitor', 'Conveyor route', 2],
     'mimic-nc-trunk-belt': ['v-monitor', 'Belts and pans', 3],

@@ -7,6 +7,7 @@ import { Mimic, Title, useMimic, MiniTrend, Conveyor } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, GOOD, NUM, MONO, Panel, Tile, LiveTile, TVal, Chip, EventCard, Camera, nf, R } from './cables-ui.jsx';
 import { makeFlow } from './gen-flow.jsx';
 import { makeBoards } from './gen-board.jsx';
+import { VideoWall } from './video-wall.jsx';
 import { Card, Tag, Seg } from '../components/ui.jsx';
 import { useApp } from '../App.jsx';
 import { Css, Tiles, Finding, Chart, Rows, Leg, useTones } from './textiles-agents-ui.jsx';
@@ -496,7 +497,22 @@ const boards = makeBoards({
   }),
 });
 
+
+/* ---------------- video wall: one tile per camera stream, playing its real clips in turn ---------------- */
+const WALL_STREAMS = [['lob', 'Ore receipt'], ['fod', 'Ore receipt'], ['cuts', 'BC-210 belt'], ['grooves', 'BC-210 belt'], ['joints', 'BC-210 belt'], ['wobble', 'PC-01 pans'], ['lip', 'PC-01 pans'], ['liplump', 'PC-01 pans']];
+const WALL_CAMS = WALL_STREAMS.map(([k, group]) => ({
+  key: k, id: SETS[k].cam[0], name: `${SETS[k].short} · ${SETS[k].cam[1]}`, group,
+  clips: ALL[k].filter(x => x.vid).slice(0, 8).map(x => ({ vid: x.vid, img: x.img, sev: x.st, label: x.title, when: x.t ? `${fmtDay(x.t)} ${p2(ist(x.t).getUTCHours())}:${p2(ist(x.t).getUTCMinutes())}` : '' })),
+})).filter(c => c.clips.length);
+function Wall() {
+  return <VideoWall title="Video wall · all conveyor cameras" sub={`${WALL_CAMS.length} camera streams · each tile plays its newest real detection clips in turn`}
+    cams={WALL_CAMS} groups={[...new Set(WALL_CAMS.map(c => c.group))]}
+    legend={[['Act now', 'bad'], ['Plan', 'warn'], ['Watch', 'good']]}
+    note="Real clips from the Faclon I/O Vision edge server. The belt-thickness model keeps frames only, so it is not on the wall. Site and camera names are demo data." />;
+}
+
 export default {
+  'nc-video-wall': Wall,
   'nc-route': BeltRoute, 'nc-trunk-belt': BeltMap, 'nc-pan-conveyor': PanConveyor, 'nc-ore-coal-flow': OreCoalFlow,
   'nc-lump-evidence': LumpEvidence, 'nc-fod-evidence': FodEvidence, 'nc-belt-evidence': BeltEvidence, 'nc-pan-evidence': PanEvidence,
   'nc-event-feed': EventFeed, 'nc-particle-size': ParticleSize, ...boards,

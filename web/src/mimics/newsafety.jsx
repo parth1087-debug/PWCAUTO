@@ -8,6 +8,7 @@ import { T, MUT, TXT, BAD, WARN, WARN_T, GOOD, NUM, MONO, Panel, TVal, EventCard
 import { Card, Tag } from '../components/ui.jsx';
 import { Css as TxaCss, Tiles } from './textiles-agents-ui.jsx';
 import { makeBoards } from './gen-board.jsx';
+import { VideoWall } from './video-wall.jsx';
 import { days, months, cats, DAY } from '../shared/analytics/gen.js';
 import { CAMS, ZONES, USES, USE_ORDER, EVIDENCE, byUse, byCam, anpr, SPEEDS, SPEED_LIMIT, hm, hms, dm, dmy, hourOf } from '../shared/vision/newsafety-model.js';
 
@@ -473,8 +474,24 @@ const boards = makeBoards({
   },
 });
 
+
+/* =====================================================================================
+   Video wall: every analysed camera on one screen, each playing its newest real clips in turn
+   ===================================================================================== */
+const WALL_CAMS = Object.keys(CAMS).filter(k => k.startsWith('CAM')).map(k => ({
+  id: k, name: CAMS[k].name, group: ZONES[CAMS[k].zone].name,
+  clips: EVIDENCE.filter(x => x.cam === k && x.vid).slice(0, 8).map(x => ({ vid: x.vid, img: x.img, sev: USES[x.use].sev,
+    label: `${USES[x.use].label}${x.speed ? ` · ${nf(x.speed, 1)} km/h` : ''}`, when: `${dm(x.t)} ${hm(x.t)}` })),
+})).filter(c => c.clips.length).sort((a, b) => a.group.localeCompare(b.group) || a.id.localeCompare(b.id));
+function Wall() {
+  return <VideoWall title="Video wall · all analysed cameras" sub={`${WALL_CAMS.length} cameras · each tile plays its newest real alert clips in turn`}
+    cams={WALL_CAMS} groups={[...new Set(WALL_CAMS.map(c => c.group))]}
+    legend={[['Red alert (PPE, helmet, intrusion, fall, fire, speed)', 'bad'], ['Amber alert (lab, unmanned post, crowding)', 'warn'], ['Within limit', 'good']]}
+    note={`${NOTE} The gate ANPR cameras keep plate images only; see the vehicle gate board.`} />;
+}
+
 /* Board wrappers: the evidence note under each data board. */
 const withNote = B => function NoteBoard(p) { return <div className="ns"><Css /><B {...p} /><div className="ns-note">{NOTE} Counts marked “clips” are counted from the real evidence; trends and rates are demo data.</div></div>; };
 const notes = Object.fromEntries(Object.entries(boards).map(([k, B]) => [k, withNote(B)]));
 
-export default { 'ns-site-map': SiteMap, 'ns-alert-feed': AlertFeed, 'ns-evidence': Gallery, ...notes };
+export default { 'ns-site-map': SiteMap, 'ns-video-wall': Wall, 'ns-alert-feed': AlertFeed, 'ns-evidence': Gallery, ...notes };
