@@ -80,6 +80,8 @@ const DEFAULTS = {
   carbon: { id: '6b23ad102b3183b86af5ffbf', name: 'Faclon Carbon Black · Plant Copilot' },
   sodaash: { id: '6b23ad112b3183b86af5ffc3', name: 'Faclon Soda Ash · Plant Copilot' },
   battery: { id: '6b23ad122b3183b86af5ffc7', name: 'Faclon Battery Cells · Plant Copilot' },
+  newconveyor: { id: '6b24e1412b3183b86af600b4', name: 'Faclon New Conveyor · Plant Copilot' },
+  newsafety: { id: '6b24e1412b3183b86af600b8', name: 'Faclon New Vision Safety · Plant Copilot' },
 };
 export const COPILOTS = Object.fromEntries(Object.entries(DEFAULTS).map(([demo, a]) => [demo, {
   id: process.env[`BRUCE_AGENT_${demo.toUpperCase().replace(/-/g, '_')}`] || a.id,

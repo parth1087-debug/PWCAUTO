@@ -16,7 +16,7 @@ const HEALTH = [
 const CAM = (label, tags) => ({ label, src: 'edge', tags: [...tags, ...HEALTH] });
 
 export default {
-  id: 'newsafety', continuous: true, name: 'New Vision Safety · real evidence clips', industry: 'Computer-vision safety on existing CCTV with real evidence clips · PPE, helmets, lab safety, intrusion, unmanned posts, crowding, fall, fire, speed and ANPR gates',
+  id: 'newsafety', continuous: true, name: 'New Vision Safety', industry: 'Computer-vision safety on existing CCTV with real evidence clips · PPE, helmets, lab safety, intrusion, unmanned posts, crowding, fall, fire, speed and ANPR gates',
   company: 'Suryansh Agrochem & Power', companySlug: 'suryansh-agrochem', site: 'Lapanga Works', siteSlug: 'lapanga', location: 'Lapanga industrial area, Sambalpur, Odisha',
   production: { unit: 'man-hours', planPerDay: 11600, label: 'Man-hours worked on site, employees and contractors (access control)', massUnit: 'man-hours' },
   classes: {

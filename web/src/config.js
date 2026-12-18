@@ -46,6 +46,6 @@ export const DEFAULT_USERS = [
   { id: 'water', name: 'Smart Water · WTP, STP and CETP', role: 'Demo · Indrayani Jal Seva, Talegaon', demos: ['water'], color: '#2a7fa8' },
   { id: 'bess', name: 'Smart BESS · grid-scale battery storage', role: 'Demo · Marudhar Storage, Bhadla', demos: ['bess'], color: '#3f7f6a' },
   { id: 'datacenter', name: 'Smart Data Centre · Tier III colocation', role: 'Demo · Konkan DataVault, Navi Mumbai', demos: ['datacenter'], color: '#4b5fa8' },
-  { id: 'newsafety', name: 'New Vision Safety · real evidence clips', role: 'Demo · Suryansh Agrochem & Power, Lapanga (fictional site, real evidence clips)', demos: ['newsafety'], color: '#1f5fae' },
+  { id: 'newsafety', name: 'New Vision Safety', role: 'Demo · Suryansh Agrochem & Power, Lapanga (fictional site, real evidence clips)', demos: ['newsafety'], color: '#1f5fae' },
   { id: 'newconveyor', name: 'New Conveyor', role: 'Demo · Shabari Ispat & Power, Raigarh (fictional) · real vision evidence', demos: ['newconveyor'], color: '#4a6a82' },
 ];
