@@ -264,7 +264,7 @@ function TwinView({ c, B }) {
 }
 
 /* ---------------- side panel ---------------- */
-function Side({ c, B, S, view, V, fly, t, motion }) {
+export function Side({ c, B, S, view, V, fly, t, motion }) {
   const m = useMimic(); const info = (B.info || {})[view] || (B.info || {}).all || [B.title, '', []];
   const [title, text, tiles0] = info; const tiles = (tiles0 || []).slice(0, 6);
   const rows = Math.ceil(tiles.length / 2);
