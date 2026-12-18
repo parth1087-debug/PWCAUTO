@@ -30,6 +30,7 @@ import { COALMINE_CQ, COALMINE_LOSS_META, COALMINE_ECON } from './coalmine.js';
 import { WATER_CQ, WATER_LOSS_META, WATER_ECON } from './water.js';
 import { BESS_CQ, BESS_LOSS_META, BESS_ECON } from './bess.js';
 import { DC_CQ, DC_LOSS_META, DC_ECON } from './datacenter.js';
+import { NEWCONVEYOR_CQ, NEWCONVEYOR_LOSS_META, NEWCONVEYOR_ECON } from './newconveyor.js';
 
 export const EXTRA = {
   logbook: { cq: LOGBOOK_CQ, loss: LOGBOOK_LOSS_META, econ: LOGBOOK_ECON },
@@ -62,4 +63,5 @@ export const EXTRA = {
   water: { cq: WATER_CQ, loss: WATER_LOSS_META, econ: WATER_ECON },
   bess: { cq: BESS_CQ, loss: BESS_LOSS_META, econ: BESS_ECON },
   datacenter: { cq: DC_CQ, loss: DC_LOSS_META, econ: DC_ECON },
+  newconveyor: { cq: NEWCONVEYOR_CQ, loss: NEWCONVEYOR_LOSS_META, econ: NEWCONVEYOR_ECON },
 };
