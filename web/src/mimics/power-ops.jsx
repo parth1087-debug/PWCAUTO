@@ -257,7 +257,7 @@ const AuxScheduler = ({ c }) => <Mimic c={c} w={1280} h={720} note="advisory sch
 /* =====================================================================================
    2. Soot blowing
    ===================================================================================== */
-const SECT = [
+export const SECT = [
   { a: 'WW-01', name: 'Water walls', kind: 'Wall blowers (IR)', trig: 85, maxH: 24, ids: 'IR-01…IR-12', n: 12, steam: 0.08, min: 2 },
   { a: 'SH-01', name: 'Platen + final SH', kind: 'LRSB', trig: 80, maxH: 16, ids: 'L-01…L-06', n: 6, steam: 0.75, min: 6 },
   { a: 'RH-01', name: 'Reheater', kind: 'LRSB', trig: 80, maxH: 16, ids: 'L-07…L-10', n: 4, steam: 0.75, min: 6 },
@@ -267,14 +267,14 @@ const SECT = [
 const TIMER_PER_DAY = 3;
 const TIMER_T = TIMER_PER_DAY * SECT.reduce((s, x) => s + x.n * x.steam, 0);
 
-function advice(m, s) {
+export function advice(m, s) {
   const r = (t) => m.read(s.a, t).v ?? 0;
   if (s.a === 'APH-01') { const g = r('gas_out'), dp = r('dp'); return g > s.trig || dp > 130 ? 'now' : g > s.trig - 4 || dp > 125 ? 'soon' : 'none'; }
   const cf = r('cf'), h = r('sb_hours');
   return cf < s.trig ? 'now' : cf < s.trig + 3 || h > s.maxH ? 'soon' : 'none';
 }
 const ADV_COL = { now: BRAND, soon: WARN, none: 'var(--m-eq-3)' };
-const ADV_TXT = { now: 'Blow now', soon: 'Soon', none: 'Not needed' };
+export const ADV_TXT = { now: 'Blow now', soon: 'Soon', none: 'Not needed' };
 
 /** One soot blower: carriage box + lance. dir: 'l' (from left), 'r' (from right), 'd' (from roof). */
 function Blower({ x, y, len, dir, adv, id, a }) {
@@ -298,7 +298,7 @@ function WallBlower({ x, y, side, adv, a, id }) {
 }
 
 /** Two-pass PF boiler cross-section. Returns the drawing; blowers are coloured by advice. */
-function BoilerSection({ adv, on }) {
+export function BoilerSection({ adv, on }) {
   const tubes = (x0, x1, y0, y1, n) => Array.from({ length: n }, (_, i) => { const y = y0 + ((y1 - y0) * i) / (n - 1); return `M${x0} ${y} H${x1}`; }).join(' ');
   return <g>
     {/* furnace */}

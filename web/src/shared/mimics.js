@@ -232,6 +232,7 @@ export const MIMICS = {
     { id: 'hbd', name: 'Live heat balance vs design', level: 'L2', desc: 'Heat balance diagram with live flow, pressure, temperature and enthalpy against design at the current load.' },
     { id: 'aux-scheduler', name: 'Auxiliary scheduler · fans, pumps, mills', level: 'L2', desc: 'Recommended run and standby of ID, FD, PA fans, BFPs, mills, CEPs, CW pumps and cooling tower fans for the load forecast.' },
     { id: 'soot-blowing', name: 'Soot blower automation · recommendation', level: 'L2', desc: 'Boiler sections with cleanliness factor, heat absorption and the recommended blower sequence.' },
+    { id: 'soot-automation', name: 'Soot blower automation · closed loop', level: 'L2', board: true, desc: 'The 28 blowers of the Unit 1 boiler run on need: the live sequence with permissives, cleanliness and fouling rate of each section, blower health and the steam saved against the 8-hour timer.' },
     { id: 'setpoint-screen', name: 'Combustion and cycle setpoints · recommendation', level: 'L2', desc: 'Current and recommended setpoints on the boiler and turbine with expected heat-rate gain.' },
     { id: 'twin-unit', name: '100 MW unit · whole plant', level: 'L1', section: 'twins', group: 'Plant', order: 1, desc: 'Boiler, turbine, condenser, deaerator, heaters, BFP, CEP, cooling tower, coal and ash handling, ESP and stack in one 3D twin' },
   ],
