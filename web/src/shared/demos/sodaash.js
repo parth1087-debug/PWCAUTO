@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Soda Ash: a fictional Solvay (ammonia-soda) plant on the Saurashtra coast near the salt works. The company and all values are invented demo data.
+/* Soda Ash: a fictional Solvay (ammonia-soda) plant on the Saurashtra coast near the salt works. The company and all values are invented demo data.
    Brine purification, four shaft lime kilns and the slaker, ammonia absorbers, eight carbonation towers on a making and washing cycle,
    rotary vacuum filters, steam calciners (light ash), monohydrate densification (dense ash), ammonia recovery distillers,
    CO₂ compressors, coal-fired cogeneration, cooling towers and the distiller waste settling ponds. */

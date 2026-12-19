@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Dairy: a fictional co-operative dairy. The union and all data are invented for the demo.
+/* Dairy: a fictional co-operative dairy. The union and all data are invented for the demo.
    10 lakh litres a day: BMC network and routes, reception, chilling, HTST pasteurisers, separators, pouch milk, UHT, butter, ghee,
    cheese, curd, milk powder, CIP, ammonia refrigeration and cold rooms, boiler, ETP and cold chain dispatch. */
 const UNS = 'tapiganga-dairy/vyara';

@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Fertilizers: a fictional fertilizer complex. Ammonia (primary and secondary reformer, CO₂ removal, syngas compressor, converter),
+/* Fertilizers: a fictional fertilizer complex. Ammonia (primary and secondary reformer, CO₂ removal, syngas compressor, converter),
    urea (CO₂ compressor, HP synthesis and stripper, prilling tower), NPK granulation with camera granulometry, and four bagging lines. */
 const UNS = 'dhanvarsha-fertilisers/haldia';
 

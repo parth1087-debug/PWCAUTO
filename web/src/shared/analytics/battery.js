@@ -1,4 +1,4 @@
-/* Smart Battery Cells (Urjavan Cell Technologies, Hosur; fictional): reference data for the built-in cost, quality and overview boards.
+/* Battery Cells (Urjavan Cell Technologies, Hosur; fictional): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: K-value rejects from SLT-01 burrs, coater 2 heavy edge, dry room 1 dew point, bank B3 channels out, laser spatter, NMP recovery. */
 
 /** dash-cq.js → cost and quality board. perUnit: 1 cell, contrib: ₹ per cell (selling value of a graded cell), copq: ₹ lakh per month. */

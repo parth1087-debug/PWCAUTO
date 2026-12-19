@@ -1,4 +1,4 @@
-/* Smart Refinery ontology: how units relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Refinery ontology: how units relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, I, C } from './_h.js';
 export const RELATIONS = [
   F('TK-201', 'DES-01', 'crude'), F('DES-01', 'E-101', 'desalted crude'), F('E-101', 'E-104', ''), F('E-104', 'E-107', ''), F('E-107', 'E-110', ''), F('E-110', 'HTR-01', 'crude at the coil inlet'), F('HTR-01', 'CDU-01', 'heated crude'),

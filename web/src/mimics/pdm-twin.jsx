@@ -1,4 +1,4 @@
-/* Smart Reliability (process plant with captive boiler): three 3D twins of the 50 monitored machines, real models made
+/* Reliability (process plant with captive boiler): three 3D twins of the 50 monitored machines, real models made
    in Blender (web/scripts/blender/pdm.py, one GLB per board) and drawn with three.js (twin-gltf.jsx).
    Boiler house and coal: coal yard, five belt conveyors through the crusher house and junction tower to the bunkers,
    crusher, hammer mill, bucket elevator and screw feeder for limestone, the boiler with its FD, PA and two ID fans,

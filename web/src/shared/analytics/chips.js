@@ -1,4 +1,4 @@
-/* Smart Snacks (Himgiri Snack Foods, Kapurthala): reference data for the built-in cost, quality and overview boards.
+/* Snacks (Himgiri Snack Foods, Kapurthala): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: FR-2 oil FFA, NIR-2 acrylamide from cold store 2 potatoes, SL-1 knives, PK-22 residual O₂, CW-2 give-away, SEA-1 coverage. */
 
 /** dash-cq.js → cost and quality board. perUnit: t of chips, contrib: ₹ per t, copq: ₹ lakh per month. */

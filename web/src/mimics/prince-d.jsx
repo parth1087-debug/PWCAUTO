@@ -1,5 +1,5 @@
 /* Prince Pipes group boards, part D: predictive maintenance with the vibration analyser, and the water and air delivery networks.
-   The spectra come from the signal functions of the Smart Reliability demo (pdm-sig.js). The networks use the SCADA drawing kit. */
+   The spectra come from the signal functions of the Reliability demo (pdm-sig.js). The networks use the SCADA drawing kit. */
 import React, { useMemo, useState } from 'react';
 import { PLANTS, PLANT, POINTS, machines, ofType, stateCounts, trend, daily, rng, drivesX, driveDiag, sinceMin, energyRows } from '../shared/analytics/prince.js';
 import { Board, Card, Tag, Stats, Grid, Bar, Leg, Chart, Spec, MachinePop, useTones, usePlant, nf, fmtDur } from './prince-ui.jsx';

@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Water: a fictional water utility operator that runs three plants on one platform. A 200 MLD drinking water
+/* Water: a fictional water utility operator that runs three plants on one platform. A 200 MLD drinking water
    treatment plant (WTP) with intake, coagulation, clariflocculators, rapid sand filters, chlorination and distribution pumping;
    a 100 MLD sewage treatment plant (STP) with SBR basins, blowers, sludge dewatering and UF for reuse; and a 6 MLD common
    effluent treatment plant (CETP) for an industrial estate with DAF, biological MBR, RO and MEE for zero liquid discharge.

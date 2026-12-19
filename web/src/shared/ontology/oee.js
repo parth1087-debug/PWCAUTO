@@ -1,4 +1,4 @@
-/* Smart OEE ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* OEE ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, I, C } from './_h.js';
 export const RELATIONS = [
   F('CNC-01', 'CNC-02', 'housing after op 10'), F('CNC-02', 'CNC-03', 'housing after op 20'), F('CNC-04', 'CNC-05', 'shafts'), F('CNC-06', 'CNC-03', 'covers to housing assembly'),

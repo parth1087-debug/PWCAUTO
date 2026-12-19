@@ -1,4 +1,4 @@
-/* Smart Car Plant (Pratham Motors, Dholera): reference data for the built-in cost, quality and overview boards.
+/* Car Plant (Pratham Motors, Dholera): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: R12 expulsion, booth zone 2 dirt, C-07 torque NOK, rear door flush, harness kitting stops. */
 
 /** dash-cq.js → cost and quality board. perUnit: 1 car, contrib: ₹ per car contribution, copq: ₹ lakh per month. */

@@ -1,4 +1,4 @@
-/* Smart Water (Indrayani Jal Seva, Talegaon): compliance and OCEMS, the filter gallery, the SBR basins and blowers,
+/* Water (Indrayani Jal Seva, Talegaon): compliance and OCEMS, the filter gallery, the SBR basins and blowers,
    the complex, WTP, STP and CETP flows, plant cameras and boards. */
 import React from 'react';
 import { Mimic, Title, useMimic, MiniTrend } from './kit.jsx';

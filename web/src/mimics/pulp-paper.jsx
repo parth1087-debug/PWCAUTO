@@ -1,4 +1,4 @@
-/* Smart Pulp & Paper (Vanasree Paper & Board, Hosapete): CD profile scanner map, web break map, mill flows, camera wall, web inspection and boards. */
+/* Pulp & Paper (Vanasree Paper & Board, Hosapete): CD profile scanner map, web break map, mill flows, camera wall, web inspection and boards. */
 import React from 'react';
 import { Mimic, Title, useMimic } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, GOOD, NUM, MONO, Panel, Tile, LiveTile, HBar, nf, R, EventCard } from './cables-ui.jsx';

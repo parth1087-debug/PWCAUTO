@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Refinery: a fictional 12 MMTPA coastal refinery. Crude and vacuum units with the preheat train and crude heater,
+/* Refinery: a fictional 12 MMTPA coastal refinery. Crude and vacuum units with the preheat train and crude heater,
    FCC, diesel hydrotreater, sulphur recovery, flare and offsites. Hero use cases: preheat train fouling and heater tube skin from IR cameras. */
 const UNS = 'sagartat-refining/dahej';
 

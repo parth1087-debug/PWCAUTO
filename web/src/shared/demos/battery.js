@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Battery Cells: a fictional 5 GWh LFP prismatic cell gigafactory with an ESS module line. The company is invented and all data is demo data.
+/* Battery Cells: a fictional 5 GWh LFP prismatic cell gigafactory with an ESS module line. The company is invented and all data is demo data.
    Electrode making (mixing, coating with beta gauges, drying with NMP recovery, calendering, slitting), cell assembly in dry rooms
    (Z-stacking, ultrasonic tab welding, laser sealing, electrolyte filling), formation, ageing and grading (OCV, IR, K-value), and the module line. */
 const UNS = 'urjavan-cells/hosur';

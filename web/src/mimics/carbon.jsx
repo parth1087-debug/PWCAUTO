@@ -1,4 +1,4 @@
-/* Smart Carbon Black (Shyamal Carbon, Dahej): reactor line in detail, bag filter compartment map, plant and unit flows, cameras, pellet inspection and boards. */
+/* Carbon Black (Shyamal Carbon, Dahej): reactor line in detail, bag filter compartment map, plant and unit flows, cameras, pellet inspection and boards. */
 import React from 'react';
 import { Mimic, Title, Zone, Equip, Val, Pipe, useMimic, MiniTrend } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, NUM, Panel, LiveTile, nf, R, EventCard } from './cables-ui.jsx';

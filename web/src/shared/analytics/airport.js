@@ -1,4 +1,4 @@
-/* Smart Airport (Sahyadri Airports, Terminal 1): reference data for the built-in cost, quality and overview boards.
+/* Airport (Sahyadri Airports, Terminal 1): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: AHU-D2 bearing, CH-02 fouling, BD-02 hot joint, UPS-03 battery, LFT-04 doors, security queue, hydrant leak, chlorine, ACs after hours, belt 2 jams. */
 
 /** dash-cq.js → cost and quality board. Here "defects" are service failures. perUnit: passengers, contrib: ₹ per passenger, copq: ₹ lakh per month. */

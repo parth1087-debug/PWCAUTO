@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Airport: a fictional international terminal, O&M and control of every building system on one platform.
+/* Airport: a fictional international terminal, O&M and control of every building system on one platform.
    HVAC (chillers, cooling towers, AHUs, VRF and standalone ACs) with vibration, lifts, escalators and travelators, lighting control,
    DG sets, UPS, bus ducts, energy, water tanks, water treatment and quality, fire system, wireless temperature, humidity and CO₂,
    and vision for baggage and passenger counting. */

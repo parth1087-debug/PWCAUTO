@@ -1,4 +1,4 @@
-/* Smart Dairy (Tapiganga Milk Producers' Co-operative Union, Vyara): reference data for the built-in cost, quality and overview boards.
+/* Dairy (Tapiganga Milk Producers' Co-operative Union, Vyara): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: PAST-2 diversions, CIP-3 final rinse, powder moisture, NH3-2 and cold room 2, ghee residue and route 14 sour milk. */
 
 /** dash-cq.js → cost and quality board. perUnit: litres per kL, contrib: ₹ per litre lost, copq: ₹ lakh per month. */

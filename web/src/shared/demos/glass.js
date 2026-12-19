@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Float Glass: a fictional 700 t/day float glass line. The company (Nirmal Float Glass) is invented and all values are demo data.
+/* Float Glass: a fictional 700 t/day float glass line. The company (Nirmal Float Glass) is invented and all values are demo data.
    Batch house, cross-fired regenerative furnace on natural gas with electric boosting, refiner and canal, tin bath with N₂/H₂ atmosphere,
    annealing lehr, online defect scanner, cutting and stacking, cullet return. */
 const UNS = 'nirmal-float/bhachau';

@@ -1,4 +1,4 @@
-/* Smart Dairy (milk and milk products) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Dairy (milk and milk products) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, I, C } from './_h.js';
 const past = ['PAST-1', 'PAST-2', 'PAST-3'];
 export const RELATIONS = [

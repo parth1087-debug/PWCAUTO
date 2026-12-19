@@ -1,4 +1,4 @@
-/* Smart Refinery (Sagartat Refining, Dahej): reference data for the built-in cost, quality and overview boards.
+/* Refinery (Sagartat Refining, Dahej): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: E-107 fouling, crude heater pass 3 skin, DHDT sulphur, smoky flare, overhead corrosion. */
 
 /** dash-cq.js → cost and quality board. perUnit: bbl per kbbl, contrib: ₹ per bbl of margin, copq: ₹ lakh per month. */

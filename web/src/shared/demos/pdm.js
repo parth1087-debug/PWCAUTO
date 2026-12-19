@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Reliability: a fictional multi-utility process plant with 50 rotating machines on wireless tri-axial vibration sensors.
+/* Reliability: a fictional multi-utility process plant with 50 rotating machines on wireless tri-axial vibration sensors.
    Velocity, acceleration, acceleration envelope, temperature and power per machine; FFT, envelope spectra and waveforms are captured
    every 30 minutes and on alarm. The platform names the fault: unbalance, misalignment, looseness, bearing defects, gear wear, cavitation, soft foot. */
 const UNS = 'vindhya-process/bharuch';

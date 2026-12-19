@@ -1,4 +1,4 @@
-/* Smart Sugar (Krishnamai Sugars & Bioenergy, Kurundwad): reference data for the built-in cost, quality and overview boards.
+/* Sugar (Krishnamai Sugars & Bioenergy, Kurundwad): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: mill 4 roller wear, evaporator scaling, fermenter 3 contamination, boiler 2 efficiency and the export shortfall. */
 
 /** dash-cq.js → cost and quality board. perUnit: kg sugar per tonne cane, contrib: ₹ per kg sugar, copq: ₹ lakh per month. */

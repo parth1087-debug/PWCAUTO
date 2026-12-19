@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Data Centre: a fictional Tier III colocation campus with 24 MW of IT design load in four data halls of 6 MW.
+/* Data Centre: a fictional Tier III colocation campus with 24 MW of IT design load in four data halls of 6 MW.
    Two 110 kV utility incomers and 110/22 kV transformers, 16 DG sets of 3 MVA (N+2) with a 400 kL fuel farm, 2N UPS per hall
    with VRLA batteries, RPPs and rack PDUs, a water-cooled chiller plant (6 × 2,000 TR, N+1) with six cooling tower cells,
    and 10 fan-wall CRAH units per hall with hot aisle containment. Live PUE, WUE, renewable share and carbon.

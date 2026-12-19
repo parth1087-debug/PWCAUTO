@@ -1,4 +1,4 @@
-/* Smart Water (WTP, STP and CETP) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Water (WTP, STP and CETP) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, I, B, C } from './_h.js';
 const rsf = [1, 2, 3, 4, 5, 6, 7, 8].map(n => `RSF-0${n}`);
 export const RELATIONS = [

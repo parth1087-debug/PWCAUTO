@@ -1,4 +1,4 @@
-/* Smart CMMS ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* CMMS ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, I, B, K, C } from './_h.js';
 export const RELATIONS = [
   // power

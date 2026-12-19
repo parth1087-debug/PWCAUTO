@@ -1,4 +1,4 @@
-/* Smart Copper (Tamravati Copper, Kakinada): reference data for the built-in cost, quality and overview boards.
+/* Copper (Tamravati Copper, Kakinada): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: section C shorts from low thiourea, anode weight spread, acid plant bed 1 cold, PSC-02 shell hot band. */
 
 /** dash-cq.js → cost and quality board. perUnit: kg per tonne, contrib: ₹ per kg lost, copq: ₹ lakh per month. */

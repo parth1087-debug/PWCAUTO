@@ -1,4 +1,4 @@
-/* Smart Carbon Black (furnace process) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Carbon Black (furnace process) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, I, C } from './_h.js';
 const L = [1, 2, 3, 4];
 export const RELATIONS = [

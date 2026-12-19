@@ -1,4 +1,4 @@
-/* Smart CMMS: SVG pieces shared by the CMMS screens (asset cards, longer trends, phase bars, FFT spectrum and waveform). */
+/* CMMS: SVG pieces shared by the CMMS screens (asset cards, longer trends, phase bars, FFT spectrum and waveform). */
 import React, { useMemo } from 'react';
 import { useMimic } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, GOOD, NUM, nf, clamp } from './cables-ui.jsx';

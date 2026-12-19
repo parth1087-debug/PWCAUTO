@@ -1,4 +1,4 @@
-/* Smart Pulp & Paper (Vanasree Paper & Board, Hosapete): reference data for the built-in cost, quality and overview boards.
+/* Pulp & Paper (Vanasree Paper & Board, Hosapete): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: PM-3 web breaks, wet streak at zones 34–37, recovery boiler plugging, lime kiln ring, effluent COD. */
 
 /** dash-cq.js → cost and quality board. perUnit: kg per tonne, contrib: ₹ per kg, copq: ₹ lakh per month. */

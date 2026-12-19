@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart OEE: one fictional multi-line factory with every kind of discrete and packaging line, to show OEE monitoring on all of them:
+/* OEE: one fictional multi-line factory with every kind of discrete and packaging line, to show OEE monitoring on all of them:
    CNC machining, injection moulding, pipe extrusion, a bottle filling line and a secondary packaging line. */
 const UNS = 'vardhan-industries/chakan';
 

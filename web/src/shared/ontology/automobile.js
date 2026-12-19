@@ -1,4 +1,4 @@
-/* Smart Car Plant ontology: how shops and stations relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Car Plant ontology: how shops and stations relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, P, I, C } from './_h.js';
 export const RELATIONS = [
   F('PR-01', 'BW-R27', 'stamped panels'), F('PR-01', 'BW-R12', 'side frames and roof'), F('BW-R27', 'BW-R12', 'underbody'), F('BW-R12', 'BW-GF', 'body-in-white'), F('BW-GF', 'BUF-WBS', ''), F('BUF-WBS', 'PT-BOOTH', 'white bodies'),

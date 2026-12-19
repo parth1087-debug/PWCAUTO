@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Car Plant: a fictional passenger car assembly plant. Press shop, body shop with spot-weld robots, paint shop,
+/* Car Plant: a fictional passenger car assembly plant. Press shop, body shop with spot-weld robots, paint shop,
    trim-chassis-final assembly, DC torque tools and end-of-line testing. 62 cars an hour, two lines merged here for one. */
 const UNS = 'pratham-motors/dholera';
 

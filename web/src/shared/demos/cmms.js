@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart CMMS: complete plant asset maintenance (mechanical, electrical, utilities) for a fictional polymer compounding,
+/* CMMS: complete plant asset maintenance (mechanical, electrical, utilities) for a fictional polymer compounding,
    moulding and cable-accessories plant. Condition monitoring: wireless vibration with FFT, motor current from the MCC meters,
    bus bar joint temperature straps, partial discharge, oil condition, auto-lubrication and maintenance vision. */
 const UNS = 'aravali-polymers/halol';

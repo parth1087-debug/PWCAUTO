@@ -1,4 +1,4 @@
-/* Smart Pulp & Fibre (Tapti Cellulose, Ukai): spinneret break map, pulp lot trace, plant flows, camera wall, tow camera and boards. */
+/* Pulp & Fibre (Tapti Cellulose, Ukai): spinneret break map, pulp lot trace, plant flows, camera wall, tow camera and boards. */
 import React from 'react';
 import { Mimic, Title, useMimic } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, GOOD, NUM, MONO, Panel, Tile, LiveTile, HBar, nf, R, EventCard } from './cables-ui.jsx';

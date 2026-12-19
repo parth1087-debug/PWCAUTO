@@ -1,4 +1,4 @@
-/* Smart CMMS: boards. work-orders · asset-register · pm-statutory · reliability · spares · tpm-jh · tpm-losses · shift-logbook · skills-tools
+/* CMMS: boards. work-orders · asset-register · pm-statutory · reliability · spares · tpm-jh · tpm-losses · shift-logbook · skills-tools
    App boards (tiles, charts, tables, one agent finding), built on the textiles board components. Data: shared/analytics/cmms-boards.js. */
 import React, { useMemo, useState } from 'react';
 import { QrCode, FileText } from 'lucide-react';

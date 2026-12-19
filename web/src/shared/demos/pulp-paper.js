@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Pulp & Paper: a fictional integrated kraft pulp and writing-printing paper mill. Chipper, continuous digester, ECF bleaching,
+/* Pulp & Paper: a fictional integrated kraft pulp and writing-printing paper mill. Chipper, continuous digester, ECF bleaching,
    paper machine PM-3 with QCS and web break cameras, winder, and the recovery cycle: evaporators, recovery boiler, causticising, lime kiln. */
 const UNS = 'vanasree-paper/hosapete';
 

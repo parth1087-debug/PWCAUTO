@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Copper: a fictional integrated copper smelter and refinery. Flash smelting, Peirce-Smith converters, anode furnaces and casting,
+/* Copper: a fictional integrated copper smelter and refinery. Flash smelting, Peirce-Smith converters, anode furnaces and casting,
    the sulphuric acid plant, the electrolytic refinery (cell house) watched by crane-mounted thermal cameras for shorts, and the CCR rod mill. */
 const UNS = 'tamravati-copper/kakinada';
 

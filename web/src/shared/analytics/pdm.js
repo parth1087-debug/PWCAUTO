@@ -1,4 +1,4 @@
-/* Smart Reliability (Vindhya Process Industries, Bharuch): reference data for the built-in cost, quality and overview boards.
+/* Reliability (Vindhya Process Industries, Bharuch): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: ID-02 unbalance, BC-02 gearbox bearing, CWP-03 misalignment, BL-04 looseness, GB-EX1 gear wear, BFP-02 cavitation. */
 
 /** dash-cq.js → cost and quality board. Here "defects" are faults found on machines. perUnit: machine-h, contrib: ₹ per machine-h lost, copq: ₹ lakh per month. */

@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Bottling: a fictional carbonated soft drink bottler. The company (Deccan Springs Beverages) and its cola brand (Toofan Cola)
+/* Bottling: a fictional carbonated soft drink bottler. The company (Deccan Springs Beverages) and its cola brand (Toofan Cola)
    are invented, and all values are demo data. Water treatment, syrup room, CO₂, blending and carbonation, a PET line with the
    blow moulder, a returnable glass bottle line with the bottle washer, a can line, CIP, compressed air, refrigeration and the ETP. */
 const UNS = 'deccan-springs/pashamylaram';

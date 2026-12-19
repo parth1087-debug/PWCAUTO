@@ -1,4 +1,4 @@
-/* Smart Fertilizers (Dhanvarsha Fertilisers, Haldia): granule camera granulometry, bagging lines OEE, complex flows, camera wall, bag camera and boards. */
+/* Fertilizers (Dhanvarsha Fertilisers, Haldia): granule camera granulometry, bagging lines OEE, complex flows, camera wall, bag camera and boards. */
 import React from 'react';
 import { Mimic, Title, useMimic } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, GOOD, NUM, MONO, Panel, Tile, LiveTile, HBar, nf, R, EventCard } from './cables-ui.jsx';

@@ -1,4 +1,4 @@
-/* Smart Coal Mine (Brahmani Coal Mining, Nandira OCP): reference data for the built-in cost, quality and overview boards.
+/* Coal Mine (Brahmani Coal Mining, Nandira OCP): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: SH-03 queue, DT-114 hot tyre, CV-02 belt drift, rake loading delay, seam III grade slippage, east wall radar. */
 
 /** dash-cq.js → cost and quality board. Here "defects" are grade and loading faults. perUnit: t, contrib: ₹ per tonne, copq: ₹ lakh per month. */

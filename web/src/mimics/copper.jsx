@@ -1,4 +1,4 @@
-/* Smart Copper (Tamravati Copper, Kakinada): cell house thermal map, one cell in detail, plant and unit flows, camera walls, cathode inspection and boards. */
+/* Copper (Tamravati Copper, Kakinada): cell house thermal map, one cell in detail, plant and unit flows, camera walls, cathode inspection and boards. */
 import React from 'react';
 import { Mimic, Title, useMimic, MiniTrend } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, GOOD, NUM, MONO, Chip, Panel, Tile, LiveTile, HBar, nf, R, EventCard } from './cables-ui.jsx';

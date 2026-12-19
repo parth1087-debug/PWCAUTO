@@ -1,4 +1,4 @@
-/* Smart Water (Indrayani Jal Seva, Talegaon): reference data for the built-in cost, quality and overview boards.
+/* Water (Indrayani Jal Seva, Talegaon): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: BL-02 at fixed speed, filter 6 short runs, alum overdose, CETP COD above consent, RO-01 fouling, DP-03 low efficiency. */
 
 /** dash-cq.js → cost and quality board. Here "defects" are hours outside a quality norm. perUnit: ML, contrib: ₹ per ML, copq: ₹ lakh per month. */

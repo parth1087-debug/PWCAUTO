@@ -1,4 +1,4 @@
-/* Smart Fertilizers (Dhanvarsha Fertilisers, Haldia): reference data for the built-in cost, quality and overview boards.
+/* Fertilizers (Dhanvarsha Fertilisers, Haldia): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: NPK granule size, bagging line 2 rejects, syngas compressor vibration, reformer row 4, prill tower dust. */
 
 /** dash-cq.js → cost and quality board. perUnit: kg per tonne, contrib: ₹ per kg, copq: ₹ lakh per month. */

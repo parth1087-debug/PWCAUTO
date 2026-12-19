@@ -1,4 +1,4 @@
-/* Smart Bottling (Deccan Springs Beverages, Pashamylaram): reference data for the built-in cost, quality and overview boards.
+/* Bottling (Deccan Springs Beverages, Pashamylaram): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: underfill on PET valves 23–27, thin walls from oven zone 3, low carbonation from CH-02 trip, rinser water, HP air leaks, washer caustic. */
 
 /** dash-cq.js → cost and quality board. perUnit: 1 kL, contrib: ₹ contribution per kL not sold, copq: ₹ lakh per month. */

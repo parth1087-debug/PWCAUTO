@@ -1,4 +1,4 @@
-/* Smart Sugar (mill, cogeneration and distillery) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Sugar (mill, cogeneration and distillery) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, C } from './_h.js';
 const mills = ['MILL-1', 'MILL-2', 'MILL-3', 'MILL-4', 'MILL-5', 'MILL-6'];
 const ferms = ['FER-1', 'FER-2', 'FER-3', 'FER-4'];

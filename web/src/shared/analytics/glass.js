@@ -1,4 +1,4 @@
-/* Smart Float Glass (Nirmal Float Glass, Bhachau): reference data for the built-in cost, quality and overview boards.
+/* Float Glass (Nirmal Float Glass, Bhachau): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: right regenerator blocking, crown hot spot at port 4, tin bath O₂ at bay 6, bubbles from dry batch, lehr zone B damper, low cullet. */
 
 /** dash-cq.js → cost and quality board. perUnit: 1 t, contrib: ₹ per t of glass lost or downgraded, copq: ₹ lakh per month. */

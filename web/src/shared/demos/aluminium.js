@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Aluminium: a fictional primary aluminium smelter. One 400 kA prebake potline of 240 pots with custom hardware on every anode
+/* Aluminium: a fictional primary aluminium smelter. One 400 kA prebake potline of 240 pots with custom hardware on every anode
    measuring its current in real time (anode current distribution, ACD), the carbon plant, fume treatment and the cast house. */
 const UNS = 'vindhya-aluminium/bargarh';
 

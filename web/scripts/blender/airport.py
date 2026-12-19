@@ -1,4 +1,4 @@
-"""Smart Airport: four 3D twin models built with Blender (bpy), one GLB per board area.
+"""Airport: four 3D twin models built with Blender (bpy), one GLB per board area.
 
     python web/scripts/blender/airport.py --area terminal --out web/public/models/airport-terminal.glb --pack [--renders DIR]
     areas: terminal, chw, power, water  ->  airport-<area>.glb

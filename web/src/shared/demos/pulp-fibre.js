@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Pulp & Fibre: a fictional dissolving pulp mill with a viscose staple fibre (VSF) plant. Prehydrolysis kraft digester, bleaching,
+/* Pulp & Fibre: a fictional dissolving pulp mill with a viscose staple fibre (VSF) plant. Prehydrolysis kraft digester, bleaching,
    pulp machine, viscose preparation, two spinning machines with spinneret cameras, after-treatment, dryer, acid bath and CS₂ recovery. */
 const UNS = 'tapti-cellulose/ukai';
 

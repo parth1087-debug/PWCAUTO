@@ -1,4 +1,4 @@
-/* Smart Float Glass (Nirmal Float Glass, Bhachau; company invented, demo data): furnace crown and regenerator map, tin bath atmosphere map,
+/* Float Glass (Nirmal Float Glass, Bhachau; company invented, demo data): furnace crown and regenerator map, tin bath atmosphere map,
    plant and unit flows, process cameras, the online defect scanner and boards. */
 import React from 'react';
 import { Mimic, Title, useMimic, Flame } from './kit.jsx';

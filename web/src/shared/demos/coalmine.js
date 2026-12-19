@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Coal Mine: a fictional 25 MTPA opencast coal mine with its coal handling plant (CHP) in the Talcher coalfield.
+/* Coal Mine: a fictional 25 MTPA opencast coal mine with its coal handling plant (CHP) in the Talcher coalfield.
    Drilling and blasting, shovel-dumper and dragline overburden removal, coal winning, in-pit crushers, conveyors, CHP crushers,
    silos and the rapid loading system for railway rakes, the online coal analyser, slope stability radar, dewatering, dust and safety.
    The company is invented. Every tag, KPI, event and ₹ value in this file is demo data. */

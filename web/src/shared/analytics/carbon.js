@@ -1,4 +1,4 @@
-/* Smart Carbon Black (Shyamal Carbon, Dahej): reference data for the built-in cost, quality and overview boards.
+/* Carbon Black (Shyamal Carbon, Dahej): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: reactor 3 quench nozzle (iodine high), MUF-02 torn bags, tank 2 low-BMCI cargo, pelletiser 4 binder, TGB-01 fouling, reactor 2 choke refractory. */
 
 /** dash-cq.js → cost and quality board. perUnit: kg per tonne, contrib: ₹ per kg lost, copq: ₹ lakh per month. */

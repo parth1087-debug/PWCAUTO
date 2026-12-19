@@ -1,4 +1,4 @@
-/* Smart Reliability (predictive maintenance) ontology: how rotating assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Reliability (predictive maintenance) ontology: how rotating assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, D, B, C } from './_h.js';
 export const RELATIONS = [
   // boiler house

@@ -1,4 +1,4 @@
-/* Smart CMMS: maintenance vision wall. Six cameras drawn as scenes with the detections of the on-site model server:
+/* CMMS: maintenance vision wall. Six cameras drawn as scenes with the detections of the on-site model server:
    thermal panel scan, belt tracking, leak watch, analog gauge reading, lock-out check at a job, smoke and PPE at the heater.
    Detections are deterministic for each 10 s tick and follow the live tags. */
 import React from 'react';

@@ -1,4 +1,4 @@
-/* Smart Soda Ash (Solvay process) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Soda Ash (Solvay process) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, B, C } from './_h.js';
 const towers = ['CAR-01', 'CAR-02', 'CAR-03', 'CAR-04', 'CAR-05', 'CAR-06', 'CAR-07', 'CAR-08'];
 const kilns = ['LK-01', 'LK-02', 'LK-03', 'LK-04'];

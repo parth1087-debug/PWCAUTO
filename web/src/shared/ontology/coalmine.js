@@ -1,4 +1,4 @@
-/* Smart Coal Mine (opencast mine and CHP) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Coal Mine (opencast mine and CHP) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, I, B, C } from './_h.js';
 const ob = ['DT-101', 'DT-104', 'DT-107', 'DT-110', 'DT-114', 'DT-118'];
 export const RELATIONS = [

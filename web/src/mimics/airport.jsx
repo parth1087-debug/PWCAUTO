@@ -1,4 +1,4 @@
-/* Smart Airport (Sahyadri Airports, Terminal 1): terminal overview, HVAC plant, HVAC and lighting control, HVAC vibration,
+/* Airport (Sahyadri Airports, Terminal 1): terminal overview, HVAC plant, HVAC and lighting control, HVAC vibration,
    power (DG, bus ducts, UPS), water, fire and DX units, vertical transport, terminal cameras, the security queue camera and boards. */
 import React, { useState } from 'react';
 import { Mimic, Title, useMimic, MiniTrend } from './kit.jsx';

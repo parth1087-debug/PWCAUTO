@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Carbon Black: a fictional furnace-process carbon black plant. The company and all values are invented demo data.
+/* Carbon Black: a fictional furnace-process carbon black plant. The company and all values are invented demo data.
    Four reactor lines (N330, N550, N330, N220) with air preheaters, main unit bag filters, pelletisers and rotary dryers;
    feedstock oil (CBFS) tank farm; tail gas fired boilers and a steam turbine that export power; bulk silos and packing. */
 const UNS = 'shyamal-carbon/dahej';

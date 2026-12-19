@@ -1,4 +1,4 @@
-/* Smart CMMS: reference data for the built-in boards and the special screens (vibration FFT, motor feeders, electrical health,
+/* CMMS: reference data for the built-in boards and the special screens (vibration FFT, motor feeders, electrical health,
    lubrication, maintenance vision). Deterministic demo data, consistent with the demo config:
    IDF-01 structural looseness 7.4 mm/s, PCC-01 Y-phase joint 96 °C, AC-02 imbalance 7.2 %, EXT-01 gearbox oil 520 ppm water,
    HT-01 PD 420 pC on panel 3, CNV-01 belt 28 mm off centre, LUB-01 two points blocked. */

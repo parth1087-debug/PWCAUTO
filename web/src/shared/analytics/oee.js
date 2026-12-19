@@ -1,4 +1,4 @@
-/* Smart OEE (Vardhan Industries, Chakan): reference data for the built-in cost, quality and overview boards.
+/* OEE (Vardhan Industries, Chakan): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: CNC-03 speed loss, FIL-01 minor stops, IMM-02 short shots, EXL-01 give-away, PK-01 seal jaw. */
 
 /** dash-cq.js → cost and quality board. perUnit: units per 1,000, contrib: ₹ per unit lost, copq: ₹ lakh per month. */
