@@ -48,4 +48,5 @@ export const DEFAULT_USERS = [
   { id: 'datacenter', name: 'Data Centre · Tier III colocation', role: 'Demo · Konkan DataVault, Navi Mumbai', demos: ['datacenter'], color: '#4b5fa8' },
   { id: 'newsafety', name: 'New Vision Safety', role: 'Demo · Suryansh Agrochem & Power, Lapanga (fictional site, real evidence clips)', demos: ['newsafety'], color: '#1f5fae' },
   { id: 'newconveyor', name: 'New Conveyor', role: 'Demo · Shabari Ispat & Power, Raigarh (fictional) · real vision evidence', demos: ['newconveyor'], color: '#4a6a82' },
+  { id: 'lims', name: 'LIMS · steel plant laboratories', role: 'Demo · Utkarsh Steel, Rourkela (fictional) · generic LIMS', demos: ['lims'], color: '#5b6fa8' },
 ];
