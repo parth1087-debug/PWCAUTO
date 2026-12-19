@@ -1,10 +1,10 @@
 /* Sidebar sections. Decision boards tell a story and prompt a decision (briefings, RCA, recommendations, plans, capex).
    Monitoring is for watching the plant live (live KPI boards, SCADA-like views, networks, trends).
    A curated catalogue per plant sets { section, group, order } on seeded artefacts; other artefacts are classified by type. */
-export const SECTION_LABEL = { decision: 'Decision boards', monitoring: 'Monitoring', overview: 'Overview', production: 'Production', quality: 'Quality', maintenance: 'Maintenance', utility: 'Utility and energy', power: 'Power and utilities', vision: 'Vision quality', process: 'Production and process', energy: 'Energy and utilities', qv: 'Quality and vision', twins: '3D twins', 'c-raw': 'Raw side', 'c-pyro': 'Pyro · preheater, kiln, cooler', 'c-mill': 'Cement mill and dispatch', 'c-plant': 'Plant-wide · energy, maintenance, safety' };
+export const SECTION_LABEL = { 'v-monitor': 'Monitoring', 'v-alerts': 'Alerts and evidence', 'v-analytics': 'Analytics', decision: 'Decision boards', monitoring: 'Monitoring', overview: 'Overview', production: 'Production', quality: 'Quality', maintenance: 'Maintenance', utility: 'Utility and energy', power: 'Power and utilities', vision: 'Vision quality', process: 'Production and process', energy: 'Energy and utilities', qv: 'Quality and vision', twins: '3D twins', 'c-raw': 'Raw side', 'c-pyro': 'Pyro · preheater, kiln, cooler', 'c-mill': 'Cement mill and dispatch', 'c-plant': 'Plant-wide · energy, maintenance, safety' };
 /* A plant can have its own sidebar sections (Prince Pipes: the five heads of the management review). The others use the two default sections. */
 const DEFAULT_SECTIONS = ['twins', 'decision', 'monitoring'];
-export const DEMO_SECTIONS = { pipes: ['twins', 'overview', 'production', 'quality', 'maintenance', 'utility'], lgb: ['twins', 'power', 'vision'], tyre: ['twins', 'process', 'energy', 'qv'], steel: ['twins', 'decision', 'monitoring'], cement: ['overview', 'c-raw', 'c-pyro', 'c-mill', 'c-plant', 'twins'] };
+export const DEMO_SECTIONS = { newconveyor: ['v-monitor', 'v-alerts', 'v-analytics'], newsafety: ['v-monitor', 'v-alerts', 'v-analytics'], pipes: ['twins', 'overview', 'production', 'quality', 'maintenance', 'utility'], lgb: ['twins', 'power', 'vision'], tyre: ['twins', 'process', 'energy', 'qv'], steel: ['twins', 'decision', 'monitoring'], cement: ['overview', 'c-raw', 'c-pyro', 'c-mill', 'c-plant', 'twins'] };
 export const sectionsFor = demoId => DEMO_SECTIONS[demoId] || DEFAULT_SECTIONS;
 
 /* artefact key (without the '<demo>-' prefix) → [section, group, order, name?] */
@@ -1044,6 +1044,41 @@ export const CATALOGUE = {
     'form-hall-round': ['monitoring', 'Rounds and tests', 15],
     'form-dg-test': ['monitoring', 'Rounds and tests', 16],
     'form-rack-power-change': ['monitoring', 'Rounds and tests', 17],
+  },
+  newsafety: {
+    'mimic-ns-video-wall': ['v-monitor', 'Site and cameras', 0],
+    'mimic-ns-site-map': ['v-monitor', 'Site and cameras', 1],
+    'mimic-ns-camera-health': ['v-monitor', 'Site and cameras', 2],
+    'mimic-ns-gate-anpr': ['v-monitor', 'Gates and roads', 3],
+    'mimic-ns-road-speed': ['v-monitor', 'Gates and roads', 4],
+    'mimic-ns-alert-feed': ['v-alerts', 'Live alerts', 5],
+    'mimic-ns-evidence': ['v-alerts', 'Live alerts', 6],
+    'mimic-ns-ppe-helmet': ['v-alerts', 'By use case', 7],
+    'mimic-ns-intrusion-crowd': ['v-alerts', 'By use case', 8],
+    'mimic-ns-lab-safety': ['v-alerts', 'By use case', 9],
+    'mimic-ns-unmanned-post': ['v-alerts', 'By use case', 10],
+    'mimic-ns-fall-fire': ['v-alerts', 'By use case', 11],
+    'mimic-ns-violation-rate': ['v-analytics', 'Safety performance', 12],
+    'mimic-ns-response-time': ['v-analytics', 'Safety performance', 13],
+    'mimic-ns-avoided-value': ['v-analytics', 'Value', 14],
+  },
+  newconveyor: {
+    'mimic-nc-video-wall': ['v-monitor', 'Conveyor route', 0],
+    'mimic-nc-route': ['v-monitor', 'Conveyor route', 1],
+    'mimic-nc-ore-coal-flow': ['v-monitor', 'Conveyor route', 2],
+    'mimic-nc-trunk-belt': ['v-monitor', 'Belts and pans', 3],
+    'mimic-nc-pan-conveyor': ['v-monitor', 'Belts and pans', 4],
+    'mimic-nc-event-feed': ['v-alerts', 'Live alerts', 5],
+    'mimic-nc-lump-evidence': ['v-alerts', 'Evidence clips', 6],
+    'mimic-nc-fod-evidence': ['v-alerts', 'Evidence clips', 7],
+    'mimic-nc-belt-evidence': ['v-alerts', 'Evidence clips', 8],
+    'mimic-nc-pan-evidence': ['v-alerts', 'Evidence clips', 9],
+    'mimic-nc-belt-health': ['v-analytics', 'Belt and material', 10],
+    'mimic-nc-particle-size': ['v-analytics', 'Belt and material', 11],
+    'mimic-nc-ore-flow': ['v-analytics', 'Belt and material', 12],
+    'mimic-nc-events-shift': ['v-analytics', 'Detections and value', 13],
+    'mimic-nc-model-quality': ['v-analytics', 'Detections and value', 14],
+    'mimic-nc-value': ['v-analytics', 'Detections and value', 15],
   },
 };
 

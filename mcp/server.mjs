@@ -40,7 +40,7 @@ import { DEMOS, DEMO_LIST, createDB, createTools, TOOL_SPECS, POLICIES } from '.
 
 /* ---------- the web app (built into web/dist), served at / ---------- */
 const DIST = process.env.WEB_DIST || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../web/dist');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm' };
 const MCP_KEY = (process.env.PLANTDB_MCP_KEY || '').trim();
 const PUBLIC_URL = (process.env.PUBLIC_URL || 'https://plant-copilot.us.iosense.io').replace(/\/$/, '') + '/';
 let shotsCache = null;
@@ -189,6 +189,29 @@ function serveApp(req, res) {
   if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(DIST, 'index.html');
   if (!fs.existsSync(file)) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Web app not built'); return; }
   const isAsset = file.includes(`${path.sep}assets${path.sep}`);
+  /* video clips: video/mp4 with Range support, so the player can seek */
+  if (path.extname(file) === '.mp4') {
+    const st = fs.statSync(file); const size = st.size; const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    const base = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' };
+    if (m && (m[1] || m[2])) {
+      let start = m[1] ? +m[1] : Math.max(0, size - +m[2]); let end = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+      if (start >= size || start > end) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }).end(); return; }
+      res.writeHead(206, { ...base, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
+      if (req.method === 'HEAD') { res.end(); return; }
+      fs.createReadStream(file, { start, end }).pipe(res); return;
+    }
+    res.writeHead(200, { ...base, 'Content-Length': size });
+    if (req.method === 'HEAD') { res.end(); return; }
+    fs.createReadStream(file).pipe(res); return;
+  }
+  /* 3D models are big and change rarely: revalidate by ETag instead of sending them again */
+  if (path.extname(file) === '.glb') {
+    const st = fs.statSync(file); const tag = `"${st.size.toString(36)}-${Math.round(st.mtimeMs).toString(36)}"`;
+    if (req.headers['if-none-match'] === tag) { res.writeHead(304, { ETag: tag, 'Cache-Control': 'no-cache' }).end(); return; }
+    res.writeHead(200, { 'Content-Type': TYPES['.glb'], 'Content-Length': st.size, ETag: tag, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+    if (req.method === 'HEAD') { res.end(); return; }
+    fs.createReadStream(file).pipe(res); return;
+  }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': isAsset ? 'public, max-age=31536000, immutable' : 'no-cache', 'X-Content-Type-Options': 'nosniff' });
   if (req.method === 'HEAD') { res.end(); return; }
   fs.createReadStream(file).pipe(res);

@@ -75,7 +75,7 @@ export function createDB(demo, opts = {}) {
         const f = Math.min(1, (i - start) / Math.max(1, (e.rampHours || (end - start))));
         if (e.kind === 'ramp' && inWin) out[i] += (e.to - t.base) * Math.pow(f, e.curve || 1.4);
         if (e.kind === 'ramp' && !inWin && e.hold) out[i] += (e.to - t.base);
-        if (e.kind === 'step' && inWin) out[i] += (e.to - t.base);
+        if (e.kind === 'step' && inWin) out[i] = e.to === 0 ? 0 : out[i] + (e.to - t.base);   // a stop reads exactly 0, not noise around 0
       }
     });
     const d = decFor(t.base);
