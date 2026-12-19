@@ -15,14 +15,16 @@ const SHARED = ['auto', 'cement', 'steel', 'pharma', 'solar', 'wind', 'ems', 'em
 const DEMO = {
   lgb: ['lgb-a', 'lgb-b', 'lgb-c', 'lgb-v', 'lgb-twin'], tyre: ['tyre-a', 'tyre-b', 'tyre-c', 'tyre-d', 'tyre-v', 'tyre-twin'], pipes: ['prince-a', 'prince-b', 'prince-c', 'prince-d', 'pipes-twin'],
   textiles: ['textiles-twin'], logbook: ['logbook-twin'], pdm: ['pdm', 'pdm-twin'], chips: ['chips', 'chips-twin'], airport: ['airport', 'airport-twin'], cables: ['cables', 'cables-twin'], biscuits: ['biscuits', 'biscuits-pack', 'biscuits-twin'], cmms: ['cmms', 'cmms-twin'], oee: ['oee', 'oee-twin'],
-  copper: ['copper', 'copper-twin'], aluminium: ['aluminium', 'aluminium-twin'], refinery: ['refinery', 'refinery-twin'], automobile: ['automobile', 'automobile-twin'], 'pulp-fibre': ['pulp-fibre', 'pulp-fibre-twin'], 'pulp-paper': ['pulp-paper', 'pulp-paper-twin'],
+  copper: ['copper', 'copper-twin', 'copper-cellmap'], aluminium: ['aluminium', 'aluminium-twin'], refinery: ['refinery', 'refinery-twin'], automobile: ['automobile', 'automobile-twin'], 'pulp-fibre': ['pulp-fibre', 'pulp-fibre-twin'], 'pulp-paper': ['pulp-paper', 'pulp-paper-twin'],
   fertilizers: ['fertilizers', 'fertilizers-twin'], solar: ['solar-twin'], wind: ['wind-twin'], ems: ['ems-twin'], power: ['power-twin', 'power-soot'], safety: ['safety-twin'], conveyor: ['conveyor-twin'], chemicals: ['chemicals-twin'], 'sheet-vision': ['sheet-vision-twin'], 'pharma-formulation': ['pharma-formulation', 'pharma-formulation-twin'], cement: ['cement-plus', 'cement-pyro', 'cement-twin', 'cement-ai', 'cement-uc'], steel: ['steel-plus', 'steel-twin'], auto: ['auto-plus', 'auto-twin'], 'pharma-api': ['pharma-api-plus', 'pharma-api-twin'],
   battery: ['battery', 'battery-twin'],
-  bottling: ['bottling'], glass: ['glass'],
-  carbon: ['carbon'], sodaash: ['sodaash'],
-  sugar: ['sugar'], dairy: ['dairy'],
-  coalmine: ['coalmine'], water: ['water'],
+  bottling: ['bottling', 'bottling-twin'], glass: ['glass', 'glass-twin'],
+  carbon: ['carbon', 'carbon-twin'], sodaash: ['sodaash', 'sodaash-twin'],
+  sugar: ['sugar', 'sugar-twin'], dairy: ['dairy', 'dairy-twin'],
+  coalmine: ['coalmine', 'coalmine-twin'], water: ['water', 'water-twin'],
   bess: ['bess', 'bess-twin'], datacenter: ['datacenter', 'datacenter-twin'],
+  newsafety: ['newsafety'],
+  newconveyor: ['newconveyor'],
 };
 const files = [...new Set([...SHARED, ...Object.values(DEMO).flat()])];
 const v = f => 'm_' + f.replace(/-/g, '_');
