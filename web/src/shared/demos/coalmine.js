@@ -11,7 +11,7 @@ const DUMP = (payload, cycle, tyre, fuel) => [['payload', 'Payload, last trip', 
   ['tyre_temp', 'Hottest tyre temperature (TPMS)', '°C', tyre, 1.5, 0, 0, 85, 'tpms'], ['fuel', 'Fuel rate', 'L/h', fuel, fuel * 0.04, 0, null, null, 'vims'], ['speed', 'Average haul speed, laden', 'km/h', 22, 1, 0, null, 30, 'fms']];
 
 export default {
-  id: 'coalmine', name: 'Smart Coal Mine · opencast mine and CHP', industry: 'Coal mining · 25 MTPA opencast, shovel-dumper and dragline, CHP, silos and rapid rake loading',
+  id: 'coalmine', name: 'Coal Mine · opencast mine and CHP', industry: 'Coal mining · 25 MTPA opencast, shovel-dumper and dragline, CHP, silos and rapid rake loading',
   company: 'Brahmani Coal Mining', companySlug: 'brahmani-coal', site: 'Nandira opencast mine and CHP', siteSlug: 'nandira-ocp', location: 'Talcher coalfield, Angul, Odisha',
   continuous: true,
   production: { unit: 't', planPerDay: 68500, label: 'ROM coal dispatched by rail (declared grade G12)', massUnit: 't' },

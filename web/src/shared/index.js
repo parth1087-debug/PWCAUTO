@@ -42,6 +42,7 @@ import carbon from './demos/carbon.js';
 import sodaash from './demos/sodaash.js';
 import sugar from './demos/sugar.js';
 import dairy from './demos/dairy.js';
+import lims from './demos/lims.js';
 import newconveyor from './demos/newconveyor.js';
 export { createDB, DAYS, HOURS, GO_LIVE_DAYS_AGO } from './engine.js';
 export { POLICIES, ENTERPRISE_CONNECTORS } from './common.js';
@@ -52,7 +53,7 @@ export { ONTOLOGY, REL_LABEL, relationsOf, trace } from './ontology/index.js';
 export { plantBrief, plantDocs, policiesText, skillSteps } from './knowledge.js';
 
 /** Add a new industry demo by creating shared/demos/<id>.js and listing it here. */
-export const DEMOS = { auto, cement, steel, 'pharma-api': pharmaApi, 'pharma-formulation': pharmaFormulation, solar, wind, pipes, lgb, tyre, ems, power, chemicals, safety, 'sheet-vision': sheetVision, conveyor, logbook, textiles, cables, biscuits, cmms, oee, copper, aluminium, refinery, automobile, 'pulp-fibre': pulpFibre, 'pulp-paper': pulpPaper, fertilizers, pdm, chips, airport, battery, bottling, glass, carbon, sodaash, sugar, dairy, coalmine, water, bess, datacenter, newsafety, newconveyor };
+export const DEMOS = { auto, cement, steel, 'pharma-api': pharmaApi, 'pharma-formulation': pharmaFormulation, solar, wind, pipes, lgb, tyre, ems, power, chemicals, safety, 'sheet-vision': sheetVision, conveyor, logbook, textiles, cables, biscuits, cmms, oee, copper, aluminium, refinery, automobile, 'pulp-fibre': pulpFibre, 'pulp-paper': pulpPaper, fertilizers, pdm, chips, airport, battery, bottling, glass, carbon, sodaash, sugar, dairy, coalmine, water, bess, datacenter, newsafety, newconveyor, lims };
 /** Demos kept in the code but not shown in the app (replaced by New Vision Safety and New Conveyor). Remove an id here to show it again. */
 export const HIDDEN_DEMOS = ['safety', 'conveyor'];
 export const DEMO_LIST = Object.values(DEMOS).filter(d => !HIDDEN_DEMOS.includes(d.id)).map(d => ({ id: d.id, name: d.name, industry: d.industry, company: d.company, site: d.site }));

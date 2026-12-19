@@ -6,7 +6,7 @@ import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 const UNS = 'tapiganga-dairy/vyara';
 
 export default {
-  id: 'dairy', name: 'Smart Dairy · milk and milk products', industry: 'Dairy · milk procurement, pasteurisation, pouch and UHT milk, butter, ghee, cheese, curd and milk powder',
+  id: 'dairy', name: 'Dairy · milk and milk products', industry: 'Dairy · milk procurement, pasteurisation, pouch and UHT milk, butter, ghee, cheese, curd and milk powder',
   company: 'Tapiganga Milk Producers’ Co-operative Union', companySlug: 'tapiganga-dairy', site: 'Vyara dairy plant', siteSlug: 'vyara', location: 'Vyara, Tapi district, Gujarat',
   production: { unit: 'kL', planPerDay: 1000, label: 'Milk handled (10 lakh litres a day) · pouch milk, UHT, butter, ghee, cheese, curd and powder', massUnit: 'kL' },
   continuous: true,

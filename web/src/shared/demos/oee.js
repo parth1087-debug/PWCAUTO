@@ -8,7 +8,7 @@ const UNS = 'vardhan-industries/chakan';
 const O = (oee = 76, lo = 60) => ['oee', 'OEE (availability × performance × quality), this shift', '%', oee, 1.6, 0, lo, null, 'mes'];
 
 export default {
-  id: 'oee', name: 'Smart OEE · multi-line factory', industry: 'OEE monitoring · CNC machining, injection moulding, extrusion, bottle filling and packaging lines in one factory',
+  id: 'oee', name: 'OEE · multi-line factory', industry: 'OEE monitoring · CNC machining, injection moulding, extrusion, bottle filling and packaging lines in one factory',
   company: 'Vardhan Industries', companySlug: 'vardhan-industries', site: 'Chakan works', siteSlug: 'chakan', location: 'Chakan MIDC, Pune, Maharashtra',
   production: { unit: 'units', planPerDay: 186000, label: 'Machined parts, moulded parts, pipe lengths, bottles and shipper packs', massUnit: 't' },
   sources: {

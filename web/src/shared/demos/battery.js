@@ -6,7 +6,7 @@ import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 const UNS = 'urjavan-cells/hosur';
 
 export default {
-  id: 'battery', name: 'Smart Battery Cells · LFP gigafactory and pack line', industry: 'Lithium-ion cells · electrode, dry room assembly, formation, grading and ESS modules',
+  id: 'battery', name: 'Battery Cells · LFP gigafactory and pack line', industry: 'Lithium-ion cells · electrode, dry room assembly, formation, grading and ESS modules',
   company: 'Urjavan Cell Technologies (fictional)', companySlug: 'urjavan-cells', site: 'Hosur cell gigafactory', siteSlug: 'hosur', location: 'SIPCOT Industrial Park, Hosur, Tamil Nadu',
   continuous: true,
   production: { unit: 'cells', planPerDay: 14500, label: 'LFP prismatic cells 3.2 V 280 Ah (0.9 kWh) and 51.2 V ESS modules · demo company, demo data', massUnit: 'cells' },

@@ -122,52 +122,52 @@ export const DEPLOYED = {
     agents: {},
   },
   cmms: {
-    uns: { workspace: 'ws_0ujXMGzdP8', name: 'Faclon demo · Plant Maintenance · Smart CMMS', nodes: 46, edges: 56 },
+    uns: { workspace: 'ws_0ujXMGzdP8', name: 'Faclon demo · Plant Maintenance · CMMS', nodes: 46, edges: 56 },
     copilot: '6b16bba688c0b2586e38160b', // Plant Copilot on Bruce
     agents: {},
   },
   oee: {
-    uns: { workspace: 'ws_7HkHFSc60k', name: 'Faclon demo · Smart OEE · multi-line factory', nodes: 43, edges: 50 },
+    uns: { workspace: 'ws_7HkHFSc60k', name: 'Faclon demo · OEE · multi-line factory', nodes: 43, edges: 50 },
     copilot: '6b16bbd888c0b2586e38161b', // Plant Copilot on Bruce
     agents: {},
   },
   copper: {
-    uns: { workspace: 'ws_bni6s5jtGe', name: 'Faclon demo · Smart Copper · smelter and refinery', nodes: 41, edges: 53 },
+    uns: { workspace: 'ws_bni6s5jtGe', name: 'Faclon demo · Copper · smelter and refinery', nodes: 41, edges: 53 },
     copilot: '6b16bba788c0b2586e38160f', // Plant Copilot on Bruce
     agents: {},
   },
   aluminium: {
-    uns: { workspace: 'ws_LFvrCuWngf', name: 'Faclon demo · Smart Aluminium · potline and anode current', nodes: 32, edges: 48 },
+    uns: { workspace: 'ws_LFvrCuWngf', name: 'Faclon demo · Aluminium · potline and anode current', nodes: 32, edges: 48 },
     copilot: '6b16bba588c0b2586e3815fb', // Plant Copilot on Bruce
     agents: {},
   },
   refinery: {
-    uns: { workspace: 'ws_ymTdmBpqmJ', name: 'Faclon demo · Smart Refinery · crude to products', nodes: 25, edges: 30 },
+    uns: { workspace: 'ws_ymTdmBpqmJ', name: 'Faclon demo · Refinery · crude to products', nodes: 25, edges: 30 },
     copilot: '6b16bbd988c0b2586e38162b', // Plant Copilot on Bruce
     agents: {},
   },
   automobile: {
-    uns: { workspace: 'ws_LRaFF_-RTk', name: 'Faclon demo · Smart Car Plant · press to end of line', nodes: 27, edges: 29 },
+    uns: { workspace: 'ws_LRaFF_-RTk', name: 'Faclon demo · Car Plant · press to end of line', nodes: 27, edges: 29 },
     copilot: '6b16bba588c0b2586e3815ff', // Plant Copilot on Bruce
     agents: {},
   },
   'pulp-fibre': {
-    uns: { workspace: 'ws_cToiG6MMoR', name: 'Faclon demo · Smart Pulp & Fibre · dissolving pulp to viscose fibre', nodes: 22, edges: 27 },
+    uns: { workspace: 'ws_cToiG6MMoR', name: 'Faclon demo · Pulp & Fibre · dissolving pulp to viscose fibre', nodes: 22, edges: 27 },
     copilot: '6b16bbd988c0b2586e381623', // Plant Copilot on Bruce
     agents: {},
   },
   'pulp-paper': {
-    uns: { workspace: 'ws_4lEDauCJ2u', name: 'Faclon demo · Smart Pulp & Paper · integrated kraft mill and paper machine', nodes: 23, edges: 30 },
+    uns: { workspace: 'ws_4lEDauCJ2u', name: 'Faclon demo · Pulp & Paper · integrated kraft mill and paper machine', nodes: 23, edges: 30 },
     copilot: '6b16bbd988c0b2586e381627', // Plant Copilot on Bruce
     agents: {},
   },
   fertilizers: {
-    uns: { workspace: 'ws_4UaZeDPL6i', name: 'Faclon demo · Smart Fertilizers · ammonia, urea, NPK and bagging', nodes: 28, edges: 31 },
+    uns: { workspace: 'ws_4UaZeDPL6i', name: 'Faclon demo · Fertilizers · ammonia, urea, NPK and bagging', nodes: 28, edges: 31 },
     copilot: '6b16bba788c0b2586e381613', // Plant Copilot on Bruce
     agents: {},
   },
   pdm: {
-    uns: { workspace: 'ws_AJXB6Gn71P', name: 'Faclon demo · Smart Reliability · predictive maintenance', nodes: 71, edges: 71 },
+    uns: { workspace: 'ws_AJXB6Gn71P', name: 'Faclon demo · Reliability · predictive maintenance', nodes: 71, edges: 71 },
     copilot: '6b16bbd888c0b2586e38161f', // Plant Copilot on Bruce
     agents: {},
   },
@@ -177,7 +177,7 @@ export const DEPLOYED = {
     agents: {},
   },
   airport: {
-    uns: { workspace: 'ws_-vZ0JmFc16', name: 'Faclon demo · Smart Airport · terminal O&M and control', nodes: 84, edges: 92 },
+    uns: { workspace: 'ws_-vZ0JmFc16', name: 'Faclon demo · Airport · terminal O&M and control', nodes: 84, edges: 92 },
     copilot: '6b16bb5988c0b2586e3815f7', // Plant Copilot on Bruce
     agents: {},
   },

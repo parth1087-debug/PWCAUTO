@@ -7,7 +7,7 @@ import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 const UNS = 'sagarkhar-alkalis/jafrabad';
 
 export default {
-  id: 'sodaash', name: 'Smart Soda Ash · Solvay process, light and dense ash', industry: 'Soda ash · brine, lime kilns, ammonia, carbonation, calcining, densification and ammonia recovery',
+  id: 'sodaash', name: 'Soda Ash · Solvay process, light and dense ash', industry: 'Soda ash · brine, lime kilns, ammonia, carbonation, calcining, densification and ammonia recovery',
   company: 'Sagarkhar Alkalis', companySlug: 'sagarkhar-alkalis', site: 'Jafrabad soda ash works', siteSlug: 'jafrabad', location: 'Jafrabad coast, Amreli, Gujarat',
   continuous: true,
   production: { unit: 't', planPerDay: 3000, label: 'Soda ash: light (1,250 t/d) and dense (1,750 t/d) for glass, detergents and silicates (company and data are demo only)', massUnit: 't' },

@@ -16,7 +16,7 @@ const rx = (iod, oan, tint, yld, make, air) => [
   ['tint', 'Tint strength', '% ITRB', tint, 0.5, 0, tint - 5, tint + 5, 'lims'], ['yield', 'Yield (carbon black per oil)', 'kg/kg', yld, 0.002, 0, yld - 0.02, null], ['make', 'Carbon black make', 't/h', make, 0.04, 0, null, null]];
 
 export default {
-  id: 'carbon', name: 'Smart Carbon Black · furnace reactors to pellets', industry: 'Carbon black · furnace process, bag filters, pelletising, tail gas cogeneration',
+  id: 'carbon', name: 'Carbon Black · furnace reactors to pellets', industry: 'Carbon black · furnace process, bag filters, pelletising, tail gas cogeneration',
   company: 'Shyamal Carbon', companySlug: 'shyamal-carbon', site: 'Dahej carbon black works', siteSlug: 'dahej', location: 'Dahej PCPIR, Bharuch, Gujarat',
   continuous: true,
   production: { unit: 't', planPerDay: 520, label: 'Rubber-grade carbon black N220, N330 and N550 in bulk and 25 kg bags (company and data are demo only)', massUnit: 't' },

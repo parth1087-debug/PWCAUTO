@@ -6,7 +6,7 @@ import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 const UNS = 'deccan-springs/pashamylaram';
 
 export default {
-  id: 'bottling', name: 'Smart Bottling · cola bottling plant', industry: 'Carbonated soft drinks · water, syrup, carbonation, PET, glass and can lines',
+  id: 'bottling', name: 'Bottling · cola bottling plant', industry: 'Carbonated soft drinks · water, syrup, carbonation, PET, glass and can lines',
   company: 'Deccan Springs Beverages', companySlug: 'deccan-springs', site: 'Pashamylaram bottling plant', siteSlug: 'pashamylaram', location: 'Pashamylaram industrial area, Sangareddy, Telangana',
   production: { unit: 'kL', planPerDay: 820, label: 'Toofan Cola and flavours in 600 ml PET, 300 ml returnable glass and 300 ml cans', massUnit: 'kL' },
   sources: {

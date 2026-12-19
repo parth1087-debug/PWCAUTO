@@ -5,7 +5,7 @@ import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 const UNS = 'pratham-motors/dholera';
 
 export default {
-  id: 'automobile', name: 'Smart Car Plant · press to end of line', industry: 'Passenger car assembly · press shop, body shop, paint shop, assembly and end-of-line test',
+  id: 'automobile', name: 'Car Plant · press to end of line', industry: 'Passenger car assembly · press shop, body shop, paint shop, assembly and end-of-line test',
   company: 'Pratham Motors', companySlug: 'pratham-motors', site: 'Dholera car plant', siteSlug: 'dholera', location: 'Dholera, Gujarat',
   production: { unit: 'cars', planPerDay: 1240, label: 'Compact SUVs and hatchbacks, 62 cars an hour on two shifts', massUnit: 'cars' },
   sources: {

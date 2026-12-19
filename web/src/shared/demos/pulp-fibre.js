@@ -5,7 +5,7 @@ import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 const UNS = 'tapti-cellulose/ukai';
 
 export default {
-  id: 'pulp-fibre', name: 'Smart Pulp & Fibre · dissolving pulp to viscose fibre', industry: 'Dissolving wood pulp and viscose staple fibre · digester, bleaching, viscose, spinning and CS₂ recovery',
+  id: 'pulp-fibre', name: 'Pulp & Fibre · dissolving pulp to viscose fibre', industry: 'Dissolving wood pulp and viscose staple fibre · digester, bleaching, viscose, spinning and CS₂ recovery',
   company: 'Tapti Cellulose', companySlug: 'tapti-cellulose', site: 'Ukai fibre complex', siteSlug: 'ukai', location: 'Ukai, Gujarat',
   production: { unit: 't', planPerDay: 880, label: 'Viscose staple fibre (1.2–1.5 denier) from own dissolving pulp', massUnit: 't' },
   sources: {
