@@ -1,4 +1,4 @@
-/* Smart Reliability (Vindhya Process Industries, Bharuch): 50 machines on wireless tri-axial vibration sensors.
+/* Reliability (Vindhya Process Industries, Bharuch): 50 machines on wireless tri-axial vibration sensors.
    Fleet health, vibration analyser (FFT, envelope, waveform, trend), machine train, fault library, sensor network and boards. */
 import React, { useState } from 'react';
 import { Mimic, Title, useMimic } from './kit.jsx';

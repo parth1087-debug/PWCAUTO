@@ -1,4 +1,4 @@
-/* Smart OEE (Vardhan Industries, Chakan): factory floor, andon wall, the four line views, line vision, closure inspection and the loss boards. */
+/* OEE (Vardhan Industries, Chakan): factory floor, andon wall, the four line views, line vision, closure inspection and the loss boards. */
 import React from 'react';
 import { Mimic, Title, useMimic } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, GOOD, NUM, Chip, Panel, Tile, HBar, nf, R, EventCard } from './cables-ui.jsx';

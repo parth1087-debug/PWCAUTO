@@ -1,4 +1,4 @@
-/* Smart Aluminium (Vindhya Aluminium, Bargarh): potline anode current map, one pot's 40 anodes, flows, camera wall, anode inspection and boards. */
+/* Aluminium (Vindhya Aluminium, Bargarh): potline anode current map, one pot's 40 anodes, flows, camera wall, anode inspection and boards. */
 import React from 'react';
 import { Mimic, Title, useMimic } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, GOOD, NUM, MONO, Chip, Panel, Tile, LiveTile, HBar, nf, R, EventCard } from './cables-ui.jsx';

@@ -1,11 +1,11 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Copper: a fictional integrated copper smelter and refinery. Flash smelting, Peirce-Smith converters, anode furnaces and casting,
+/* Copper: a fictional integrated copper smelter and refinery. Flash smelting, Peirce-Smith converters, anode furnaces and casting,
    the sulphuric acid plant, the electrolytic refinery (cell house) watched by crane-mounted thermal cameras for shorts, and the CCR rod mill. */
 const UNS = 'tamravati-copper/kakinada';
 
 export default {
-  id: 'copper', name: 'Smart Copper · smelter and refinery', industry: 'Copper · flash smelting, converting, anode casting, electrolytic refining and rod',
+  id: 'copper', name: 'Copper · smelter and refinery', industry: 'Copper · flash smelting, converting, anode casting, electrolytic refining and rod',
   company: 'Tamravati Copper', companySlug: 'tamravati-copper', site: 'Kakinada smelter and refinery', siteSlug: 'kakinada', location: 'Kakinada SEZ, Andhra Pradesh',
   production: { unit: 't', planPerDay: 1150, label: 'LME grade A copper cathode and 8 mm CCR rod', massUnit: 't' },
   sources: {

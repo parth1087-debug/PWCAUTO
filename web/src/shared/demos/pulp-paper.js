@@ -1,11 +1,11 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Pulp & Paper: a fictional integrated kraft pulp and writing-printing paper mill. Chipper, continuous digester, ECF bleaching,
+/* Pulp & Paper: a fictional integrated kraft pulp and writing-printing paper mill. Chipper, continuous digester, ECF bleaching,
    paper machine PM-3 with QCS and web break cameras, winder, and the recovery cycle: evaporators, recovery boiler, causticising, lime kiln. */
 const UNS = 'vanasree-paper/hosapete';
 
 export default {
-  id: 'pulp-paper', name: 'Smart Pulp & Paper · integrated kraft mill and paper machine', industry: 'Integrated pulp and paper · kraft fibre line, paper machine, recovery boiler and lime kiln',
+  id: 'pulp-paper', name: 'Pulp & Paper · integrated kraft mill and paper machine', industry: 'Integrated pulp and paper · kraft fibre line, paper machine, recovery boiler and lime kiln',
   company: 'Vanasree Paper & Board', companySlug: 'vanasree-paper', site: 'Hosapete mill', siteSlug: 'hosapete', location: 'Hosapete, Karnataka',
   production: { unit: 't', planPerDay: 640, label: 'Uncoated writing and printing paper (58–80 gsm) on PM-3', massUnit: 't' },
   sources: {

@@ -1,4 +1,4 @@
-/* Smart Aluminium (potline and anode current) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Aluminium (potline and anode current) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, I, C } from './_h.js';
 const roomA = ['POT-112', 'POT-127', 'POT-134', 'POT-148'], roomB = ['POT-263', 'POT-279', 'POT-291', 'POT-305'], pots = [...roomA, ...roomB];
 export const RELATIONS = [

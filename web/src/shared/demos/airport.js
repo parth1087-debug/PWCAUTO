@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Airport: a fictional international terminal, O&M and control of every building system on one platform.
+/* Airport: a fictional international terminal, O&M and control of every building system on one platform.
    HVAC (chillers, cooling towers, AHUs, VRF and standalone ACs) with vibration, lifts, escalators and travelators, lighting control,
    DG sets, UPS, bus ducts, energy, water tanks, water treatment and quality, fire system, wireless temperature, humidity and CO₂,
    and vision for baggage and passenger counting. */
@@ -8,7 +8,7 @@ const UNS = 'sahyadri-airports/terminal-1';
 const VIB = (vel, hi = 4.5) => ['vel', 'Fan or compressor vibration, RMS', 'mm/s', vel, vel * 0.05, 0, 0, hi, 'cms'];
 
 export default {
-  id: 'airport', name: 'Smart Airport · terminal O&M and control', industry: 'Airport terminal · 1.4 crore passengers a year · 26 contact gates, HVAC, vertical transport, power, water, fire and vision on one platform',
+  id: 'airport', name: 'Airport · terminal O&M and control', industry: 'Airport terminal · 1.4 crore passengers a year · 26 contact gates, HVAC, vertical transport, power, water, fire and vision on one platform',
   company: 'Sahyadri Airports', companySlug: 'sahyadri-airports', site: 'Terminal 1', siteSlug: 'terminal-1', location: 'Sahyadri International Airport, Maharashtra',
   continuous: true,
   production: { unit: 'pax', planPerDay: 38000, label: 'passengers through the terminal', massUnit: 'pax' },

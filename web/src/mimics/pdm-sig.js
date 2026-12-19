@@ -1,4 +1,4 @@
-/* Smart Reliability: fault signatures and synthetic vibration signals (FFT, envelope spectrum, waveform) per machine.
+/* Reliability: fault signatures and synthetic vibration signals (FFT, envelope spectrum, waveform) per machine.
    Deterministic, scaled so the overall RMS of the spectrum matches the live velocity of the machine. */
 import { R } from './cables-ui.jsx';
 

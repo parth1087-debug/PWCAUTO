@@ -1,4 +1,4 @@
-/* Smart Dairy (Tapiganga Milk Union, Vyara): HTST pasteuriser with FDV, plant and unit flows, camera wall, pouch inspection and boards. */
+/* Dairy (Tapiganga Milk Union, Vyara): HTST pasteuriser with FDV, plant and unit flows, camera wall, pouch inspection and boards. */
 import React, { useMemo } from 'react';
 import { Mimic, Title, useMimic, Equip, Zone, Pipe, Tank, Pump, Valve, Val } from './kit.jsx';
 import { T, MUT, BAD, NUM, MONO, Panel, LiveTile, nf, EventCard, R, clock } from './cables-ui.jsx';

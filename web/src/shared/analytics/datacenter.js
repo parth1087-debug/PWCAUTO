@@ -1,4 +1,4 @@
-/* Smart Data Centre (Konkan DataVault, NMB-1): reference data for the built-in cost, quality and overview boards.
+/* Data Centre (Konkan DataVault, NMB-1): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: hall 2 hot spot from CRAH-H2-06, chiller plant kW/TR, UPS-2B battery string, rack R14-22 above contract, DG-07 fuel, night PUE. */
 
 /** dash-cq.js → cost and quality board. Here "defects" are SLA events and critical alarms. perUnit: MWh of IT energy, contrib: ₹ per MWh, copq: ₹ lakh per month. */

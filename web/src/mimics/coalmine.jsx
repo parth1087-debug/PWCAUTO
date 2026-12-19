@@ -1,4 +1,4 @@
-/* Smart Coal Mine (Brahmani Coal Mining, Nandira OCP): pit map with shovels, dumpers and haul roads, HEMM fleet and tyres,
+/* Coal Mine (Brahmani Coal Mining, Nandira OCP): pit map with shovels, dumpers and haul roads, HEMM fleet and tyres,
    slope radar of the east wall, pit-to-rake, CHP and pit services flows, mine cameras, belt inspection and boards. */
 import React from 'react';
 import { Mimic, Title, useMimic, MiniTrend } from './kit.jsx';

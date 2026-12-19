@@ -1,11 +1,11 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Car Plant: a fictional passenger car assembly plant. Press shop, body shop with spot-weld robots, paint shop,
+/* Car Plant: a fictional passenger car assembly plant. Press shop, body shop with spot-weld robots, paint shop,
    trim-chassis-final assembly, DC torque tools and end-of-line testing. 62 cars an hour, two lines merged here for one. */
 const UNS = 'pratham-motors/dholera';
 
 export default {
-  id: 'automobile', name: 'Smart Car Plant · press to end of line', industry: 'Passenger car assembly · press shop, body shop, paint shop, assembly and end-of-line test',
+  id: 'automobile', name: 'Car Plant · press to end of line', industry: 'Passenger car assembly · press shop, body shop, paint shop, assembly and end-of-line test',
   company: 'Pratham Motors', companySlug: 'pratham-motors', site: 'Dholera car plant', siteSlug: 'dholera', location: 'Dholera, Gujarat',
   production: { unit: 'cars', planPerDay: 1240, label: 'Compact SUVs and hatchbacks, 62 cars an hour on two shifts', massUnit: 'cars' },
   sources: {

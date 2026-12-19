@@ -1,4 +1,4 @@
-"""Smart CMMS plant (polymer compounding and moulding): three 3D twin models, one GLB per area, built with Blender.
+"""CMMS plant (polymer compounding and moulding): three 3D twin models, one GLB per area, built with Blender.
 
     python web/scripts/blender/cmms.py --area plant --out web/public/models/cmms-plant.glb [--pack] [--renders DIR]
 

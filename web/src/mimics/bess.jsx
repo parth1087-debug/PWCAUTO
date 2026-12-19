@@ -1,4 +1,4 @@
-/* Smart BESS (Marudhar Storage, Bhadla): site plan of 40 containers and 20 PCS skids, container C-24 racks and modules,
+/* BESS (Marudhar Storage, Bhadla): site plan of 40 containers and 20 PCS skids, container C-24 racks and modules,
    rack R08 cells, the power path to 220 kV, container HVAC and fire safety grids, yard cameras, the thermal inspection and boards.
    The company is invented and all values are demo data. */
 import React from 'react';

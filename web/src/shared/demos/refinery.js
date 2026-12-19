@@ -1,11 +1,11 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Refinery: a fictional 12 MMTPA coastal refinery. Crude and vacuum units with the preheat train and crude heater,
+/* Refinery: a fictional 12 MMTPA coastal refinery. Crude and vacuum units with the preheat train and crude heater,
    FCC, diesel hydrotreater, sulphur recovery, flare and offsites. Hero use cases: preheat train fouling and heater tube skin from IR cameras. */
 const UNS = 'sagartat-refining/dahej';
 
 export default {
-  id: 'refinery', name: 'Smart Refinery · crude to products', industry: 'Petroleum refining · 12 MMTPA crude and vacuum units, FCC, diesel hydrotreater, sulphur recovery and offsites',
+  id: 'refinery', name: 'Refinery · crude to products', industry: 'Petroleum refining · 12 MMTPA crude and vacuum units, FCC, diesel hydrotreater, sulphur recovery and offsites',
   company: 'Sagartat Refining', companySlug: 'sagartat-refining', site: 'Dahej refinery', siteSlug: 'dahej', location: 'Dahej, Gujarat',
   production: { unit: 'kbbl', planPerDay: 240, label: 'Crude processed: LPG, petrol, ATF, diesel, fuel oil and sulphur', massUnit: 'kbbl' },
   sources: {

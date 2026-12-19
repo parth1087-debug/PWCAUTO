@@ -1,4 +1,4 @@
-/* Smart Copper (smelter and refinery) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Copper (smelter and refinery) ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, I, B, C } from './_h.js';
 const sections = ['SEC-A', 'SEC-B', 'SEC-C', 'SEC-D', 'SEC-E', 'SEC-F'];
 export const RELATIONS = [

@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Snacks: a fictional potato chips plant with two continuous lines, potato store to sealed pack.
+/* Snacks: a fictional potato chips plant with two continuous lines, potato store to sealed pack.
    Use cases: potato intake and defect vision, cold store sweetening, peel loss, slice thickness, fryer oil temperature and quality
    (FFA, polar compounds, turnover), inline NIR moisture, oil content and predicted acrylamide, colour and seasoning coverage cameras,
    VFFS packing OEE, nitrogen flush residual oxygen, checkweigher give-away, thermic fluid heater fuel and nitrogen. */

@@ -1,4 +1,4 @@
-/* Smart CMMS: asset and condition-monitoring screens.
+/* CMMS: asset and condition-monitoring screens.
    asset-map          every asset of the plant by area, with its state, worst live value and health, open alerts and the work queue
    vibration-fft      live vibration of ten rotating machines: waveform, FFT with harmonic cursors, ISO 10816 zone and auto-diagnosis
    motor-current      MCC feeders: R, Y, B current, imbalance, load, starts and running hours of every motor (no signature analysis)

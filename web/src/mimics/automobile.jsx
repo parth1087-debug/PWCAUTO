@@ -1,4 +1,4 @@
-/* Smart Car Plant (Pratham Motors, Dholera): plant line map with andon, spot weld monitor, shop flows, camera wall, paint tunnel and boards. */
+/* Car Plant (Pratham Motors, Dholera): plant line map with andon, spot weld monitor, shop flows, camera wall, paint tunnel and boards. */
 import React from 'react';
 import { Mimic, Title, useMimic } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, GOOD, NUM, MONO, Panel, Tile, LiveTile, HBar, nf, R, EventCard } from './cables-ui.jsx';

@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Water: a fictional water utility operator that runs three plants on one platform. A 200 MLD drinking water
+/* Water: a fictional water utility operator that runs three plants on one platform. A 200 MLD drinking water
    treatment plant (WTP) with intake, coagulation, clariflocculators, rapid sand filters, chlorination and distribution pumping;
    a 100 MLD sewage treatment plant (STP) with SBR basins, blowers, sludge dewatering and UF for reuse; and a 6 MLD common
    effluent treatment plant (CETP) for an industrial estate with DAF, biological MBR, RO and MEE for zero liquid discharge.
@@ -11,7 +11,7 @@ const full = e => (e.kind === 'ramp' && !e.rampHours ? { ...e, rampHours: Math.m
 const FILTER = ['filter', 'Rapid sand filter'];
 
 export default {
-  id: 'water', name: 'Smart Water · WTP, STP and CETP', industry: 'Water and wastewater · 200 MLD WTP, 100 MLD SBR STP and 6 MLD CETP with ZLD, OCEMS to the pollution board',
+  id: 'water', name: 'Water · WTP, STP and CETP', industry: 'Water and wastewater · 200 MLD WTP, 100 MLD SBR STP and 6 MLD CETP with ZLD, OCEMS to the pollution board',
   company: 'Indrayani Jal Seva', companySlug: 'indrayani-jal', site: 'Talegaon water complex', siteSlug: 'talegaon-complex', location: 'Talegaon Dabhade, Pune district, Maharashtra',
   continuous: true,
   production: { unit: 'ML', planPerDay: 200, label: 'treated drinking water supplied to the city', massUnit: 'ML' },

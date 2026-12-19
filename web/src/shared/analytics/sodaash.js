@@ -1,4 +1,4 @@
-/* Smart Soda Ash (Sagarkhar Alkalis, Jafrabad): reference data for the built-in cost, quality and overview boards.
+/* Soda Ash (Sagarkhar Alkalis, Jafrabad): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: tower 4 scaling, kiln 2 low CO₂, distiller 3 ammonia loss, calciner 2 steam, dense ash bulk density, cooling tower 2 approach. */
 
 /** dash-cq.js → cost and quality board. perUnit: kg per tonne, contrib: ₹ per kg lost, copq: ₹ lakh per month. */

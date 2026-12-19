@@ -1,4 +1,4 @@
-/* Smart Bottling (Deccan Springs Beverages, Pashamylaram; company and brand invented, demo data): filler valve map, plant and unit flows,
+/* Bottling (Deccan Springs Beverages, Pashamylaram; company and brand invented, demo data): filler valve map, plant and unit flows,
    line cameras, the full bottle inspector and boards. */
 import React from 'react';
 import { Mimic, Title, useMimic } from './kit.jsx';

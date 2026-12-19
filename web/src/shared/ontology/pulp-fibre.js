@@ -1,4 +1,4 @@
-/* Smart Pulp & Fibre ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Pulp & Fibre ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, C } from './_h.js';
 export const RELATIONS = [
   F('DIG-01', 'BL-01', 'unbleached dissolving pulp'), F('BL-01', 'PM-01', 'bleached pulp'), F('PM-01', 'VP-01', 'pulp sheets'), F('VP-01', 'SP-01', 'viscose dope'), F('VP-01', 'SP-02', 'viscose dope'),

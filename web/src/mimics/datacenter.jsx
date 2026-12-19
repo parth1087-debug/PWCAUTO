@@ -1,4 +1,4 @@
-/* Smart Data Centre (Konkan DataVault, NMB-1): campus overview, hall 2 rack inlet map, power chain, UPS batteries,
+/* Data Centre (Konkan DataVault, NMB-1): campus overview, hall 2 rack inlet map, power chain, UPS batteries,
    cooling plant, DG sets and fuel, hall 3 rack power, cameras and boards. The company is invented and all values are demo data. */
 import React from 'react';
 import { Mimic, Title, useMimic, MiniTrend } from './kit.jsx';

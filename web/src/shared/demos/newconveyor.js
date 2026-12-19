@@ -6,7 +6,7 @@ import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 const UNS = 'shabari-ispat/raigarh';
 
 export default {
-  id: 'newconveyor', continuous: true, name: 'New Conveyor', industry: 'Bulk material handling · iron ore, coal and hot sinter conveyors of an integrated steel works, watched by vision AI with real evidence clips',
+  id: 'newconveyor', continuous: true, name: 'Conveyor vision · real evidence clips', industry: 'Bulk material handling · iron ore, coal and hot sinter conveyors of an integrated steel works, watched by vision AI with real evidence clips',
   company: 'Shabari Ispat & Power', companySlug: 'shabari-ispat', site: 'Raigarh works · raw material handling, sinter plant and CPP coal', siteSlug: 'raigarh', location: 'Punjipatra, Raigarh, Chhattisgarh',
   production: { unit: 't', planPerDay: 38000, label: 'Iron ore, coal and sinter conveyed', massUnit: 't' },
   sources: {

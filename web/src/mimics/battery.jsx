@@ -1,4 +1,4 @@
-/* Smart Battery Cells (Urjavan Cell Technologies, Hosur; fictional): formation channel map, coater beta gauge profile, dry room plan,
+/* Battery Cells (Urjavan Cell Technologies, Hosur; fictional): formation channel map, coater beta gauge profile, dry room plan,
    plant and line flows, line cameras, slitter burr inspection and boards. */
 import React, { useMemo } from 'react';
 import { Mimic, Title, useMimic, MiniTrend, Equip, Pipe } from './kit.jsx';

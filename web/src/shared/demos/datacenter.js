@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Data Centre: a fictional Tier III colocation campus with 24 MW of IT design load in four data halls of 6 MW.
+/* Data Centre: a fictional Tier III colocation campus with 24 MW of IT design load in four data halls of 6 MW.
    Two 110 kV utility incomers and 110/22 kV transformers, 16 DG sets of 3 MVA (N+2) with a 400 kL fuel farm, 2N UPS per hall
    with VRLA batteries, RPPs and rack PDUs, a water-cooled chiller plant (6 × 2,000 TR, N+1) with six cooling tower cells,
    and 10 fan-wall CRAH units per hall with hot aisle containment. Live PUE, WUE, renewable share and carbon.
@@ -15,7 +15,7 @@ const fanEvents = halls.flatMap(h => Array.from({ length: 10 }, (_, i) => ({ id:
 const dpEvents = halls.map(h => ({ id: `dc6p${h}`, asset: `HALL-${h}`, tag: 'dp', kind: 'step', startHoursAgo: 216, to: 25 }));
 
 export default {
-  id: 'datacenter', continuous: true, name: 'Smart Data Centre · Tier III colocation campus', industry: 'Data centre · 24 MW IT design load, four data halls, Tier III colocation with 2N UPS, N+1 cooling and N+2 DG sets',
+  id: 'datacenter', continuous: true, name: 'Data Centre · Tier III colocation campus', industry: 'Data centre · 24 MW IT design load, four data halls, Tier III colocation with 2N UPS, N+1 cooling and N+2 DG sets',
   company: 'Konkan DataVault', companySlug: 'konkan-datavault', site: 'NMB-1 campus · 24 MW IT', siteSlug: 'nmb-1', location: 'TTC Industrial Area, Mahape, Navi Mumbai, Maharashtra',
   production: { unit: 'MWh', planPerDay: 427, label: 'MWh of IT energy delivered to customer racks', massUnit: 'MWh' },
   sources: {

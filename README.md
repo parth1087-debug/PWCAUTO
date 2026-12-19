@@ -133,18 +133,18 @@ These were created through the Bruce gateway MCP. Every demo has a UNS workspace
 | Textiles · yarn | [ws_89I0k4ocrN](https://uns.us.iosense.io/uns/ws_89I0k4ocrN) | 328 / 117 | Plant Copilot |
 | Conductors and cables | [ws_40MUKZkPo2](https://uns.us.iosense.io/uns/ws_40MUKZkPo2) | 61 / 83 | Plant Copilot |
 | FMCG · Biscuits | [ws_HwqzW63Y8I](https://uns.us.iosense.io/uns/ws_HwqzW63Y8I) | 48 / 58 | Plant Copilot |
-| Plant Maintenance · Smart CMMS | [ws_0ujXMGzdP8](https://uns.us.iosense.io/uns/ws_0ujXMGzdP8) | 46 / 56 | Plant Copilot |
-| Smart OEE · multi-line factory | [ws_7HkHFSc60k](https://uns.us.iosense.io/uns/ws_7HkHFSc60k) | 43 / 50 | Plant Copilot |
-| Smart Copper · smelter and refinery | [ws_bni6s5jtGe](https://uns.us.iosense.io/uns/ws_bni6s5jtGe) | 41 / 53 | Plant Copilot |
-| Smart Aluminium · potline and anode current | [ws_LFvrCuWngf](https://uns.us.iosense.io/uns/ws_LFvrCuWngf) | 32 / 48 | Plant Copilot |
-| Smart Refinery · crude to products | [ws_ymTdmBpqmJ](https://uns.us.iosense.io/uns/ws_ymTdmBpqmJ) | 25 / 30 | Plant Copilot |
-| Smart Car Plant · press to end of line | [ws_LRaFF_-RTk](https://uns.us.iosense.io/uns/ws_LRaFF_-RTk) | 27 / 29 | Plant Copilot |
-| Smart Pulp & Fibre · dissolving pulp to viscose fibre | [ws_cToiG6MMoR](https://uns.us.iosense.io/uns/ws_cToiG6MMoR) | 22 / 27 | Plant Copilot |
-| Smart Pulp & Paper · integrated kraft mill and paper machine | [ws_4lEDauCJ2u](https://uns.us.iosense.io/uns/ws_4lEDauCJ2u) | 23 / 30 | Plant Copilot |
-| Smart Fertilizers · ammonia, urea, NPK and bagging | [ws_4UaZeDPL6i](https://uns.us.iosense.io/uns/ws_4UaZeDPL6i) | 28 / 31 | Plant Copilot |
-| Smart Reliability · predictive maintenance | [ws_AJXB6Gn71P](https://uns.us.iosense.io/uns/ws_AJXB6Gn71P) | 71 / 71 | Plant Copilot |
+| Plant Maintenance · CMMS | [ws_0ujXMGzdP8](https://uns.us.iosense.io/uns/ws_0ujXMGzdP8) | 46 / 56 | Plant Copilot |
+| OEE · multi-line factory | [ws_7HkHFSc60k](https://uns.us.iosense.io/uns/ws_7HkHFSc60k) | 43 / 50 | Plant Copilot |
+| Copper · smelter and refinery | [ws_bni6s5jtGe](https://uns.us.iosense.io/uns/ws_bni6s5jtGe) | 41 / 53 | Plant Copilot |
+| Aluminium · potline and anode current | [ws_LFvrCuWngf](https://uns.us.iosense.io/uns/ws_LFvrCuWngf) | 32 / 48 | Plant Copilot |
+| Refinery · crude to products | [ws_ymTdmBpqmJ](https://uns.us.iosense.io/uns/ws_ymTdmBpqmJ) | 25 / 30 | Plant Copilot |
+| Car Plant · press to end of line | [ws_LRaFF_-RTk](https://uns.us.iosense.io/uns/ws_LRaFF_-RTk) | 27 / 29 | Plant Copilot |
+| Pulp & Fibre · dissolving pulp to viscose fibre | [ws_cToiG6MMoR](https://uns.us.iosense.io/uns/ws_cToiG6MMoR) | 22 / 27 | Plant Copilot |
+| Pulp & Paper · integrated kraft mill and paper machine | [ws_4lEDauCJ2u](https://uns.us.iosense.io/uns/ws_4lEDauCJ2u) | 23 / 30 | Plant Copilot |
+| Fertilizers · ammonia, urea, NPK and bagging | [ws_4UaZeDPL6i](https://uns.us.iosense.io/uns/ws_4UaZeDPL6i) | 28 / 31 | Plant Copilot |
+| Reliability · predictive maintenance | [ws_AJXB6Gn71P](https://uns.us.iosense.io/uns/ws_AJXB6Gn71P) | 71 / 71 | Plant Copilot |
 | FMCG · Potato chips | [ws_ikiYk5zP3q](https://uns.us.iosense.io/uns/ws_ikiYk5zP3q) | 43 / 59 | Plant Copilot |
-| Smart Airport · terminal O&M and control | [ws_-vZ0JmFc16](https://uns.us.iosense.io/uns/ws_-vZ0JmFc16) | 84 / 92 | Plant Copilot |
+| Airport · terminal O&M and control | [ws_-vZ0JmFc16](https://uns.us.iosense.io/uns/ws_-vZ0JmFc16) | 84 / 92 | Plant Copilot |
 
 - UNS: Enterprise › Site › Area › Line › Machine (› Variable in the older workspaces). In the newer workspaces machines carry `assetId`, `class`, `criticality` and `source`, and the tags stay in the app and the Plant Data connector. Lineage comes from the demo's ontology (`web/src/shared/ontology/<demo>.js`): `rel_feeds`, `rel_supplies`, `rel_flows`, `rel_drives`, `rel_backs_up`, `rel_compensates`, `rel_inspects`, `rel_tests` and `rel_causes`.
 - Bruce agents are named `Faclon <Demo> · <Agent>` (older specialist agents may still carry the PwC prefix), use model `sarvam-105b` and two connectors: **UNS Graph** (plant model) and **Plant Data** (the hosted plantdb MCP server, for KPIs, trends, health, energy, quality and documents). They are private to the owner. Share them in Bruce before the demo if others will chat.

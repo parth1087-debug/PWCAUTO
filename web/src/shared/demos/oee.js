@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart OEE: one fictional multi-line factory with every kind of discrete and packaging line, to show OEE monitoring on all of them:
+/* OEE: one fictional multi-line factory with every kind of discrete and packaging line, to show OEE monitoring on all of them:
    CNC machining, injection moulding, pipe extrusion, a bottle filling line and a secondary packaging line. */
 const UNS = 'vardhan-industries/chakan';
 
@@ -8,7 +8,7 @@ const UNS = 'vardhan-industries/chakan';
 const O = (oee = 76, lo = 60) => ['oee', 'OEE (availability × performance × quality), this shift', '%', oee, 1.6, 0, lo, null, 'mes'];
 
 export default {
-  id: 'oee', name: 'Smart OEE · multi-line factory', industry: 'OEE monitoring · CNC machining, injection moulding, extrusion, bottle filling and packaging lines in one factory',
+  id: 'oee', name: 'OEE · multi-line factory', industry: 'OEE monitoring · CNC machining, injection moulding, extrusion, bottle filling and packaging lines in one factory',
   company: 'Vardhan Industries', companySlug: 'vardhan-industries', site: 'Chakan works', siteSlug: 'chakan', location: 'Chakan MIDC, Pune, Maharashtra',
   production: { unit: 'units', planPerDay: 186000, label: 'Machined parts, moulded parts, pipe lengths, bottles and shipper packs', massUnit: 't' },
   sources: {

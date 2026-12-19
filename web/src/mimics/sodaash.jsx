@@ -1,4 +1,4 @@
-/* Smart Soda Ash (Sagarkhar Alkalis, Jafrabad): carbonation tower bank with the wash plan, plant and unit flows, cameras, limestone inspection and boards. */
+/* Soda Ash (Sagarkhar Alkalis, Jafrabad): carbonation tower bank with the wash plan, plant and unit flows, cameras, limestone inspection and boards. */
 import React from 'react';
 import { Mimic, Title, Zone, Equip, useMimic } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, NUM, Panel, LiveTile, nf, EventCard } from './cables-ui.jsx';

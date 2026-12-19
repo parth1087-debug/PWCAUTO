@@ -1,4 +1,4 @@
-/* Smart Sugar (Krishnamai Sugars & Bioenergy, Kurundwad): mill house tandem, plant and unit flows, camera wall, bag inspection and boards. */
+/* Sugar (Krishnamai Sugars & Bioenergy, Kurundwad): mill house tandem, plant and unit flows, camera wall, bag inspection and boards. */
 import React from 'react';
 import { Mimic, Title, useMimic, MiniTrend, Equip, Zone, Pipe, Conveyor } from './kit.jsx';
 import { T, MUT, BAD, WARN, WARN_T, NUM, Panel, Tile, LiveTile, HBar, TVal, nf, EventCard, Roll } from './cables-ui.jsx';

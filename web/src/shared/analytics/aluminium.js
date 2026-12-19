@@ -1,4 +1,4 @@
-/* Smart Aluminium (Vindhya Aluminium, Bargarh): reference data for the built-in cost, quality and overview boards.
+/* Aluminium (Vindhya Aluminium, Bargarh): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: pot 134 low-current anode A07, pot 279 localised anode effects, rodding cold iron, FTP bag dp. */
 
 /** dash-cq.js → cost and quality board. perUnit: kg per tonne, contrib: ₹ per kg lost, copq: ₹ lakh per month. */

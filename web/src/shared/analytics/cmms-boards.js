@@ -1,4 +1,4 @@
-/* Smart CMMS: data for the boards (work orders, asset register, PM and statutory, reliability, spares, TPM JH, TPM losses,
+/* CMMS: data for the boards (work orders, asset register, PM and statutory, reliability, spares, TPM JH, TPM losses,
    shift logbook, skills and tools). Deterministic demo data (hash only), consistent with the demo config:
    47 open WOs, PM compliance 86 %, MTBF 420 h, MTTR 3.4 h, breakdown downtime 3.1 %, OEE 70.4 %, JH tag closure 72 %, 6 stock-outs a month. */
 import { hash } from '../engine.js';

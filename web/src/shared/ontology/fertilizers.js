@@ -1,4 +1,4 @@
-/* Smart Fertilizers ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Fertilizers ontology: how assets relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, P, I, C } from './_h.js';
 export const RELATIONS = [
   F('GRID-01', 'REF-01', 'natural gas feed and fuel'), F('REF-01', 'SEC-01', 'reformed gas'), F('SEC-01', 'CO2R-01', 'shifted gas'), F('CO2R-01', 'SGC-01', 'syngas'), F('SGC-01', 'NH3-01', 'compressed syngas'), F('NH3-01', 'TK-01', 'liquid ammonia'),

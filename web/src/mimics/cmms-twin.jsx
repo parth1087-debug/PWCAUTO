@@ -1,4 +1,4 @@
-/* Smart CMMS plant (polymer compounding and moulding): three 3D twins, real models made in Blender
+/* CMMS plant (polymer compounding and moulding): three 3D twins, real models made in Blender
    (web/scripts/blender/cmms.py, one GLB per area) drawn with three.js (twin-gltf.jsx).
    Production: both twin-screw compounding lines from gearbox to pelletiser, the granule belt to the silos, the
    auto-lube unit and its lines, the moulding bay with two injection moulding machines under the EOT crane, the tool

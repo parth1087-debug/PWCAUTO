@@ -1,11 +1,11 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Sugar: a fictional integrated sugar complex. The company and all data are invented for the demo.
+/* Sugar: a fictional integrated sugar complex. The company and all data are invented for the demo.
    10,000 TCD cane mill, 30 MW bagasse cogeneration, 120 KLPD distillery on B-heavy molasses and ZLD on spent wash. */
 const UNS = 'krishnamai-sugars/kurundwad';
 
 export default {
-  id: 'sugar', name: 'Smart Sugar · mill, cogeneration and distillery', industry: 'Sugar · cane milling, boiling house, bagasse cogeneration, ethanol distillery and ZLD',
+  id: 'sugar', name: 'Sugar · mill, cogeneration and distillery', industry: 'Sugar · cane milling, boiling house, bagasse cogeneration, ethanol distillery and ZLD',
   company: 'Krishnamai Sugars & Bioenergy', companySlug: 'krishnamai-sugars', site: 'Kurundwad integrated complex', siteSlug: 'kurundwad', location: 'Shirol taluka, Kolhapur district, Maharashtra',
   production: { unit: 't', planPerDay: 10000, label: 'Cane crushed (10,000 TCD) · white sugar, fuel ethanol, ENA and export power', massUnit: 't' },
   continuous: true,

@@ -1,4 +1,4 @@
-/* Smart BESS (Marudhar Storage, Bhadla): reference data for the built-in cost, quality and overview boards.
+/* BESS (Marudhar Storage, Bhadla): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: C-24 hot rack, B-13 SoC imbalance, PCS-11 derate, A-09 HVAC trip, evening shortfall with DSM, D-33 string fade. */
 
 /** dash-cq.js → cost and quality board. Here "defects" are BMS and plant alarms. perUnit: MWh, contrib: ₹ per MWh, copq: ₹ lakh per month. */

@@ -1,4 +1,4 @@
-/* Smart Snacks (Himgiri Snack Foods, Kapurthala): potato chips line flow, fryer and oil, camera wall, potato intake and seasoning cameras, and boards. */
+/* Snacks (Himgiri Snack Foods, Kapurthala): potato chips line flow, fryer and oil, camera wall, potato intake and seasoning cameras, and boards. */
 import React from 'react';
 import { Mimic, Title, Equip, Val, Pipe, Pump, HX, Tank, useMimic } from './kit.jsx';
 import { T, MUT, BAD, WARN, GOOD, NUM, Panel, LiveTile, EventCard, Para, nf, R } from './cables-ui.jsx';

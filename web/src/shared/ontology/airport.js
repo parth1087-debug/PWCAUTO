@@ -1,4 +1,4 @@
-/* Smart Airport (terminal O&M) ontology: how systems and spaces relate, on top of the ISA-95 tree. [from, relation, to, note]. */
+/* Airport (terminal O&M) ontology: how systems and spaces relate, on top of the ISA-95 tree. [from, relation, to, note]. */
 import { F, S, P, I, B, C } from './_h.js';
 const ahus = ['AHU-D1', 'AHU-D2', 'AHU-D3', 'AHU-S1', 'AHU-G1', 'AHU-A1', 'AHU-A2'];
 export const RELATIONS = [

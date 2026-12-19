@@ -1,13 +1,13 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Soda Ash: a fictional Solvay (ammonia-soda) plant on the Saurashtra coast near the salt works. The company and all values are invented demo data.
+/* Soda Ash: a fictional Solvay (ammonia-soda) plant on the Saurashtra coast near the salt works. The company and all values are invented demo data.
    Brine purification, four shaft lime kilns and the slaker, ammonia absorbers, eight carbonation towers on a making and washing cycle,
    rotary vacuum filters, steam calciners (light ash), monohydrate densification (dense ash), ammonia recovery distillers,
    CO₂ compressors, coal-fired cogeneration, cooling towers and the distiller waste settling ponds. */
 const UNS = 'sagarkhar-alkalis/jafrabad';
 
 export default {
-  id: 'sodaash', name: 'Smart Soda Ash · Solvay process, light and dense ash', industry: 'Soda ash · brine, lime kilns, ammonia, carbonation, calcining, densification and ammonia recovery',
+  id: 'sodaash', name: 'Soda Ash · Solvay process, light and dense ash', industry: 'Soda ash · brine, lime kilns, ammonia, carbonation, calcining, densification and ammonia recovery',
   company: 'Sagarkhar Alkalis', companySlug: 'sagarkhar-alkalis', site: 'Jafrabad soda ash works', siteSlug: 'jafrabad', location: 'Jafrabad coast, Amreli, Gujarat',
   continuous: true,
   production: { unit: 't', planPerDay: 3000, label: 'Soda ash: light (1,250 t/d) and dense (1,750 t/d) for glass, detergents and silicates (company and data are demo only)', massUnit: 't' },

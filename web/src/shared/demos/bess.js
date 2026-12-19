@@ -1,6 +1,6 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart BESS: a fictional 100 MW / 200 MWh grid-scale battery energy storage system next to a solar park.
+/* BESS: a fictional 100 MW / 200 MWh grid-scale battery energy storage system next to a solar park.
    40 LFP containers (5 MWh, 2.5 MW each: 12 racks × 8 modules × 52 cells of 314 Ah), 20 PCS skids of 5 MW with
    0.69/33 kV transformers, a 33 kV switchboard, two 33/220 kV power transformers and the 220 kV point of interconnection.
    Dispatched by the Rajasthan SLDC under a two-cycle storage contract, with arbitrage and frequency support.
@@ -14,7 +14,7 @@ const pcs = n0 => Array.from({ length: 5 }, (_, i) => { const k = Math.floor((n0
   return [`PCS-${p}`, `PCS skid ${p} · 2 × 2.5 MW inverters and 5.5 MVA 0.69/33 kV transformer · ${cid(2 * k - 1)}, ${cid(2 * k)}`, 'pcs', 'A']; });
 
 export default {
-  id: 'bess', continuous: true, name: 'Smart BESS · grid-scale battery storage', industry: 'Battery energy storage · 100 MW / 200 MWh LFP, two cycles a day for the state discom, arbitrage and frequency support',
+  id: 'bess', continuous: true, name: 'BESS · grid-scale battery storage', industry: 'Battery energy storage · 100 MW / 200 MWh LFP, two cycles a day for the state discom, arbitrage and frequency support',
   company: 'Marudhar Storage', companySlug: 'marudhar-storage', site: 'Bhadla BESS · 100 MW / 200 MWh', siteSlug: 'bhadla-bess', location: 'Bhadla Solar Park, Jodhpur district, Rajasthan',
   production: { unit: 'MWh', planPerDay: 352, label: 'MWh discharged to the grid at the 220 kV meter', massUnit: 'MWh' },
   sources: {

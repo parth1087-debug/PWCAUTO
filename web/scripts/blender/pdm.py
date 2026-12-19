@@ -1,4 +1,4 @@
-"""Smart Reliability (process plant with captive boiler): three 3D twin models built with Blender (bpy), one GLB per area.
+"""Reliability (process plant with captive boiler): three 3D twin models built with Blender (bpy), one GLB per area.
 
     python web/scripts/blender/pdm.py --area boiler --out web/public/models/pdm-boiler.glb --pack [--renders DIR]
     areas: boiler, util, proc  ->  pdm-<area>.glb

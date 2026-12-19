@@ -1,4 +1,4 @@
-/* Smart Pulp & Fibre (Tapti Cellulose, Ukai): reference data for the built-in cost, quality and overview boards.
+/* Pulp & Fibre (Tapti Cellulose, Ukai): reference data for the built-in cost, quality and overview boards.
    Consistent with the demo: SP-02 breaks, viscose filterability, spin bath acid, CS₂ bed 3, wet fibre. */
 
 /** dash-cq.js → cost and quality board. perUnit: kg per tonne, contrib: ₹ per kg, copq: ₹ lakh per month. */

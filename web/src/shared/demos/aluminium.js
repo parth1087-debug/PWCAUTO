@@ -1,11 +1,11 @@
 import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 
-/* Smart Aluminium: a fictional primary aluminium smelter. One 400 kA prebake potline of 240 pots with custom hardware on every anode
+/* Aluminium: a fictional primary aluminium smelter. One 400 kA prebake potline of 240 pots with custom hardware on every anode
    measuring its current in real time (anode current distribution, ACD), the carbon plant, fume treatment and the cast house. */
 const UNS = 'vindhya-aluminium/bargarh';
 
 export default {
-  id: 'aluminium', name: 'Smart Aluminium · potline and anode current', industry: 'Primary aluminium · 400 kA prebake potline, carbon plant, fume treatment and cast house',
+  id: 'aluminium', name: 'Aluminium · potline and anode current', industry: 'Primary aluminium · 400 kA prebake potline, carbon plant, fume treatment and cast house',
   company: 'Vindhya Aluminium', companySlug: 'vindhya-aluminium', site: 'Bargarh smelter', siteSlug: 'bargarh', location: 'Bargarh, Odisha',
   production: { unit: 't', planPerDay: 1680, label: 'Primary aluminium: ingots, billets and wire rod', massUnit: 't' },
   sources: {
