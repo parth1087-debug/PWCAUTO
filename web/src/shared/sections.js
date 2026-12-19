@@ -396,6 +396,7 @@ export const CATALOGUE = {
     'setpoints': ['decision', 'Performance', 10, 'Setpoint advisor'],
     'energy': ['decision', 'Performance', 11, 'Energy · tankhouse and oxygen'],
     'maintenance': ['decision', 'Performance', 12, 'Furnace and converter health'],
+    'mimic-cellhouse-shorts': ['monitoring', 'Cell house', 0.5],
     'mimic-cellhouse-thermal': ['monitoring', 'Cell house', 1],
     'mimic-cell-thermal-detail': ['monitoring', 'Cell house', 2],
     'mimic-tankhouse': ['monitoring', 'Cell house', 3],
