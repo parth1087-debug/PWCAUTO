@@ -15,7 +15,7 @@ const fanEvents = halls.flatMap(h => Array.from({ length: 10 }, (_, i) => ({ id:
 const dpEvents = halls.map(h => ({ id: `dc6p${h}`, asset: `HALL-${h}`, tag: 'dp', kind: 'step', startHoursAgo: 216, to: 25 }));
 
 export default {
-  id: 'datacenter', continuous: true, name: 'Smart Data Centre · Tier III colocation campus', industry: 'Data centre · 24 MW IT design load, four data halls, Tier III colocation with 2N UPS, N+1 cooling and N+2 DG sets',
+  id: 'datacenter', continuous: true, name: 'Data Centre · Tier III colocation campus', industry: 'Data centre · 24 MW IT design load, four data halls, Tier III colocation with 2N UPS, N+1 cooling and N+2 DG sets',
   company: 'Konkan DataVault', companySlug: 'konkan-datavault', site: 'NMB-1 campus · 24 MW IT', siteSlug: 'nmb-1', location: 'TTC Industrial Area, Mahape, Navi Mumbai, Maharashtra',
   production: { unit: 'MWh', planPerDay: 427, label: 'MWh of IT energy delivered to customer racks', massUnit: 'MWh' },
   sources: {

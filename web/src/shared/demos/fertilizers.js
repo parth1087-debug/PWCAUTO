@@ -5,7 +5,7 @@ import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 const UNS = 'dhanvarsha-fertilisers/haldia';
 
 export default {
-  id: 'fertilizers', name: 'Smart Fertilizers · ammonia, urea, NPK and bagging', industry: 'Nitrogen and complex fertilizers · ammonia, urea prilling, NPK granulation and bagging',
+  id: 'fertilizers', name: 'Fertilizers · ammonia, urea, NPK and bagging', industry: 'Nitrogen and complex fertilizers · ammonia, urea prilling, NPK granulation and bagging',
   company: 'Dhanvarsha Fertilisers', companySlug: 'dhanvarsha-fertilisers', site: 'Haldia complex', siteSlug: 'haldia', location: 'Haldia, West Bengal',
   production: { unit: 't', planPerDay: 6250, label: 'Urea (3,850 t/d) and NPK 10:26:26 / DAP (2,400 t/d)', massUnit: 't' },
   sources: {

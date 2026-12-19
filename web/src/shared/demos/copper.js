@@ -5,7 +5,7 @@ import { makeAgents, PLANTDB_TOOLS as T } from '../common.js';
 const UNS = 'tamravati-copper/kakinada';
 
 export default {
-  id: 'copper', name: 'Smart Copper · smelter and refinery', industry: 'Copper · flash smelting, converting, anode casting, electrolytic refining and rod',
+  id: 'copper', name: 'Copper · smelter and refinery', industry: 'Copper · flash smelting, converting, anode casting, electrolytic refining and rod',
   company: 'Tamravati Copper', companySlug: 'tamravati-copper', site: 'Kakinada smelter and refinery', siteSlug: 'kakinada', location: 'Kakinada SEZ, Andhra Pradesh',
   production: { unit: 't', planPerDay: 1150, label: 'LME grade A copper cathode and 8 mm CCR rod', massUnit: 't' },
   sources: {

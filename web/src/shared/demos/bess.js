@@ -14,7 +14,7 @@ const pcs = n0 => Array.from({ length: 5 }, (_, i) => { const k = Math.floor((n0
   return [`PCS-${p}`, `PCS skid ${p} · 2 × 2.5 MW inverters and 5.5 MVA 0.69/33 kV transformer · ${cid(2 * k - 1)}, ${cid(2 * k)}`, 'pcs', 'A']; });
 
 export default {
-  id: 'bess', continuous: true, name: 'Smart BESS · grid-scale battery storage', industry: 'Battery energy storage · 100 MW / 200 MWh LFP, two cycles a day for the state discom, arbitrage and frequency support',
+  id: 'bess', continuous: true, name: 'BESS · grid-scale battery storage', industry: 'Battery energy storage · 100 MW / 200 MWh LFP, two cycles a day for the state discom, arbitrage and frequency support',
   company: 'Marudhar Storage', companySlug: 'marudhar-storage', site: 'Bhadla BESS · 100 MW / 200 MWh', siteSlug: 'bhadla-bess', location: 'Bhadla Solar Park, Jodhpur district, Rajasthan',
   production: { unit: 'MWh', planPerDay: 352, label: 'MWh discharged to the grid at the 220 kV meter', massUnit: 'MWh' },
   sources: {

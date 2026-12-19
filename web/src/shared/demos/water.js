@@ -11,7 +11,7 @@ const full = e => (e.kind === 'ramp' && !e.rampHours ? { ...e, rampHours: Math.m
 const FILTER = ['filter', 'Rapid sand filter'];
 
 export default {
-  id: 'water', name: 'Smart Water · WTP, STP and CETP', industry: 'Water and wastewater · 200 MLD WTP, 100 MLD SBR STP and 6 MLD CETP with ZLD, OCEMS to the pollution board',
+  id: 'water', name: 'Water · WTP, STP and CETP', industry: 'Water and wastewater · 200 MLD WTP, 100 MLD SBR STP and 6 MLD CETP with ZLD, OCEMS to the pollution board',
   company: 'Indrayani Jal Seva', companySlug: 'indrayani-jal', site: 'Talegaon water complex', siteSlug: 'talegaon-complex', location: 'Talegaon Dabhade, Pune district, Maharashtra',
   continuous: true,
   production: { unit: 'ML', planPerDay: 200, label: 'treated drinking water supplied to the city', massUnit: 'ML' },
