@@ -261,6 +261,75 @@ const FINDING = {
 };
 const PART = { assembly: 'Link', seal: 'Link', pitch: 'Chain', sprocket: 'Part', blanking: 'Plate', kit: 'Kit', forging: 'Forging' };
 
+/* Root cause and recommendation of each reject class: [root cause, evidence from the plant tags, [recommendations]].
+   The Live tab shows the one of the last reject as soon as the camera finds a fault. */
+const RCA = {
+  assembly: {
+    pin: ['The pin feeder track is jammed. Pins come late to the riveting press.', 'Pin chute sensor · 4 misses in the last 10 min', ['Clear the pin feeder track', 'Check the pin chute sensor']],
+    roller: ['The roller feeder bowl runs low. A roller drops before the press closes.', 'Roller bowl level · 22 % · alarm at 25 %', ['Refill the roller bowl', 'Check the escapement gate']],
+    bush: ['The bush press guide is worn. Bushes go in off centre.', 'Bush press force · 9 % spread · normal 3 %', ['Change the bush press guide', 'Check the press alignment']],
+    plate: ['The plate magazine feeds two plates or none.', 'Double-plate sensor · 3 trips this shift', ['Clean the plate magazine', 'Test the double-plate sensor']],
+    orient: ['The plate magazine was reloaded with plates upside down after the refill at 12:10.', 'Rejects start 2 min after the magazine refill', ['Empty and reload the magazine, mark up', 'Add a poka-yoke pin to the magazine']],
+    rivet: ['The punch height was not reset after the punch change at 10:40. The riveting force is 6 % low.', 'Riveting force · 17.5 kN · set 18.6 kN', ['Reset the punch height to 18.6 kN', 'Add the check to the punch change SOP']],
+  },
+  seal: {
+    miss: ['Feeder bowl 2 is short of O-rings. The track runs half empty since 09:40.', 'Bowl 2 level · low since 09:40 · 82 % of seal rejects at its station', ['Refill bowl 2', 'Add a low-level alarm on bowl 2']],
+    cut: ['The seal insert tool has a sharp edge. It nicks the ring as it goes over the pin.', 'Cut rings only at insert finger 3 · ring lot R-0917 is good', ['Polish or change insert finger 3', 'Check 20 rings of lot R-0917']],
+    twist: ['Insert finger 2 is out of line. The ring goes over the pin at an angle.', 'Finger 2 position · 0.12 mm off · limit 0.05 mm', ['Align insert finger 2', 'Run 50 links and check the seal camera']],
+    double: ['The ring escapement gap is too wide. Two rings drop at a time.', 'Escapement gap · 3.4 mm · set 2.1 mm', ['Reset the escapement gap to 2.1 mm', 'Check the gap at each changeover']],
+    grease: ['The grease nozzle is partly blocked. The grease pressure is low.', 'Grease pressure · 2.6 bar · set 4.0 bar', ['Clean the grease nozzle', 'Check the grease pump pressure']],
+  },
+  pitch: {
+    long: ['The pre-load stretch roller is worn. The chain is stretched more than the set.', 'Length error trend · +0.01 mm a chain over the last 20 chains', ['Change the stretch roller in the next break', 'Hold chains over +0.25 mm for a check']],
+    short: ['Bushes from lot B-4471 are on the low side of the outside diameter.', 'Bush OD · 6.968 mm · nominal 6.985 mm', ['Hold bush lot B-4471', 'Check the press fit depth']],
+    var: ['One link has a pin hole out of position. The plate came from a worn plate punch.', 'Pitch spread · 64 µm · limit 40 µm', ['Cut out the link and gauge the chain again', 'Check the plate punch at Pongalur FB-07']],
+  },
+  sprocket: {
+    burr: ['The hob on HB-11 is worn. It has used 92 % of its tool life.', 'Hob strokes · 9,200 of 10,000 · spindle load +7 %', ['Change the hob on HB-11', 'Check the deburr brush pressure']],
+    dent: ['Parts hit each other in the transfer chute after the hobber.', 'Dents only on the face that lands first in the chute', ['Fit a nylon liner in the chute', 'Lower the drop height']],
+    crack: ['IH-04 quench water flow was low for 14 minutes before the trip. The teeth cooled too fast at the root.', 'IH-04 quench flow · 14.6 L/min · limit 16 L/min', ['Clean the IH-04 strainer and restart', 'Send the held parts for a crack test']],
+    profile: ['The hob was set with an offset after the tool change.', 'Tooth form error · 0.21 mm · limit 0.10 mm', ['Set the hob again with the master gear', 'Check the first 5 parts on the gear tester']],
+    scale: ['IH-04 power is high and the quench is late. The hardened band is over-heated.', 'IH-04 power · 108 % of recipe · quench delay 0.6 s', ['Check the IH-04 recipe and coil gap', 'Send 3 parts for a hardness check']],
+    count: ['A 41-teeth blank came in from a mixed bin at the hobber.', 'Blank bin 4 · mixed part numbers found', ['Quarantine blank bin 4', 'Scan the part mark at each loading']],
+  },
+  blanking: {
+    burr: ['The die cutting edge is worn. It has made 1,86,000 strokes since the regrind.', 'Burr height · 0.06 mm · rises 0.01 mm a shift · limit 0.10 mm', ['Plan the die regrind for shift B', 'Raise the sample check to 1 in 500']],
+    dieroll: ['The vee-ring force is low. The counter pressure fell by 8 %.', 'Vee-ring pressure · 184 bar · set 200 bar', ['Check the vee-ring pressure valve', 'Reset the counter pressure to the set']],
+    shear: ['The die clearance grew with wear and the strip oil is low.', 'Strip oil flow · 62 % of set', ['Check the strip oil spray', 'Plan the die regrind']],
+    hole: ['The pilot pin is worn. The strip feed is off by 0.07 mm.', 'Feed error · 0.07 mm · limit 0.03 mm', ['Change the pilot pin', 'Set the strip feeder again']],
+    crack: ['The strip from coil C-3318 is harder than the spec.', 'Coil C-3318 · 86 HRB · spec 70–80 HRB', ['Change coil C-3318', 'Send the coil test certificate to the supplier']],
+  },
+  kit: {
+    teeth: ['Bin 7 was refilled from mixed pallet P-2281 at 14:10.', 'Wrong sprockets start after the bin 7 refill', ['Quarantine pallet P-2281', 'Scan the part mark at each refill']],
+    missing: ['The packer skipped the small sprocket at the rush before the truck.', 'Kits per hour · 18 · plan 12', ['Add pick-to-light at the small sprocket bin', 'Balance the packing plan']],
+    label: ['The label was printed for the wrong SAP order line.', 'Label part number does not match order SO 4410', ['Print the label again from the order', 'Lock the label print to the scanned order']],
+    mrp: ['The label printer ribbon is worn. The MRP print is faint.', 'OCR score of the MRP line · 0.41 · limit 0.80', ['Change the printer ribbon', 'Clean the print head']],
+  },
+  forging: {
+    lap: ['Billets leave BH-03 at 1,248 °C against 1,180 °C set. The pyrometer lens is dirty and reads low.', 'BH-03 billet exit · 1,248 °C · set 1,180 °C', ['Clean the BH-03 pyrometer lens', 'Trim the heater power to the set']],
+    crack: ['The die was not pre-heated at the start of the shift.', 'Die temperature · 120 °C · set 200 °C', ['Pre-heat the die to 200 °C before the first part', 'Add the die temperature to the start-up check']],
+    under: ['The billets are short. The billet shear stop moved.', 'Billet weight · 2.71 kg · set 2.78 kg', ['Set the billet shear stop again', 'Weigh 1 billet in 50']],
+    scale: ['BH-03 over-heats the billets and the descaler pressure is low. Thick scale is pressed in.', 'Descaler · 118 bar · set 150 bar', ['Check the descaler pump', 'Clean the BH-03 pyrometer lens']],
+    dim: ['The trim die is worn and the die shifted on the press.', 'Die shift · 0.4 mm · limit 0.2 mm', ['Check the die alignment', 'Change the trim die']],
+  },
+};
+
+/** The fault card of the Live tab: what the camera found, its root cause and what to do. */
+function FaultCard({ V, f, at }) {
+  const [done, setDone] = useState({});
+  if (!f) return <Card title="Root cause and recommendation" sub="shown when the camera finds a fault"><div className="ppx-note">No fault in the last 10 {V.unit}. All checks pass.</div></Card>;
+  const [cause, ev, recs] = RCA[V.key][f.cls];
+  return <Card title={`Fault detected · ${f.label}`} sub={`${PART[V.key]} ${f.n + 1024} · ${clock(at)} · confidence ${f.conf} %`} actions={<Tag c="bad">Vision Quality Agent</Tag>}>
+    <style>{`.lgbv-rca{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.lgbv-rca h4{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-2)}.lgbv-rca p{margin:0;font-size:13px;line-height:1.5}.lgbv-rca ol{margin:0;padding-left:18px;font-size:13px;line-height:1.6}.lgbv-rca .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}@media(max-width:900px){.lgbv-rca{grid-template-columns:1fr}}`}</style>
+    <div className="lgbv-rca">
+      <div><h4>Root cause</h4><p>{cause}</p></div>
+      <div><h4>Evidence</h4><p>{ev}</p></div>
+      <div><h4>Recommendation</h4><ol>{recs.map(r => <li key={r}>{r}</li>)}</ol>
+        <div className="btns">{recs.map((r, i) => { const k = `${f.n}-${i}`; return <button key={r} className={`btn sm ${i === 0 && !done[k] ? 'pri' : ''}`} disabled={!!done[k]} onClick={() => setDone(d => ({ ...d, [k]: true }))}>{done[k] ? 'Sent to the line' : i === 0 ? 'Do now' : 'Plan'}</button>; })}</div></div>
+    </div>
+  </Card>;
+}
+
 /** Seal rejects at Annur step up in the last 5 hours (the alert of the seal feeder). */
 const hours = (key, pid, now) => { const h = rejHours(key, pid, now); return key === 'seal' && pid === 'ANR' ? h.map((x, i) => (i >= 19 ? { ...x, v: Math.round(x.v * 2.5) } : x)) : h; };
 
@@ -268,13 +337,16 @@ function LiveTab({ V, st, list, now }) {
   const tick = useTick(V.rate > 100 ? 1300 : 1900), n = 300 + tick, f = frameOf(V, n), ms = V.rate > 100 ? 1300 : 1900;
   const last = Array.from({ length: 10 }, (_, i) => frameOf(V, n - i));
   const parts = st.parts + tick * Math.round(V.rate / 40);
+  const [pick, setPick] = useState(null), ri = last.findIndex(x => x.cls), pi = pick != null ? last.findIndex(x => x.n === pick) : -1;
+  const fi = pi >= 0 ? pi : ri, fault = fi >= 0 ? last[fi] : null;
   return <>
     <div className="grid g31">
       <Card title={`Live camera · ${st.id}`} sub={`${st.pname} · ${STATION_TEXT[V.key]} · each ${V.unit === 'links' ? 'link' : V.unit.replace(/s$/, '')} checked`}><div className="lgb-frame"><Frame V={V} f={f} st={st} /></div></Card>
       <Card title="Last 10 decisions" sub="newest first">
-        <div className="ppx-al">{last.map((x, i) => <div key={x.n} style={{ padding: '6px 0' }}><div className="t"><Tag c={x.cls ? 'bad' : 'good'}>{x.cls ? 'Reject' : 'Pass'}</Tag><b>{PART[V.key]} {x.n + 1024}</b><span className="a">{clock(now - i * ms)}</span></div>{x.cls && <p>{x.label} · confidence {x.conf} %</p>}</div>)}</div>
+        <div className="ppx-al">{last.map((x, i) => <div key={x.n} onClick={x.cls ? () => setPick(x.n) : undefined} title={x.cls ? 'Show the root cause' : undefined} style={{ padding: '6px 0', cursor: x.cls ? 'pointer' : undefined, background: fault && x.n === fault.n ? 'var(--bad-soft)' : undefined }}><div className="t"><Tag c={x.cls ? 'bad' : 'good'}>{x.cls ? 'Reject' : 'Pass'}</Tag><b>{PART[V.key]} {x.n + 1024}</b><span className="a">{clock(now - i * ms)}</span></div>{x.cls && <p>{x.label} · confidence {x.conf} %</p>}</div>)}</div>
       </Card>
     </div>
+    <FaultCard V={V} f={fault} at={now - fi * ms} />
     <Card title="Station now"><KV items={[['Line speed', `${nf(V.rate, 0)} ${V.unit}/min`], [`${V.unit[0].toUpperCase() + V.unit.slice(1)} checked today`, nf(parts, 0)], ['Rejects', `${nf(st.ppm, 0)} ppm`], ['False rejects', `${nf(st.falseRej, 2)} %`], ['Model confidence', `${nf(st.conf, 1)} %`], ['Camera uptime', `${nf(st.up, 1)} %`], ['Reject gate', 'In service'], ['Last reject', `${st.lastMin} min ago`]]} /></Card>
     {V.key === 'pitch' && <PitchSpc pid={st.plant} />}
   </>;
