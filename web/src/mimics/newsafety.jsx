@@ -8,6 +8,7 @@ import { T, MUT, TXT, BAD, WARN, WARN_T, GOOD, NUM, MONO, Panel, TVal, EventCard
 import { Card, Tag } from '../components/ui.jsx';
 import { Css as TxaCss, Tiles } from './textiles-agents-ui.jsx';
 import { makeBoards } from './gen-board.jsx';
+import { VideoWall } from './video-wall.jsx';
 import { days, months, cats, DAY } from '../shared/analytics/gen.js';
 import { CAMS, ZONES, USES, USE_ORDER, EVIDENCE, byUse, byCam, anpr, SPEEDS, SPEED_LIMIT, hm, hms, dm, dmy, hourOf } from '../shared/vision/newsafety-model.js';
 
@@ -254,7 +255,7 @@ function AlertFeed({ c }) {
       { label: 'Newest clip', value: dm(EVIDENCE[0].t), unit: hm(EVIDENCE[0].t), sub: `${USES[EVIDENCE[0].use].label} · ${EVIDENCE[0].cam}` },
       { label: 'Red alerts', value: nf(EVIDENCE.filter(x => USES[x.use].sev === 'bad').length), unit: 'clips', sub: 'PPE, helmet, intrusion, fall, fire, speed', st: 'bad' },
       { label: 'On night shift (22–06)', value: nf(night), unit: 'clips', sub: `${nf((night / EVIDENCE.length) * 100)} % of all clips`, st: 'warn' },
-      { label: 'Clips that play here', value: nf(EVIDENCE.filter(x => x.plays !== false).length), unit: `of ${EVIDENCE.length}`, sub: '3 fire clips show their frame' }]} />
+      { label: 'Clips that play here', value: nf(EVIDENCE.filter(x => x.plays !== false).length), unit: `of ${EVIDENCE.length}`, sub: 'all clips play in the browser' }]} />
     <Card title="Alert feed · newest first" sub="Click a row to play the clip. Time, camera, zone and algorithm come with every alert.">
       <div style={{ marginBottom: 12 }}><FilterChips use={use} setUse={setUse} list={EVIDENCE} /></div>
       <div className="ns-feed">
@@ -444,7 +445,7 @@ const boards = makeBoards({
   }),
   'ns-camera-health': now => ({
     tiles: [{ label: 'Cameras analysed', value: '21', unit: 'streams', sub: '96 cameras on the NVR' }, { label: 'Camera uptime', value: '99.3', unit: '%', sub: '24 h · all analysed' },
-      { label: 'Detection confidence', value: '0.92', unit: 'mean', sub: 'limit 0.85' }, { label: 'Clips that play in the browser', value: nf(EVIDENCE.filter(x => x.plays !== false).length), unit: `of ${EVIDENCE.length}`, sub: '3 fire clips in old formats' }, { label: 'Plate reads in valid format', value: nf((anpr().reads.filter(r => PLATE_OK.test(r.lp)).length / anpr().reads.length) * 100, 1), unit: '%', sub: 'of 1,151 reads' }],
+      { label: 'Detection confidence', value: '0.92', unit: 'mean', sub: 'limit 0.85' }, { label: 'Clips that play in the browser', value: nf(EVIDENCE.filter(x => x.plays !== false).length), unit: `of ${EVIDENCE.length}`, sub: 'old camera formats converted to H.264' }, { label: 'Plate reads in valid format', value: nf((anpr().reads.filter(r => PLATE_OK.test(r.lp)).length / anpr().reads.length) * 100, 1), unit: '%', sub: 'of 1,151 reads' }],
     main: { title: 'Detection confidence by camera', sub: 'mean · 7 days', kind: 'chart', data: Object.keys(CAMS).filter(k => k.startsWith('CAM')).map((k, i) => ({ name: k.replace('CAM-', ''), v: [0.93, 0.9, 0.94, 0.92, 0.91, 0.89, 0.93, 0.92, 0.94, 0.9, 0.93, 0.91, 0.94, 0.92, 0.84, 0.95][i] ?? 0.92 })).map(d => ({ ...d, st: d.v < 0.85 ? 'warn' : undefined })), colorBy: true, unit: '', dec: 2, yDomain: [0.7, 1], refs: [{ y: 0.85, label: 'Limit 0.85', color: 'bad' }], angle: -35, height: 240 },
     finding: { agent: 'Daily Safety Report Agent', lines: ['All analysed cameras are online. The parking lane camera (PK-01) reads lower at night because the lane light is weak; its fire clip is an .avi file from the old recorder, and the locker room clips are MPEG-4 Part 2.', 'Fix the lane light and export clips as H.264 MP4 so every clip plays in the browser.'], facts: [['PK-01 confidence', '0.84 · limit 0.85', 'warn'], ['Plate reads to check', `${anpr().reads.filter(r => !PLATE_OK.test(r.lp)).length} of 1,151`], ['Edge GPU load', '58 %']], actions: ['Lane light job', 'Move PK-01 to the new NVR'] },
     rows: [[
@@ -473,8 +474,24 @@ const boards = makeBoards({
   },
 });
 
+
+/* =====================================================================================
+   Video wall: every analysed camera on one screen, each playing its newest real clips in turn
+   ===================================================================================== */
+const WALL_CAMS = Object.keys(CAMS).filter(k => k.startsWith('CAM')).map(k => ({
+  id: k, name: CAMS[k].name, group: ZONES[CAMS[k].zone].name,
+  clips: EVIDENCE.filter(x => x.cam === k && x.vid).slice(0, 8).map(x => ({ vid: x.vid, img: x.img, sev: USES[x.use].sev,
+    label: `${USES[x.use].label}${x.speed ? ` · ${nf(x.speed, 1)} km/h` : ''}`, when: `${dm(x.t)} ${hm(x.t)}` })),
+})).filter(c => c.clips.length).sort((a, b) => a.group.localeCompare(b.group) || a.id.localeCompare(b.id));
+function Wall() {
+  return <VideoWall title="Video wall · all analysed cameras" sub={`${WALL_CAMS.length} cameras · each tile plays its newest real alert clips in turn`}
+    cams={WALL_CAMS} groups={[...new Set(WALL_CAMS.map(c => c.group))]}
+    legend={[['Red alert (PPE, helmet, intrusion, fall, fire, speed)', 'bad'], ['Amber alert (lab, unmanned post, crowding)', 'warn'], ['Within limit', 'good']]}
+    note={`${NOTE} The gate ANPR cameras keep plate images only; see the vehicle gate board.`} />;
+}
+
 /* Board wrappers: the evidence note under each data board. */
 const withNote = B => function NoteBoard(p) { return <div className="ns"><Css /><B {...p} /><div className="ns-note">{NOTE} Counts marked “clips” are counted from the real evidence; trends and rates are demo data.</div></div>; };
 const notes = Object.fromEntries(Object.entries(boards).map(([k, B]) => [k, withNote(B)]));
 
-export default { 'ns-site-map': SiteMap, 'ns-alert-feed': AlertFeed, 'ns-evidence': Gallery, ...notes };
+export default { 'ns-site-map': SiteMap, 'ns-video-wall': Wall, 'ns-alert-feed': AlertFeed, 'ns-evidence': Gallery, ...notes };

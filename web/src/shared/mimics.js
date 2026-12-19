@@ -723,6 +723,7 @@ export const MIMICS = {
     { id: 'twin-dc-campus', name: 'Data centre campus · halls, power and cooling', level: 'L1', section: 'twins', group: 'Site', order: 1, desc: 'Four data halls with rack rows and CRAH units, the UPS and battery annex, chiller plant and towers, DG yard and fuel farm and the 110 kV substation in one 3D twin; cutaway opens the halls and UPS rooms, thermal colours racks by inlet temperature' },
   ],
   newsafety: [
+    { id: 'ns-video-wall', name: 'Video wall · all analysed cameras', level: 'L1', desc: 'Control-room grid of the 16 analysed cameras. Each tile plays the newest real alert clips of its camera in turn, with the alert, its time and a red, amber or green mark. Grid 2×2, 3×3 or 4×4, filter by zone, pages rotate every 30 s.' },
     { id: 'ns-site-map', name: 'Site map · camera zones, live state and real clips', level: 'L1', desc: 'Lapanga Works plan with five zones and 19 cameras coloured by state, the real clip count of each camera, and the clip, live values and open alert of the camera you pick.' },
     { id: 'ns-alert-feed', name: 'Live alert feed · every alert with its clip', level: 'L1', desc: 'All 129 real evidence clips, newest first, with a filter by use case. Each row plays its video with time, camera, zone, shift and algorithm.' },
     { id: 'ns-evidence', name: 'Evidence gallery · clips by use case', level: 'L2', desc: 'Thumbnail grid of the real clips for each use case and camera. A click opens the clip with its time, camera, zone, rule and algorithm.' },
@@ -739,6 +740,7 @@ export const MIMICS = {
     { id: 'ns-camera-health', name: 'Camera and model health', level: 'L2', board: true, desc: 'Detection confidence by camera, plate reads by gate camera, false alert rate and edge server load.' },
   ],
   newconveyor: [
+    { id: 'nc-video-wall', name: 'Video wall · all conveyor cameras', level: 'L1', desc: 'Control-room grid of the conveyor camera streams: lump on belt, foreign objects, belt cuts, grooves and joints, pan lips and wheel wobble. Each tile plays its newest real detection clips in turn with the alert and its time.' },
     { id: 'nc-route', name: 'Belt route and cameras · ore, trunk, sinter and coal', level: 'L1', desc: 'The conveyor route from the tippler to the screen house, the trunk belt to the sinter plant, the pan conveyor and the coal crusher line, with the six vision cameras, their live counts and links to their real clips.' },
     { id: 'nc-trunk-belt', name: 'BC-210 belt map · cuts, grooves and staple joints', level: 'L2', desc: 'The top cover of BC-210 unrolled over 1,180 m with every cut, groove and staple joint from the underside camera, the seven cuts of 3 June on one track and the live belt health values.' },
     { id: 'nc-pan-conveyor', name: 'PC-01 pan conveyor · lips and wheel wobble of 120 pans', level: 'L2', desc: 'All 120 pans with lip defects, lumps in lips and wheel wobble angle from the centre and wheel cameras, and the live camera and drive values.' },

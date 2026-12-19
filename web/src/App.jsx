@@ -4,7 +4,7 @@ import { DEFAULT_USERS } from './config.js';
 import { usePersist, uid as newId } from './lib/store.js';
 import { getDB, DEMO_LIST, RANGES, resolveRange, fmtTime, fmtDate } from './lib/data.js';
 import { seedAll } from './shared/artefacts.js';
-import { DEMOS } from './shared/index.js';
+import { DEMOS, HIDDEN_DEMOS } from './shared/index.js';
 import { api, setToken } from './lib/api.js';
 import { THEMES } from './lib/themes.js';
 import { sectionOf, groupOf, SECTION_LABEL, sectionsFor } from './shared/sections.js';
@@ -59,7 +59,7 @@ export default function App() {
   const account = auth?.account || null, isAdmin = account?.role === 'admin';
   setToken(auth?.token);
   const users = useMemo(() => {
-    const all = [...storedUsers, ...DEFAULT_USERS.filter(d => !storedUsers.find(u => u.id === d.id))]; // new demo users appear for existing browsers
+    const all = [...storedUsers, ...DEFAULT_USERS.filter(d => !storedUsers.find(u => u.id === d.id))].filter(u => !u.demos.every(d => HIDDEN_DEMOS.includes(d))); // new demo users appear for existing browsers
     if (isAdmin || !account) return all;
     const ok = account.demos || []; const list = all.filter(u => !u.master && (ok.includes('*') || ok.includes(u.demos[0])));
     return list.length ? list : all.filter(u => !u.master).slice(0, 1);
@@ -217,7 +217,7 @@ export default function App() {
   );
 }
 
-const SEC_ICON = { twins: Box, decision: Lightbulb, monitoring: MonitorDot, overview: LayoutDashboard, production: Activity, quality: Target, maintenance: Wrench, utility: Zap, 'c-raw': Layers, 'c-pyro': Gauge, 'c-mill': Workflow, 'c-plant': Zap };
+const SEC_ICON = { 'v-monitor': MonitorDot, 'v-alerts': Bell, 'v-analytics': Gauge, twins: Box, decision: Lightbulb, monitoring: MonitorDot, overview: LayoutDashboard, production: Activity, quality: Target, maintenance: Wrench, utility: Zap, 'c-raw': Layers, 'c-pyro': Gauge, 'c-mill': Workflow, 'c-plant': Zap };
 
 /** The in-place Copilot panel. Expand widens it over the page for long answers, tables and charts; the choice is remembered. */
 function CopilotPanel({ panel, close }) {
